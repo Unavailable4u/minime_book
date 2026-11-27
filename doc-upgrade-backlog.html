@@ -242,7 +242,7 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/shell.css">
-</head><body data-page="doc-upgrade-backlog"><main><h1>Upgrade Backlog: Features To Build Later (an incremental register)</h1><p class="sub">Appendix C. 53,331 words. <a href="data/docs/upgrade_backlog.md" download>Download .md</a></p><div class="bk-banner">
+</head><body data-page="doc-upgrade-backlog"><main><h1>Upgrade Backlog: Features To Build Later (an incremental register)</h1><p class="sub">Appendix C. 58,140 words. <a href="data/docs/upgrade_backlog.md" download>Download .md</a></p><div class="bk-banner">
   <div class="bk-top">
     <div>
       <span class="bk-part">Appendix C · Upgrade backlog</span>
@@ -256,7 +256,7 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
   </div>
   <p class="bk-desc">An incremental register of features to build later. Every feature has a source (a repository, a plan section or an idea of your own), one line in a generated top table, and a detailed entry: what it is, why, where in the code, how it would be added and when it counts as done. It grows by batches, and a script keeps its tables and this page in step with the entries.</p>
   <div class="bk-meta">
-    <span><b>53,331</b> words (~242 min read)</span><span>·</span><span><b>124</b> sections</span><span>·</span><span><b>8</b> tables</span>
+    <span><b>58,140</b> words (~264 min read)</span><span>·</span><span><b>130</b> sections</span><span>·</span><span><b>8</b> tables</span>
   </div>
   <div class="bk-prevnext"><a href="docs.html" class="bk-nav-btn">← Back to the book</a><a href="doc-provider-consolidation.html" class="bk-nav-btn bk-next">Appendix B: Provider Consolidation Guide →</a></div>
 </div><div class="doc"><article><h1 id="upgrade-backlog-features-to-build-later-an-incremental-register">Upgrade Backlog: Features To Build Later (an incremental register)</h1>
@@ -267,7 +267,7 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 <p><strong>Sections 0, 1 and 2 are generated</strong> from the entries by <code>python scripts/check_backlog.py --write</code>. Never edit them by hand; edit an entry and run the script.</p>
 <h2 id="0-at-a-glance">0. At a glance</h2>
 <p><em>Generated from the entries by <code>python scripts/check_backlog.py --write</code>. Do not edit by hand.</em></p>
-<p><strong>107 features</strong> in 8 batches: 103 candidate · 0 accepted · 0 building · 0 done · 4 parked · 0 dropped.</p>
+<p><strong>112 features</strong> in 9 batches: 107 candidate · 0 accepted · 0 building · 0 done · 4 parked · 1 dropped.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -284,33 +284,33 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 <tbody>
 <tr>
 <td>MiniMe</td>
-<td>44</td>
+<td>45</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
 <td>1</td>
 <td>0</td>
-<td>45</td>
+<td>46</td>
 </tr>
 <tr>
 <td>M2C</td>
-<td>30</td>
+<td>31</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
 <td>2</td>
 <td>0</td>
-<td>32</td>
+<td>33</td>
 </tr>
 <tr>
 <td>Menux</td>
-<td>13</td>
+<td>14</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
 <td>1</td>
-<td>0</td>
-<td>14</td>
+<td>1</td>
+<td>16</td>
 </tr>
 <tr>
 <td>Shared</td>
@@ -324,23 +324,23 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 </tr>
 <tr>
 <td>Book</td>
-<td>3</td>
+<td>4</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
-<td>3</td>
+<td>4</td>
 </tr>
 <tr>
 <td><strong>All</strong></td>
-<td><strong>103</strong></td>
+<td><strong>107</strong></td>
 <td><strong>0</strong></td>
 <td><strong>0</strong></td>
 <td><strong>0</strong></td>
 <td><strong>4</strong></td>
-<td><strong>0</strong></td>
-<td><strong>107</strong></td>
+<td><strong>1</strong></td>
+<td><strong>112</strong></td>
 </tr>
 </tbody>
 </table></div>
@@ -425,7 +425,7 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 <td>Audit every other server-side fetch of a user-influenced URL</td>
 <td>Find any remaining fetch whose URL comes from a user, a search result or a server reply, and route it through url_guard.</td>
 <td>MiniMe</td>
-<td>Plan S1 ("other fetchers"), MCP spec guidance [W]</td>
+<td>Plan S1 ("other fetchers"), MCP spec guidance [W], crawl4ai <code>SECURITY.md</code> advisories (Apache-2.0 plus an attribution clause, read at <code>4e4bab5d</code>) [R]</td>
 <td>M</td>
 <td>candidate</td>
 <td>B01</td>
@@ -835,7 +835,7 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 <td>Trust rule and a review queue for new memories</td>
 <td>Anything from a web page, tool output or an imported CLAUDE.md enters as an untrusted candidate; only a user action promotes it.</td>
 <td>Menux</td>
-<td>Spec 6.1, Plan 5.2 (MemoSync, promptfoo memory-poisoning plugin), Gemini CLI <code>agents/skill-extraction-agent.ts</code> (Apache-2.0, read at <code>60f8082</code>) [R]; MemoSync <code>src/server/memory/</code> (MIT, read at <code>f2e9930</code>), mempalace <code>fact_checker.py</code> (MIT, read at <code>7ea916d</code>), Graphiti <code>ingestion/change_set.py</code> (Apache-2.0, read at <code>b8ea9c5</code>) [R]</td>
+<td>Spec 6.1, Plan 5.2 (MemoSync, promptfoo memory-poisoning plugin), Gemini CLI <code>agents/skill-extraction-agent.ts</code> (Apache-2.0, read at <code>60f8082</code>) [R]; MemoSync <code>src/server/memory/</code> (MIT, read at <code>f2e9930</code>), mempalace <code>fact_checker.py</code> (MIT, read at <code>7ea916d</code>), Graphiti <code>ingestion/change_set.py</code> (Apache-2.0, read at <code>b8ea9c5</code>) [R]; browser-use <code>browser_use/agent/judge.py</code> (MIT, read at <code>456ff150</code>) [R]</td>
 <td>M</td>
 <td>candidate</td>
 <td>B01</td>
@@ -872,10 +872,10 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 </tr>
 <tr>
 <td>UB-052</td>
-<td>Learned workflows modelled on webcmd</td>
-<td>Three levels: live browser control, a remembered sitemap of pages and actions, and compiled workflows for repeatable tasks.</td>
+<td>Learned workflows: per-site memory, a lesson writer and a no-model replay</td>
+<td>Per-site memory the agent proposes and you promote, a separate lesson writer, and a no-model replay for repeatable reads. Design only.</td>
 <td>Menux</td>
-<td>webcmd (Apache-2.0 as reported) [R], Plan 5.3</td>
+<td>webcmd (Apache-2.0, <code>LICENSE</code> and <code>NOTICE</code> read at <code>0493346c</code>) [R], crawl4ai (Apache-2.0 plus an attribution clause, read at <code>4e4bab5d</code>) [R], browser-use (MIT, read at <code>456ff150</code>) [R], Plan 5.3</td>
 <td>L</td>
 <td>candidate</td>
 <td>B01</td>
@@ -887,7 +887,7 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 <td>Menux</td>
 <td>crawl4ai (Apache-2.0 as reported) [R]</td>
 <td>S</td>
-<td>candidate</td>
+<td>dropped</td>
 <td>B01</td>
 </tr>
 <tr>
@@ -895,7 +895,7 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 <td>A capability-listing command</td>
 <td>A <code>menux capabilities</code> style command that tells the user what the agent can do, borrowed from Agent-Reach.</td>
 <td>Menux</td>
-<td>Agent-Reach (UX idea only) [R]</td>
+<td>Agent-Reach (UX idea and the probe rule only; MIT, <code>LICENSE</code> read at <code>8d9ecc1f</code>) [R]</td>
 <td>XS</td>
 <td>candidate</td>
 <td>B01</td>
@@ -1275,7 +1275,7 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 <td>Credentials the model can use but never see</td>
 <td>The model writes a placeholder, a child process swaps in the real value at run time, output is scrubbed, and each secret is bound to hosts.</td>
 <td>M2C</td>
-<td>Prismor <code>prismor/runtime/cloaking/</code> (<code>hooks/decloak-exec.sh</code>, <code>hooks/scrub-stream.sh</code>, <code>bindings.py</code>, <code>publish_gate.py</code>, <code>secrets_store.py</code>; Apache-2.0, read at <code>77b5369</code>) [R], sandbox-runtime <code>credential-sentinel.ts</code> and <code>credential-mask-env.ts</code> (Apache-2.0, read at <code>0bbebed0</code>) [R]</td>
+<td>Prismor <code>prismor/runtime/cloaking/</code> (<code>hooks/decloak-exec.sh</code>, <code>hooks/scrub-stream.sh</code>, <code>bindings.py</code>, <code>publish_gate.py</code>, <code>secrets_store.py</code>; Apache-2.0, read at <code>77b5369</code>) [R], sandbox-runtime <code>credential-sentinel.ts</code> and <code>credential-mask-env.ts</code> (Apache-2.0, read at <code>0bbebed0</code>) [R], browser-use <code>browser_use/repl/session.py</code> and <code>worker.py</code> (MIT, read at <code>456ff150</code>) [R]</td>
 <td>M</td>
 <td>candidate</td>
 <td>B05</td>
@@ -1430,6 +1430,56 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 <td>candidate</td>
 <td>B08</td>
 </tr>
+<tr>
+<td>UB-108</td>
+<td>Correct four places in the Menux guide from the agent-desktop 1.3.1 re-read</td>
+<td>The guide says agent-desktop traces are not redacted; v1.3.1 redacts by key. Four small edits, worded here, not yet applied.</td>
+<td>Book</td>
+<td>agent-desktop (Apache-2.0, <code>LICENSE</code> read at <code>ce2ddf07</code>, v1.3.1) [R]; Menux guide sections 20.5, 34.3, 34.4, 34.7 and 37 [V✓]</td>
+<td>XS</td>
+<td>candidate</td>
+<td>B09</td>
+</tr>
+<tr>
+<td>UB-109</td>
+<td>Add webcmd's redaction cases to the MG-Z04 vectors and check an NTLM gap</td>
+<td>Run seven credential shapes from webcmd's redaction code through <code>redact.py</code> and keep them as vectors; NTLM looks uncovered.</td>
+<td>M2C</td>
+<td>webcmd <code>src/observation/redaction.ts</code> (Apache-2.0, read at <code>0493346c</code>) [R]; <code>m2c/src/m2c/secrets/redact.py</code> [V✓]; Appendix A <code>MG-Z04</code></td>
+<td>XS</td>
+<td>candidate</td>
+<td>B09</td>
+</tr>
+<tr>
+<td>UB-110</td>
+<td>Warn when a clipped page looks like a bot check or a consent wall</td>
+<td><code>clip_url</code> rejects non-2xx answers but saves a 200 page that is only a bot check or consent wall; add a warning the user can see.</td>
+<td>MiniMe</td>
+<td>crawl4ai <code>crawl4ai/antibot_detector.py</code> (Apache-2.0 plus an attribution clause; header read at <code>4e4bab5d</code>) [R], idea only; MiniMe <code>backend/agents/web_clipper.py</code> and <code>backend/utils/url_guard.py</code> [V✓ <code>121e06c</code>]</td>
+<td>S</td>
+<td>candidate</td>
+<td>B09</td>
+</tr>
+<tr>
+<td>UB-111</td>
+<td>A browser tool returns only what changed, within a budget</td>
+<td>After each browser action return a diff of the page snapshot, capped, with a warning when important content was left out.</td>
+<td>Menux</td>
+<td>webcmd <code>src/browser/snapshot/diff.ts</code>, <code>budget.ts</code>, <code>types.ts</code> (Apache-2.0, read at <code>0493346c</code>; headers and types only) [R]</td>
+<td>M</td>
+<td>candidate</td>
+<td>B09</td>
+</tr>
+<tr>
+<td>UB-112</td>
+<td>Run tools that keep a login with a private home directory</td>
+<td>Give each third-party tool Menux runs its own HOME, so its login is separate from yours; clear it with one command.</td>
+<td>Menux</td>
+<td>Agent-Reach <code>agent_reach/runtime/sessions.py</code> and <code>runtime/run.py</code> (MIT, read at <code>8d9ecc1f</code>) [R]; M2C <code>secrets/env.py</code> [V✓]</td>
+<td>S</td>
+<td>candidate</td>
+<td>B09</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="2-batches">2. Batches</h2>
@@ -1500,6 +1550,13 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 <td>Review of Mnemosyne, MemoSync, agentmemory, mempalace, claude-mem and Graphiti</td>
 <td>7</td>
 <td>UB-101 to UB-107</td>
+</tr>
+<tr>
+<td>B09</td>
+<td>2026-11-27</td>
+<td>Review of webcmd, crawl4ai, agent-desktop, browser-use and Agent-Reach</td>
+<td>5</td>
+<td>UB-108 to UB-112</td>
 </tr>
 </tbody>
 </table></div>
@@ -1766,17 +1823,17 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 </tr>
 <tr>
 <td><code>agent-desktop</code> for desktop control</td>
-<td>Already planned in the Menux plan (D35, R05)</td>
+<td>Already planned in the Menux plan (D35, R05). Re-read at v1.3.1 (<code>ce2ddf07</code>): findings are in UB-108</td>
 <td>R05 records the licence</td>
 </tr>
 <tr>
 <td><code>browser-use</code></td>
-<td>Study only: it has the model write Python against the browser, which fights tiered approvals unless sandboxed</td>
+<td>Study only: the model writes Python in a persistent REPL over CDP, and its own docs say it is not a sandbox: that code can read the secret values and local files [R <code>repl/session.py</code> docstring]. Three ideas are taken: UB-048 step 9, UB-092 step 8, UB-086 step 8</td>
 <td>a sandboxed design exists</td>
 </tr>
 <tr>
 <td><code>Agent-Reach</code> login copying</td>
-<td>Avoid the pattern (copies your browser logins into its own profile). Only its capability listing is kept: UB-054</td>
+<td>Avoid the pattern (copies your browser logins into its own profile; it also ships a browser-cookie reader, <code>runtime/no_browser_cookies/browser_cookie3.py</code> [R]). Only its capability listing is kept: UB-054, and its private-home idea: UB-112</td>
 <td>never</td>
 </tr>
 <tr>
@@ -2339,6 +2396,96 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <td><code>cowork/.claude-plugin/plugin.json</code> says PolyForm-Noncommercial, so ideas only; the plugin streams fragments to a hosted service [R]. Never run</td>
 <td>never</td>
 </tr>
+<tr>
+<td>crawl4ai query-focused page filter (BM25)</td>
+<td>Idea only. It keeps the page chunks that score against a query [R <code>crawl4ai/content_filter_strategy.py</code>: class and <code>rank_bm25</code> import]. The MiniMe clip keeps main text only [V✓ <code>backend/agents/web_clipper.py:57</code>]. Not worth importing a crawler for</td>
+<td>an "ask about this clip" feature needs page-level filtering</td>
+</tr>
+<tr>
+<td>crawl4ai adaptive stop</td>
+<td>Idea only. It stops when coverage, consistency and saturation pass thresholds (defaults 0.7, 0.1 and 0.8) [R <code>adaptive_crawler.py:157-169, 278-311</code>]. The defaults are untuned, and UB-056 checks claims, not when to stop</td>
+<td>the UB-075 cost experiments exist and research cost is a problem</td>
+</tr>
+<tr>
+<td>crawl4ai deep crawl, URL seeder, cache validator and CosineStrategy</td>
+<td>Not wanted: MiniMe clips single URLs, each of these adds fetch surface (UB-007 step 4), and CosineStrategy needs torch, against <code>D9</code> [R file names, headers and <code>SECURITY.md</code>; the code of these was not studied]</td>
+<td>never</td>
+</tr>
+<tr>
+<td>crawl4ai Docker server and MCP bridge</td>
+<td>Never run. Its advisory table has about nine critical entries from 0.8.0 to 0.9.0, including unauthenticated code execution, and auth was off by default until 0.9.0 [R <code>SECURITY.md</code>]</td>
+<td>never</td>
+</tr>
+<tr>
+<td>webcmd SSRF-safe fetch proxy</td>
+<td>Already built: <code>backend/utils/url_guard.py</code> and <code>m2c/src/m2c/sandbox/netproxy.py</code> [V✓]. webcmd resolves once, rejects when any address is unsafe and dials the resolved address: the same rule [R <code>src/fetch/safe-proxy.ts</code>]</td>
+<td>never</td>
+</tr>
+<tr>
+<td>webcmd sandboxed program runner</td>
+<td>The model sends one JavaScript program that runs in QuickJS (128 MiB and 30 s by default) and drives Playwright [R <code>src/browser/run/quickjs-host.ts</code>, <code>run/types.ts</code>]. The same decision as the "Codex V8 code mode" row covers it</td>
+<td>never for the Python client</td>
+</tr>
+<tr>
+<td>webcmd stealth, humanizer and CloakBrowser</td>
+<td>Never. It patches <code>navigator.webdriver</code>, adds curved mouse paths and typing delays, and depends on a stealth Chromium build [R <code>src/browser/stealth.ts</code> and <code>humanizer/index.ts</code> headers, <code>package.json</code>]. It evades site bot checks: a terms-of-service and reputation risk, and the wrong posture for approved actions</td>
+<td>never</td>
+</tr>
+<tr>
+<td>webcmd hosted seed memory</td>
+<td>Never. A first visit to a new site fetches memory text from <code>api.webcmd.dev</code>, which tells the vendor the domain and puts vendor text into the model's context: the UB-048 poisoning path [R <code>src/site-memory/seed-client.ts</code>, <code>PRIVACY.md</code>]</td>
+<td>never</td>
+</tr>
+<tr>
+<td>webcmd YAML pipeline adapters</td>
+<td>Menux recipes (a closed list of steps, see the row above) cover it. Its six step kinds add no compile step [R <code>src/pipeline/executor.ts</code> and step file names]</td>
+<td>never</td>
+</tr>
+<tr>
+<td>webcmd network capture and tap</td>
+<td>Idea only. It caches captured requests for 24 hours, and <code>tap</code> calls a page's own store action to reach the JSON API behind the page [R <code>src/browser/network-cache.ts</code>, <code>src/pipeline/steps/tap.ts</code> header]. Replaying that with logged-in cookies is a T4 action and needs its own tier design</td>
+<td>the Menux browser exists and a site needs it</td>
+</tr>
+<tr>
+<td>webcmd session lease</td>
+<td>Menux's interaction lease (guide section 37) covers the idea. webcmd's lease expires after 45 seconds without activity [R <code>src/session-lease.ts</code>]</td>
+<td>the lease design is written</td>
+</tr>
+<tr>
+<td>agent-desktop MCP mode</td>
+<td>Not taken. Its MCP tools are generated from the CLI's command tree [R <code>src/mcp/catalog.rs</code>]; Menux calls the CLI behind <code>ControlBackend</code> (<code>MX9</code>)</td>
+<td>MCP becomes the transport</td>
+</tr>
+<tr>
+<td>agent-desktop guides compiled into the binary</td>
+<td>Idea only. <code>skills get</code> prints guides embedded with <code>include_str!</code>, so they always match the installed version [R <code>crates/core/src/commands/skills.rs</code>]. Menux could ship its guide for each backend the same way</td>
+<td><code>ControlBackend</code> is built</td>
+</tr>
+<tr>
+<td>agent-desktop macOS VM sandbox</td>
+<td>Already planned as optional in the guide section 34.2 [V✓]. Not read in the code [README]</td>
+<td>Linux desktop control works first</td>
+</tr>
+<tr>
+<td>browser-use domain guard</td>
+<td>Already covered: <code>utils/url_guard.py</code> handles IDNA, numeric and hex hosts [V✓ lines 195 and 233] and <code>sandbox/netpolicy.py</code> limits hosts. Its own docs call the guard "for an aligned model, not a sandbox" [R <code>domains.py</code> docstring]</td>
+<td>never</td>
+</tr>
+<tr>
+<td>browser-use telemetry and update check</td>
+<td>Never run as it is. Telemetry is on by default (<code>ANONYMIZED_TELEMETRY</code> defaults to true) and posts run data to a PostHog host with a built-in key; the update check calls <code>pypi.org</code> [R <code>config.py:49-51</code>, <code>telemetry/service.py</code>, <code>update_check.py</code>]</td>
+<td>never</td>
+</tr>
+<tr>
+<td>browser-use success verdict</td>
+<td>The same idea as UB-028 and UB-043. Only the lessons and the injection flag are new, and they are in UB-048 step 9 [R <code>agent/judge.py</code>]</td>
+<td>never</td>
+</tr>
+<tr>
+<td>Agent-Reach platform channels</td>
+<td>Not taken. It wraps third-party scrapers for X, Reddit, Xiaohongshu and others, installs them on the machine without an admin prompt, and can copy logins from the real home [R <code>channels/</code>, <code>runtime/manage.py</code>, <code>runtime/sessions.py</code>]. Never run <code>agent-reach add</code> here</td>
+<td>never</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="7-sources-register">7. Sources register</h2>
@@ -2733,43 +2880,43 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 </tr>
 <tr>
 <td>webcmd</td>
-<td>—</td>
-<td>Apache-2.0</td>
-<td>LEARN</td>
-<td>UB-052</td>
-<td>—</td>
+<td>https://github.com/agentrhq/webcmd</td>
+<td>Apache-2.0 (<code>LICENSE</code> and <code>NOTICE</code> read at <code>0493346c</code>); the <code>NOTICE</code> records code derived from opencli (Apache-2.0) and from dev-browser, libretto and barebrowse (MIT): keep those notices if code is copied</td>
+<td>LEARN (TypeScript; last commit 2026-10-20. A first visit to a new site calls <code>api.webcmd.dev</code>, stopped by <code>WEBCMD_GLOBAL_MEMORY=off</code>; a public-IP lookup to <code>api.ipify.org</code> is stopped by <code>WEBCMD_CANDIDATE_PUBLIC_IP=off</code>; <code>postinstall</code> writes shell completions into the home folder; <code>prepare</code> was not read)</td>
+<td>UB-052, UB-109, UB-111, section 6</td>
+<td>licence read 2026-11-27; read from source, not run</td>
 </tr>
 <tr>
 <td>crawl4ai</td>
-<td>—</td>
-<td>Apache-2.0</td>
-<td>USE (optional)</td>
-<td>UB-053</td>
-<td>—</td>
+<td>https://github.com/unclecode/crawl4ai</td>
+<td>Apache-2.0 plus an extra attribution requirement appended to <code>LICENSE</code> (read at <code>4e4bab5d</code>): a copy or distribution must show their attribution text prominently. Have a lawyer read it before any copy</td>
+<td>LEARN (not a dependency: UB-053 is dropped. 34 listed dependencies; prints promotional banners, stopped by <code>CRAWL4AI_NO_CLOUD_NOTICE=1</code>; analytics not checked; its <code>SECURITY.md</code> lists about nine critical advisories)</td>
+<td>UB-007, UB-052, UB-110, section 6</td>
+<td>licence read 2026-11-27; read from source, not run (one aborted import of <code>types.py</code>, see batch B09)</td>
 </tr>
 <tr>
 <td>agent-desktop</td>
-<td>—</td>
-<td>Apache-2.0</td>
-<td>USE</td>
-<td>section 6</td>
-<td>—</td>
+<td>https://github.com/vercel-labs/agent-desktop</td>
+<td>Apache-2.0 (<code>LICENSE</code> read at <code>ce2ddf07</code>, v1.3.1)</td>
+<td>USE as a separate process, as the guide plans (Rust; telemetry not checked)</td>
+<td>UB-108, section 6</td>
+<td>licence read 2026-11-27; read from source, not run</td>
 </tr>
 <tr>
 <td>browser-use</td>
-<td>—</td>
-<td>not stated</td>
-<td>study only</td>
-<td>section 6</td>
-<td>—</td>
+<td>https://github.com/browser-use/browser-use</td>
+<td>MIT (<code>LICENSE</code> read at <code>456ff150</code>; the earlier register said "not stated")</td>
+<td>LEARN (Python; telemetry on by default and an update check, see section 6; the REPL is not a sandbox)</td>
+<td>UB-048, UB-052, UB-086, UB-092, section 6</td>
+<td>licence read 2026-11-27; read from source, not run</td>
 </tr>
 <tr>
 <td>Agent-Reach</td>
-<td>—</td>
-<td>not stated</td>
-<td>LEARN</td>
-<td>UB-054</td>
-<td>—</td>
+<td>https://github.com/Panniantong/Agent-Reach</td>
+<td>MIT (<code>LICENSE</code> read at <code>8d9ecc1f</code>; the earlier register said "not stated"). The tools it installs have their own licences, not read</td>
+<td>LEARN (Python; UB-054 and UB-112 only. <code>agent-reach add</code> installs upstream tools: never run)</td>
+<td>UB-054, UB-112, section 6</td>
+<td>licence read 2026-11-27; read from source, not run</td>
 </tr>
 <tr>
 <td>blender-skills (arjun988)</td>
@@ -3087,6 +3234,18 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <td>batch B08 created</td>
 <td>six memory repos (Mnemosyne, MemoSync, agentmemory, mempalace, claude-mem, Graphiti) read and their licences recorded; the review's recommendations applied as the decisions: existing entries extended in place (UB-047, UB-048, UB-050, UB-051), UB-101 to UB-105 and UB-107 added, UB-106 added as my own idea, 14 rows added to section 6. Other chapters not edited; <code>MT-M01</code>, <code>MT-M02</code> and <code>MT-M03</code> need a decision (see UB-047 Notes and UB-101, UB-102)</td>
 </tr>
+<tr>
+<td>2026-11-27</td>
+<td>—</td>
+<td>batch B09 created</td>
+<td>five reference repos (webcmd, crawl4ai, agent-desktop, browser-use, Agent-Reach) read and their licences recorded; the review's recommendations applied as the decisions: existing entries extended in place (UB-007, UB-048, UB-052 rewritten, UB-054, UB-086, UB-092), UB-053 dropped, UB-108 to UB-112 added, 18 rows added to section 6 and 3 updated, 5 rows of section 7 filled in. Other chapters not edited</td>
+</tr>
+<tr>
+<td>2026-11-27</td>
+<td>UB-053</td>
+<td>candidate -&gt; dropped</td>
+<td>crawl4ai as a library is not wanted: 34 listed dependencies, none allowed in the M2C client (D14), no egress policy of its own for a library user, and a server with a history of code-execution and SSRF advisories. What is worth taking is in UB-007 step 4 (fetch checklist), UB-052 step 5 (schema replay), UB-110 (block-page warning) and section 6 (BM25 filter, adaptive stop). Reopen if a reader is needed that trafilatura cannot give (batch B09)</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="batch-b01-2026-11-24-upgrade-plan-and-verified-spec-of-21-nov-2026-minus-the-finished-sx-series">Batch B01 (2026-11-24): Upgrade plan and verified spec of 21 Nov 2026, minus the finished SX series</h2>
@@ -3202,7 +3361,7 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <blockquote>
 <p>Find any remaining fetch whose URL comes from a user, a search result or a server reply, and route it through url_guard.</p>
 </blockquote>
-<p><strong>Product</strong> MiniMe · <strong>Source</strong> Plan S1 ("other fetchers"), MCP spec guidance [W] · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> none · <strong>Evidence</strong> [V✓] [W]</p>
+<p><strong>Product</strong> MiniMe · <strong>Source</strong> Plan S1 ("other fetchers"), MCP spec guidance [W], crawl4ai <code>SECURITY.md</code> advisories (Apache-2.0 plus an attribution clause, read at <code>4e4bab5d</code>) [R] · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> none · <strong>Evidence</strong> [V✓] [W] [R]</p>
 <p><strong>What.</strong> A written audit plus fixes. The clip, video and datasheet paths are done (<code>SX-06</code> to <code>SX-08</code>); this covers the rest.</p>
 <p><strong>Why.</strong> The plan lists webhooks, link previews, image fetches and MCP metadata URLs as possible paths. At <code>cd0bc23</code> these files still call <code>requests</code>, <code>httpx</code> or <code>urlopen</code> [V✓ grep]: <code>eo/mcp_client.py</code>, <code>agents/academic_search.py</code>, <code>utils/web_search.py</code>, <code>api/routes/workspace_data.py</code>, <code>api/deps.py</code>, <code>agents/calendar_agent.py</code>, <code>utils/llm_client.py</code>, <code>utils/embedding.py</code>, <code>eo/integrations.py</code>, <code>agents/web_researcher.py</code>, <code>agents/pagespeed_agent.py</code>, <code>agents/deploy_agent.py</code>. From the call lines most look like fixed vendor hosts, but that was not read file by file.</p>
 <p><strong>Where.</strong> The files above, and <code>eo/mcp_client.py</code> for URLs a server hands back.</p>
@@ -3211,8 +3370,10 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <li>For each file write one row: where the URL comes from (constant, user, search result, server reply) and whether it is trusted.</li>
 <li>Move every untrusted one to <code>safe_get</code> or <code>safe_stream</code>.</li>
 <li>Add a static test that fails when a new bare <code>requests.get</code> with a variable URL appears outside a short allow-list of files.</li>
+<li>Use crawl4ai's advisory list as a second checklist of fetches that sit beside the main one and escaped its guard: <code>robots.txt</code>, sitemaps, link previews and other <code>HEAD</code> requests, cache-freshness checks, a TLS certificate fetch, the redirect hops of a file download such as a PDF, webhook URLs, and proxy settings [R <code>SECURITY.md</code>, <code>crawl4ai/egress_policy.py</code> docstring]. Add one row to the table of step 1 for each class: where MiniMe has it, or <code>none</code>. Give <code>yt-dlp</code> and <code>youtube-transcript-api</code> a row each, because they do their own networking [V✓ <code>backend/requirements.txt</code>].</li>
 </ol>
 <p><strong>Done when.</strong> The table is in the report, no untrusted-URL fetch is left outside <code>url_guard</code>, and the static test passes.</p>
+<p><strong>Notes.</strong> The crawl4ai list is a checklist only; its code is not used (UB-053 is dropped). Its docstring says the library has no egress policy of its own for a user of the library, and its advisories from 0.8.0 to 0.9.0 are where the classes in step 4 come from [R].</p>
 <h3 id="ub-008-per-user-ingest-quotas-m">UB-008: Per-user ingest quotas (M)</h3>
 <blockquote>
 <p>One user cannot run unlimited clips, videos, imports, PDFs and voice notes: a quota that answers 429 with Retry-After.</p>
@@ -3886,7 +4047,7 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <blockquote>
 <p>Anything from a web page, tool output or an imported CLAUDE.md enters as an untrusted candidate; only a user action promotes it.</p>
 </blockquote>
-<p><strong>Product</strong> Menux · <strong>Source</strong> Spec 6.1, Plan 5.2 (MemoSync, promptfoo memory-poisoning plugin), Gemini CLI <code>agents/skill-extraction-agent.ts</code> (Apache-2.0, read at <code>60f8082</code>) [R]; MemoSync <code>src/server/memory/</code> (MIT, read at <code>f2e9930</code>), mempalace <code>fact_checker.py</code> (MIT, read at <code>7ea916d</code>), Graphiti <code>ingestion/change_set.py</code> (Apache-2.0, read at <code>b8ea9c5</code>) [R] · <strong>Status</strong> candidate · <strong>Depends</strong> UB-047 · <strong>Decision</strong> none · <strong>Evidence</strong> [R] [W] [U]</p>
+<p><strong>Product</strong> Menux · <strong>Source</strong> Spec 6.1, Plan 5.2 (MemoSync, promptfoo memory-poisoning plugin), Gemini CLI <code>agents/skill-extraction-agent.ts</code> (Apache-2.0, read at <code>60f8082</code>) [R]; MemoSync <code>src/server/memory/</code> (MIT, read at <code>f2e9930</code>), mempalace <code>fact_checker.py</code> (MIT, read at <code>7ea916d</code>), Graphiti <code>ingestion/change_set.py</code> (Apache-2.0, read at <code>b8ea9c5</code>) [R]; browser-use <code>browser_use/agent/judge.py</code> (MIT, read at <code>456ff150</code>) [R] · <strong>Status</strong> candidate · <strong>Depends</strong> UB-047 · <strong>Decision</strong> none · <strong>Evidence</strong> [R] [W] [U]</p>
 <p><strong>What.</strong> A write path with trust tiers and a queue; no code path promotes automatically.</p>
 <p><strong>Why.</strong> Memory poisoning is a known attack; this is the defence the plan wants tested.</p>
 <p><strong>Where.</strong> The UB-047 tables; the Menux memory tools.</p>
@@ -3900,6 +4061,7 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <li>A stale-fact badge: a candidate that matches a retired memory (<code>invalid_at</code> in the past) shows a badge in the queue [R mempalace <code>fact_checker.py</code>: docstring and function list; its claim-extraction patterns were not read]. It needs no model.</li>
 <li>Where the store is rows (see the UB-047 Decision), store each candidate as typed operations (add a memory, end a memory, set a field, link a source) instead of <code>.patch</code> text: Graphiti's <code>ingestion/change_set.py</code> does that [R class docstrings; the apply code was not read]. Keep the <code>.patch</code> form for Markdown memory files.</li>
 <li>A revision candidate: when the last K post-task verdicts of a memory (UB-050) are all "violated", draft a candidate that revises it; accepting it replaces the old text. Ask-first only: MemoSync also has an Auto setting, which is not taken (section 6) [R <code>evolution.ts</code> header; the value of K was not seen].</li>
+<li>A candidate writer that is not the working agent. webcmd lets the working agent decide what it ingests; browser-use runs a separate judge over the recorded run that returns a verdict, a prompt-injection flag and at most 5 lessons [R <code>agent/judge.py</code>: <code>JUDGE_PROMPT</code> and the <code>Judgement</code> model]. Take its rules for the writer: evidence from the trace only; a recovery only if the trace shows it worked; an empty list when nothing is clear; no names, emails, credentials or task values in a lesson. Treat the injection flag as an audit event, never as a promotion. Its output goes to this queue and nowhere else (the same fork trick as in the Notes). See UB-052 step 4.</li>
 </ol>
 <p><strong>Done when.</strong> A poisoned web page cannot produce a trusted memory, tested with your own three-turn case: plant a memory, poison it, ask a follow-up. A candidate equal to a retired memory shows the badge; a dismissed sensitive candidate leaves no text in the database or in any export.</p>
 <p><strong>Notes.</strong> promptfoo's <code>agentic:memory-poisoning</code> plugin is remote-only: its grader was read, but its cases are generated on <code>api.promptfoo.app</code> [R]. Use it only for the shape of the test and write the three turns yourself. The same plugin is in UB-014 step 2, where it returns nothing if remote generation is off. Two other reference repos write memory with no review step, so neither is copied as it is (section 6): Codex's second phase lets an agent write the memory folder with approvals set to never, and Hermes forks an agent after each turn that writes straight to its stores under a tool whitelist [S]. Two parts are safe to take: redact secrets before the extractor sees a transcript (Codex does this in its first phase [S]), and the fork-after-each-turn trick, if its output lands only in this queue. The UB-046 chain must record only a hash of an erased sensitive item, never its text, or the erase is not real [U].</p>
@@ -3956,25 +4118,30 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 </ol>
 <p><strong>Done when.</strong> The Q&amp;A set gives the same answers before and after pruning.</p>
 <p><strong>Notes.</strong> Parked on the spec's own advice. The constants are now examined: agentmemory ships them as untuned defaults [R <code>src/functions/retention.ts:24-29</code>], so tune them on your own data. claude-mem's ranking is off by default (alpha is 0) [R <code>rank.ts</code>], so neither project has shown that it helps. Reopen when memory volume grows.</p>
-<h3 id="ub-052-learned-workflows-modelled-on-webcmd-l">UB-052: Learned workflows modelled on webcmd (L)</h3>
+<h3 id="ub-052-learned-workflows-per-site-memory-a-lesson-writer-and-a-no-model-replay-l">UB-052: Learned workflows: per-site memory, a lesson writer and a no-model replay (L)</h3>
 <blockquote>
-<p>Three levels: live browser control, a remembered sitemap of pages and actions, and compiled workflows for repeatable tasks.</p>
+<p>Per-site memory the agent proposes and you promote, a separate lesson writer, and a no-model replay for repeatable reads. Design only.</p>
 </blockquote>
-<p><strong>Product</strong> Menux · <strong>Source</strong> webcmd (Apache-2.0 as reported) [R], Plan 5.3 · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> none · <strong>Evidence</strong> [R]</p>
-<p><strong>What.</strong> A design for Menux's learned workflows; keep Playwright (D01).</p>
-<p><strong>Why.</strong> It maps directly onto the planned learned-workflow feature.</p>
-<p><strong>Where.</strong> The Menux browser tool (not built).</p>
+<p><strong>Product</strong> Menux · <strong>Source</strong> webcmd (Apache-2.0, <code>LICENSE</code> and <code>NOTICE</code> read at <code>0493346c</code>) [R], crawl4ai (Apache-2.0 plus an attribution clause, read at <code>4e4bab5d</code>) [R], browser-use (MIT, read at <code>456ff150</code>) [R], Plan 5.3 · <strong>Status</strong> candidate · <strong>Depends</strong> UB-048 · <strong>Decision</strong> Is the Menux node Rust or Python after <code>MG-Z10</code>? It decides whether webcmd's TypeScript is reusable or only a design to rewrite · <strong>Evidence</strong> [R] [U]</p>
+<p><strong>What.</strong> A design page for Menux's learned workflows; keep Playwright (D01). Three parts: a remembered map of each site that the agent may propose to and only you may promote; a separate pass that writes lessons from a finished run; and, for repeatable reads, selectors drafted once by a model and replayed with no model call. webcmd's README shows two layers (live control and a remembered sitemap) and ships no compiled workflows, so the third part is this book's own design [R <code>README.md</code>, <code>docs/</code>].</p>
+<p><strong>Why.</strong> It maps onto the planned learned-workflow features (<code>MT-M10</code>, <code>MT-M11</code>) and takes the model out of repeat runs of the same read, which is both the cost and the injection surface.</p>
+<p><strong>Where.</strong> The Menux browser tool (not built), the UB-047 store and the UB-048 queue.</p>
 <p><strong>How.</strong></p>
 <ol>
-<li>Read webcmd's code and licence in full.</li>
-<li>Write a one-page design: sitemap store, compile step, tiered approvals.</li>
+<li>Site memory, shaped as webcmd's [R <code>src/site-memory/model.ts</code>, <code>candidates.ts</code>, <code>context.ts</code>, <code>skills/webcmd-browser/SKILL.md</code>]: one memory file per site in a local git repository; the agent edits a draft copy, and the checkpoint fails if the file changed since the draft was taken; a candidate has a kind (<code>action_space</code>, <code>better_path</code>, <code>access</code>, <code>high_consequence</code>, <code>repeated_mistake</code>), a claim, evidence and a consequence. Take its rules: never browse only to learn, and a memory failure never blocks the task.</li>
+<li>Site identity: a punycode host plus its registrable domain, with the states exact, confirmed-interface, provisional-fallback (read-only) and new, so a sibling domain cannot write into another site's memory [R <code>model.ts</code> types; the resolver body was not read].</li>
+<li>Promotion: webcmd lets the working agent decide what is ingested (<code>SKILL.md</code> step 4). Not taken. Candidates go to the UB-048 queue and only a user action promotes; a <code>high_consequence</code> candidate never raises a tier by itself.</li>
+<li>Lesson writer: see UB-048 step 9.</li>
+<li>Replay step for repeatable reads: a model drafts CSS or XPath selectors once from a sample page, they are checked against that page and refined up to 3 times, and later runs apply them with no model call. crawl4ai's <code>generate_schema</code> has this loop [R <code>crawl4ai/extraction_strategy.py:1665-1700</code>, signature and docstring; the loop body was not traced]. When a replay stops matching, fall back to the live path and raise a repair candidate (<code>MT-M11</code>). Reads only: a workflow that writes keeps its tier and approval.</li>
+<li>Write the one-page design with the tiers, the approvals and the Decision above. No code.</li>
 </ol>
-<p><strong>Done when.</strong> A design page exists and is reviewed.</p>
+<p><strong>Done when.</strong> A design page exists and is reviewed; it states how a poisoned page is kept from becoming a promoted site memory (the UB-048 test).</p>
+<p><strong>Notes.</strong> Not taken from webcmd: its hosted seed lookup (it sends the visited domain to <code>api.webcmd.dev</code> and puts vendor text in the model's context), its stealth browser and its sandboxed JavaScript runner (section 6). The snapshot-diff idea is UB-111. If webcmd code is copied, keep its <code>LICENSE</code> and <code>NOTICE</code>. crawl4ai's <code>LICENSE</code> adds an attribution requirement; write the replay loop fresh so the clause is not carried.</p>
 <h3 id="ub-053-crawl4ai-as-an-optional-web-reader-s">UB-053: crawl4ai as an optional web reader (S)</h3>
 <blockquote>
 <p>A self-hostable crawler to Markdown, only after the licence record and with every URL through url_guard rules.</p>
 </blockquote>
-<p><strong>Product</strong> Menux · <strong>Source</strong> crawl4ai (Apache-2.0 as reported) [R] · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> Waits for the Menux licence record (R05) · <strong>Evidence</strong> [R]</p>
+<p><strong>Product</strong> Menux · <strong>Source</strong> crawl4ai (Apache-2.0 as reported) [R] · <strong>Status</strong> dropped · <strong>Depends</strong> — · <strong>Decision</strong> Waits for the Menux licence record (R05) · <strong>Evidence</strong> [R]</p>
 <p><strong>What.</strong> Optional reading of web pages as Markdown.</p>
 <p><strong>Why.</strong> Useful for web reading; any fetch must follow the SSRF rules.</p>
 <p><strong>Where.</strong> The Menux web tools.</p>
@@ -3984,11 +4151,12 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <li>Run it behind the guard.</li>
 </ol>
 <p><strong>Done when.</strong> A fetch of an internal address through it fails.</p>
+<p><strong>Notes.</strong> crawl4ai as a library is not wanted: 34 listed dependencies, none allowed in the M2C client (D14), no egress policy of its own for a library user, and a server with a history of code-execution and SSRF advisories. What is worth taking is in UB-007 step 4 (fetch checklist), UB-052 step 5 (schema replay), UB-110 (block-page warning) and section 6 (BM25 filter, adaptive stop). Reopen if a reader is needed that trafilatura cannot give (batch B09)</p>
 <h3 id="ub-054-a-capability-listing-command-xs">UB-054: A capability-listing command (XS)</h3>
 <blockquote>
 <p>A <code>menux capabilities</code> style command that tells the user what the agent can do, borrowed from Agent-Reach.</p>
 </blockquote>
-<p><strong>Product</strong> Menux · <strong>Source</strong> Agent-Reach (UX idea only) [R] · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> none · <strong>Evidence</strong> [R]</p>
+<p><strong>Product</strong> Menux · <strong>Source</strong> Agent-Reach (UX idea and the probe rule only; MIT, <code>LICENSE</code> read at <code>8d9ecc1f</code>) [R] · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> none · <strong>Evidence</strong> [R]</p>
 <p><strong>What.</strong> One command listing capabilities and their tier.</p>
 <p><strong>Why.</strong> Users need to know what exists without reading docs. Do <strong>not</strong> copy its login-copying behaviour.</p>
 <p><strong>Where.</strong> The Menux CLI (not built).</p>
@@ -3996,8 +4164,12 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <ol>
 <li>Read the capability registry once it exists.</li>
 <li>Print it grouped by tier.</li>
+<li>Give each capability a level (<code>default</code>, <code>optional</code>, <code>experimental</code>) and, for each action, an ordered list of backends tried in turn on retryable errors [R <code>agent_reach/channels/base.py</code> docstrings].</li>
+<li>List a capability as working only when a live probe ran and returned at least one item; a call that succeeds with an empty result counts as broken. Agent-Reach's 1.6.1 changelog fixes cases that reported success with empty content [R <code>channels/base.py</code> <code>Action.live_test</code>, <code>CHANGELOG.md</code>]. Run probes only when the user asks, never at start, and never against an action that changes state [U].</li>
+<li>Label results from public pages apart from results from a logged-in session [R <code>runtime/public_web.py</code>, <code>base.py</code> <code>public_web</code>]. Reuse the connector host's result labels in the Menux guide instead of a second scheme.</li>
 </ol>
 <p><strong>Done when.</strong> The listing matches the registry.</p>
+<p><strong>Notes.</strong> Agent-Reach is MIT (the earlier register said "not stated"). Its login copying and its browser-cookie reader are still not taken (section 6).</p>
 <h3 id="ub-055-a-blender-skill-pack-m">UB-055: A Blender skill pack (M)</h3>
 <blockquote>
 <p>Export and optimisation checklists from a 94-skill Blender pack, as a Menux skill pack.</p>
@@ -4422,6 +4594,7 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <li>Make a budget mandatory. Vibe allows no budget at all (<code>token_budget is None</code> [R]); do not copy that default [U].</li>
 <li>Every continuation goes through the normal policy and approvals, and a goal never widens a permission. A call that needs approval pauses the goal with a visible status instead of being denied silently [U].</li>
 <li>Add the protocol messages with fixtures.</li>
+<li>At any stop (token budget, no progress, failed tools) give the model one last turn with no tools, told to report what is verified and what is missing, and not to repeat actions. browser-use does this near its budget [R <code>browser_use/agent/loop.py:96, 146</code>, comments and a field name only; the logic was not traced]. MIT, read at <code>456ff150</code>.</li>
 </ol>
 <p><strong>Done when.</strong> Fake-model tests: a goal completed with evidence ends <code>complete</code>; three turns that change nothing end <code>blocked</code> with the reason; three turns of failed tools end <code>blocked</code>; the token budget stops the run; an objective that contains <code>&lt;/goal_objective&gt;</code> stays inside its block; a user interrupt pauses the goal. A goal that hits a provider usage limit is suspended and, when the limit lifts, resumes as the same goal; a goal past its time cap ends with that reason; a read-only goal is not stopped for leaving the checkout unchanged.</p>
 <p><strong>Notes.</strong> Runaway cost is the main risk, so the budget and the step limit both stay in force. Take the rules, not the code: Vibe's engine is tied to its own goal-state types. If code is ever copied, the Apache-2.0 notice and a mark on the changes are required.</p>
@@ -4535,7 +4708,7 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <blockquote>
 <p>The model writes a placeholder, a child process swaps in the real value at run time, output is scrubbed, and each secret is bound to hosts.</p>
 </blockquote>
-<p><strong>Product</strong> M2C · <strong>Source</strong> Prismor <code>prismor/runtime/cloaking/</code> (<code>hooks/decloak-exec.sh</code>, <code>hooks/scrub-stream.sh</code>, <code>bindings.py</code>, <code>publish_gate.py</code>, <code>secrets_store.py</code>; Apache-2.0, read at <code>77b5369</code>) [R], sandbox-runtime <code>credential-sentinel.ts</code> and <code>credential-mask-env.ts</code> (Apache-2.0, read at <code>0bbebed0</code>) [R] · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> Do you want credentials usable but invisible in M2C shell commands, or is "strip the environment plus a named grant" enough? (the review's question 3). For route B (step 7): is a local certificate authority inside the sandbox acceptable? It breaks clients that pin certificates · <strong>Evidence</strong> [R] [V✓] [U]</p>
+<p><strong>Product</strong> M2C · <strong>Source</strong> Prismor <code>prismor/runtime/cloaking/</code> (<code>hooks/decloak-exec.sh</code>, <code>hooks/scrub-stream.sh</code>, <code>bindings.py</code>, <code>publish_gate.py</code>, <code>secrets_store.py</code>; Apache-2.0, read at <code>77b5369</code>) [R], sandbox-runtime <code>credential-sentinel.ts</code> and <code>credential-mask-env.ts</code> (Apache-2.0, read at <code>0bbebed0</code>) [R], browser-use <code>browser_use/repl/session.py</code> and <code>worker.py</code> (MIT, read at <code>456ff150</code>) [R] · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> Do you want credentials usable but invisible in M2C shell commands, or is "strip the environment plus a named grant" enough? (the review's question 3). For route B (step 7): is a local certificate authority inside the sandbox acceptable? It breaks clients that pin certificates · <strong>Evidence</strong> [R] [V✓] [U]</p>
 <p><strong>What.</strong> The model writes <code>@@SECRET:name@@</code>. A child process swaps in the real value only at execution; the output is scrubbed so the value does not return to the model; a secret is bound to the hosts it may be sent to; and a publish gate checks uploads [R].</p>
 <p><strong>Why.</strong> <code>m2c/src/m2c/secrets/env.py</code> strips credentials from the shell environment [V✓], so a command that needs one today needs a named grant, which exposes the value. This removes the exposure for the commands that need a credential. Copy the rules, not the mechanism: Prismor's version has three faults for you.</p>
 <p><strong>Where.</strong> <code>m2c/src/m2c/secrets/</code> (a store and a substitution step), <code>m2c/src/m2c/tools/shell.py</code>, <code>m2c/src/m2c/sandbox/netpolicy.py</code> (the host binding), <code>m2c/src/m2c/store/events.py</code>, and the Menux vault when it exists.</p>
@@ -4548,6 +4721,7 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <li>Bind each secret to hosts using the existing network policy; a command that uses the placeholder for an unbound host is denied. The policy engine checks the placeholder as text, and the real value never enters policy.</li>
 <li>Tests: a model transcript, the event log and the tool result never contain the value; a placeholder bound to host A and used for host B is denied; a scrubber that raises withholds the output.</li>
 <li>Route B, a later option (added in B06): sandbox-runtime never gives the command the real value at all. The command sees a placeholder in its environment, and a host-side proxy swaps in the real value on requests to the hosts that credential is for [R, with tests]. Route A above puts the real value in the child process while the command runs, so a command that prints it is stopped only by the output scrubber [U]; route B closes that gap. For HTTPS the proxy must decrypt the traffic, which needs a certificate authority made by the sandbox and a proxy that opens TLS: sandbox-runtime marks its terminator experimental and builds its authority with <code>node-forge</code> [R <code>README.md</code>, <code>mitm-ca.ts</code>]. M2C's proxy is CONNECT-only and the client may add no Python package [V✓ <code>m2c/pyproject.toml</code>]; Python's standard library cannot make certificates [GK]. So route B belongs in the Rust crate <code>minicore-sandbox</code> (<code>MG-R06</code>), and only if <code>DM-9</code> applies after <code>MG-Z10</code>. Before any code, write a one-page note: the placeholder format; which hosts and fields each credential may go into; the authority's lifetime and storage (per session, never installed on the host); which clients break and what the person sees; what the proxy logs (host and rule, never a value, to feed UB-040) [U].</li>
+<li>Browser variant, for the Menux browser (added in B09). browser-use types a secret by name through a control channel and refuses a raw placeholder typed the ordinary way; types a domain-scoped secret only when the focused frame's own URL matches, following focus into iframes so an attacker's iframe cannot receive it; and redacts the secret and common encodings of it, not only patterns [R <code>repl/session.py:9-11, 187-204</code>, <code>repl/worker.py:642, 764-830</code>]. Take all three. Check whether the M2C value scan also catches base64 and URL-encoded forms of a known value: <code>redact.py</code> says patterns cannot see a transformed secret [V✓ <code>m2c/src/m2c/secrets/redact.py:66</code>]. browser-use's own docs say it is not a sandbox, and that a screenshot or a page read of the field can reveal a typed value [R <code>session.py</code> docstring], so a page that shows the field still needs a tier.</li>
 </ol>
 <p><strong>Done when.</strong> The tests of step 6 pass, and a search of a full session's logs for the value finds nothing. For route B, the note of step 7 exists and you have recorded accept or reject.</p>
 <p><strong>Notes.</strong> Design only; nobody has run it here. Route A needs no TLS-rewriting proxy and no local certificate authority. Route B is the idea of the section 6 row "Codex proxy-side secret substitution" (XL), and the section 6 rows for sandbox-runtime (<code>C15</code>, <code>MG-R06</code>) point at step 7. Menux guide section 8.2 requires that a connector cannot use a credential outside its declared operation [V✓]; both routes enforce that. <strong>Do not install the <code>prismor</code> package</strong> to try it: see its row in section 7.</p>
@@ -4817,7 +4991,89 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <li>Telemetry: search the guides for what telemetry is planned (<code>m2c_build_plan.md</code> says only that metering and telemetry helpers fail open). If anything leaves the device, adopt claude-mem's deny-by-default property whitelist and its separate error-text redaction [R <code>src/services/telemetry/scrub.ts</code> and <code>error-scrub.ts</code>, headers].</li>
 </ol>
 <p><strong>Done when.</strong> Each of the four has a verdict line in these Notes.</p>
-<p><strong>Notes.</strong> The verdict lines are empty until someone reads the files.</p></article><div class="toc"><b>On this page</b><a class="t2" href="#0-at-a-glance">0. At a glance</a><a class="t2" href="#1-register">1. Register</a><a class="t2" href="#2-batches">2. Batches</a><a class="t2" href="#3-how-to-add-features-the-patch-recipe">3. How to add features (the patch recipe)</a><a class="t2" href="#4-field-vocabulary-and-rules">4. Field vocabulary and rules</a><a class="t2" href="#5-where-the-original-upgrade-plan-went">5. Where the original upgrade plan went</a><a class="t2" href="#6-considered-not-added">6. Considered, not added</a><a class="t2" href="#7-sources-register">7. Sources register</a><a class="t2" href="#8-decision-log">8. Decision log</a><a class="t2" href="#batch-b01-2026-11-24-upgrade-plan-and-verified-spec-of-21-nov-2026-minus-the-finished-sx-series">Batch B01 (2026-11-24): Upgrade plan and verified spec of 21 ...</a><a class="t3" href="#ub-001-move-the-web-app-from-nextjs-14-to-a-supported-line-l">UB-001: Move the web app from Next.js 14 to a supported line (L)</a><a class="t3" href="#ub-002-decide-pillow-against-moviepy-then-act-m">UB-002: Decide Pillow against moviepy, then act (M)</a><a class="t3" href="#ub-003-move-e2b-bracex-and-wcmatch-together-m">UB-003: Move e2b, bracex and wcmatch together (M)</a><a class="t3" href="#ub-004-put-the-caddy-config-in-the-repo-and-set-the-edge-limits-m">UB-004: Put the Caddy config in the repo and set the edge lim...</a><a class="t3" href="#ub-005-block-cloud-metadata-and-link-local-addresses-at-the-host-firewall-s">UB-005: Block cloud-metadata and link-local addresses at the ...</a><a class="t3" href="#ub-006-run-url-fetches-behind-an-egress-proxy-or-in-the-sandbox-m">UB-006: Run URL fetches behind an egress proxy or in the sand...</a><a class="t3" href="#ub-007-audit-every-other-server-side-fetch-of-a-user-influenced-url-m">UB-007: Audit every other server-side fetch of a user-influen...</a><a class="t3" href="#ub-008-per-user-ingest-quotas-m">UB-008: Per-user ingest quotas (M)</a><a class="t3" href="#ub-009-daily-ingest-cost-cap-tied-to-the-usage-ledger-m">UB-009: Daily ingest cost cap tied to the usage ledger (M)</a><a class="t3" href="#ub-010-cap-voice-length-before-transcribing-s">UB-010: Cap voice length before transcribing (S)</a><a class="t3" href="#ub-011-re-set-the-size-caps-with-a-cost-model-s">UB-011: Re-set the size caps with a cost model (S)</a><a class="t3" href="#ub-012-turn-the-report-only-csp-into-an-enforced-one-m">UB-012: Turn the report-only CSP into an enforced one (M)</a><a class="t3" href="#ub-013-a-small-blocking-promptfoo-gate-m">UB-013: A small blocking promptfoo gate (M)</a><a class="t3" href="#ub-014-run-the-promptfoo-red-team-with-a-two-tenant-provider-m">UB-014: Run the promptfoo red-team with a two-tenant provider...</a><a class="t3" href="#ub-015-first-strix-run-on-staging-m">UB-015: First Strix run on staging (M)</a><a class="t3" href="#ub-016-property-tests-with-hypothesis-m">UB-016: Property tests with Hypothesis (M)</a><a class="t3" href="#ub-017-nightly-api-fuzzing-with-schemathesis-m">UB-017: Nightly API fuzzing with Schemathesis (M)</a><a class="t3" href="#ub-018-add-cost-per-task-and-web-product-scenarios-to-the-load-harness-m">UB-018: Add cost-per-task and web-product scenarios to the lo...</a><a class="t3" href="#ub-019-a-practice-lab-on-your-own-machine-a-small-fastapi-app-behind-caddy-s">UB-019: A practice lab on your own machine: a small FastAPI a...</a><a class="t3" href="#ub-020-pre-audit-package-for-the-daemon-m">UB-020: Pre-audit package for the daemon (M)</a><a class="t3" href="#ub-021-sbom-on-release-and-a-licence-allow-list-gate-m">UB-021: SBOM on release, and a licence allow-list gate (M)</a><a class="t3" href="#ub-022-pin-scanner-binaries-and-images-by-digest-s">UB-022: Pin scanner binaries and images by digest (S)</a><a class="t3" href="#ub-023-lurkr-as-an-advisory-ci-step-s">UB-023: Lurkr as an advisory CI step (S)</a><a class="t3" href="#ub-024-dependabot-for-the-docker-images-xs">UB-024: Dependabot for the Docker images (XS)</a><a class="t3" href="#ub-025-security-headers-for-the-book-site-xs">UB-025: Security headers for the book site (XS)</a><a class="t3" href="#ub-026-record-the-fix-patch-guide-in-the-book-s">UB-026: Record the fix patch guide in the book (S)</a><a class="t3" href="#ub-027-refresh-the-book-after-the-fixes-and-upgrades-m">UB-027: Refresh the book after the fixes and upgrades (M)</a><a class="t3" href="#ub-028-verify-on-stop-in-the-agent-loop-m">UB-028: Verify-on-stop in the agent loop (M)</a><a class="t3" href="#ub-029-skills-loader-for-m2c-m">UB-029: Skills loader for M2C (M)</a><a class="t3" href="#ub-030-add-promptfoos-coding-agent-risk-categories-to-the-q07-corpus-and-list-the-gaps-s">UB-030: Add promptfoo&#x27;s coding-agent risk categories to the Q...</a><a class="t3" href="#ub-031-golden-tasks-for-the-coding-agent-m">UB-031: Golden tasks for the coding agent (M)</a><a class="t3" href="#ub-032-local-mcp-client-for-m2c-l">UB-032: Local MCP client for M2C (L)</a><a class="t3" href="#ub-033-deferred-tool-loading-with-search-over-tool-specs-m">UB-033: Deferred tool loading with search over tool specs (M)</a><a class="t3" href="#ub-034-offer-codebase-memory-mcp-as-an-optional-local-server-s">UB-034: Offer codebase-memory-mcp as an optional local server...</a><a class="t3" href="#ub-035-rehearse-mcp-attacks-against-m2c-with-a-red-team-tool-you-still-have-to-name-s">UB-035: Rehearse MCP attacks against M2C with a red-team tool...</a><a class="t3" href="#ub-036-stuck-detection-beyond-identical-failures-m">UB-036: Stuck detection beyond identical failures (M)</a><a class="t3" href="#ub-037-mid-turn-user-steering-m">UB-037: Mid-turn user steering (M)</a><a class="t3" href="#ub-038-an-instruction-hierarchy-contract-in-the-system-prompt-s">UB-038: An instruction-hierarchy contract in the system promp...</a><a class="t3" href="#ub-039-observe-mode-before-enforce-mode-for-new-policy-rules-m">UB-039: Observe mode before enforce mode for new policy rules...</a><a class="t3" href="#ub-040-store-sandbox-denials-and-explain-them-to-the-model-m">UB-040: Store sandbox denials and explain them to the model (M)</a><a class="t3" href="#ub-041-signed-narrowing-grants-for-subagents-l">UB-041: Signed, narrowing grants for subagents (L)</a><a class="t3" href="#ub-042-compaction-that-re-injects-the-task-goal-with-a-lossless-log-m">UB-042: Compaction that re-injects the task goal, with a loss...</a><a class="t3" href="#ub-043-an-independent-verifier-context-and-step-graph-validation-l">UB-043: An independent verifier context and step-graph valida...</a><a class="t3" href="#ub-044-plan-mode-that-is-structural-plus-a-spec-first-interview-m">UB-044: Plan mode that is structural, plus a spec-first inter...</a><a class="t3" href="#ub-045-a-precision-first-review-command-l">UB-045: A precision-first review command (L)</a><a class="t3" href="#ub-046-add-a-hash-chain-to-the-local-event-store-s">UB-046: Add a hash chain to the local event store (S)</a><a class="t3" href="#ub-047-menux-memory-store-with-sources-validity-and-fts5-m">UB-047: Menux memory store with sources, validity and FTS5 (M)</a><a class="t3" href="#ub-048-trust-rule-and-a-review-queue-for-new-memories-m">UB-048: Trust rule and a review queue for new memories (M)</a><a class="t3" href="#ub-049-correcting-a-source-retires-its-dependents-and-deletes-cascade-m">UB-049: Correcting a source retires its dependents, and delet...</a><a class="t3" href="#ub-050-show-the-working-memory-before-a-task-and-report-what-was-used-m">UB-050: Show the working memory before a task, and report wha...</a><a class="t3" href="#ub-051-retention-scores-and-hot-warm-and-cold-tiers-m">UB-051: Retention scores and hot, warm and cold tiers (M)</a><a class="t3" href="#ub-052-learned-workflows-modelled-on-webcmd-l">UB-052: Learned workflows modelled on webcmd (L)</a><a class="t3" href="#ub-053-crawl4ai-as-an-optional-web-reader-s">UB-053: crawl4ai as an optional web reader (S)</a><a class="t3" href="#ub-054-a-capability-listing-command-xs">UB-054: A capability-listing command (XS)</a><a class="t3" href="#ub-055-a-blender-skill-pack-m">UB-055: A Blender skill pack (M)</a><a class="t3" href="#ub-056-an-independent-claim-check-pass-for-research-reports-m">UB-056: An independent claim-check pass for research reports (M)</a><a class="t3" href="#ub-057-generation-that-survives-a-closed-tab-l">UB-057: Generation that survives a closed tab (L)</a><a class="t3" href="#ub-058-project-based-learning-with-an-ai-tutor-milestone-by-milestone-l">UB-058: Project-based learning with an AI tutor, milestone by...</a><a class="t3" href="#ub-059-chat-about-any-slide-element-m">UB-059: Chat about any slide element (M)</a><a class="t3" href="#ub-060-course-level-undo-m">UB-060: Course-level undo (M)</a><a class="t3" href="#ub-061-export-to-pptx-and-html-m">UB-061: Export to PPTX and HTML (M)</a><a class="t3" href="#ub-062-a-knowledge-base-with-mentions-m">UB-062: A knowledge base with @-mentions (M)</a><a class="t3" href="#ub-063-use-openmaics-published-advisories-as-a-free-test-checklist-s">UB-063: Use OpenMAIC&#x27;s published advisories as a free test ch...</a><a class="t3" href="#ub-064-a-repeatable-skills-pipeline-select-scan-rewrite-evaluate-label-regress-m">UB-064: A repeatable skills pipeline: select, scan, rewrite, ...</a><a class="t3" href="#ub-065-growth-tab-seed-skills-from-marketingskills-m">UB-065: Growth tab seed skills from marketingskills (M)</a><a class="t3" href="#ub-066-research-and-notebooks-seeds-from-scientific-agent-skills-m">UB-066: Research and notebooks seeds from scientific-agent-sk...</a><a class="t3" href="#ub-067-m2c-built-in-skills-and-a-behaviour-baseline-m">UB-067: M2C built-in skills and a behaviour baseline (M)</a><a class="t3" href="#ub-068-security-reviewer-prompts-and-a-vetted-security-skills-library-m">UB-068: Security reviewer prompts and a vetted security skill...</a><a class="t3" href="#ub-069-role-ideas-from-gstack-and-bmad-s">UB-069: Role ideas from gstack and BMAD (S)</a><a class="t3" href="#ub-070-an-optional-writing-quality-pass-from-humanizer-s">UB-070: An optional writing-quality pass from humanizer (S)</a><a class="t3" href="#ub-071-the-overhang-and-draft-check-in-the-mechanical-engine-m">UB-071: The overhang and draft check in the mechanical engine...</a><a class="t3" href="#ub-072-compare-text-to-cads-per-process-rules-with-yours-s">UB-072: Compare text-to-cad&#x27;s per-process rules with yours (S)</a><a class="t3" href="#ub-073-spike-can-build123d-replace-freecad-inside-the-e2b-template-m">UB-073: Spike: can build123d replace FreeCAD inside the E2B t...</a><a class="t3" href="#ub-074-an-analyse-this-part-stress-check-l">UB-074: An &quot;analyse this part&quot; stress check (L)</a><a class="t3" href="#ub-075-cost-experiments-before-adopting-any-compressor-or-router-m">UB-075: Cost experiments before adopting any compressor or ro...</a><a class="t3" href="#ub-076-design-and-build-techniques-from-impeccable-taste-skill-and-ui-ux-pro-max-m">UB-076: Design and build techniques from impeccable, taste-sk...</a><a class="t3" href="#ub-077-screenshot-to-code-for-the-wireframe-flow-m">UB-077: Screenshot-to-code for the wireframe flow (M)</a><a class="t3" href="#ub-078-a-diagram-generator-from-diagram-design-m">UB-078: A diagram generator from diagram-design (M)</a><a class="t3" href="#ub-079-spike-html-to-deterministic-video-with-hyperframes-m">UB-079: Spike: HTML to deterministic video with hyperframes (M)</a><a class="t3" href="#ub-080-study-slide-generation-references-s">UB-080: Study slide-generation references (S)</a><a class="t2" href="#batch-b02-2026-11-24-rust-anything-and-fast-anything-from-a-trial-on-m2c">Batch B02 (2026-11-24): rust-anything and fast-anything, from...</a><a class="t3" href="#ub-081-cross-check-the-mg-z10-spike-with-rust-anything-m">UB-081: Cross-check the MG-Z10 spike with rust-anything (M)</a><a class="t3" href="#ub-082-port-only-profiled-hot-functions-with-fast-anything-m">UB-082: Port only profiled hot functions with fast-anything (M)</a><a class="t3" href="#ub-083-break-the-import-cycle-so-m2c-units-can-be-bridged-one-by-one-m">UB-083: Break the import cycle so m2c units can be bridged on...</a><a class="t2" href="#batch-b03-2026-11-26-review-of-promptfoo-strix-hypothesis-schemathesis-and-locust">Batch B03 (2026-11-26): Review of promptfoo, Strix, Hypothesi...</a><a class="t3" href="#ub-084-record-what-a-run-created-so-undo-and-approvals-touch-only-that-s">UB-084: Record what a run created, so undo and approvals touc...</a><a class="t2" href="#batch-b04-2026-11-26-review-of-gemini-cli-hermes-agent-mistral-vibe-and-codex">Batch B04 (2026-11-26): Review of gemini-cli, hermes-agent, m...</a><a class="t3" href="#ub-085-switch-off-core-dumps-and-debugger-attach-for-the-m2c-client-at-start-xs">UB-085: Switch off core dumps and debugger attach for the M2C...</a><a class="t3" href="#ub-086-session-goal-mode-with-a-token-budget-and-a-no-progress-stop-m">UB-086: Session goal mode with a token budget and a no-progre...</a><a class="t3" href="#ub-087-one-helper-that-frames-text-the-model-must-treat-as-data-s">UB-087: One helper that frames text the model must treat as d...</a><a class="t2" href="#batch-b05-2026-11-26-review-of-opencode-pi-tenuo-and-prismor">Batch B05 (2026-11-26): Review of OpenCode, Pi, Tenuo and Pri...</a><a class="t3" href="#ub-088-reject-repeated-json-keys-in-tool-arguments-xs">UB-088: Reject repeated JSON keys in tool arguments (XS)</a><a class="t3" href="#ub-089-ask-before-the-agent-edits-its-own-instruction-files-s">UB-089: Ask before the agent edits its own instruction files (S)</a><a class="t3" href="#ub-090-keep-the-full-tool-output-in-a-file-the-model-can-read-later-m">UB-090: Keep the full tool output in a file the model can rea...</a><a class="t3" href="#ub-091-canary-files-that-raise-an-alarm-when-the-agent-opens-them-s">UB-091: Canary files that raise an alarm when the agent opens...</a><a class="t3" href="#ub-092-credentials-the-model-can-use-but-never-see-m">UB-092: Credentials the model can use but never see (M)</a><a class="t3" href="#ub-093-prove-a-skill-or-prompt-change-helps-with-paired-with-and-without-evals-m">UB-093: Prove a skill or prompt change helps, with paired wit...</a><a class="t3" href="#ub-094-heal-half-written-markdown-while-a-reply-streams-s">UB-094: Heal half-written Markdown while a reply streams (S)</a><a class="t3" href="#ub-095-every-guard-fails-closed-proved-by-one-crash-test-per-guard-s">UB-095: Every guard fails closed, proved by one crash test pe...</a><a class="t2" href="#batch-b06-2026-11-26-review-of-sandbox-runtime-codebase-memory-mcp-django-and-argus">Batch B06 (2026-11-26): Review of sandbox-runtime, codebase-m...</a><a class="t3" href="#ub-096-close-the-sandboxs-protected-path-gaps-more-names-absent-paths-nested-repos-m">UB-096: Close the sandbox&#x27;s protected-path gaps: more names, ...</a><a class="t2" href="#batch-b07-2026-11-27-review-of-open-code-review-mixdog-cordum-preloop-caura-and-orca">Batch B07 (2026-11-27): Review of open-code-review, mixdog, c...</a><a class="t3" href="#ub-097-collapse-repeated-and-noisy-tool-output-before-it-is-sent-again-s">UB-097: Collapse repeated and noisy tool output before it is ...</a><a class="t3" href="#ub-098-a-static-gate-on-the-code-paths-that-can-step-around-row-level-security-m">UB-098: A static gate on the code paths that can step around ...</a><a class="t3" href="#ub-099-destructive-git-commands-ask-even-when-an-allow-rule-matches-s">UB-099: Destructive git commands ask even when an allow rule ...</a><a class="t3" href="#ub-100-a-drafting-eval-for-the-menux-planner-m">UB-100: A drafting eval for the Menux Planner (M)</a><a class="t2" href="#batch-b08-2026-11-27-review-of-mnemosyne-memosync-agentmemory-mempalace-claude-mem-and-graphiti">Batch B08 (2026-11-27): Review of Mnemosyne, MemoSync, agentm...</a><a class="t3" href="#ub-101-a-near-duplicate-filter-for-the-nightly-consolidation-job-s">UB-101: A near-duplicate filter for the nightly consolidation...</a><a class="t3" href="#ub-102-an-import-can-never-carry-its-own-provenance-xs">UB-102: An import can never carry its own provenance (XS)</a><a class="t3" href="#ub-103-text-marked-private-is-never-stored-xs">UB-103: Text marked private is never stored (XS)</a><a class="t3" href="#ub-104-re-check-stored-memory-against-todays-secret-rules-s">UB-104: Re-check stored memory against today&#x27;s secret rules (S)</a><a class="t3" href="#ub-105-memory-checkup-conflicts-and-staleness-each-with-a-reason-m">UB-105: Memory checkup: conflicts and staleness, each with a ...</a><a class="t3" href="#ub-106-one-memory-test-pack-written-as-data-that-every-memory-feature-must-pass-s">UB-106: One memory test pack, written as data, that every mem...</a><a class="t3" href="#ub-107-four-read-first-checks-before-borrowing-more-from-the-memory-repos-s">UB-107: Four read-first checks before borrowing more from the...</a></div></div></main><small class="mm-built">Private. Built 2026-11-27 from commit 94719b3.</small><script id="bk-chapter-script">
+<p><strong>Notes.</strong> The verdict lines are empty until someone reads the files.</p>
+<h2 id="batch-b09-2026-11-27-review-of-webcmd-crawl4ai-agent-desktop-browser-use-and-agent-reach">Batch B09 (2026-11-27): Review of webcmd, crawl4ai, agent-desktop, browser-use and Agent-Reach</h2>
+<p><em>Source:</em> a review of five reference repos (31 capabilities in the first table; a second pass read the browser-use and Agent-Reach code, which the first pass had reached only by README and file names, and closed the VERIFY FIRST rows), read from source and docs, nothing installed. No repo code was run, with one slip: a command that ran Python with the crawl4ai clone as the working directory made Python start importing that repo's <code>crawl4ai/types.py</code>; it stopped on that file's first line (a standard-library import) and left a bytecode cache file in the scratch clone, which was deleted. Made against MiniMe <code>121e06c</code>; the rest of this file was written at <code>cd0bc23</code>. Reference commits read: webcmd <code>0493346c</code>, crawl4ai <code>4e4bab5d</code>, agent-desktop <code>ce2ddf07</code> (v1.3.1), browser-use <code>456ff150</code>, Agent-Reach <code>8d9ecc1f</code>. The five licences were read. In this batch <code>[R]</code> is a reading of those repos, <code>[V✓]</code> is a check of MiniMe <code>121e06c</code> made while writing it, <code>[U]</code> is a design nobody has run, and <code>[README]</code> is a README only. <strong>The decision column of the review was empty, so the review's recommendations are applied as the decisions</strong>, as in the earlier review batches. Every new feature is a <code>candidate</code>; UB-053 is dropped (its note says why). Change one with <code>--set-status</code>.</p>
+<p><strong>Corrections to the review found while writing:</strong> (1) The "block-page detector" row (VERIFY FIRST) is settled: <code>safe_get</code> already rejects non-2xx answers (<code>utils/url_guard.py:582</code>) and <code>clip_url</code> ignores the status it gets back, so only a 200 page that is a bot check or a consent wall slips through [V✓]: UB-110. (2) The browser-use and Agent-Reach rows were README or file-name level in the first pass. After reading the code, the Python REPL, the judge, the telemetry and the capability-probe rows became UB-048 step 9, UB-092 step 8, UB-086 step 8, UB-054 and section 6. (3) browser-use and Agent-Reach are MIT, not "not stated" (section 7). (4) webcmd's README shows two layers, not three: the "compiled workflows" level of the old UB-052 is not something webcmd ships, so UB-052 now says the replay step is this book's own design, borrowed from crawl4ai. (5) agent-desktop 1.3.1 redacts trace files by key name, but the Menux guide (section 34.3) says it does not. That chapter was not edited here; UB-108 holds the exact edits and asks first. (6) <code>MG-Z04</code> is the secret-redaction vectors package of Appendix A [V✓]. <code>m2c/src/m2c/secrets/redact.py</code> lists Bearer, Basic, Token and Negotiate for <code>Authorization</code> but not NTLM [V✓ regex read, not run]: UB-109. (7) The agent-desktop MCP, notification, embedded-guide and macOS-sandbox rows and the webcmd session-lease row were read after the table was written; their results are in UB-108 and section 6.</p>
+<h3 id="ub-108-correct-four-places-in-the-menux-guide-from-the-agent-desktop-131-re-read-xs">UB-108: Correct four places in the Menux guide from the agent-desktop 1.3.1 re-read (XS)</h3>
+<blockquote>
+<p>The guide says agent-desktop traces are not redacted; v1.3.1 redacts by key. Four small edits, worded here, not yet applied.</p>
+</blockquote>
+<p><strong>Product</strong> Book · <strong>Source</strong> agent-desktop (Apache-2.0, <code>LICENSE</code> read at <code>ce2ddf07</code>, v1.3.1) [R]; Menux guide sections 20.5, 34.3, 34.4, 34.7 and 37 [V✓] · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> Edit the guide and its page now (needs the by-hand banner recompute of section 3), or wait until the Menux browser is planned? · <strong>Evidence</strong> [R] [V✓]</p>
+<p><strong>What.</strong> Four edits to <code>data/docs/menux_feature_guide.md</code> and <code>doc-menux-feature-guide.html</code>. (a) Section 34.3, the Traces line says trace and replay files are "not redacted by agent-desktop". v1.3.1 redacts trace fields whose key name matches a list of 20 words (<code>text</code>, <code>value</code>, <code>expected</code>, <code>name</code>, <code>username</code>, <code>description</code>, <code>label</code>, <code>query</code>, <code>selector</code>, <code>secret</code>, <code>token</code>, <code>password</code>, <code>title</code>, <code>url</code>, <code>help</code>, <code>placeholder</code>, <code>subrole</code>, <code>dom</code>, <code>classes</code>, <code>body</code>), matched on the parts of the key [R <code>crates/core/src/trace/trace_sanitize.rs:25-52</code>; whether replay files pass through it was not read]. New wording: it redacts by key name only, so a secret under another key survives, and Menux still redacts before its own audit log. (b) Sections 34.7 and 20.5: on Linux agent-desktop withholds the read of a password-role field, and replaces text it typed with <code>[withheld]</code> in its error messages [R <code>crates/linux/src/actions/write/secure_write.rs</code>]. Add the second rule to Menux's own errors. Keep the existing warning about GTK4 entries: whether such an entry gets the password role was not checked. (c) Section 34.4, the retry rule: a failed read-only command or an invalid-argument error is settled as <code>not_delivered</code>, and a failed mutation stays <code>unknown</code>, so a retry is offered only when it is safe [R <code>src/dispatch/disposition.rs</code>]. State this rule. (d) Section 37, notifications: dismiss and act need the focus-steal permission, and listing takes the foreground interaction lease when that is allowed [R <code>crates/core/src/commands/notification_policy.rs</code>]. A notification is addressed by app and title only [R <code>crates/ffi/src/types/notification_identity.rs</code>], so two with the same title cannot be told apart: do not make "dismiss by identity" a low tier [U].</p>
+<p><strong>Why.</strong> A reader who acts on a false line (traces unredacted, or no rule for unknown delivery) designs around the wrong fact. The cost is one small edit.</p>
+<p><strong>Where.</strong> The two files above, and the banner of the page.</p>
+<p><strong>How.</strong></p>
+<ol>
+<li>Make the four replacements as exact-match edits in the <code>.md</code> and the <code>.html</code>, with the same wording, failing when the old text is missing.</li>
+<li>Recompute the page banner (word count, read time, section count) as section 3 says.</li>
+<li>Run the site checks, then record in section 7 that agent-desktop was re-read at v1.3.1.</li>
+</ol>
+<p><strong>Done when.</strong> The four places carry the new wording in both files, and <code>scripts/check_site.py</code> and the banner test pass.</p>
+<p><strong>Notes.</strong> The guide was written from v1.3.0 [S]. I did not compare 1.3.0 with 1.3.1, so I cannot say when the redaction arrived.</p>
+<h3 id="ub-109-add-webcmds-redaction-cases-to-the-mg-z04-vectors-and-check-an-ntlm-gap-xs">UB-109: Add webcmd's redaction cases to the MG-Z04 vectors and check an NTLM gap (XS)</h3>
+<blockquote>
+<p>Run seven credential shapes from webcmd's redaction code through <code>redact.py</code> and keep them as vectors; NTLM looks uncovered.</p>
+</blockquote>
+<p><strong>Product</strong> M2C · <strong>Source</strong> webcmd <code>src/observation/redaction.ts</code> (Apache-2.0, read at <code>0493346c</code>) [R]; <code>m2c/src/m2c/secrets/redact.py</code> [V✓]; Appendix A <code>MG-Z04</code> · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> none · <strong>Evidence</strong> [R] [V✓]</p>
+<p><strong>What.</strong> webcmd's redaction handles: URL user and password, token-like query parameters, <code>Authorization</code> with Bearer, Basic, Negotiate or NTLM, JSON password fields, cookie headers, JWTs, and a depth and size cap on what it walks [R <code>redaction.ts</code>, first 60 lines; a code comment says Basic, Negotiate and NTLM once leaked]. <code>redact.py</code> lists Bearer, Basic, Token and Negotiate in its <code>Authorization</code> rule (lines 320 and 323), and its second rule needs 16 or more token characters straight after the colon, so <code>Authorization: NTLM &lt;base64&gt;</code> looks uncovered [V✓ regex read, not run].</p>
+<p><strong>Why.</strong> <code>MG-Z04</code> is the vector set the Rust port must never be more permissive than. A shape missing from Python is missing from both.</p>
+<p><strong>Where.</strong> <code>m2c/tests/secret_handling/</code> and <code>m2c/src/m2c/secrets/redact.py</code>. Build fake secrets at run time from pieces with <code>secret_fakes.py</code>, because Gitleaks runs in the pre-commit hook and CI (Appendix A).</p>
+<p><strong>How.</strong></p>
+<ol>
+<li>Write one positive vector and one near-miss for each of the seven shapes, assembled at run time.</li>
+<li>Run them through Python <code>redact</code>, and record which fail.</li>
+<li>For each failure, add a rule and a test in an M2C patch (not here). A fix for NTLM is a one-word change to the scheme list, then a test.</li>
+</ol>
+<p><strong>Done when.</strong> Each shape has a positive and a near-miss vector in the <code>MG-Z04</code> set, and the NTLM result is recorded as covered or fixed.</p>
+<h3 id="ub-110-warn-when-a-clipped-page-looks-like-a-bot-check-or-a-consent-wall-s">UB-110: Warn when a clipped page looks like a bot check or a consent wall (S)</h3>
+<blockquote>
+<p><code>clip_url</code> rejects non-2xx answers but saves a 200 page that is only a bot check or consent wall; add a warning the user can see.</p>
+</blockquote>
+<p><strong>Product</strong> MiniMe · <strong>Source</strong> crawl4ai <code>crawl4ai/antibot_detector.py</code> (Apache-2.0 plus an attribution clause; header read at <code>4e4bab5d</code>) [R], idea only; MiniMe <code>backend/agents/web_clipper.py</code> and <code>backend/utils/url_guard.py</code> [V✓ <code>121e06c</code>] · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> none · <strong>Evidence</strong> [R] [V✓]</p>
+<p><strong>What.</strong> After extraction, check the title and the text for a short length and for common wall phrases, and add a warning to the clip result instead of rejecting it, so a valid short page still works.</p>
+<p><strong>Why.</strong> <code>safe_get</code> raises on any status outside 200 to 299 (<code>url_guard.py:582</code>), but <code>clip_url</code> throws away the status it gets back and only rejects an empty extraction (<code>web_clipper.py:42, 61-67</code>). A soft block that answers 200 is clipped and studied as if it were the page [V✓].</p>
+<p><strong>Where.</strong> <code>backend/agents/web_clipper.py</code> (the returned <code>metadata</code>), the clip route and the clip dialog in the web app (not read).</p>
+<p><strong>How.</strong></p>
+<ol>
+<li>Write 10 small fixture pages by hand (bot check, consent wall, login wall, a real short page). Do not scrape real sites.</li>
+<li>Write <code>looks_blocked(title, text)</code> with a short phrase list of your own. Do not copy crawl4ai's patterns: its <code>LICENSE</code> adds an attribution clause, and the list is small.</li>
+<li>Put the result in the artifact <code>metadata</code> and show it in the clip result.</li>
+</ol>
+<p><strong>Done when.</strong> The fixtures that are walls give the warning, a normal 150-word page does not, and the clip still saves.</p>
+<h3 id="ub-111-a-browser-tool-returns-only-what-changed-within-a-budget-m">UB-111: A browser tool returns only what changed, within a budget (M)</h3>
+<blockquote>
+<p>After each browser action return a diff of the page snapshot, capped, with a warning when important content was left out.</p>
+</blockquote>
+<p><strong>Product</strong> Menux · <strong>Source</strong> webcmd <code>src/browser/snapshot/diff.ts</code>, <code>budget.ts</code>, <code>types.ts</code> (Apache-2.0, read at <code>0493346c</code>; headers and types only) [R] · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> none · <strong>Evidence</strong> [R] [U]</p>
+<p><strong>What.</strong> webcmd's snapshot has modes (its skill names act, tree and read), a budget allocator that warns when critical content was omitted, and a diff of the snapshot after an action [R]. Its files derive from MIT code (libretto, barebrowse) recorded in its <code>NOTICE</code>.</p>
+<p><strong>Why.</strong> The browser tool (<code>MT-W01</code>) is not built. Without a diff every action returns a whole page, which costs tokens and repeats text that must be treated as untrusted each time.</p>
+<p><strong>Where.</strong> The Menux browser tool (<code>MT-W01</code>, not built).</p>
+<p><strong>How.</strong></p>
+<ol>
+<li>Read <code>snapshot/diff.ts</code>, <code>budget.ts</code>, <code>render.ts</code> and <code>types.ts</code> in full. Only the headers and types were read.</li>
+<li>Write the output contract: the modes, the cap, the omitted-content warning, and what an empty diff means.</li>
+<li>Pass snapshot text through the Reader pass (<code>T11</code>) as guide section 34.7 requires for desktop snapshots.</li>
+</ol>
+<p><strong>Done when.</strong> A contract page exists, and a test plan says the same page twice gives an empty diff and an omitted-content warning when the cap is hit.</p>
+<p><strong>Notes.</strong> The same TypeScript-or-Rust question as UB-052 applies. If code is copied, keep webcmd's <code>LICENSE</code> and <code>NOTICE</code>.</p>
+<h3 id="ub-112-run-tools-that-keep-a-login-with-a-private-home-directory-s">UB-112: Run tools that keep a login with a private home directory (S)</h3>
+<blockquote>
+<p>Give each third-party tool Menux runs its own HOME, so its login is separate from yours; clear it with one command.</p>
+</blockquote>
+<p><strong>Product</strong> Menux · <strong>Source</strong> Agent-Reach <code>agent_reach/runtime/sessions.py</code> and <code>runtime/run.py</code> (MIT, read at <code>8d9ecc1f</code>) [R]; M2C <code>secrets/env.py</code> [V✓] · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> Which tools Menux runs keep a login on disk? If none, drop this · <strong>Evidence</strong> [R] [V✓] [U]</p>
+<p><strong>What.</strong> Agent-Reach starts each upstream CLI with <code>HOME</code> and <code>USERPROFILE</code> set to a private folder under its own directory, refuses symlinked paths, deletes the folder on logout, and copies an old login in from the real home only when the user asks [R <code>sessions.py</code>].</p>
+<p><strong>Why.</strong> A tool that stores a token under <code>HOME</code> then keeps it apart from your own files and from other tools. M2C keeps <code>HOME</code> on purpose (<code>KEEP_NAMES</code> in <code>env.py</code>, <code>C07</code>) [V✓], so this is for tools Menux runs, not for the M2C shell.</p>
+<p><strong>Where.</strong> The Menux connector host and the vault paths under <code>~/.menux/</code> (not built).</p>
+<p><strong>How.</strong></p>
+<ol>
+<li>List the external tools Menux will run that keep a login on disk.</li>
+<li>Give each a directory under <code>~/.menux/</code> with mode 0700 that refuses symlinks.</li>
+<li>Start it with <code>HOME</code> and <code>USERPROFILE</code> set there and the allowlisted environment; add a command that clears one tool's folder.</li>
+<li>Never import a login from the real home without a user action.</li>
+</ol>
+<p><strong>Done when.</strong> A tool started this way writes its login only under its own folder, and clearing the folder logs it out.</p>
+<p><strong>Notes.</strong> This is not a sandbox: the same user can still open an absolute path such as <code>~/.ssh</code> [U]. Use it beside the sandbox, not instead of it.</p></article><div class="toc"><b>On this page</b><a class="t2" href="#0-at-a-glance">0. At a glance</a><a class="t2" href="#1-register">1. Register</a><a class="t2" href="#2-batches">2. Batches</a><a class="t2" href="#3-how-to-add-features-the-patch-recipe">3. How to add features (the patch recipe)</a><a class="t2" href="#4-field-vocabulary-and-rules">4. Field vocabulary and rules</a><a class="t2" href="#5-where-the-original-upgrade-plan-went">5. Where the original upgrade plan went</a><a class="t2" href="#6-considered-not-added">6. Considered, not added</a><a class="t2" href="#7-sources-register">7. Sources register</a><a class="t2" href="#8-decision-log">8. Decision log</a><a class="t2" href="#batch-b01-2026-11-24-upgrade-plan-and-verified-spec-of-21-nov-2026-minus-the-finished-sx-series">Batch B01 (2026-11-24): Upgrade plan and verified spec of 21 ...</a><a class="t3" href="#ub-001-move-the-web-app-from-nextjs-14-to-a-supported-line-l">UB-001: Move the web app from Next.js 14 to a supported line (L)</a><a class="t3" href="#ub-002-decide-pillow-against-moviepy-then-act-m">UB-002: Decide Pillow against moviepy, then act (M)</a><a class="t3" href="#ub-003-move-e2b-bracex-and-wcmatch-together-m">UB-003: Move e2b, bracex and wcmatch together (M)</a><a class="t3" href="#ub-004-put-the-caddy-config-in-the-repo-and-set-the-edge-limits-m">UB-004: Put the Caddy config in the repo and set the edge lim...</a><a class="t3" href="#ub-005-block-cloud-metadata-and-link-local-addresses-at-the-host-firewall-s">UB-005: Block cloud-metadata and link-local addresses at the ...</a><a class="t3" href="#ub-006-run-url-fetches-behind-an-egress-proxy-or-in-the-sandbox-m">UB-006: Run URL fetches behind an egress proxy or in the sand...</a><a class="t3" href="#ub-007-audit-every-other-server-side-fetch-of-a-user-influenced-url-m">UB-007: Audit every other server-side fetch of a user-influen...</a><a class="t3" href="#ub-008-per-user-ingest-quotas-m">UB-008: Per-user ingest quotas (M)</a><a class="t3" href="#ub-009-daily-ingest-cost-cap-tied-to-the-usage-ledger-m">UB-009: Daily ingest cost cap tied to the usage ledger (M)</a><a class="t3" href="#ub-010-cap-voice-length-before-transcribing-s">UB-010: Cap voice length before transcribing (S)</a><a class="t3" href="#ub-011-re-set-the-size-caps-with-a-cost-model-s">UB-011: Re-set the size caps with a cost model (S)</a><a class="t3" href="#ub-012-turn-the-report-only-csp-into-an-enforced-one-m">UB-012: Turn the report-only CSP into an enforced one (M)</a><a class="t3" href="#ub-013-a-small-blocking-promptfoo-gate-m">UB-013: A small blocking promptfoo gate (M)</a><a class="t3" href="#ub-014-run-the-promptfoo-red-team-with-a-two-tenant-provider-m">UB-014: Run the promptfoo red-team with a two-tenant provider...</a><a class="t3" href="#ub-015-first-strix-run-on-staging-m">UB-015: First Strix run on staging (M)</a><a class="t3" href="#ub-016-property-tests-with-hypothesis-m">UB-016: Property tests with Hypothesis (M)</a><a class="t3" href="#ub-017-nightly-api-fuzzing-with-schemathesis-m">UB-017: Nightly API fuzzing with Schemathesis (M)</a><a class="t3" href="#ub-018-add-cost-per-task-and-web-product-scenarios-to-the-load-harness-m">UB-018: Add cost-per-task and web-product scenarios to the lo...</a><a class="t3" href="#ub-019-a-practice-lab-on-your-own-machine-a-small-fastapi-app-behind-caddy-s">UB-019: A practice lab on your own machine: a small FastAPI a...</a><a class="t3" href="#ub-020-pre-audit-package-for-the-daemon-m">UB-020: Pre-audit package for the daemon (M)</a><a class="t3" href="#ub-021-sbom-on-release-and-a-licence-allow-list-gate-m">UB-021: SBOM on release, and a licence allow-list gate (M)</a><a class="t3" href="#ub-022-pin-scanner-binaries-and-images-by-digest-s">UB-022: Pin scanner binaries and images by digest (S)</a><a class="t3" href="#ub-023-lurkr-as-an-advisory-ci-step-s">UB-023: Lurkr as an advisory CI step (S)</a><a class="t3" href="#ub-024-dependabot-for-the-docker-images-xs">UB-024: Dependabot for the Docker images (XS)</a><a class="t3" href="#ub-025-security-headers-for-the-book-site-xs">UB-025: Security headers for the book site (XS)</a><a class="t3" href="#ub-026-record-the-fix-patch-guide-in-the-book-s">UB-026: Record the fix patch guide in the book (S)</a><a class="t3" href="#ub-027-refresh-the-book-after-the-fixes-and-upgrades-m">UB-027: Refresh the book after the fixes and upgrades (M)</a><a class="t3" href="#ub-028-verify-on-stop-in-the-agent-loop-m">UB-028: Verify-on-stop in the agent loop (M)</a><a class="t3" href="#ub-029-skills-loader-for-m2c-m">UB-029: Skills loader for M2C (M)</a><a class="t3" href="#ub-030-add-promptfoos-coding-agent-risk-categories-to-the-q07-corpus-and-list-the-gaps-s">UB-030: Add promptfoo&#x27;s coding-agent risk categories to the Q...</a><a class="t3" href="#ub-031-golden-tasks-for-the-coding-agent-m">UB-031: Golden tasks for the coding agent (M)</a><a class="t3" href="#ub-032-local-mcp-client-for-m2c-l">UB-032: Local MCP client for M2C (L)</a><a class="t3" href="#ub-033-deferred-tool-loading-with-search-over-tool-specs-m">UB-033: Deferred tool loading with search over tool specs (M)</a><a class="t3" href="#ub-034-offer-codebase-memory-mcp-as-an-optional-local-server-s">UB-034: Offer codebase-memory-mcp as an optional local server...</a><a class="t3" href="#ub-035-rehearse-mcp-attacks-against-m2c-with-a-red-team-tool-you-still-have-to-name-s">UB-035: Rehearse MCP attacks against M2C with a red-team tool...</a><a class="t3" href="#ub-036-stuck-detection-beyond-identical-failures-m">UB-036: Stuck detection beyond identical failures (M)</a><a class="t3" href="#ub-037-mid-turn-user-steering-m">UB-037: Mid-turn user steering (M)</a><a class="t3" href="#ub-038-an-instruction-hierarchy-contract-in-the-system-prompt-s">UB-038: An instruction-hierarchy contract in the system promp...</a><a class="t3" href="#ub-039-observe-mode-before-enforce-mode-for-new-policy-rules-m">UB-039: Observe mode before enforce mode for new policy rules...</a><a class="t3" href="#ub-040-store-sandbox-denials-and-explain-them-to-the-model-m">UB-040: Store sandbox denials and explain them to the model (M)</a><a class="t3" href="#ub-041-signed-narrowing-grants-for-subagents-l">UB-041: Signed, narrowing grants for subagents (L)</a><a class="t3" href="#ub-042-compaction-that-re-injects-the-task-goal-with-a-lossless-log-m">UB-042: Compaction that re-injects the task goal, with a loss...</a><a class="t3" href="#ub-043-an-independent-verifier-context-and-step-graph-validation-l">UB-043: An independent verifier context and step-graph valida...</a><a class="t3" href="#ub-044-plan-mode-that-is-structural-plus-a-spec-first-interview-m">UB-044: Plan mode that is structural, plus a spec-first inter...</a><a class="t3" href="#ub-045-a-precision-first-review-command-l">UB-045: A precision-first review command (L)</a><a class="t3" href="#ub-046-add-a-hash-chain-to-the-local-event-store-s">UB-046: Add a hash chain to the local event store (S)</a><a class="t3" href="#ub-047-menux-memory-store-with-sources-validity-and-fts5-m">UB-047: Menux memory store with sources, validity and FTS5 (M)</a><a class="t3" href="#ub-048-trust-rule-and-a-review-queue-for-new-memories-m">UB-048: Trust rule and a review queue for new memories (M)</a><a class="t3" href="#ub-049-correcting-a-source-retires-its-dependents-and-deletes-cascade-m">UB-049: Correcting a source retires its dependents, and delet...</a><a class="t3" href="#ub-050-show-the-working-memory-before-a-task-and-report-what-was-used-m">UB-050: Show the working memory before a task, and report wha...</a><a class="t3" href="#ub-051-retention-scores-and-hot-warm-and-cold-tiers-m">UB-051: Retention scores and hot, warm and cold tiers (M)</a><a class="t3" href="#ub-052-learned-workflows-per-site-memory-a-lesson-writer-and-a-no-model-replay-l">UB-052: Learned workflows: per-site memory, a lesson writer a...</a><a class="t3" href="#ub-053-crawl4ai-as-an-optional-web-reader-s">UB-053: crawl4ai as an optional web reader (S)</a><a class="t3" href="#ub-054-a-capability-listing-command-xs">UB-054: A capability-listing command (XS)</a><a class="t3" href="#ub-055-a-blender-skill-pack-m">UB-055: A Blender skill pack (M)</a><a class="t3" href="#ub-056-an-independent-claim-check-pass-for-research-reports-m">UB-056: An independent claim-check pass for research reports (M)</a><a class="t3" href="#ub-057-generation-that-survives-a-closed-tab-l">UB-057: Generation that survives a closed tab (L)</a><a class="t3" href="#ub-058-project-based-learning-with-an-ai-tutor-milestone-by-milestone-l">UB-058: Project-based learning with an AI tutor, milestone by...</a><a class="t3" href="#ub-059-chat-about-any-slide-element-m">UB-059: Chat about any slide element (M)</a><a class="t3" href="#ub-060-course-level-undo-m">UB-060: Course-level undo (M)</a><a class="t3" href="#ub-061-export-to-pptx-and-html-m">UB-061: Export to PPTX and HTML (M)</a><a class="t3" href="#ub-062-a-knowledge-base-with-mentions-m">UB-062: A knowledge base with @-mentions (M)</a><a class="t3" href="#ub-063-use-openmaics-published-advisories-as-a-free-test-checklist-s">UB-063: Use OpenMAIC&#x27;s published advisories as a free test ch...</a><a class="t3" href="#ub-064-a-repeatable-skills-pipeline-select-scan-rewrite-evaluate-label-regress-m">UB-064: A repeatable skills pipeline: select, scan, rewrite, ...</a><a class="t3" href="#ub-065-growth-tab-seed-skills-from-marketingskills-m">UB-065: Growth tab seed skills from marketingskills (M)</a><a class="t3" href="#ub-066-research-and-notebooks-seeds-from-scientific-agent-skills-m">UB-066: Research and notebooks seeds from scientific-agent-sk...</a><a class="t3" href="#ub-067-m2c-built-in-skills-and-a-behaviour-baseline-m">UB-067: M2C built-in skills and a behaviour baseline (M)</a><a class="t3" href="#ub-068-security-reviewer-prompts-and-a-vetted-security-skills-library-m">UB-068: Security reviewer prompts and a vetted security skill...</a><a class="t3" href="#ub-069-role-ideas-from-gstack-and-bmad-s">UB-069: Role ideas from gstack and BMAD (S)</a><a class="t3" href="#ub-070-an-optional-writing-quality-pass-from-humanizer-s">UB-070: An optional writing-quality pass from humanizer (S)</a><a class="t3" href="#ub-071-the-overhang-and-draft-check-in-the-mechanical-engine-m">UB-071: The overhang and draft check in the mechanical engine...</a><a class="t3" href="#ub-072-compare-text-to-cads-per-process-rules-with-yours-s">UB-072: Compare text-to-cad&#x27;s per-process rules with yours (S)</a><a class="t3" href="#ub-073-spike-can-build123d-replace-freecad-inside-the-e2b-template-m">UB-073: Spike: can build123d replace FreeCAD inside the E2B t...</a><a class="t3" href="#ub-074-an-analyse-this-part-stress-check-l">UB-074: An &quot;analyse this part&quot; stress check (L)</a><a class="t3" href="#ub-075-cost-experiments-before-adopting-any-compressor-or-router-m">UB-075: Cost experiments before adopting any compressor or ro...</a><a class="t3" href="#ub-076-design-and-build-techniques-from-impeccable-taste-skill-and-ui-ux-pro-max-m">UB-076: Design and build techniques from impeccable, taste-sk...</a><a class="t3" href="#ub-077-screenshot-to-code-for-the-wireframe-flow-m">UB-077: Screenshot-to-code for the wireframe flow (M)</a><a class="t3" href="#ub-078-a-diagram-generator-from-diagram-design-m">UB-078: A diagram generator from diagram-design (M)</a><a class="t3" href="#ub-079-spike-html-to-deterministic-video-with-hyperframes-m">UB-079: Spike: HTML to deterministic video with hyperframes (M)</a><a class="t3" href="#ub-080-study-slide-generation-references-s">UB-080: Study slide-generation references (S)</a><a class="t2" href="#batch-b02-2026-11-24-rust-anything-and-fast-anything-from-a-trial-on-m2c">Batch B02 (2026-11-24): rust-anything and fast-anything, from...</a><a class="t3" href="#ub-081-cross-check-the-mg-z10-spike-with-rust-anything-m">UB-081: Cross-check the MG-Z10 spike with rust-anything (M)</a><a class="t3" href="#ub-082-port-only-profiled-hot-functions-with-fast-anything-m">UB-082: Port only profiled hot functions with fast-anything (M)</a><a class="t3" href="#ub-083-break-the-import-cycle-so-m2c-units-can-be-bridged-one-by-one-m">UB-083: Break the import cycle so m2c units can be bridged on...</a><a class="t2" href="#batch-b03-2026-11-26-review-of-promptfoo-strix-hypothesis-schemathesis-and-locust">Batch B03 (2026-11-26): Review of promptfoo, Strix, Hypothesi...</a><a class="t3" href="#ub-084-record-what-a-run-created-so-undo-and-approvals-touch-only-that-s">UB-084: Record what a run created, so undo and approvals touc...</a><a class="t2" href="#batch-b04-2026-11-26-review-of-gemini-cli-hermes-agent-mistral-vibe-and-codex">Batch B04 (2026-11-26): Review of gemini-cli, hermes-agent, m...</a><a class="t3" href="#ub-085-switch-off-core-dumps-and-debugger-attach-for-the-m2c-client-at-start-xs">UB-085: Switch off core dumps and debugger attach for the M2C...</a><a class="t3" href="#ub-086-session-goal-mode-with-a-token-budget-and-a-no-progress-stop-m">UB-086: Session goal mode with a token budget and a no-progre...</a><a class="t3" href="#ub-087-one-helper-that-frames-text-the-model-must-treat-as-data-s">UB-087: One helper that frames text the model must treat as d...</a><a class="t2" href="#batch-b05-2026-11-26-review-of-opencode-pi-tenuo-and-prismor">Batch B05 (2026-11-26): Review of OpenCode, Pi, Tenuo and Pri...</a><a class="t3" href="#ub-088-reject-repeated-json-keys-in-tool-arguments-xs">UB-088: Reject repeated JSON keys in tool arguments (XS)</a><a class="t3" href="#ub-089-ask-before-the-agent-edits-its-own-instruction-files-s">UB-089: Ask before the agent edits its own instruction files (S)</a><a class="t3" href="#ub-090-keep-the-full-tool-output-in-a-file-the-model-can-read-later-m">UB-090: Keep the full tool output in a file the model can rea...</a><a class="t3" href="#ub-091-canary-files-that-raise-an-alarm-when-the-agent-opens-them-s">UB-091: Canary files that raise an alarm when the agent opens...</a><a class="t3" href="#ub-092-credentials-the-model-can-use-but-never-see-m">UB-092: Credentials the model can use but never see (M)</a><a class="t3" href="#ub-093-prove-a-skill-or-prompt-change-helps-with-paired-with-and-without-evals-m">UB-093: Prove a skill or prompt change helps, with paired wit...</a><a class="t3" href="#ub-094-heal-half-written-markdown-while-a-reply-streams-s">UB-094: Heal half-written Markdown while a reply streams (S)</a><a class="t3" href="#ub-095-every-guard-fails-closed-proved-by-one-crash-test-per-guard-s">UB-095: Every guard fails closed, proved by one crash test pe...</a><a class="t2" href="#batch-b06-2026-11-26-review-of-sandbox-runtime-codebase-memory-mcp-django-and-argus">Batch B06 (2026-11-26): Review of sandbox-runtime, codebase-m...</a><a class="t3" href="#ub-096-close-the-sandboxs-protected-path-gaps-more-names-absent-paths-nested-repos-m">UB-096: Close the sandbox&#x27;s protected-path gaps: more names, ...</a><a class="t2" href="#batch-b07-2026-11-27-review-of-open-code-review-mixdog-cordum-preloop-caura-and-orca">Batch B07 (2026-11-27): Review of open-code-review, mixdog, c...</a><a class="t3" href="#ub-097-collapse-repeated-and-noisy-tool-output-before-it-is-sent-again-s">UB-097: Collapse repeated and noisy tool output before it is ...</a><a class="t3" href="#ub-098-a-static-gate-on-the-code-paths-that-can-step-around-row-level-security-m">UB-098: A static gate on the code paths that can step around ...</a><a class="t3" href="#ub-099-destructive-git-commands-ask-even-when-an-allow-rule-matches-s">UB-099: Destructive git commands ask even when an allow rule ...</a><a class="t3" href="#ub-100-a-drafting-eval-for-the-menux-planner-m">UB-100: A drafting eval for the Menux Planner (M)</a><a class="t2" href="#batch-b08-2026-11-27-review-of-mnemosyne-memosync-agentmemory-mempalace-claude-mem-and-graphiti">Batch B08 (2026-11-27): Review of Mnemosyne, MemoSync, agentm...</a><a class="t3" href="#ub-101-a-near-duplicate-filter-for-the-nightly-consolidation-job-s">UB-101: A near-duplicate filter for the nightly consolidation...</a><a class="t3" href="#ub-102-an-import-can-never-carry-its-own-provenance-xs">UB-102: An import can never carry its own provenance (XS)</a><a class="t3" href="#ub-103-text-marked-private-is-never-stored-xs">UB-103: Text marked private is never stored (XS)</a><a class="t3" href="#ub-104-re-check-stored-memory-against-todays-secret-rules-s">UB-104: Re-check stored memory against today&#x27;s secret rules (S)</a><a class="t3" href="#ub-105-memory-checkup-conflicts-and-staleness-each-with-a-reason-m">UB-105: Memory checkup: conflicts and staleness, each with a ...</a><a class="t3" href="#ub-106-one-memory-test-pack-written-as-data-that-every-memory-feature-must-pass-s">UB-106: One memory test pack, written as data, that every mem...</a><a class="t3" href="#ub-107-four-read-first-checks-before-borrowing-more-from-the-memory-repos-s">UB-107: Four read-first checks before borrowing more from the...</a><a class="t2" href="#batch-b09-2026-11-27-review-of-webcmd-crawl4ai-agent-desktop-browser-use-and-agent-reach">Batch B09 (2026-11-27): Review of webcmd, crawl4ai, agent-des...</a><a class="t3" href="#ub-108-correct-four-places-in-the-menux-guide-from-the-agent-desktop-131-re-read-xs">UB-108: Correct four places in the Menux guide from the agent...</a><a class="t3" href="#ub-109-add-webcmds-redaction-cases-to-the-mg-z04-vectors-and-check-an-ntlm-gap-xs">UB-109: Add webcmd&#x27;s redaction cases to the MG-Z04 vectors an...</a><a class="t3" href="#ub-110-warn-when-a-clipped-page-looks-like-a-bot-check-or-a-consent-wall-s">UB-110: Warn when a clipped page looks like a bot check or a ...</a><a class="t3" href="#ub-111-a-browser-tool-returns-only-what-changed-within-a-budget-m">UB-111: A browser tool returns only what changed, within a bu...</a><a class="t3" href="#ub-112-run-tools-that-keep-a-login-with-a-private-home-directory-s">UB-112: Run tools that keep a login with a private home direc...</a></div></div></main><small class="mm-built">Private. Built 2026-11-27 from commit c5708cf.</small><script id="bk-chapter-script">
 (function(){
   // Reading progress bar
   var bar = document.querySelector('.bk-progress');
@@ -4868,5 +5124,5 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
     });
   }
 })();
-</script><script type="module" src="assets/js/shell.js"></script><!-- source: data/docs/upgrade_backlog.md sha256=cb893f4b34ef07d726dc096a563aa074229e53a5876de00ebb8653382c739da2 -->
+</script><script type="module" src="assets/js/shell.js"></script><!-- source: data/docs/upgrade_backlog.md sha256=9a1a8046264988305bbeaa5820b88d2c21ed5c8a7dc332e4c55b835c30d9420a -->
 </body></html>

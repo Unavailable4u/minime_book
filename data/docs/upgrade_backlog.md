@@ -14,16 +14,16 @@ This file is the one place where every feature you might build later is written 
 
 *Generated from the entries by `python scripts/check_backlog.py --write`. Do not edit by hand.*
 
-**107 features** in 8 batches: 103 candidate · 0 accepted · 0 building · 0 done · 4 parked · 0 dropped.
+**112 features** in 9 batches: 107 candidate · 0 accepted · 0 building · 0 done · 4 parked · 1 dropped.
 
 | Product | candidate | accepted | building | done | parked | dropped | Total |
 |---|---|---|---|---|---|---|---|
-| MiniMe | 44 | 0 | 0 | 0 | 1 | 0 | 45 |
-| M2C | 30 | 0 | 0 | 0 | 2 | 0 | 32 |
-| Menux | 13 | 0 | 0 | 0 | 1 | 0 | 14 |
+| MiniMe | 45 | 0 | 0 | 0 | 1 | 0 | 46 |
+| M2C | 31 | 0 | 0 | 0 | 2 | 0 | 33 |
+| Menux | 14 | 0 | 0 | 0 | 1 | 1 | 16 |
 | Shared | 13 | 0 | 0 | 0 | 0 | 0 | 13 |
-| Book | 3 | 0 | 0 | 0 | 0 | 0 | 3 |
-| **All** | **103** | **0** | **0** | **0** | **4** | **0** | **107** |
+| Book | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
+| **All** | **107** | **0** | **0** | **0** | **4** | **1** | **112** |
 
 ## 1. Register
 
@@ -37,7 +37,7 @@ This file is the one place where every feature you might build later is written 
 | UB-004 | Put the Caddy config in the repo and set the edge limits | The proxy config is not in either repo; commit it, then add a body-size limit, HSTS and edge rate limits. | MiniMe | Spec U4 and U5.4, Plan S3 and S5 | M | candidate | B01 |
 | UB-005 | Block cloud-metadata and link-local addresses at the host firewall | Defence in depth for the SSRF fix: the backend container cannot reach 169.254.169.254 even if a check has a bug. | MiniMe | Spec U1.7, Plan S1, fix guide section 6 | S | candidate | B01 |
 | UB-006 | Run URL fetches behind an egress proxy or in the sandbox | Optional extra layer: do the risky fetching in the E2B sandbox or behind a proxy that enforces the same rules. | MiniMe | Plan S1 (defence in depth), sandbox-runtime `docs/srt-proxy.md` (Apache-2.0, read at `0bbebed0`) [R] | M | candidate | B01 |
-| UB-007 | Audit every other server-side fetch of a user-influenced URL | Find any remaining fetch whose URL comes from a user, a search result or a server reply, and route it through url_guard. | MiniMe | Plan S1 ("other fetchers"), MCP spec guidance [W] | M | candidate | B01 |
+| UB-007 | Audit every other server-side fetch of a user-influenced URL | Find any remaining fetch whose URL comes from a user, a search result or a server reply, and route it through url_guard. | MiniMe | Plan S1 ("other fetchers"), MCP spec guidance [W], crawl4ai `SECURITY.md` advisories (Apache-2.0 plus an attribution clause, read at `4e4bab5d`) [R] | M | candidate | B01 |
 | UB-008 | Per-user ingest quotas | One user cannot run unlimited clips, videos, imports, PDFs and voice notes: a quota that answers 429 with Retry-After. | MiniMe | Spec U5.5, Plan S5 | M | candidate | B01 |
 | UB-009 | Daily ingest cost cap tied to the usage ledger | Refuse an ingest when the user's pool or day budget is spent, so ingestion cannot push COGS past the 45% target. | MiniMe | Spec U5.6 | M | candidate | B01 |
 | UB-010 | Cap voice length before transcribing | Only file size is capped on voice notes; refuse long recordings before faster-whisper starts. | MiniMe | Spec U5.3, fix guide (patch 23 left unused) | S | candidate | B01 |
@@ -78,13 +78,13 @@ This file is the one place where every feature you might build later is written 
 | UB-045 | A precision-first review command | A diff reviewer that gives line-level comments and favours few, correct findings over many. | M2C | open-code-review `internal/config/template/prompts/` (`review_filter_task_system.md`, `re_location_task_system.md`), `internal/config/rules/rule_docs/` and `internal/agent/estimate.go` (Apache-2.0, read at `d4f568f7`) [R], Mixdog `src/agents/reviewer/AGENT.md` (Apache-2.0, read at `8382c929`) [R], Strix `skills/scan_modes/diff.md` (Apache-2.0, read at `9ed84f9`) [R], codebase-memory-mcp `detect_changes` (MIT, read at `9a4da7a3`) [R], Plan 4.2 | L | candidate | B01 |
 | UB-046 | Add a hash chain to the local event store | A previous-hash and entry-hash on each event plus a verify function; the M2C plan already names MiniLocker's chain.py as the model. | Shared | M2C build plan C02 and section 11.6 (MiniLocker `ledger/chain.py`, your own project), Spec 6.1; ZizkaDB (idea only) | S | candidate | B01 |
 | UB-047 | Menux memory store with sources, validity and FTS5 | One migration for sources, memories with valid-from and valid-to, dependencies and a full-text index. | Menux | Spec 6.1, Plan 5.2 (Mnemosyne, Graphiti/Zep, mempalace, claude-mem); Graphiti `edges.py`, `utils/maintenance/edge_operations.py` and `temporal_edge_utils.py` (Apache-2.0, read at `b8ea9c5`) [R] | M | candidate | B01 |
-| UB-048 | Trust rule and a review queue for new memories | Anything from a web page, tool output or an imported CLAUDE.md enters as an untrusted candidate; only a user action promotes it. | Menux | Spec 6.1, Plan 5.2 (MemoSync, promptfoo memory-poisoning plugin), Gemini CLI `agents/skill-extraction-agent.ts` (Apache-2.0, read at `60f8082`) [R]; MemoSync `src/server/memory/` (MIT, read at `f2e9930`), mempalace `fact_checker.py` (MIT, read at `7ea916d`), Graphiti `ingestion/change_set.py` (Apache-2.0, read at `b8ea9c5`) [R] | M | candidate | B01 |
+| UB-048 | Trust rule and a review queue for new memories | Anything from a web page, tool output or an imported CLAUDE.md enters as an untrusted candidate; only a user action promotes it. | Menux | Spec 6.1, Plan 5.2 (MemoSync, promptfoo memory-poisoning plugin), Gemini CLI `agents/skill-extraction-agent.ts` (Apache-2.0, read at `60f8082`) [R]; MemoSync `src/server/memory/` (MIT, read at `f2e9930`), mempalace `fact_checker.py` (MIT, read at `7ea916d`), Graphiti `ingestion/change_set.py` (Apache-2.0, read at `b8ea9c5`) [R]; browser-use `browser_use/agent/judge.py` (MIT, read at `456ff150`) [R] | M | candidate | B01 |
 | UB-049 | Correcting a source retires its dependents, and deletes cascade | Fix or delete a source and everything derived from it leaves retrieval but stays readable in a history view. | Menux | Spec 6.1, Plan 5.2 (Mnemosyne, agentmemory), Caura `common/events/memory_corrected.py` (Apache-2.0, read at `85519c72`) [R] | M | candidate | B01 |
 | UB-050 | Show the working memory before a task, and report what was used | Before each task list the memories the agent intends to use with a reason; after it, show which were followed. | Menux | Spec 6.1, Plan 5.2 (MemoSync UX); MemoSync `src/server/memory/trace.ts`, `use-plan.ts` and `injection.ts` (MIT, read at `f2e9930`) [R] | M | candidate | B01 |
 | UB-051 | Retention scores and hot, warm and cold tiers | Decay plus access boost to prune memory. Both documents say to skip this until volume is measured. | Menux | agentmemory (Plan 5.2), Spec 6.1.6; claude-mem `src/services/reinforcement/` (Apache-2.0, read at `372dbab`) [R] | M | parked | B01 |
-| UB-052 | Learned workflows modelled on webcmd | Three levels: live browser control, a remembered sitemap of pages and actions, and compiled workflows for repeatable tasks. | Menux | webcmd (Apache-2.0 as reported) [R], Plan 5.3 | L | candidate | B01 |
-| UB-053 | crawl4ai as an optional web reader | A self-hostable crawler to Markdown, only after the licence record and with every URL through url_guard rules. | Menux | crawl4ai (Apache-2.0 as reported) [R] | S | candidate | B01 |
-| UB-054 | A capability-listing command | A `menux capabilities` style command that tells the user what the agent can do, borrowed from Agent-Reach. | Menux | Agent-Reach (UX idea only) [R] | XS | candidate | B01 |
+| UB-052 | Learned workflows: per-site memory, a lesson writer and a no-model replay | Per-site memory the agent proposes and you promote, a separate lesson writer, and a no-model replay for repeatable reads. Design only. | Menux | webcmd (Apache-2.0, `LICENSE` and `NOTICE` read at `0493346c`) [R], crawl4ai (Apache-2.0 plus an attribution clause, read at `4e4bab5d`) [R], browser-use (MIT, read at `456ff150`) [R], Plan 5.3 | L | candidate | B01 |
+| UB-053 | crawl4ai as an optional web reader | A self-hostable crawler to Markdown, only after the licence record and with every URL through url_guard rules. | Menux | crawl4ai (Apache-2.0 as reported) [R] | S | dropped | B01 |
+| UB-054 | A capability-listing command | A `menux capabilities` style command that tells the user what the agent can do, borrowed from Agent-Reach. | Menux | Agent-Reach (UX idea and the probe rule only; MIT, `LICENSE` read at `8d9ecc1f`) [R] | XS | candidate | B01 |
 | UB-055 | A Blender skill pack | Export and optimisation checklists from a 94-skill Blender pack, as a Menux skill pack. | Menux | blender-skills by arjun988 (MIT as reported) [R] | M | candidate | B01 |
 | UB-056 | An independent claim-check pass for research reports | After a report is drafted, a separate model call checks each claim against its cited source and flags unsupported ones. | MiniMe | Spec P1, Plan 6.1 (hyperresearch, Research Toolkit, Storm and GPT Researcher as references) | M | candidate | B01 |
 | UB-057 | Generation that survives a closed tab | A notebook or course generation keeps running on the server if the user closes the browser. | MiniMe | OpenMAIC [R], Plan 6.2 | L | candidate | B01 |
@@ -122,7 +122,7 @@ This file is the one place where every feature you might build later is written 
 | UB-089 | Ask before the agent edits its own instruction files | Make edits to M2C.md, AGENTS.md and CLAUDE.md an ask call and say what changed them, since the next session loads them as instructions. | M2C | Prismor `prismor/runtime/memory_guard.py` (Apache-2.0, read at `77b5369`) [R] | S | candidate | B05 |
 | UB-090 | Keep the full tool output in a file the model can read later | When a shell result is cut, save the whole redacted output under .m2c/ and name the path, so the model can read the dropped part. | M2C | OpenCode `packages/core/src/tool-output.ts` (MIT, read at `1f66f5f`) [R] | M | candidate | B05 |
 | UB-091 | Canary files that raise an alarm when the agent opens them | Plant fake credential files with unique markers in the sandbox's view of the tree; a read that returns a marker raises a critical event. | M2C | Prismor `prismor/runtime/canary.py` (Apache-2.0, read at `77b5369`) [R] | S | candidate | B05 |
-| UB-092 | Credentials the model can use but never see | The model writes a placeholder, a child process swaps in the real value at run time, output is scrubbed, and each secret is bound to hosts. | M2C | Prismor `prismor/runtime/cloaking/` (`hooks/decloak-exec.sh`, `hooks/scrub-stream.sh`, `bindings.py`, `publish_gate.py`, `secrets_store.py`; Apache-2.0, read at `77b5369`) [R], sandbox-runtime `credential-sentinel.ts` and `credential-mask-env.ts` (Apache-2.0, read at `0bbebed0`) [R] | M | candidate | B05 |
+| UB-092 | Credentials the model can use but never see | The model writes a placeholder, a child process swaps in the real value at run time, output is scrubbed, and each secret is bound to hosts. | M2C | Prismor `prismor/runtime/cloaking/` (`hooks/decloak-exec.sh`, `hooks/scrub-stream.sh`, `bindings.py`, `publish_gate.py`, `secrets_store.py`; Apache-2.0, read at `77b5369`) [R], sandbox-runtime `credential-sentinel.ts` and `credential-mask-env.ts` (Apache-2.0, read at `0bbebed0`) [R], browser-use `browser_use/repl/session.py` and `worker.py` (MIT, read at `456ff150`) [R] | M | candidate | B05 |
 | UB-093 | Prove a skill or prompt change helps, with paired with-and-without evals | Run each case with and without a change, alternate which runs first, and report the lift with flags for no lift, negative, saturated, flaky. | Shared | Pi `packages/evals/src/plan.ts` and `report.ts` (MIT, read at `f17b36a`) [R] | M | candidate | B05 |
 | UB-094 | Heal half-written Markdown while a reply streams | Close or hide an unfinished bold marker, link or formula at the end of a streaming block; port OpenCode's healer only if flicker shows. | MiniMe | OpenCode `packages/patchmark/src/heal.ts` and `scripts/fuzz-differential.ts` (MIT, read at `1f66f5f`) [R] | S | candidate | B05 |
 | UB-095 | Every guard fails closed, proved by one crash test per guard | List each guard that can raise, make it raise in a test, and check the call ends refused, redacted or asked, never passed through. | M2C | my idea, from Prismor `runtime/hook_failclosed.py` and `cloaking/hooks/scrub-stream.sh` (Apache-2.0, `77b5369`) [R] and Gemini Conseca (section 6) | S | candidate | B05 |
@@ -138,6 +138,11 @@ This file is the one place where every feature you might build later is written 
 | UB-105 | Memory checkup: conflicts and staleness, each with a reason | A nightly model pass lists conflicting and stale memories, each with a one-line reason; the owner decides. | Menux | MemoSync `src/server/memory/checkup.ts` (MIT, read at `f2e9930`) [R], Menux build guide `MT-M02` | M | candidate | B08 |
 | UB-106 | One memory test pack, written as data, that every memory feature must pass | One set of memory cases stored as data, so a Python and a Rust build of Menux and M2C pass the same file. | Shared | my idea; Appendix A `MG-Z02`, `DM-5` and `DM-10` | S | candidate | B08 |
 | UB-107 | Four read-first checks before borrowing more from the memory repos | Four ideas were read only in headers or READMEs; read the named files before any becomes a feature. | Shared | Graphiti, MemoSync and claude-mem (licences read, see section 7) | S | candidate | B08 |
+| UB-108 | Correct four places in the Menux guide from the agent-desktop 1.3.1 re-read | The guide says agent-desktop traces are not redacted; v1.3.1 redacts by key. Four small edits, worded here, not yet applied. | Book | agent-desktop (Apache-2.0, `LICENSE` read at `ce2ddf07`, v1.3.1) [R]; Menux guide sections 20.5, 34.3, 34.4, 34.7 and 37 [V✓] | XS | candidate | B09 |
+| UB-109 | Add webcmd's redaction cases to the MG-Z04 vectors and check an NTLM gap | Run seven credential shapes from webcmd's redaction code through `redact.py` and keep them as vectors; NTLM looks uncovered. | M2C | webcmd `src/observation/redaction.ts` (Apache-2.0, read at `0493346c`) [R]; `m2c/src/m2c/secrets/redact.py` [V✓]; Appendix A `MG-Z04` | XS | candidate | B09 |
+| UB-110 | Warn when a clipped page looks like a bot check or a consent wall | `clip_url` rejects non-2xx answers but saves a 200 page that is only a bot check or consent wall; add a warning the user can see. | MiniMe | crawl4ai `crawl4ai/antibot_detector.py` (Apache-2.0 plus an attribution clause; header read at `4e4bab5d`) [R], idea only; MiniMe `backend/agents/web_clipper.py` and `backend/utils/url_guard.py` [V✓ `121e06c`] | S | candidate | B09 |
+| UB-111 | A browser tool returns only what changed, within a budget | After each browser action return a diff of the page snapshot, capped, with a warning when important content was left out. | Menux | webcmd `src/browser/snapshot/diff.ts`, `budget.ts`, `types.ts` (Apache-2.0, read at `0493346c`; headers and types only) [R] | M | candidate | B09 |
+| UB-112 | Run tools that keep a login with a private home directory | Give each third-party tool Menux runs its own HOME, so its login is separate from yours; clear it with one command. | Menux | Agent-Reach `agent_reach/runtime/sessions.py` and `runtime/run.py` (MIT, read at `8d9ecc1f`) [R]; M2C `secrets/env.py` [V✓] | S | candidate | B09 |
 
 ## 2. Batches
 
@@ -153,6 +158,7 @@ This file is the one place where every feature you might build later is written 
 | B06 | 2026-11-26 | Review of sandbox-runtime, codebase-memory-mcp, Django and Argus | 1 | UB-096 |
 | B07 | 2026-11-27 | Review of open-code-review, mixdog, cordum, preloop, caura and orca | 4 | UB-097 to UB-100 |
 | B08 | 2026-11-27 | Review of Mnemosyne, MemoSync, agentmemory, mempalace, claude-mem and Graphiti | 7 | UB-101 to UB-107 |
+| B09 | 2026-11-27 | Review of webcmd, crawl4ai, agent-desktop, browser-use and Agent-Reach | 5 | UB-108 to UB-112 |
 
 ## 3. How to add features (the patch recipe)
 
@@ -291,9 +297,9 @@ The "upgrade plan" (21 Nov 2026) and its "verified spec" were split three ways. 
 | Exact unique-match edits (Mistral Vibe) | Already built: `edit_file` fails with `string_not_unique` [V✓ `tools/files.py`] | an LLM "edit fixer" only if failure data shows the need |
 | Identical-failure stop, step limit, tool-call budget | Already built in `backend/codeagent/loop.py` [V✓]. The extension is UB-036 | — |
 | Domain allow-list, folder trust, network proxy blocklist | Already built (`netpolicy.py`, `trust/fingerprint.py`, `netproxy.py`) [V✓ files exist] | — |
-| `agent-desktop` for desktop control | Already planned in the Menux plan (D35, R05) | R05 records the licence |
-| `browser-use` | Study only: it has the model write Python against the browser, which fights tiered approvals unless sandboxed | a sandboxed design exists |
-| `Agent-Reach` login copying | Avoid the pattern (copies your browser logins into its own profile). Only its capability listing is kept: UB-054 | never |
+| `agent-desktop` for desktop control | Already planned in the Menux plan (D35, R05). Re-read at v1.3.1 (`ce2ddf07`): findings are in UB-108 | R05 records the licence |
+| `browser-use` | Study only: the model writes Python in a persistent REPL over CDP, and its own docs say it is not a sandbox: that code can read the secret values and local files [R `repl/session.py` docstring]. Three ideas are taken: UB-048 step 9, UB-092 step 8, UB-086 step 8 | a sandboxed design exists |
+| `Agent-Reach` login copying | Avoid the pattern (copies your browser logins into its own profile; it also ships a browser-cookie reader, `runtime/no_browser_cookies/browser_cookie3.py` [R]). Only its capability listing is kept: UB-054, and its private-home idea: UB-112 | never |
 | `openclaude`, any leaked Claude Code source | Hard rule: never used in any form | never |
 | `nginx` | You use Caddy | never |
 | `x64dbg-mcp-server` | Not relevant (a debugger plugin; an example of GUI-as-MCP) | never |
@@ -406,6 +412,24 @@ The "upgrade plan" (21 Nov 2026) and its "verified spec" were split three ways. 
 | mempalace layers, verbatim storage and decay math | M2C's memory index with topic files and UB-042's lossless log cover it [V✓]. Its decay module is not called by anything yet, per its own docstring [R `dynamics.py`]. Its benchmark file says the 100% LongMemEval result was tuned on three failing answers and the held-out figure is 98.4% [R `benchmarks/BENCHMARKS.md`] | never |
 | claude-mem tree-sitter file outlines | Needs a downloaded tree-sitter command-line binary, against `D14` [R `smart-file-read/` listing; the parser was not studied] | `D14` changes |
 | claude-mem `cowork/` plugin, hosted sync hub and iMessage observer | `cowork/.claude-plugin/plugin.json` says PolyForm-Noncommercial, so ideas only; the plugin streams fragments to a hosted service [R]. Never run | never |
+| crawl4ai query-focused page filter (BM25) | Idea only. It keeps the page chunks that score against a query [R `crawl4ai/content_filter_strategy.py`: class and `rank_bm25` import]. The MiniMe clip keeps main text only [V✓ `backend/agents/web_clipper.py:57`]. Not worth importing a crawler for | an "ask about this clip" feature needs page-level filtering |
+| crawl4ai adaptive stop | Idea only. It stops when coverage, consistency and saturation pass thresholds (defaults 0.7, 0.1 and 0.8) [R `adaptive_crawler.py:157-169, 278-311`]. The defaults are untuned, and UB-056 checks claims, not when to stop | the UB-075 cost experiments exist and research cost is a problem |
+| crawl4ai deep crawl, URL seeder, cache validator and CosineStrategy | Not wanted: MiniMe clips single URLs, each of these adds fetch surface (UB-007 step 4), and CosineStrategy needs torch, against `D9` [R file names, headers and `SECURITY.md`; the code of these was not studied] | never |
+| crawl4ai Docker server and MCP bridge | Never run. Its advisory table has about nine critical entries from 0.8.0 to 0.9.0, including unauthenticated code execution, and auth was off by default until 0.9.0 [R `SECURITY.md`] | never |
+| webcmd SSRF-safe fetch proxy | Already built: `backend/utils/url_guard.py` and `m2c/src/m2c/sandbox/netproxy.py` [V✓]. webcmd resolves once, rejects when any address is unsafe and dials the resolved address: the same rule [R `src/fetch/safe-proxy.ts`] | never |
+| webcmd sandboxed program runner | The model sends one JavaScript program that runs in QuickJS (128 MiB and 30 s by default) and drives Playwright [R `src/browser/run/quickjs-host.ts`, `run/types.ts`]. The same decision as the "Codex V8 code mode" row covers it | never for the Python client |
+| webcmd stealth, humanizer and CloakBrowser | Never. It patches `navigator.webdriver`, adds curved mouse paths and typing delays, and depends on a stealth Chromium build [R `src/browser/stealth.ts` and `humanizer/index.ts` headers, `package.json`]. It evades site bot checks: a terms-of-service and reputation risk, and the wrong posture for approved actions | never |
+| webcmd hosted seed memory | Never. A first visit to a new site fetches memory text from `api.webcmd.dev`, which tells the vendor the domain and puts vendor text into the model's context: the UB-048 poisoning path [R `src/site-memory/seed-client.ts`, `PRIVACY.md`] | never |
+| webcmd YAML pipeline adapters | Menux recipes (a closed list of steps, see the row above) cover it. Its six step kinds add no compile step [R `src/pipeline/executor.ts` and step file names] | never |
+| webcmd network capture and tap | Idea only. It caches captured requests for 24 hours, and `tap` calls a page's own store action to reach the JSON API behind the page [R `src/browser/network-cache.ts`, `src/pipeline/steps/tap.ts` header]. Replaying that with logged-in cookies is a T4 action and needs its own tier design | the Menux browser exists and a site needs it |
+| webcmd session lease | Menux's interaction lease (guide section 37) covers the idea. webcmd's lease expires after 45 seconds without activity [R `src/session-lease.ts`] | the lease design is written |
+| agent-desktop MCP mode | Not taken. Its MCP tools are generated from the CLI's command tree [R `src/mcp/catalog.rs`]; Menux calls the CLI behind `ControlBackend` (`MX9`) | MCP becomes the transport |
+| agent-desktop guides compiled into the binary | Idea only. `skills get` prints guides embedded with `include_str!`, so they always match the installed version [R `crates/core/src/commands/skills.rs`]. Menux could ship its guide for each backend the same way | `ControlBackend` is built |
+| agent-desktop macOS VM sandbox | Already planned as optional in the guide section 34.2 [V✓]. Not read in the code [README] | Linux desktop control works first |
+| browser-use domain guard | Already covered: `utils/url_guard.py` handles IDNA, numeric and hex hosts [V✓ lines 195 and 233] and `sandbox/netpolicy.py` limits hosts. Its own docs call the guard "for an aligned model, not a sandbox" [R `domains.py` docstring] | never |
+| browser-use telemetry and update check | Never run as it is. Telemetry is on by default (`ANONYMIZED_TELEMETRY` defaults to true) and posts run data to a PostHog host with a built-in key; the update check calls `pypi.org` [R `config.py:49-51`, `telemetry/service.py`, `update_check.py`] | never |
+| browser-use success verdict | The same idea as UB-028 and UB-043. Only the lessons and the injection flag are new, and they are in UB-048 step 9 [R `agent/judge.py`] | never |
+| Agent-Reach platform channels | Not taken. It wraps third-party scrapers for X, Reddit, Xiaohongshu and others, installs them on the machine without an admin prompt, and can copy logins from the real home [R `channels/`, `runtime/manage.py`, `runtime/sessions.py`]. Never run `agent-reach add` here | never |
 
 ## 7. Sources register
 
@@ -460,11 +484,11 @@ One row per source. `Checked` is `—` until you or a session has opened the sou
 | rust-anything | https://github.com/erkamyaman/rust-anything | MIT (`LICENSE` read at `b5025d4`) | TRY (optional tooling) | UB-081, UB-083 | licence read 2026-11-24; not audited, not run here |
 | fast-anything | https://github.com/EL4CTEO/fast-anything | MIT (`LICENSE` read at `ccf46b4`) | TRY (optional tooling) | UB-082 | licence read 2026-11-24; not audited, not run here |
 | OpenViking | — | AGPL | ideas only | — | — |
-| webcmd | — | Apache-2.0 | LEARN | UB-052 | — |
-| crawl4ai | — | Apache-2.0 | USE (optional) | UB-053 | — |
-| agent-desktop | — | Apache-2.0 | USE | section 6 | — |
-| browser-use | — | not stated | study only | section 6 | — |
-| Agent-Reach | — | not stated | LEARN | UB-054 | — |
+| webcmd | https://github.com/agentrhq/webcmd | Apache-2.0 (`LICENSE` and `NOTICE` read at `0493346c`); the `NOTICE` records code derived from opencli (Apache-2.0) and from dev-browser, libretto and barebrowse (MIT): keep those notices if code is copied | LEARN (TypeScript; last commit 2026-10-20. A first visit to a new site calls `api.webcmd.dev`, stopped by `WEBCMD_GLOBAL_MEMORY=off`; a public-IP lookup to `api.ipify.org` is stopped by `WEBCMD_CANDIDATE_PUBLIC_IP=off`; `postinstall` writes shell completions into the home folder; `prepare` was not read) | UB-052, UB-109, UB-111, section 6 | licence read 2026-11-27; read from source, not run |
+| crawl4ai | https://github.com/unclecode/crawl4ai | Apache-2.0 plus an extra attribution requirement appended to `LICENSE` (read at `4e4bab5d`): a copy or distribution must show their attribution text prominently. Have a lawyer read it before any copy | LEARN (not a dependency: UB-053 is dropped. 34 listed dependencies; prints promotional banners, stopped by `CRAWL4AI_NO_CLOUD_NOTICE=1`; analytics not checked; its `SECURITY.md` lists about nine critical advisories) | UB-007, UB-052, UB-110, section 6 | licence read 2026-11-27; read from source, not run (one aborted import of `types.py`, see batch B09) |
+| agent-desktop | https://github.com/vercel-labs/agent-desktop | Apache-2.0 (`LICENSE` read at `ce2ddf07`, v1.3.1) | USE as a separate process, as the guide plans (Rust; telemetry not checked) | UB-108, section 6 | licence read 2026-11-27; read from source, not run |
+| browser-use | https://github.com/browser-use/browser-use | MIT (`LICENSE` read at `456ff150`; the earlier register said "not stated") | LEARN (Python; telemetry on by default and an update check, see section 6; the REPL is not a sandbox) | UB-048, UB-052, UB-086, UB-092, section 6 | licence read 2026-11-27; read from source, not run |
+| Agent-Reach | https://github.com/Panniantong/Agent-Reach | MIT (`LICENSE` read at `8d9ecc1f`; the earlier register said "not stated"). The tools it installs have their own licences, not read | LEARN (Python; UB-054 and UB-112 only. `agent-reach add` installs upstream tools: never run) | UB-054, UB-112, section 6 | licence read 2026-11-27; read from source, not run |
 | blender-skills (arjun988) | — | MIT | LEARN | UB-055 | — |
 | hyperresearch | — | MIT | LEARN | UB-056 | — |
 | Research Toolkit | — | MIT (README level) | LEARN | UB-056 | — |
@@ -512,6 +536,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 | 2026-11-26 | UB-035 | candidate -> parked | the repo read as Argus is a recon toolkit with no MCP content, not the tool the entry wants; reopen when you name the right repo (batch B06) |
 | 2026-11-27 | — | batch B07 created | six reference repos (open-code-review, mixdog, cordum, preloop, caura, orca) read and their licences recorded; the review's recommendations applied as the decisions: existing entries extended in place (UB-028, UB-037, UB-039, UB-042, UB-043, UB-045, UB-049, UB-075, UB-086, UB-087), UB-097 to UB-100 added, 21 items recorded in section 6. Other chapters not edited |
 | 2026-11-27 | — | batch B08 created | six memory repos (Mnemosyne, MemoSync, agentmemory, mempalace, claude-mem, Graphiti) read and their licences recorded; the review's recommendations applied as the decisions: existing entries extended in place (UB-047, UB-048, UB-050, UB-051), UB-101 to UB-105 and UB-107 added, UB-106 added as my own idea, 14 rows added to section 6. Other chapters not edited; `MT-M01`, `MT-M02` and `MT-M03` need a decision (see UB-047 Notes and UB-101, UB-102) |
+| 2026-11-27 | — | batch B09 created | five reference repos (webcmd, crawl4ai, agent-desktop, browser-use, Agent-Reach) read and their licences recorded; the review's recommendations applied as the decisions: existing entries extended in place (UB-007, UB-048, UB-052 rewritten, UB-054, UB-086, UB-092), UB-053 dropped, UB-108 to UB-112 added, 18 rows added to section 6 and 3 updated, 5 rows of section 7 filled in. Other chapters not edited |
+| 2026-11-27 | UB-053 | candidate -> dropped | crawl4ai as a library is not wanted: 34 listed dependencies, none allowed in the M2C client (D14), no egress policy of its own for a library user, and a server with a history of code-execution and SSRF advisories. What is worth taking is in UB-007 step 4 (fetch checklist), UB-052 step 5 (schema replay), UB-110 (block-page warning) and section 6 (BM25 filter, adaptive stop). Reopen if a reader is needed that trafilatura cannot give (batch B09) |
 
 ## Batch B01 (2026-11-24): Upgrade plan and verified spec of 21 Nov 2026, minus the finished SX series
 
@@ -664,7 +690,7 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 > Find any remaining fetch whose URL comes from a user, a search result or a server reply, and route it through url_guard.
 
-**Product** MiniMe · **Source** Plan S1 ("other fetchers"), MCP spec guidance [W] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [W]
+**Product** MiniMe · **Source** Plan S1 ("other fetchers"), MCP spec guidance [W], crawl4ai `SECURITY.md` advisories (Apache-2.0 plus an attribution clause, read at `4e4bab5d`) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [W] [R]
 
 **What.** A written audit plus fixes. The clip, video and datasheet paths are done (`SX-06` to `SX-08`); this covers the rest.
 
@@ -677,8 +703,11 @@ Every change of status, and every general decision about this backlog. `--set-st
 1. For each file write one row: where the URL comes from (constant, user, search result, server reply) and whether it is trusted.
 2. Move every untrusted one to `safe_get` or `safe_stream`.
 3. Add a static test that fails when a new bare `requests.get` with a variable URL appears outside a short allow-list of files.
+4. Use crawl4ai's advisory list as a second checklist of fetches that sit beside the main one and escaped its guard: `robots.txt`, sitemaps, link previews and other `HEAD` requests, cache-freshness checks, a TLS certificate fetch, the redirect hops of a file download such as a PDF, webhook URLs, and proxy settings [R `SECURITY.md`, `crawl4ai/egress_policy.py` docstring]. Add one row to the table of step 1 for each class: where MiniMe has it, or `none`. Give `yt-dlp` and `youtube-transcript-api` a row each, because they do their own networking [V✓ `backend/requirements.txt`].
 
 **Done when.** The table is in the report, no untrusted-URL fetch is left outside `url_guard`, and the static test passes.
+
+**Notes.** The crawl4ai list is a checklist only; its code is not used (UB-053 is dropped). Its docstring says the library has no egress policy of its own for a user of the library, and its advisories from 0.8.0 to 0.9.0 are where the classes in step 4 come from [R].
 
 ### UB-008: Per-user ingest quotas (M)
 
@@ -1582,7 +1611,7 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 > Anything from a web page, tool output or an imported CLAUDE.md enters as an untrusted candidate; only a user action promotes it.
 
-**Product** Menux · **Source** Spec 6.1, Plan 5.2 (MemoSync, promptfoo memory-poisoning plugin), Gemini CLI `agents/skill-extraction-agent.ts` (Apache-2.0, read at `60f8082`) [R]; MemoSync `src/server/memory/` (MIT, read at `f2e9930`), mempalace `fact_checker.py` (MIT, read at `7ea916d`), Graphiti `ingestion/change_set.py` (Apache-2.0, read at `b8ea9c5`) [R] · **Status** candidate · **Depends** UB-047 · **Decision** none · **Evidence** [R] [W] [U]
+**Product** Menux · **Source** Spec 6.1, Plan 5.2 (MemoSync, promptfoo memory-poisoning plugin), Gemini CLI `agents/skill-extraction-agent.ts` (Apache-2.0, read at `60f8082`) [R]; MemoSync `src/server/memory/` (MIT, read at `f2e9930`), mempalace `fact_checker.py` (MIT, read at `7ea916d`), Graphiti `ingestion/change_set.py` (Apache-2.0, read at `b8ea9c5`) [R]; browser-use `browser_use/agent/judge.py` (MIT, read at `456ff150`) [R] · **Status** candidate · **Depends** UB-047 · **Decision** none · **Evidence** [R] [W] [U]
 
 **What.** A write path with trust tiers and a queue; no code path promotes automatically.
 
@@ -1600,6 +1629,7 @@ Every change of status, and every general decision about this backlog. `--set-st
 6. A stale-fact badge: a candidate that matches a retired memory (`invalid_at` in the past) shows a badge in the queue [R mempalace `fact_checker.py`: docstring and function list; its claim-extraction patterns were not read]. It needs no model.
 7. Where the store is rows (see the UB-047 Decision), store each candidate as typed operations (add a memory, end a memory, set a field, link a source) instead of `.patch` text: Graphiti's `ingestion/change_set.py` does that [R class docstrings; the apply code was not read]. Keep the `.patch` form for Markdown memory files.
 8. A revision candidate: when the last K post-task verdicts of a memory (UB-050) are all "violated", draft a candidate that revises it; accepting it replaces the old text. Ask-first only: MemoSync also has an Auto setting, which is not taken (section 6) [R `evolution.ts` header; the value of K was not seen].
+9. A candidate writer that is not the working agent. webcmd lets the working agent decide what it ingests; browser-use runs a separate judge over the recorded run that returns a verdict, a prompt-injection flag and at most 5 lessons [R `agent/judge.py`: `JUDGE_PROMPT` and the `Judgement` model]. Take its rules for the writer: evidence from the trace only; a recovery only if the trace shows it worked; an empty list when nothing is clear; no names, emails, credentials or task values in a lesson. Treat the injection flag as an audit event, never as a promotion. Its output goes to this queue and nowhere else (the same fork trick as in the Notes). See UB-052 step 4.
 
 **Done when.** A poisoned web page cannot produce a trusted memory, tested with your own three-turn case: plant a memory, poison it, ask a follow-up. A candidate equal to a retired memory shows the badge; a dismissed sensitive candidate leaves no text in the database or in any export.
 
@@ -1676,30 +1706,36 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 **Notes.** Parked on the spec's own advice. The constants are now examined: agentmemory ships them as untuned defaults [R `src/functions/retention.ts:24-29`], so tune them on your own data. claude-mem's ranking is off by default (alpha is 0) [R `rank.ts`], so neither project has shown that it helps. Reopen when memory volume grows.
 
-### UB-052: Learned workflows modelled on webcmd (L)
+### UB-052: Learned workflows: per-site memory, a lesson writer and a no-model replay (L)
 
-> Three levels: live browser control, a remembered sitemap of pages and actions, and compiled workflows for repeatable tasks.
+> Per-site memory the agent proposes and you promote, a separate lesson writer, and a no-model replay for repeatable reads. Design only.
 
-**Product** Menux · **Source** webcmd (Apache-2.0 as reported) [R], Plan 5.3 · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R]
+**Product** Menux · **Source** webcmd (Apache-2.0, `LICENSE` and `NOTICE` read at `0493346c`) [R], crawl4ai (Apache-2.0 plus an attribution clause, read at `4e4bab5d`) [R], browser-use (MIT, read at `456ff150`) [R], Plan 5.3 · **Status** candidate · **Depends** UB-048 · **Decision** Is the Menux node Rust or Python after `MG-Z10`? It decides whether webcmd's TypeScript is reusable or only a design to rewrite · **Evidence** [R] [U]
 
-**What.** A design for Menux's learned workflows; keep Playwright (D01).
+**What.** A design page for Menux's learned workflows; keep Playwright (D01). Three parts: a remembered map of each site that the agent may propose to and only you may promote; a separate pass that writes lessons from a finished run; and, for repeatable reads, selectors drafted once by a model and replayed with no model call. webcmd's README shows two layers (live control and a remembered sitemap) and ships no compiled workflows, so the third part is this book's own design [R `README.md`, `docs/`].
 
-**Why.** It maps directly onto the planned learned-workflow feature.
+**Why.** It maps onto the planned learned-workflow features (`MT-M10`, `MT-M11`) and takes the model out of repeat runs of the same read, which is both the cost and the injection surface.
 
-**Where.** The Menux browser tool (not built).
+**Where.** The Menux browser tool (not built), the UB-047 store and the UB-048 queue.
 
 **How.**
 
-1. Read webcmd's code and licence in full.
-2. Write a one-page design: sitemap store, compile step, tiered approvals.
+1. Site memory, shaped as webcmd's [R `src/site-memory/model.ts`, `candidates.ts`, `context.ts`, `skills/webcmd-browser/SKILL.md`]: one memory file per site in a local git repository; the agent edits a draft copy, and the checkpoint fails if the file changed since the draft was taken; a candidate has a kind (`action_space`, `better_path`, `access`, `high_consequence`, `repeated_mistake`), a claim, evidence and a consequence. Take its rules: never browse only to learn, and a memory failure never blocks the task.
+2. Site identity: a punycode host plus its registrable domain, with the states exact, confirmed-interface, provisional-fallback (read-only) and new, so a sibling domain cannot write into another site's memory [R `model.ts` types; the resolver body was not read].
+3. Promotion: webcmd lets the working agent decide what is ingested (`SKILL.md` step 4). Not taken. Candidates go to the UB-048 queue and only a user action promotes; a `high_consequence` candidate never raises a tier by itself.
+4. Lesson writer: see UB-048 step 9.
+5. Replay step for repeatable reads: a model drafts CSS or XPath selectors once from a sample page, they are checked against that page and refined up to 3 times, and later runs apply them with no model call. crawl4ai's `generate_schema` has this loop [R `crawl4ai/extraction_strategy.py:1665-1700`, signature and docstring; the loop body was not traced]. When a replay stops matching, fall back to the live path and raise a repair candidate (`MT-M11`). Reads only: a workflow that writes keeps its tier and approval.
+6. Write the one-page design with the tiers, the approvals and the Decision above. No code.
 
-**Done when.** A design page exists and is reviewed.
+**Done when.** A design page exists and is reviewed; it states how a poisoned page is kept from becoming a promoted site memory (the UB-048 test).
+
+**Notes.** Not taken from webcmd: its hosted seed lookup (it sends the visited domain to `api.webcmd.dev` and puts vendor text in the model's context), its stealth browser and its sandboxed JavaScript runner (section 6). The snapshot-diff idea is UB-111. If webcmd code is copied, keep its `LICENSE` and `NOTICE`. crawl4ai's `LICENSE` adds an attribution requirement; write the replay loop fresh so the clause is not carried.
 
 ### UB-053: crawl4ai as an optional web reader (S)
 
 > A self-hostable crawler to Markdown, only after the licence record and with every URL through url_guard rules.
 
-**Product** Menux · **Source** crawl4ai (Apache-2.0 as reported) [R] · **Status** candidate · **Depends** — · **Decision** Waits for the Menux licence record (R05) · **Evidence** [R]
+**Product** Menux · **Source** crawl4ai (Apache-2.0 as reported) [R] · **Status** dropped · **Depends** — · **Decision** Waits for the Menux licence record (R05) · **Evidence** [R]
 
 **What.** Optional reading of web pages as Markdown.
 
@@ -1714,11 +1750,13 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 **Done when.** A fetch of an internal address through it fails.
 
+**Notes.** crawl4ai as a library is not wanted: 34 listed dependencies, none allowed in the M2C client (D14), no egress policy of its own for a library user, and a server with a history of code-execution and SSRF advisories. What is worth taking is in UB-007 step 4 (fetch checklist), UB-052 step 5 (schema replay), UB-110 (block-page warning) and section 6 (BM25 filter, adaptive stop). Reopen if a reader is needed that trafilatura cannot give (batch B09)
+
 ### UB-054: A capability-listing command (XS)
 
 > A `menux capabilities` style command that tells the user what the agent can do, borrowed from Agent-Reach.
 
-**Product** Menux · **Source** Agent-Reach (UX idea only) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R]
+**Product** Menux · **Source** Agent-Reach (UX idea and the probe rule only; MIT, `LICENSE` read at `8d9ecc1f`) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R]
 
 **What.** One command listing capabilities and their tier.
 
@@ -1730,8 +1768,13 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 1. Read the capability registry once it exists.
 2. Print it grouped by tier.
+3. Give each capability a level (`default`, `optional`, `experimental`) and, for each action, an ordered list of backends tried in turn on retryable errors [R `agent_reach/channels/base.py` docstrings].
+4. List a capability as working only when a live probe ran and returned at least one item; a call that succeeds with an empty result counts as broken. Agent-Reach's 1.6.1 changelog fixes cases that reported success with empty content [R `channels/base.py` `Action.live_test`, `CHANGELOG.md`]. Run probes only when the user asks, never at start, and never against an action that changes state [U].
+5. Label results from public pages apart from results from a logged-in session [R `runtime/public_web.py`, `base.py` `public_web`]. Reuse the connector host's result labels in the Menux guide instead of a second scheme.
 
 **Done when.** The listing matches the registry.
+
+**Notes.** Agent-Reach is MIT (the earlier register said "not stated"). Its login copying and its browser-cookie reader are still not taken (section 6).
 
 ### UB-055: A Blender skill pack (M)
 
@@ -2350,6 +2393,7 @@ Every change of status, and every general decision about this backlog. `--set-st
 5. Make a budget mandatory. Vibe allows no budget at all (`token_budget is None` [R]); do not copy that default [U].
 6. Every continuation goes through the normal policy and approvals, and a goal never widens a permission. A call that needs approval pauses the goal with a visible status instead of being denied silently [U].
 7. Add the protocol messages with fixtures.
+8. At any stop (token budget, no progress, failed tools) give the model one last turn with no tools, told to report what is verified and what is missing, and not to repeat actions. browser-use does this near its budget [R `browser_use/agent/loop.py:96, 146`, comments and a field name only; the logic was not traced]. MIT, read at `456ff150`.
 
 **Done when.** Fake-model tests: a goal completed with evidence ends `complete`; three turns that change nothing end `blocked` with the reason; three turns of failed tools end `blocked`; the token budget stops the run; an objective that contains `</goal_objective>` stays inside its block; a user interrupt pauses the goal. A goal that hits a provider usage limit is suspended and, when the limit lifts, resumes as the same goal; a goal past its time cap ends with that reason; a read-only goal is not stopped for leaving the checkout unchanged.
 
@@ -2499,7 +2543,7 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 > The model writes a placeholder, a child process swaps in the real value at run time, output is scrubbed, and each secret is bound to hosts.
 
-**Product** M2C · **Source** Prismor `prismor/runtime/cloaking/` (`hooks/decloak-exec.sh`, `hooks/scrub-stream.sh`, `bindings.py`, `publish_gate.py`, `secrets_store.py`; Apache-2.0, read at `77b5369`) [R], sandbox-runtime `credential-sentinel.ts` and `credential-mask-env.ts` (Apache-2.0, read at `0bbebed0`) [R] · **Status** candidate · **Depends** — · **Decision** Do you want credentials usable but invisible in M2C shell commands, or is "strip the environment plus a named grant" enough? (the review's question 3). For route B (step 7): is a local certificate authority inside the sandbox acceptable? It breaks clients that pin certificates · **Evidence** [R] [V✓] [U]
+**Product** M2C · **Source** Prismor `prismor/runtime/cloaking/` (`hooks/decloak-exec.sh`, `hooks/scrub-stream.sh`, `bindings.py`, `publish_gate.py`, `secrets_store.py`; Apache-2.0, read at `77b5369`) [R], sandbox-runtime `credential-sentinel.ts` and `credential-mask-env.ts` (Apache-2.0, read at `0bbebed0`) [R], browser-use `browser_use/repl/session.py` and `worker.py` (MIT, read at `456ff150`) [R] · **Status** candidate · **Depends** — · **Decision** Do you want credentials usable but invisible in M2C shell commands, or is "strip the environment plus a named grant" enough? (the review's question 3). For route B (step 7): is a local certificate authority inside the sandbox acceptable? It breaks clients that pin certificates · **Evidence** [R] [V✓] [U]
 
 **What.** The model writes `@@SECRET:name@@`. A child process swaps in the real value only at execution; the output is scrubbed so the value does not return to the model; a secret is bound to the hosts it may be sent to; and a publish gate checks uploads [R].
 
@@ -2516,6 +2560,7 @@ Every change of status, and every general decision about this backlog. `--set-st
 5. Bind each secret to hosts using the existing network policy; a command that uses the placeholder for an unbound host is denied. The policy engine checks the placeholder as text, and the real value never enters policy.
 6. Tests: a model transcript, the event log and the tool result never contain the value; a placeholder bound to host A and used for host B is denied; a scrubber that raises withholds the output.
 7. Route B, a later option (added in B06): sandbox-runtime never gives the command the real value at all. The command sees a placeholder in its environment, and a host-side proxy swaps in the real value on requests to the hosts that credential is for [R, with tests]. Route A above puts the real value in the child process while the command runs, so a command that prints it is stopped only by the output scrubber [U]; route B closes that gap. For HTTPS the proxy must decrypt the traffic, which needs a certificate authority made by the sandbox and a proxy that opens TLS: sandbox-runtime marks its terminator experimental and builds its authority with `node-forge` [R `README.md`, `mitm-ca.ts`]. M2C's proxy is CONNECT-only and the client may add no Python package [V✓ `m2c/pyproject.toml`]; Python's standard library cannot make certificates [GK]. So route B belongs in the Rust crate `minicore-sandbox` (`MG-R06`), and only if `DM-9` applies after `MG-Z10`. Before any code, write a one-page note: the placeholder format; which hosts and fields each credential may go into; the authority's lifetime and storage (per session, never installed on the host); which clients break and what the person sees; what the proxy logs (host and rule, never a value, to feed UB-040) [U].
+8. Browser variant, for the Menux browser (added in B09). browser-use types a secret by name through a control channel and refuses a raw placeholder typed the ordinary way; types a domain-scoped secret only when the focused frame's own URL matches, following focus into iframes so an attacker's iframe cannot receive it; and redacts the secret and common encodings of it, not only patterns [R `repl/session.py:9-11, 187-204`, `repl/worker.py:642, 764-830`]. Take all three. Check whether the M2C value scan also catches base64 and URL-encoded forms of a known value: `redact.py` says patterns cannot see a transformed secret [V✓ `m2c/src/m2c/secrets/redact.py:66`]. browser-use's own docs say it is not a sandbox, and that a screenshot or a page read of the field can reveal a typed value [R `session.py` docstring], so a page that shows the field still needs a tier.
 
 **Done when.** The tests of step 6 pass, and a search of a full session's logs for the value finds nothing. For route B, the note of step 7 exists and you have recorded accept or reject.
 
@@ -2886,3 +2931,116 @@ Every change of status, and every general decision about this backlog. `--set-st
 **Done when.** Each of the four has a verdict line in these Notes.
 
 **Notes.** The verdict lines are empty until someone reads the files.
+
+## Batch B09 (2026-11-27): Review of webcmd, crawl4ai, agent-desktop, browser-use and Agent-Reach
+
+*Source:* a review of five reference repos (31 capabilities in the first table; a second pass read the browser-use and Agent-Reach code, which the first pass had reached only by README and file names, and closed the VERIFY FIRST rows), read from source and docs, nothing installed. No repo code was run, with one slip: a command that ran Python with the crawl4ai clone as the working directory made Python start importing that repo's `crawl4ai/types.py`; it stopped on that file's first line (a standard-library import) and left a bytecode cache file in the scratch clone, which was deleted. Made against MiniMe `121e06c`; the rest of this file was written at `cd0bc23`. Reference commits read: webcmd `0493346c`, crawl4ai `4e4bab5d`, agent-desktop `ce2ddf07` (v1.3.1), browser-use `456ff150`, Agent-Reach `8d9ecc1f`. The five licences were read. In this batch `[R]` is a reading of those repos, `[V✓]` is a check of MiniMe `121e06c` made while writing it, `[U]` is a design nobody has run, and `[README]` is a README only. **The decision column of the review was empty, so the review's recommendations are applied as the decisions**, as in the earlier review batches. Every new feature is a `candidate`; UB-053 is dropped (its note says why). Change one with `--set-status`.
+
+**Corrections to the review found while writing:** (1) The "block-page detector" row (VERIFY FIRST) is settled: `safe_get` already rejects non-2xx answers (`utils/url_guard.py:582`) and `clip_url` ignores the status it gets back, so only a 200 page that is a bot check or a consent wall slips through [V✓]: UB-110. (2) The browser-use and Agent-Reach rows were README or file-name level in the first pass. After reading the code, the Python REPL, the judge, the telemetry and the capability-probe rows became UB-048 step 9, UB-092 step 8, UB-086 step 8, UB-054 and section 6. (3) browser-use and Agent-Reach are MIT, not "not stated" (section 7). (4) webcmd's README shows two layers, not three: the "compiled workflows" level of the old UB-052 is not something webcmd ships, so UB-052 now says the replay step is this book's own design, borrowed from crawl4ai. (5) agent-desktop 1.3.1 redacts trace files by key name, but the Menux guide (section 34.3) says it does not. That chapter was not edited here; UB-108 holds the exact edits and asks first. (6) `MG-Z04` is the secret-redaction vectors package of Appendix A [V✓]. `m2c/src/m2c/secrets/redact.py` lists Bearer, Basic, Token and Negotiate for `Authorization` but not NTLM [V✓ regex read, not run]: UB-109. (7) The agent-desktop MCP, notification, embedded-guide and macOS-sandbox rows and the webcmd session-lease row were read after the table was written; their results are in UB-108 and section 6.
+
+### UB-108: Correct four places in the Menux guide from the agent-desktop 1.3.1 re-read (XS)
+
+> The guide says agent-desktop traces are not redacted; v1.3.1 redacts by key. Four small edits, worded here, not yet applied.
+
+**Product** Book · **Source** agent-desktop (Apache-2.0, `LICENSE` read at `ce2ddf07`, v1.3.1) [R]; Menux guide sections 20.5, 34.3, 34.4, 34.7 and 37 [V✓] · **Status** candidate · **Depends** — · **Decision** Edit the guide and its page now (needs the by-hand banner recompute of section 3), or wait until the Menux browser is planned? · **Evidence** [R] [V✓]
+
+**What.** Four edits to `data/docs/menux_feature_guide.md` and `doc-menux-feature-guide.html`. (a) Section 34.3, the Traces line says trace and replay files are "not redacted by agent-desktop". v1.3.1 redacts trace fields whose key name matches a list of 20 words (`text`, `value`, `expected`, `name`, `username`, `description`, `label`, `query`, `selector`, `secret`, `token`, `password`, `title`, `url`, `help`, `placeholder`, `subrole`, `dom`, `classes`, `body`), matched on the parts of the key [R `crates/core/src/trace/trace_sanitize.rs:25-52`; whether replay files pass through it was not read]. New wording: it redacts by key name only, so a secret under another key survives, and Menux still redacts before its own audit log. (b) Sections 34.7 and 20.5: on Linux agent-desktop withholds the read of a password-role field, and replaces text it typed with `[withheld]` in its error messages [R `crates/linux/src/actions/write/secure_write.rs`]. Add the second rule to Menux's own errors. Keep the existing warning about GTK4 entries: whether such an entry gets the password role was not checked. (c) Section 34.4, the retry rule: a failed read-only command or an invalid-argument error is settled as `not_delivered`, and a failed mutation stays `unknown`, so a retry is offered only when it is safe [R `src/dispatch/disposition.rs`]. State this rule. (d) Section 37, notifications: dismiss and act need the focus-steal permission, and listing takes the foreground interaction lease when that is allowed [R `crates/core/src/commands/notification_policy.rs`]. A notification is addressed by app and title only [R `crates/ffi/src/types/notification_identity.rs`], so two with the same title cannot be told apart: do not make "dismiss by identity" a low tier [U].
+
+**Why.** A reader who acts on a false line (traces unredacted, or no rule for unknown delivery) designs around the wrong fact. The cost is one small edit.
+
+**Where.** The two files above, and the banner of the page.
+
+**How.**
+
+1. Make the four replacements as exact-match edits in the `.md` and the `.html`, with the same wording, failing when the old text is missing.
+2. Recompute the page banner (word count, read time, section count) as section 3 says.
+3. Run the site checks, then record in section 7 that agent-desktop was re-read at v1.3.1.
+
+**Done when.** The four places carry the new wording in both files, and `scripts/check_site.py` and the banner test pass.
+
+**Notes.** The guide was written from v1.3.0 [S]. I did not compare 1.3.0 with 1.3.1, so I cannot say when the redaction arrived.
+
+### UB-109: Add webcmd's redaction cases to the MG-Z04 vectors and check an NTLM gap (XS)
+
+> Run seven credential shapes from webcmd's redaction code through `redact.py` and keep them as vectors; NTLM looks uncovered.
+
+**Product** M2C · **Source** webcmd `src/observation/redaction.ts` (Apache-2.0, read at `0493346c`) [R]; `m2c/src/m2c/secrets/redact.py` [V✓]; Appendix A `MG-Z04` · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [V✓]
+
+**What.** webcmd's redaction handles: URL user and password, token-like query parameters, `Authorization` with Bearer, Basic, Negotiate or NTLM, JSON password fields, cookie headers, JWTs, and a depth and size cap on what it walks [R `redaction.ts`, first 60 lines; a code comment says Basic, Negotiate and NTLM once leaked]. `redact.py` lists Bearer, Basic, Token and Negotiate in its `Authorization` rule (lines 320 and 323), and its second rule needs 16 or more token characters straight after the colon, so `Authorization: NTLM <base64>` looks uncovered [V✓ regex read, not run].
+
+**Why.** `MG-Z04` is the vector set the Rust port must never be more permissive than. A shape missing from Python is missing from both.
+
+**Where.** `m2c/tests/secret_handling/` and `m2c/src/m2c/secrets/redact.py`. Build fake secrets at run time from pieces with `secret_fakes.py`, because Gitleaks runs in the pre-commit hook and CI (Appendix A).
+
+**How.**
+
+1. Write one positive vector and one near-miss for each of the seven shapes, assembled at run time.
+2. Run them through Python `redact`, and record which fail.
+3. For each failure, add a rule and a test in an M2C patch (not here). A fix for NTLM is a one-word change to the scheme list, then a test.
+
+**Done when.** Each shape has a positive and a near-miss vector in the `MG-Z04` set, and the NTLM result is recorded as covered or fixed.
+
+### UB-110: Warn when a clipped page looks like a bot check or a consent wall (S)
+
+> `clip_url` rejects non-2xx answers but saves a 200 page that is only a bot check or consent wall; add a warning the user can see.
+
+**Product** MiniMe · **Source** crawl4ai `crawl4ai/antibot_detector.py` (Apache-2.0 plus an attribution clause; header read at `4e4bab5d`) [R], idea only; MiniMe `backend/agents/web_clipper.py` and `backend/utils/url_guard.py` [V✓ `121e06c`] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [V✓]
+
+**What.** After extraction, check the title and the text for a short length and for common wall phrases, and add a warning to the clip result instead of rejecting it, so a valid short page still works.
+
+**Why.** `safe_get` raises on any status outside 200 to 299 (`url_guard.py:582`), but `clip_url` throws away the status it gets back and only rejects an empty extraction (`web_clipper.py:42, 61-67`). A soft block that answers 200 is clipped and studied as if it were the page [V✓].
+
+**Where.** `backend/agents/web_clipper.py` (the returned `metadata`), the clip route and the clip dialog in the web app (not read).
+
+**How.**
+
+1. Write 10 small fixture pages by hand (bot check, consent wall, login wall, a real short page). Do not scrape real sites.
+2. Write `looks_blocked(title, text)` with a short phrase list of your own. Do not copy crawl4ai's patterns: its `LICENSE` adds an attribution clause, and the list is small.
+3. Put the result in the artifact `metadata` and show it in the clip result.
+
+**Done when.** The fixtures that are walls give the warning, a normal 150-word page does not, and the clip still saves.
+
+### UB-111: A browser tool returns only what changed, within a budget (M)
+
+> After each browser action return a diff of the page snapshot, capped, with a warning when important content was left out.
+
+**Product** Menux · **Source** webcmd `src/browser/snapshot/diff.ts`, `budget.ts`, `types.ts` (Apache-2.0, read at `0493346c`; headers and types only) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [U]
+
+**What.** webcmd's snapshot has modes (its skill names act, tree and read), a budget allocator that warns when critical content was omitted, and a diff of the snapshot after an action [R]. Its files derive from MIT code (libretto, barebrowse) recorded in its `NOTICE`.
+
+**Why.** The browser tool (`MT-W01`) is not built. Without a diff every action returns a whole page, which costs tokens and repeats text that must be treated as untrusted each time.
+
+**Where.** The Menux browser tool (`MT-W01`, not built).
+
+**How.**
+
+1. Read `snapshot/diff.ts`, `budget.ts`, `render.ts` and `types.ts` in full. Only the headers and types were read.
+2. Write the output contract: the modes, the cap, the omitted-content warning, and what an empty diff means.
+3. Pass snapshot text through the Reader pass (`T11`) as guide section 34.7 requires for desktop snapshots.
+
+**Done when.** A contract page exists, and a test plan says the same page twice gives an empty diff and an omitted-content warning when the cap is hit.
+
+**Notes.** The same TypeScript-or-Rust question as UB-052 applies. If code is copied, keep webcmd's `LICENSE` and `NOTICE`.
+
+### UB-112: Run tools that keep a login with a private home directory (S)
+
+> Give each third-party tool Menux runs its own HOME, so its login is separate from yours; clear it with one command.
+
+**Product** Menux · **Source** Agent-Reach `agent_reach/runtime/sessions.py` and `runtime/run.py` (MIT, read at `8d9ecc1f`) [R]; M2C `secrets/env.py` [V✓] · **Status** candidate · **Depends** — · **Decision** Which tools Menux runs keep a login on disk? If none, drop this · **Evidence** [R] [V✓] [U]
+
+**What.** Agent-Reach starts each upstream CLI with `HOME` and `USERPROFILE` set to a private folder under its own directory, refuses symlinked paths, deletes the folder on logout, and copies an old login in from the real home only when the user asks [R `sessions.py`].
+
+**Why.** A tool that stores a token under `HOME` then keeps it apart from your own files and from other tools. M2C keeps `HOME` on purpose (`KEEP_NAMES` in `env.py`, `C07`) [V✓], so this is for tools Menux runs, not for the M2C shell.
+
+**Where.** The Menux connector host and the vault paths under `~/.menux/` (not built).
+
+**How.**
+
+1. List the external tools Menux will run that keep a login on disk.
+2. Give each a directory under `~/.menux/` with mode 0700 that refuses symlinks.
+3. Start it with `HOME` and `USERPROFILE` set there and the allowlisted environment; add a command that clears one tool's folder.
+4. Never import a login from the real home without a user action.
+
+**Done when.** A tool started this way writes its login only under its own folder, and clearing the folder logs it out.
+
+**Notes.** This is not a sandbox: the same user can still open an absolute path such as `~/.ssh` [U]. Use it beside the sandbox, not instead of it.
