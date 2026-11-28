@@ -14,16 +14,16 @@ This file is the one place where every feature you might build later is written 
 
 *Generated from the entries by `python scripts/check_backlog.py --write`. Do not edit by hand.*
 
-**120 features** in 10 batches: 115 candidate · 0 accepted · 0 building · 0 done · 4 parked · 1 dropped.
+**125 features** in 11 batches: 118 candidate · 0 accepted · 0 building · 0 done · 5 parked · 2 dropped.
 
 | Product | candidate | accepted | building | done | parked | dropped | Total |
 |---|---|---|---|---|---|---|---|
-| MiniMe | 46 | 0 | 0 | 0 | 1 | 0 | 47 |
-| M2C | 33 | 0 | 0 | 0 | 2 | 0 | 35 |
-| Menux | 16 | 0 | 0 | 0 | 1 | 1 | 18 |
+| MiniMe | 49 | 0 | 0 | 0 | 2 | 0 | 51 |
+| M2C | 34 | 0 | 0 | 0 | 2 | 0 | 36 |
+| Menux | 15 | 0 | 0 | 0 | 1 | 2 | 18 |
 | Shared | 16 | 0 | 0 | 0 | 0 | 0 | 16 |
 | Book | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
-| **All** | **115** | **0** | **0** | **0** | **4** | **1** | **120** |
+| **All** | **118** | **0** | **0** | **0** | **5** | **2** | **125** |
 
 ## 1. Register
 
@@ -61,7 +61,7 @@ This file is the one place where every feature you might build later is written 
 | UB-028 | Verify-on-stop in the agent loop | If the model edits files and then stops without running a test or build, ask it once or twice to verify first. | M2C | Spec M1, Plan 4.2, Hermes `agent/verification_stop.py` and `agent/turn_stop_gates.py` (MIT, read at `c84e8d7f`) [R], Preloop `backend/preloop/agents/verification.py` and `agents/completion_nudge.py` (Apache-2.0, read at `8c17f51c`) [R], Mixdog `src/rules/shared/60-verification.md` (Apache-2.0, read at `8382c929`) [R], Ouroboros `ouroboros/tools/verify.py` (MIT, read at `7c8fc5c`) [R], zeroshot (MIT, `614a636`) [R] [README], OpenHands `AGENTS.md` (MIT, `6deb332`) [R] | M | candidate | B01 |
 | UB-029 | Skills loader for M2C | Load SKILL.md folders (name and description only at start), enforcing allowed-tools as a ceiling. | M2C | Spec M2, Agent Skills standard [W], M2C plan item C14 | M | candidate | B01 |
 | UB-030 | Add promptfoo's coding-agent risk categories to the Q07 corpus and list the gaps | Q07 is already planned; take promptfoo's coding-agent risk categories and write rows only for what the current tests miss. | M2C | Spec M3, Plan 4.5, M2C build plan Q07, Appendix A `MG-Z03`, promptfoo (MIT, read at `4a30804`) [R] | S | candidate | B01 |
-| UB-031 | Golden tasks for the coding agent | Ten past bug-fix commits turned into tasks with a failing test, run with a fixed budget, to get your own pass rate and cost. | M2C | Spec M4, promptfoo (MIT, read at `4a30804`) [R] | M | candidate | B01 |
+| UB-031 | Golden tasks for the coding agent | Ten past bug-fix commits turned into tasks with a failing test, run with a fixed budget, to get your own pass rate and cost. | M2C | Spec M4, promptfoo (MIT, read at `4a30804`) [R], ponytail `benchmarks/agentic/` (MIT, read at `ebd8654c`) [R] | M | candidate | B01 |
 | UB-032 | Local MCP client for M2C | Run MCP servers under M2C's sandbox and network policy, with approval-time hashing of each tool definition. | M2C | Spec M5, Plan S6 and 4.3 and 4.4, M2C plan item C23, sandbox-runtime (Apache-2.0, read at `0bbebed0`) [R], codebase-memory-mcp `src/mcp/mcp.c` (MIT, read at `9a4da7a3`) [R] | L | candidate | B01 |
 | UB-033 | Deferred tool loading with search over tool specs | When an MCP server exposes many tools, keep their descriptions out of the prompt and find them on demand. | M2C | Codex and Hermes (Plan 4.2), Hermes `tools/tool_search.py` (MIT, read at `c84e8d7f`) [R] | M | candidate | B01 |
 | UB-034 | Offer codebase-memory-mcp as an optional local server | A code knowledge-graph MCP server the user can install themselves, running device-local under the sandbox with a narrow tool list. | M2C | codebase-memory-mcp (MIT, read at `9a4da7a3`) [R], M2C build plan item `L08` | S | candidate | B01 |
@@ -75,7 +75,7 @@ This file is the one place where every feature you might build later is written 
 | UB-042 | Compaction that re-injects the task goal, with a lossless log | When the context is compacted, put the original goals back in; keep the full transcript so only the model's view shrinks. | M2C | Mistral Vibe, Gemini CLI, UNCUT, OpenHands (Plan 4.2), Gemini CLI `prompts/snippets.ts` and `context/chatCompressionService.ts` (Apache-2.0, read at `60f8082`) [R], Hermes `agent/context_compressor.py` and `context_compressor_prompt_rules.py` (MIT, read at `c84e8d7f`) [R], open-code-review `internal/config/template/prompts/memory_compression_task_system.md` (Apache-2.0, read at `d4f568f7`) [R] | M | candidate | B01 |
 | UB-043 | An independent verifier context and step-graph validation | A second, separate model context checks the result; a multi-step plan is validated before any step starts. | M2C | zeroshot (MIT, read at `614a636`) [R], open-code-review `internal/behaviortask/README.md` (Apache-2.0, read at `d4f568f7`) [R], Ouroboros `ouroboros/tools/plan_review.py` (MIT, `7c8fc5c`, docstring) [R] | L | candidate | B01 |
 | UB-044 | Plan mode that is structural, plus a spec-first interview | In plan mode only a plan file is writable; add a spec-first interview that ends in checkable acceptance criteria. | M2C | Mistral Vibe, Ouroboros, Nightshift (Plan 4.2) | M | candidate | B01 |
-| UB-045 | A precision-first review command | A diff reviewer that gives line-level comments and favours few, correct findings over many. | M2C | open-code-review `internal/config/template/prompts/` (`review_filter_task_system.md`, `re_location_task_system.md`), `internal/config/rules/rule_docs/` and `internal/agent/estimate.go` (Apache-2.0, read at `d4f568f7`) [R], Mixdog `src/agents/reviewer/AGENT.md` (Apache-2.0, read at `8382c929`) [R], Strix `skills/scan_modes/diff.md` (Apache-2.0, read at `9ed84f9`) [R], codebase-memory-mcp `detect_changes` (MIT, read at `9a4da7a3`) [R], Plan 4.2 | L | candidate | B01 |
+| UB-045 | A precision-first review command | A diff reviewer that gives line-level comments and favours few, correct findings over many. | M2C | open-code-review `internal/config/template/prompts/` (`review_filter_task_system.md`, `re_location_task_system.md`), `internal/config/rules/rule_docs/` and `internal/agent/estimate.go` (Apache-2.0, read at `d4f568f7`) [R], Mixdog `src/agents/reviewer/AGENT.md` (Apache-2.0, read at `8382c929`) [R], Strix `skills/scan_modes/diff.md` (Apache-2.0, read at `9ed84f9`) [R], ponytail `skills/ponytail-review/SKILL.md` (MIT, read at `ebd8654c`) [R], codebase-memory-mcp `detect_changes` (MIT, read at `9a4da7a3`) [R], Plan 4.2 | L | candidate | B01 |
 | UB-046 | Add a hash chain to the local event store | A previous-hash and entry-hash on each event plus a verify function; the M2C plan already names MiniLocker's chain.py as the model. | Shared | M2C build plan C02 and section 11.6 (MiniLocker `ledger/chain.py`, your own project), Spec 6.1; ZizkaDB (idea only) | S | candidate | B01 |
 | UB-047 | Menux memory store with sources, validity and FTS5 | One migration for sources, memories with valid-from and valid-to, dependencies and a full-text index. | Menux | Spec 6.1, Plan 5.2 (Mnemosyne, Graphiti/Zep, mempalace, claude-mem); Graphiti `edges.py`, `utils/maintenance/edge_operations.py` and `temporal_edge_utils.py` (Apache-2.0, read at `b8ea9c5`) [R] | M | candidate | B01 |
 | UB-048 | Trust rule and a review queue for new memories | Anything from a web page, tool output or an imported CLAUDE.md enters as an untrusted candidate; only a user action promotes it. | Menux | Spec 6.1, Plan 5.2 (MemoSync, promptfoo memory-poisoning plugin), Gemini CLI `agents/skill-extraction-agent.ts` (Apache-2.0, read at `60f8082`) [R]; MemoSync `src/server/memory/` (MIT, read at `f2e9930`), mempalace `fact_checker.py` (MIT, read at `7ea916d`), Graphiti `ingestion/change_set.py` (Apache-2.0, read at `b8ea9c5`) [R]; browser-use `browser_use/agent/judge.py` (MIT, read at `456ff150`) [R] | M | candidate | B01 |
@@ -85,16 +85,16 @@ This file is the one place where every feature you might build later is written 
 | UB-052 | Learned workflows: per-site memory, a lesson writer and a no-model replay | Per-site memory the agent proposes and you promote, a separate lesson writer, and a no-model replay for repeatable reads. Design only. | Menux | webcmd (Apache-2.0, `LICENSE` and `NOTICE` read at `0493346c`) [R], crawl4ai (Apache-2.0 plus an attribution clause, read at `4e4bab5d`) [R], browser-use (MIT, read at `456ff150`) [R], Plan 5.3 | L | candidate | B01 |
 | UB-053 | crawl4ai as an optional web reader | A self-hostable crawler to Markdown, only after the licence record and with every URL through url_guard rules. | Menux | crawl4ai (Apache-2.0 as reported) [R] | S | dropped | B01 |
 | UB-054 | A capability-listing command | A `menux capabilities` style command that tells the user what the agent can do, borrowed from Agent-Reach. | Menux | Agent-Reach (UX idea and the probe rule only; MIT, `LICENSE` read at `8d9ecc1f`) [R] | XS | candidate | B01 |
-| UB-055 | A Blender skill pack | Export and optimisation checklists from a 94-skill Blender pack, as a Menux skill pack. | Menux | blender-skills by arjun988 (MIT as reported) [R] | M | candidate | B01 |
-| UB-056 | An independent claim-check pass for research reports | After a report is drafted, a separate model call checks each claim against its cited source and flags unsupported ones. | MiniMe | Spec P1, Plan 6.1 (hyperresearch, Research Toolkit, Storm and GPT Researcher as references) | M | candidate | B01 |
-| UB-057 | Generation that survives a closed tab | A notebook or course generation keeps running on the server if the user closes the browser. | MiniMe | OpenMAIC [R], Plan 6.2 | L | candidate | B01 |
-| UB-058 | Project-based learning with an AI tutor, milestone by milestone | A guided project mode where a tutor checks progress at each milestone. | MiniMe | OpenMAIC [R], Plan 6.2 | L | candidate | B01 |
-| UB-059 | Chat about any slide element | Select an element on a generated slide and ask about it. | MiniMe | OpenMAIC [R], Plan 6.2 | M | candidate | B01 |
-| UB-060 | Course-level undo | Undo a whole generated course step, not only the last edit. | MiniMe | OpenMAIC [R], Plan 6.2 | M | candidate | B01 |
-| UB-061 | Export to PPTX and HTML | Let users download generated slides or notebooks as PowerPoint and standalone HTML. | MiniMe | OpenMAIC [R], Plan 6.2; slide-generation references in UB-080 | M | candidate | B01 |
-| UB-062 | A knowledge base with @-mentions | Attach sources to a workspace and mention them by name in chat. | MiniMe | OpenMAIC [R], Plan 6.2 | M | candidate | B01 |
-| UB-063 | Use OpenMAIC's published advisories as a free test checklist | Its security advisory list names the classes of bug a study app has; check each against MiniMe. | MiniMe | OpenMAIC advisories [R] | S | candidate | B01 |
-| UB-064 | A repeatable skills pipeline: select, scan, rewrite, evaluate, label, regress | A written process and a small scanner so every seed skill is vetted the same way before it is kept. | Shared | Plan section 7, ponytail (method) [README], Hermes `tools/skills_guard.py` (MIT, read at `c84e8d7f`) [R], Ouroboros skill gates (MIT, read at `7c8fc5c`) [R] | M | candidate | B01 |
+| UB-055 | A Blender skill pack | Export and optimisation checklists from a 94-skill Blender pack, as a Menux skill pack. | Menux | blender-skills by arjun988 (MIT, `LICENSE` read at `904f095d`) [R] | M | dropped | B01 |
+| UB-056 | An independent claim-check pass for research reports | After a report is drafted, a separate model call checks each claim against its cited source and flags unsupported ones. | MiniMe | Spec P1, Plan 6.1 (hyperresearch `core/citecheck.py` and `skills/hyperresearch-14-5-cite-check.md` (MIT, read at `8f192b88`) [R], Research Toolkit, Storm and GPT Researcher as references) | M | candidate | B01 |
+| UB-057 | Generation that survives a closed tab | A notebook or course generation keeps running on the server and can be picked up later, even by another worker. | MiniMe | OpenMAIC `lib/server/generation/run/` (`runner.ts`, `store.ts`) (MIT at HEAD, read at `7df05ba9`) [R], Plan 6.2 | L | candidate | B01 |
+| UB-058 | Project-based learning with an AI tutor, milestone by milestone | A guided project mode where a tutor checks progress at each milestone, and only the server can mark a milestone complete. | MiniMe | OpenMAIC `lib/pbl/v3/README.md` and `lib/pbl/v3/domain/` (MIT at HEAD, read at `7df05ba9`) [R], Plan 6.2 | L | candidate | B01 |
+| UB-059 | Chat about any slide element | Select an element on a generated slide and ask about it. | MiniMe | OpenMAIC `lib/edit/element-id.ts` (MIT at HEAD, read at `7df05ba9`) [R], Plan 6.2 | M | parked | B01 |
+| UB-060 | Course-level undo | Undo a whole generated course step, not only the last edit. | MiniMe | OpenMAIC `lib/edit/course-timeline.ts` and `course-edit.ts` (MIT at HEAD, read at `7df05ba9`) [R], Plan 6.2 | M | candidate | B01 |
+| UB-061 | A self-contained HTML export | Let users download a notebook or note as one HTML file that opens offline, with no scripts. | MiniMe | OpenMAIC `lib/export/standalone-html/` (MIT at HEAD, read at `7df05ba9`) [R], Plan 6.2, my idea for the writer | S | candidate | B01 |
+| UB-062 | A knowledge base with @-mentions | Attach sources to a workspace and mention them by name in chat. | MiniMe | OpenMAIC `lib/workbench/material-mention.ts` (MIT at HEAD, read at `7df05ba9`) [R], Plan 6.2 | M | candidate | B01 |
+| UB-063 | Use OpenMAIC's published advisories as a free test checklist | Its advisories name classes of bug a study app has; three are closed in B11, the rest are checks to run. | MiniMe | OpenMAIC README advisory list and `SECURITY.md` (MIT at HEAD, read at `7df05ba9`) [README] [R]; MiniMe checks [V✓] | XS | candidate | B01 |
+| UB-064 | A repeatable skills pipeline: select, scan, rewrite, evaluate, label, regress | A written process and a small scanner so every seed skill is vetted the same way before it is kept. | Shared | Plan section 7, ponytail `benchmarks/agentic/` (MIT, read at `ebd8654c`) [R], Hermes `tools/skills_guard.py` (MIT, read at `c84e8d7f`) [R], Ouroboros skill gates (MIT, read at `7c8fc5c`) [R] | M | candidate | B01 |
 | UB-065 | Growth tab seed skills from marketingskills | Rewrite a marketing skill set as seeds for the Growth tab roles, after confirming those roles exist. | MiniMe | marketingskills (MIT as reported), Spec P2, Plan 6.3 | M | candidate | B01 |
 | UB-066 | Research and notebooks seeds from scientific-agent-skills | Pick a handful of the 177 science skills by actual usage, rewrite them as seeds. | MiniMe | scientific-agent-skills [R], Plan section 7 | M | candidate | B01 |
 | UB-067 | M2C built-in skills and a behaviour baseline | Rewrite skills from anthropics/skills, mattpocock/skills, addyosmani/agent-skills and one Karpathy-style CLAUDE.md as M2C built-ins. | M2C | anthropics/skills, mattpocock/skills, addyosmani/agent-skills, andrej-karpathy-skills (MIT as reported) | M | candidate | B01 |
@@ -123,7 +123,7 @@ This file is the one place where every feature you might build later is written 
 | UB-090 | Keep the full tool output in a file the model can read later | When a shell result is cut, save the whole redacted output under .m2c/ and name the path, so the model can read the dropped part. | M2C | OpenCode `packages/core/src/tool-output.ts` (MIT, read at `1f66f5f`) [R] | M | candidate | B05 |
 | UB-091 | Canary files that raise an alarm when the agent opens them | Plant fake credential files with unique markers in the sandbox's view of the tree; a read that returns a marker raises a critical event. | M2C | Prismor `prismor/runtime/canary.py` (Apache-2.0, read at `77b5369`) [R] | S | candidate | B05 |
 | UB-092 | Credentials the model can use but never see | The model writes a placeholder, a child process swaps in the real value at run time, output is scrubbed, and each secret is bound to hosts. | M2C | Prismor `prismor/runtime/cloaking/` (`hooks/decloak-exec.sh`, `hooks/scrub-stream.sh`, `bindings.py`, `publish_gate.py`, `secrets_store.py`; Apache-2.0, read at `77b5369`) [R], sandbox-runtime `credential-sentinel.ts` and `credential-mask-env.ts` (Apache-2.0, read at `0bbebed0`) [R], browser-use `browser_use/repl/session.py` and `worker.py` (MIT, read at `456ff150`) [R] | M | candidate | B05 |
-| UB-093 | Prove a skill or prompt change helps, with paired with-and-without evals | Run each case with and without a change, alternate which runs first, and report the lift with flags for no lift, negative, saturated, flaky. | Shared | Pi `packages/evals/src/plan.ts` and `report.ts` (MIT, read at `f17b36a`) [R] | M | candidate | B05 |
+| UB-093 | Prove a skill or prompt change helps, with paired with-and-without evals | Run each case with and without a change, alternate which runs first, and report the lift with flags for no lift, negative, saturated, flaky. | Shared | Pi `packages/evals/src/plan.ts` and `report.ts` (MIT, read at `f17b36a`) [R], ponytail `benchmarks/` (MIT, read at `ebd8654c`) [R] | M | candidate | B05 |
 | UB-094 | Heal half-written Markdown while a reply streams | Close or hide an unfinished bold marker, link or formula at the end of a streaming block; port OpenCode's healer only if flicker shows. | MiniMe | OpenCode `packages/patchmark/src/heal.ts` and `scripts/fuzz-differential.ts` (MIT, read at `1f66f5f`) [R] | S | candidate | B05 |
 | UB-095 | Every guard fails closed, proved by one crash test per guard | List each guard that can raise, make it raise in a test, and check the call ends refused, redacted or asked, never passed through. | M2C | my idea, from Prismor `runtime/hook_failclosed.py` and `cloaking/hooks/scrub-stream.sh` (Apache-2.0, `77b5369`) [R] and Gemini Conseca (section 6) | S | candidate | B05 |
 | UB-096 | Close the sandbox's protected-path gaps: more names, absent paths, nested repos | Add `.mcp.json`, `.vscode`, `.idea` and more to the read-only list, and stop a command planting hooks where none existed yet. | M2C | sandbox-runtime `src/sandbox/sandbox-utils.ts`, `linux-sandbox-utils.ts` and `sandbox-manager.ts` (Apache-2.0, read at `0bbebed0`) [R], M2C `sandbox/profile.py` "Known limits" | M | candidate | B06 |
@@ -151,6 +151,11 @@ This file is the one place where every feature you might build later is written 
 | UB-118 | Report step-limit and repeated-failure stops in headless mode as what they are | Headless maps every paused_budget stop to exit 4 "quota exhausted"; use the reason field to tell a step limit from an empty pool. | M2C | my idea, from a reading of M2C [V✓] and of UNCUT, which gives a truncated reply exit 3 and a step limit exit 4 (`cmd/uncut/main.go`, MIT, read at `66c0cab`) [R] | XS | candidate | B10 |
 | UB-119 | Keep part of the shared pool free for interactive use when Menux runs | Automations stop at the pool minus a reserve, so unattended runs cannot starve chat; Nightshift's allowance formula is the model. | Menux | Nightshift `internal/budget/budget.go` and `internal/trends/analyzer.go` (MIT, read at `9f23bca`) [R], Menux feature guide sections 12.1 and 12.2 | S | candidate | B10 |
 | UB-120 | Show why a Menux run will not happen, and what runs next, before it runs | Add skip reasons and a next-N-runs preview to the dry run, and test quiet hours that wrap past midnight. | Menux | Nightshift `cmd/nightshift/commands/run.go` (`buildPreflight`), `preview.go` and `internal/scheduler/scheduler.go` (`Window.Contains`, `NextRuns`) (MIT, read at `9f23bca`) [R], Menux feature guide 4.4 and 5.2 | S | candidate | B10 |
+| UB-121 | Deterministic quote and number checks on source-grounded text | Before any model-based check, compare quoted spans and figures in generated text with the source text. No model call. | MiniMe | hyperresearch `src/hyperresearch/cli/lint.py`, rules `quote-integrity` and `numeric-consistency` (MIT, read at `8f192b88`) [R] | S | candidate | B11 |
+| UB-122 | Open-access full text for scholarly results | When a paper has a legal open-access copy, fetch its text instead of storing only the abstract. | MiniMe | hyperresearch `src/hyperresearch/core/oa.py` and `tests/test_core/test_oa_*.py` (MIT, read at `8f192b88`) [R] | M | candidate | B11 |
+| UB-123 | A retraction flag on scholarly results | Carry OpenAlex's retraction flag with each paper and warn before a retracted paper is used as a source. | MiniMe | hyperresearch `src/hyperresearch/core/scholar.py` (MIT, read at `8f192b88`) [R] | S | candidate | B11 |
+| UB-124 | A static test that no iframe combines allow-scripts with allow-same-origin | A source-scanning test fails the build if an iframe gets both allow-scripts and allow-same-origin, with one named exception. | MiniMe | OpenMAIC `tests/security/iframe-sandbox.test.ts` (MIT at HEAD, read at `7df05ba9`) [R], my idea for steps 3 and 4 | XS | candidate | B11 |
+| UB-125 | Test a "smallest complete change" prompt rule on M2C before adopting it | Two pieces of prompt text from ponytail, kept only if your own paired eval shows a gain. | M2C | ponytail `skills/ponytail/SKILL.md` and `benchmarks/` (MIT, read at `ebd8654c`) [R], my idea for the gate | S | candidate | B11 |
 
 ## 2. Batches
 
@@ -168,6 +173,7 @@ This file is the one place where every feature you might build later is written 
 | B08 | 2026-11-27 | Review of Mnemosyne, MemoSync, agentmemory, mempalace, claude-mem and Graphiti | 7 | UB-101 to UB-107 |
 | B09 | 2026-11-27 | Review of webcmd, crawl4ai, agent-desktop, browser-use and Agent-Reach | 5 | UB-108 to UB-112 |
 | B10 | 2026-11-29 | Review of UNCUT, OpenHands, zeroshot, Ouroboros and Nightshift | 8 | UB-113 to UB-120 |
+| B11 | 2026-11-29 | Review of blender-skills, hyperresearch, OpenMAIC and ponytail | 5 | UB-121 to UB-125 |
 
 ## 3. How to add features (the patch recipe)
 
@@ -186,7 +192,7 @@ This file is the one place where every feature you might build later is written 
 
 **Per feature, do this**
 
-1. **If the source is a repo: clone it and read its `LICENSE` yourself.** Add or update its row in section 7 (`Reported licence`, `Checked`). Code or text may be copied only if the licence allows it for a paid product; otherwise write `ideas only`. A licence taken from a README or from the earlier plan is `reported`, not `checked`.
+1. **If the source is a repo: clone it and read its `LICENSE` yourself.** Also run `git log --follow --format='%h %cs %s' -- LICENSE` and list the nested `LICENSE` and `NOTICE` files (`git ls-files | grep -i -E 'licen[cs]e|notice'`): OpenMAIC changed licence twice (MIT, AGPL-3.0, MIT) and bundles an LGPL package under `packages/`, which a read of the root file alone would miss. Add or update its row in section 7 (`Reported licence`, `Checked`). Code or text may be copied only if the licence allows it for a paid product; otherwise write `ideas only`. A licence taken from a README or from the earlier plan is `reported`, not `checked`.
 2. **Check the current code.** For a MiniMe, M2C or Menux feature, clone `MiniMe`, `grep` for the files you name, and say what already exists. If something similar is built, say so in **Notes.** or do not add the feature (add a row to section 6 instead). Tag what you checked `[V✓]`.
 3. **Check this file and the other chapters.** Search the register and section 6 for the same idea, and `grep` the guides in `data/docs/` for it and for their work-package IDs (`MG-*` in Appendix A, `PV-*` in Appendix B, the `C`, `L`, `Q`, `S` items of the M2C build plan, the Menux guide). A duplicate is an error: reference the existing item, or extend the old entry, instead of adding a second one.
 4. **Write the entry** with the template below. Keep it under about 30 lines. Say plainly what is a design idea that nobody has run.
@@ -459,6 +465,21 @@ The "upgrade plan" (21 Nov 2026) and its "verified spec" were split three ways. 
 | OpenHands multi-backend control plane and ACP client | One UI drives local, cloud and third-party agents through ACP [R `src/api/backend-registry/*`, `docs/ACP_AGENTS.md`]. Your ACP item (`C18`) is the opposite direction: editors drive M2C. It is in no plan | M2C is meant to wrap other agents |
 | Ouroboros crash-safe self-change adoption | The agent edits itself in a worktree and a helper swaps files at restart [R `ouroboros/body_candidate.py`, `body_switch.py`]. You are not building a self-modifying agent | never |
 | README-level items from the B10 review | An OpenHands project board with an attention state per conversation; zeroshot peer networks, provider-failure classification (`ErrorBucket` in `backend/codeagent/loop.py` already covers API calls [V✓]), the generated-protocol drift check (already `MG-Z08`) and restic workspace snapshots; the Ouroboros cancel-intent outbox; UNCUT's startup benchmark method. Each was read in docs or types only, or is not needed | a reason to need one appears |
+| hyperresearch independence audit (canonical URL, MinHash at 0.7, wire markers) | Partly built: `agents/source_quality_flagger.py` flags near-duplicate abstracts with embeddings, and the `consensus_meter` role (`eo/registry.py`) is told to down-weight them [V✓]. hyperresearch's audit is for syndicated web articles [R `core/independence.py`]; MiniMe's research sources are abstracts | web research (`web_researcher.py`) becomes the main source |
+| hyperresearch stop-gate | Already planned as UB-028. It blocks a stop at most once (`stop_hook_active`) and fails open so a broken gate cannot wedge the agent [R `cli/run_cmd.py`]; UB-028's "once or twice" covers it | never |
+| hyperresearch run manifest and resume | M2C resume and crash tests are planned (`Q09`) and the server keeps run records (`backend/codeagent/runs.py`) [V✓ file exists]. Its manifest is a file-based command-line design with a spend ceiling [R `core/runs.py`] | never |
+| hyperresearch `safe_http.py` | Replaced by the stricter `backend/utils/url_guard.py` (SX-05: connects to the checked address, redirects followed by hand) [V✓]. Its own docstring admits a DNS-rebinding window [R `web/safe_http.py`] | never |
+| hyperresearch tool-locked patcher and `patch-surgery` lint | A Claude Code agent file that allows only Read and Edit [R `core/hooks.py`]; a FastAPI pipeline has no equivalent. UB-056 flags and does not rewrite | UB-056 gains an automatic fixer |
+| hyperresearch 16-step research pipeline (critics, triple draft, 250+ sources) | A harness of prompts for Claude Code or Codex [R step file names]. Far from the cost target of UB-009; its cost was not measured. Its README benchmark rank is about the hosted product and was not checked | a priced deep-research tier exists |
+| hyperresearch extra scholarly sources: CORE, DOAB, RePEc, ClinicalTrials.gov, SEC EDGAR, FRED | Provider file names read, code not read [R `scholar/providers/`]. MiniMe has Semantic Scholar, arXiv, CrossRef and OpenAlex [V✓]; filings and trial data are off-topic for study | users ask for filings or trial data |
+| hyperresearch `instruction-coverage` lint | A shallow text-presence check, by its own code comment [R `cli/lint.py`] | never |
+| blender-skills pack | Dropped as UB-055: generic checklists, and it needs a BlenderMCP that runs unsandboxed Python [R] | a real Blender workflow is named |
+| OpenMAIC PBL v3 runtime code | Ideas only (UB-058): it needs its agent runtime, a hosted code sandbox, PostgreSQL progress and React 19, and ships only hand-made projects [R `lib/pbl/v3/README.md`] | never |
+| OpenMAIC `mathml2omml` package and its PPTX maths path | LGPL-3.0-or-later [R `packages/mathml2omml`], imported by `lib/export/latex-to-omml.ts` [R]. Never copy or link it into the paid product without a licence review | never |
+| OpenMAIC browser-side exporter (PPTX, standalone HTML, ZIP) | TypeScript in the browser, tied to its scene model [R `lib/export/`]. MiniMe exports on the server in Python and already has a PPTX writer [V✓ `agents/exporter.py`]. Only the single-file HTML idea is kept (UB-061) | never |
+| ponytail status band and board (cost, reuse rate, tests passed) | M2C's status line (item C09) already plans mode, model class, tainted flag, context and credits. A reuse rate needs code-diff analysis; ponytail keeps its data local [R] | UB-125 shows the prompt helps |
+| ponytail `/ponytail-debt` (a ledger of `shortcut:` comments) | Needs a convention first. UB-045 already treats a `shortcut:` comment that names its limit as a decision, which is enough for now [R] | UB-125 is adopted |
+| ponytail benchmark harness (`benchmarks/agentic/run.py`) | Do not run it: it starts agents with `--permission-mode bypassPermissions` and executes the code they write [R, run.py line 321]. The method is taken (UB-031, UB-064, UB-093) | never |
 
 ## 7. Sources register
 
@@ -519,12 +540,12 @@ One row per source. `Checked` is `—` until you or a session has opened the sou
 | agent-desktop | https://github.com/vercel-labs/agent-desktop | Apache-2.0 (`LICENSE` read at `ce2ddf07`, v1.3.1) | USE as a separate process, as the guide plans (Rust; telemetry not checked) | UB-108, section 6 | licence read 2026-11-27; read from source, not run |
 | browser-use | https://github.com/browser-use/browser-use | MIT (`LICENSE` read at `456ff150`; the earlier register said "not stated") | LEARN (Python; telemetry on by default and an update check, see section 6; the REPL is not a sandbox) | UB-048, UB-052, UB-086, UB-092, section 6 | licence read 2026-11-27; read from source, not run |
 | Agent-Reach | https://github.com/Panniantong/Agent-Reach | MIT (`LICENSE` read at `8d9ecc1f`; the earlier register said "not stated"). The tools it installs have their own licences, not read | LEARN (Python; UB-054 and UB-112 only. `agent-reach add` installs upstream tools: never run) | UB-054, UB-112, section 6 | licence read 2026-11-27; read from source, not run |
-| blender-skills (arjun988) | — | MIT | LEARN | UB-055 | — |
-| hyperresearch | — | MIT | LEARN | UB-056 | — |
+| blender-skills (arjun988) | https://github.com/arjun988/blender-skills | MIT (`LICENSE` read at `904f095d`) | SKIP (UB-055 dropped) | UB-055 | licence read 2026-11-27; 5 of 94 skills read; read from source, not run |
+| hyperresearch | https://github.com/jordan-gibbs/hyperresearch | MIT (`LICENSE` read at `8f192b88`) | LEARN (Alpha; Crawl4AI is a required dependency, so take designs and not the package) | UB-056, UB-121, UB-122, UB-123 | licence read 2026-11-27; cite-check, lint rules, open-access recovery, independence and runs read from source, not run |
 | Research Toolkit | — | MIT (README level) | LEARN | UB-056 | — |
 | Storm, GPT Researcher | — | not stated | READ | UB-056 | — |
-| OpenMAIC | — | MIT (since June 2026) | LEARN | UB-057, UB-058, UB-059, UB-060, UB-061, UB-062, UB-063 | — |
-| ponytail | — | not stated | LEARN | UB-064 | — |
+| OpenMAIC | https://github.com/THU-MAIC/OpenMAIC | MIT at HEAD (`LICENSE` read at `7df05ba9`). It was AGPL-3.0 from 2026-03-13 to 2026-06-17 and was relicensed by one commit (`beac93ab`) with no contributor agreement found; `packages/mathml2omml` is LGPL-3.0-or-later | LEARN (ideas only until the relicence risk is settled; never the LGPL package) | UB-057, UB-058, UB-059, UB-060, UB-061, UB-062, UB-063, UB-124 | licence and history read 2026-11-27; generation run, undo, export, PBL v3 and mention picker read from source, not run; advisory pages not opened |
+| ponytail | https://github.com/DietrichGebert/ponytail | MIT (`LICENSE` read at `ebd8654c`) | LEARN (method and prompt text; do not run its harness) | UB-031, UB-045, UB-064, UB-093, UB-125 | licence read 2026-11-27; skills, benchmark harness and a network scan of the hooks read from source, not run |
 | marketingskills | — | MIT | SEEDS | UB-065 | — |
 | scientific-agent-skills | — | not stated | SEEDS | UB-066 | — |
 | anthropics/skills | — | not stated | READ, SEEDS | UB-067 | — |
@@ -569,6 +590,9 @@ Every change of status, and every general decision about this backlog. `--set-st
 | 2026-11-27 | — | batch B09 created | five reference repos (webcmd, crawl4ai, agent-desktop, browser-use, Agent-Reach) read and their licences recorded; the review's recommendations applied as the decisions: existing entries extended in place (UB-007, UB-048, UB-052 rewritten, UB-054, UB-086, UB-092), UB-053 dropped, UB-108 to UB-112 added, 18 rows added to section 6 and 3 updated, 5 rows of section 7 filled in. Other chapters not edited |
 | 2026-11-27 | UB-053 | candidate -> dropped | crawl4ai as a library is not wanted: 34 listed dependencies, none allowed in the M2C client (D14), no egress policy of its own for a library user, and a server with a history of code-execution and SSRF advisories. What is worth taking is in UB-007 step 4 (fetch checklist), UB-052 step 5 (schema replay), UB-110 (block-page warning) and section 6 (BM25 filter, adaptive stop). Reopen if a reader is needed that trafilatura cannot give (batch B09) |
 | 2026-11-29 | — | batch B10 created | five reference repos (UNCUT, OpenHands, zeroshot, Ouroboros, Nightshift) read and their licences recorded; the review's decision column was empty, so its recommendations were taken as the decisions: existing entries extended in place (UB-028, UB-037, UB-042, UB-043, UB-044, UB-046, UB-048, UB-064, UB-086), UB-113 to UB-120 added, 20 rows added to section 6, sources register rows replaced. Corrections made: the zeroshot licence is MIT, and UB-044 no longer credits Ouroboros and Nightshift for plan mode. Other chapters not edited |
+| 2026-11-29 | — | batch B11 created | four reference repos (blender-skills, hyperresearch, OpenMAIC, ponytail) read and their licences recorded; the review's recommendations applied as the decisions: existing entries extended in place (UB-031, UB-045, UB-056, UB-057, UB-058, UB-060, UB-061, UB-062, UB-063, UB-064, UB-093), UB-121 to UB-124 added, UB-125 added as my own idea, UB-055 dropped and UB-059 parked (premises wrong), 15 rows added to section 6, one sentence added to the recipe in section 3. Other chapters not edited |
+| 2026-11-29 | UB-055 | candidate -> dropped | generic checklists in the five skills read, and the pack needs a BlenderMCP that runs unsandboxed Python; no Blender use case found; reopen when one is named (batch B11) |
+| 2026-11-29 | UB-059 | candidate -> parked | the build workbench already has click-to-element chat (W6.5) and MiniMe has no slide renderer to apply it to; reopen when slides are rendered (batch B11) |
 
 ## Batch B01 (2026-11-24): Upgrade plan and verified spec of 21 Nov 2026, minus the finished SX series
 
@@ -1243,7 +1267,7 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 > Ten past bug-fix commits turned into tasks with a failing test, run with a fixed budget, to get your own pass rate and cost.
 
-**Product** M2C · **Source** Spec M4, promptfoo (MIT, read at `4a30804`) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [R]
+**Product** M2C · **Source** Spec M4, promptfoo (MIT, read at `4a30804`) [R], ponytail `benchmarks/agentic/` (MIT, read at `ebd8654c`) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [R]
 
 **What.** A baseline table of pass rate and cost per task, rerun whenever the model or prompt changes.
 
@@ -1258,6 +1282,7 @@ Every change of status, and every general decision about this backlog. `--set-st
 3. Run the agent on each with the same budget; record pass or fail, steps and credits.
 4. Make the verifier tamper-evident: hash the protected test files before the run and fail the task if they changed, as promptfoo's coding-agent verifier does (protected-file hash checks plus heuristics) [R]. One comparison keeps the scores honest.
 5. When the runner asserts on how a task went, copy promptfoo's assertion shapes (tool-call counts, order as exact or in-order, arguments, goal success) and not its engine, which needs OpenTelemetry traces [R]. Running the same shapes over M2C's own event log is a design idea [U].
+6. For tasks about a safety property (path escape, injection, forged token), add a hidden check that runs the produced code on adversarial input inside the sandbox, and a known-bad reference answer that passes the happy path and fails the check, so each check is proven able to fail. Count source lines changed without tests, and count tests written as a gain, not as bloat [R ponytail `benchmarks/agentic/README.md`]. Never copy its harness: it starts agents with `bypassPermissions` [R].
 
 **Done when.** A baseline table exists and has been rerun once after a change.
 
@@ -1574,7 +1599,7 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 > A diff reviewer that gives line-level comments and favours few, correct findings over many.
 
-**Product** M2C · **Source** open-code-review `internal/config/template/prompts/` (`review_filter_task_system.md`, `re_location_task_system.md`), `internal/config/rules/rule_docs/` and `internal/agent/estimate.go` (Apache-2.0, read at `d4f568f7`) [R], Mixdog `src/agents/reviewer/AGENT.md` (Apache-2.0, read at `8382c929`) [R], Strix `skills/scan_modes/diff.md` (Apache-2.0, read at `9ed84f9`) [R], codebase-memory-mcp `detect_changes` (MIT, read at `9a4da7a3`) [R], Plan 4.2 · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [U]
+**Product** M2C · **Source** open-code-review `internal/config/template/prompts/` (`review_filter_task_system.md`, `re_location_task_system.md`), `internal/config/rules/rule_docs/` and `internal/agent/estimate.go` (Apache-2.0, read at `d4f568f7`) [R], Mixdog `src/agents/reviewer/AGENT.md` (Apache-2.0, read at `8382c929`) [R], Strix `skills/scan_modes/diff.md` (Apache-2.0, read at `9ed84f9`) [R], ponytail `skills/ponytail-review/SKILL.md` (MIT, read at `ebd8654c`) [R], codebase-memory-mcp `detect_changes` (MIT, read at `9a4da7a3`) [R], Plan 4.2 · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [U]
 
 **What.** The `review` command (M2C plan item L05, `/review` and `/security-review`; the plan's label "C20" was wrong).
 
@@ -1593,10 +1618,11 @@ Every change of status, and every general decision about this backlog. `--set-st
 7. When a comment's anchor snippet no longer matches the file, ask the model to re-locate it from the snippet and the diff, and report the comment as unplaced if it cannot. Open-code-review has a re-location prompt and `internal/diff/relocation.go` [R: the prompt read, the code header only].
 8. Show a rough cost floor before a large review. Open-code-review's `internal/agent/estimate.go` gives an order-of-magnitude figure and says it is a floor [R: header]. Use the prices in `eo/usage_ledger.py`.
 9. Per-language rule packs: open-code-review has about 70 rule files under `rule_docs/`, and `python.md` opens with a note to favour precision over recall [R: that one file read]. Read the files for the languages your people write, rewrite them in your own words, and keep only what lowers false positives on the diffs of step 3. Do not copy the set [U].
+10. Give each finding a fixed shape and a gate, from ponytail's `/ponytail-review` [R]. A finding needs a concrete case (this input or situation leads to this wrong result); no case, no finding. Number findings across all groups so you can reply "fix 2 and 5". Each has four parts: what the code does, the problem, the smallest fix, and what happens if it is skipped. End with a verdict line, and a `Not checked:` line when something mattered and could not be checked. A `shortcut:` comment that names its limit is a decision, not a finding, unless the expected load already crosses it. The reviewer reads the callers of every changed function and not only the diff, and says which load it assumed. Keep Mixdog's P1 to P3 for severity (step 6) and add these rules on top [U].
 
-**Done when.** You have your own precision and cost figures. The filter pass removes a planted wrong comment and keeps a true one; a removed comment appears in the run record with its reason; a comment whose anchor text was altered is re-located or reported unplaced; the review ends with PASS or FAIL.
+**Done when.** You have your own precision and cost figures; a fixture finding with no concrete case is rejected; The filter pass removes a planted wrong comment and keeps a true one; a removed comment appears in the run record with its reason; a comment whose anchor text was altered is re-located or reported unplaced; the review ends with PASS or FAIL.
 
-**Notes.** Open-code-review and Mixdog are both Apache-2.0, so prompt text and rule files may be copied with the notice kept and changes marked; rewrite anyway, because the prompts are tuned to their own tools. Steps 5 and 6 are prompt text (XS to S) and can be tried first; step 9 is the large one. The vendor numbers in Why are README level.
+**Notes.** Open-code-review and Mixdog are both Apache-2.0, so prompt text and rule files may be copied with the notice kept and changes marked; rewrite anyway, because the prompts are tuned to their own tools. Steps 5, 6 and 10 are prompt text (XS to S) and can be tried first; step 9 is the large one. ponytail is MIT, so its review text may be copied with the notice kept. The vendor numbers in Why are README level.
 
 ### UB-046: Add a hash chain to the local event store (S)
 
@@ -1821,28 +1847,30 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 > Export and optimisation checklists from a 94-skill Blender pack, as a Menux skill pack.
 
-**Product** Menux · **Source** blender-skills by arjun988 (MIT as reported) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R]
+**Product** Menux · **Source** blender-skills by arjun988 (MIT, `LICENSE` read at `904f095d`) [R] · **Status** dropped · **Depends** — · **Decision** none · **Evidence** [R]
 
 **What.** A Menux pack, not a mechanical-engine feature.
 
-**Why.** The transferable part is the checklists (export pipeline, asset optimisation, collision proxy).
+**Why.** The transferable part was the checklists (export pipeline, asset optimisation, collision proxy).
 
 **Where.** Menux skills (not built).
 
 **How.**
 
-1. Read the repo and its licence.
+1. Read the repo and its licence (done in B11).
 2. Rewrite the useful checklists in your own words.
 
 **Done when.** The pack passes the skills pipeline in UB-064.
+
+**Notes.** Dropped in B11. The repo has 94 `SKILL.md` files, markdown only, no scripts and no tests, 16 commits by one author (two git identities with the same name) and no releases [R]. The five skills I read (director, qa-review, collision-proxy, export-pipeline, and the polycount reference) are generic game tech-art checklists that a model already knows. The pack steers the agent to a third-party BlenderMCP whose `execute_blender_code` runs arbitrary Python inside Blender with no sandbox, and its setup document tells users to pipe a downloaded script into PowerShell (`irm` into `iex`) [R `references/mcp-integration.md`, `docs/BLENDER_MCP_SETUP.md`]. That fights Menux's tiered approvals. No Blender use case appears in the parts of the Menux guide read for this review (headings, §8.7, §9.4, §15.4) [V✓]. Reopen when a real Blender workflow is named; three files would then be the start (the export-pipeline verification matrix, the collision-proxy naming, the qa-review verdict template). The pipe-to-shell line is kept as a fixture for the scanner in UB-064.
 
 ### UB-056: An independent claim-check pass for research reports (M)
 
 > After a report is drafted, a separate model call checks each claim against its cited source and flags unsupported ones.
 
-**Product** MiniMe · **Source** Spec P1, Plan 6.1 (hyperresearch, Research Toolkit, Storm and GPT Researcher as references) · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [R] [README]
+**Product** MiniMe · **Source** Spec P1, Plan 6.1 (hyperresearch `core/citecheck.py` and `skills/hyperresearch-14-5-cite-check.md` (MIT, read at `8f192b88`) [R], Research Toolkit, Storm and GPT Researcher as references) · **Status** candidate · **Depends** UB-121 · **Decision** none · **Evidence** [V✓] [R] [README]
 
-**What.** A new `backend/agents/claim_checker.py`. Input: a draft and its cited source texts. Output per claim: supported, contradicted or unresolved, with the passage. The three closure states are reworded from Strix's counterevidence rules (confirmed, ruled out naming the control, unresolved) [R]; the earlier "unsupported" and "not found" are both **unresolved**.
+**What.** A new `backend/agents/claim_checker.py`. Input: a draft and its cited source texts. Output per claim: supported, contradicted or unresolved, with the passage. The three closure states are reworded from Strix's counterevidence rules (confirmed, ruled out naming the control, unresolved) [R]; the earlier "unsupported" and "not found" are both **unresolved**. hyperresearch reports four verdicts (supported, partially-supported, unsupported, wrong-source) [R]; keep the three states and report the other two as unresolved: partially-supported names the part that is not backed, and wrong-source names the better source when one was found.
 
 **Why.** Stops confident claims that the sources do not back. No such module exists [V✓: nothing named `claim` in `backend/agents/`].
 
@@ -1850,60 +1878,68 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 **How.**
 
-1. Split the draft into claims; for each, find the supporting passage in the cited source.
-2. Run it in a separate model call from the writer (so it cannot agree with itself).
-3. Return flags with passages; show them in the report.
-4. Close every claim; none stays open. **Supported** (give the passage), **contradicted** (name the passage that says otherwise) or **unresolved** (say what was searched).
+1. Run UB-121 first: quotes and figures that do not match the source are flagged without a model call.
+2. Split the draft into pairs of a sentence and its cited source. Triage by machine before any model call: a pair whose figure appears in the cited passage passes, and dangling citations (no source entry, unknown source id, unresolved entry) are reported at once [R `core/citecheck.py`, the extract and triage functions].
+3. Send the rest to the model: every sentence that has a figure and did not pass triage, plus a sample of the others. hyperresearch samples 60% by default [R]; choose your own rate after step 6.
+4. Run the model call separately from the writer, so it cannot agree with itself.
+5. Return flags with passages and show them in the report. Close every claim; none stays open. **Supported** (give the passage), **contradicted** (name the passage that says otherwise) or **unresolved** (say what was searched).
+6. Count how many model calls triage saved on 10 real reports, and the flag rate.
 
-**Done when.** Fixture drafts with known unsupported claims are closed as contradicted or unresolved by deterministic asserts, and you have reviewed the flag rate on 10 real reports.
+**Done when.** Fixture drafts with known unsupported claims are closed as contradicted or unresolved by deterministic asserts; triage removes a counted share of the model calls on the fixtures; and you have reviewed the flag rate on 10 real reports.
 
-**Notes.** `hyperresearch` and `Research Toolkit` are MIT as reported; read before copying anything.
+**Notes.** hyperresearch is MIT (`LICENSE` read at `8f192b88`), has 123 test files and is classed Alpha. Its `citecheck.py` is tied to its own SQLite vault, so take the design and not the module [R]. Its figure check looks at the whole evidence pool, which UB-121 improves. `Research Toolkit` is MIT as reported; read before copying anything. hyperresearch's README claims a benchmark rank for its hosted product; that was not checked and says nothing about this code.
 
 ### UB-057: Generation that survives a closed tab (L)
 
-> A notebook or course generation keeps running on the server if the user closes the browser.
+> A notebook or course generation keeps running on the server and can be picked up later, even by another worker.
 
-**Product** MiniMe · **Source** OpenMAIC [R], Plan 6.2 · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [U]
+**Product** MiniMe · **Source** OpenMAIC `lib/server/generation/run/` (`runner.ts`, `store.ts`) (MIT at HEAD, read at `7df05ba9`) [R], Plan 6.2 · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [V✓] [U]
 
-**What.** A background job with progress the user can return to.
+**What.** A `generation_runs` table in Postgres (MiniMe already has psycopg [V✓]) and a worker that claims runs, using the pattern OpenMAIC uses [R]. A run is claimed with `FOR UPDATE SKIP LOCKED`. The worker holds a lease and sends a heartbeat. A generation counter must be named by every write, so a worker that lost its lease can no longer write (fencing). A count of takeovers pauses a step that keeps killing workers, so the owner retries on purpose instead of looping. There is a limit of active runs per owner, an ordered event log, and `NOTIFY` to wake readers with a fallback poll because `NOTIFY` can be lost.
 
-**Why.** Long generations are lost today when the tab closes (to confirm in the code).
+**Why.** Confirmed in the code: `_generate_video_overview` (`api/routes/notebooks.py` line 679) is a plain function that a request handler calls (line 1561), and the `tasks` SSE route only replays a string the POST saved (`api/routes/tasks.py` near line 513) [V✓]. No durable job exists. Whether a closed tab cancels the work was not tested [U].
 
-**Where.** `backend/api/routes/notebooks.py` (for example `_generate_video_overview`) and the frontend notebook tab.
+**Where.** `backend/api/routes/notebooks.py`, `backend/api/routes/tasks.py`, a new migration in `backend/migrations/`, and a new jobs module (name to choose). `backend/codeagent/run_manager.py` already keeps run records and a sweep that expires stale runs (it waits 300 seconds of idleness and refuses to guess when Redis is down) [V✓], which is useful prior art. There is no lease claim, no `SKIP LOCKED` and no fencing counter anywhere in `backend/` [V✓: grep].
 
 **How.**
 
-1. First write a one-page design: where state lives, how a result is claimed, what it costs.
-2. Check the "no content at rest" posture before storing results.
+1. Write the one-page design first (where state lives, how a result is claimed, what it costs), using the list in **What** as the checklist.
+2. Check the "no content at rest" posture before storing a result: keep it owner-scoped with a short expiry, and delete it when read [U].
+3. Give an unknown run and another owner's run the same answer, so ids cannot be probed [R].
+4. Start with one run type (the video overview) and one worker inside the web process. Add more only after the lease test passes.
+5. Tests: kill the worker mid-step and see another claim the run; a stale worker's write is refused; a step that kills workers N times pauses the run.
 
-**Done when.** A generation started, tab closed, and reopened shows the finished result.
+**Done when.** A generation started, tab closed and reopened shows the finished result, and the three tests of step 5 pass.
 
-**Notes.** Only the idea is recorded; it needs a design pass.
+**Notes.** OpenMAIC's run module is about 7,000 lines of TypeScript on its own storage package: take the pattern, not the code. The backend stays Python (`DM-1`). MIT at HEAD, with the relicence caveat in section 7.
 
 ### UB-058: Project-based learning with an AI tutor, milestone by milestone (L)
 
-> A guided project mode where a tutor checks progress at each milestone.
+> A guided project mode where a tutor checks progress at each milestone, and only the server can mark a milestone complete.
 
-**Product** MiniMe · **Source** OpenMAIC [R], Plan 6.2 · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [U]
+**Product** MiniMe · **Source** OpenMAIC `lib/pbl/v3/README.md` and `lib/pbl/v3/domain/` (MIT at HEAD, read at `7df05ba9`) [R], Plan 6.2 · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [U]
 
-**What.** A study mode built around a project with milestones and tutor feedback.
+**What.** A study mode built around a project with stages and tutor feedback. OpenMAIC's v3 stages are decision, plan, implementation, tests, quiz and reflection. The rule worth taking: the tutor model cannot advance a stage. Only a `complete_stage` receipt with valid stage evidence, validated by the server, can, and each role's tools re-check owner, stage and lease on every call [R].
 
-**Why.** Deeper learning than one-off answers.
+**Why.** Deeper learning than one-off answers. A tutor that can say "done" on its own can be talked into it by the learner.
 
 **Where.** The study and notebooks surface.
 
 **How.**
 
-1. Read OpenMAIC's implementation and licence (MIT since June 2026 as reported).
-2. Write a design with milestone data, tutor prompts and cost per session.
+1. Write a design with milestone data, the evidence each stage needs, tutor prompts and cost per session. OpenMAIC uses four teaching roles on an agent runtime [R]; at MiniMe's cost target start with one tutor role [U].
+2. Make completion a server call that checks stored evidence, never a model output [U].
+3. Decide first whether projects must run learner code. OpenMAIC runs it in a hosted sandbox [R]; MiniMe's workbench has a preview but no hosted test runner, which would be a separate large item [U].
 
-**Done when.** A reviewed design exists.
+**Done when.** A reviewed design exists, including who or what may mark a milestone done.
+
+**Notes.** Ideas only. OpenMAIC's PBL v3 needs its agent runtime, a hosted sandbox, PostgreSQL progress and React 19, and ships only hand-made installed projects: generated v3 projects are not enabled [R]. The stack gap and the relicence caveat in section 7 make copying a poor deal.
 
 ### UB-059: Chat about any slide element (M)
 
 > Select an element on a generated slide and ask about it.
 
-**Product** MiniMe · **Source** OpenMAIC [R], Plan 6.2 · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [U]
+**Product** MiniMe · **Source** OpenMAIC `lib/edit/element-id.ts` (MIT at HEAD, read at `7df05ba9`) [R], Plan 6.2 · **Status** parked · **Depends** — · **Decision** none · **Evidence** [R] [V✓] [U]
 
 **What.** Element-level context for chat.
 
@@ -1915,78 +1951,101 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 **Done when.** A reviewed design exists and a prototype answers about a selected element.
 
+**Notes.** Parked in B11. The premise is only partly true today: the build workbench already turns a click on a preview element into a chat chip (`PreviewPane.jsx` `onSelectElement`, `EditorWorkbench.jsx` `handleSelectElement`, step W6.5) [V✓]. MiniMe has no slide renderer: `agents/slide_deck_planner.py` produces a Markdown outline, not slides [V✓]. In OpenMAIC an element id is a prefix plus 8 random characters (`createElementId`) [R], so the ids are not the hard part; the renderer is. Reopen when MiniMe renders slides.
+
 ### UB-060: Course-level undo (M)
 
 > Undo a whole generated course step, not only the last edit.
 
-**Product** MiniMe · **Source** OpenMAIC [R], Plan 6.2 · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [U]
+**Product** MiniMe · **Source** OpenMAIC `lib/edit/course-timeline.ts` and `course-edit.ts` (MIT at HEAD, read at `7df05ba9`) [R], Plan 6.2 · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [U]
 
-**What.** A version history at the level of a course or notebook.
+**What.** A version history at the level of a course or notebook. OpenMAIC keeps one linear line per course of diff entries: for each scene an entry touched, the fields that changed (an added or removed scene is held whole), plus page order and focus. Hand edits and agent edits share the line, so steps replay in order and need no invalidation rule. At most 100 steps are kept, edits to one text within 10 seconds join one step, and a step expires when the media it would bring back has already been reclaimed (45 minutes against a one-hour collector grace) [R].
 
 **Why.** Protects users from a bad regeneration.
 
 **Where.** The notebook storage and its routes.
 
-**How.** Design first: what a version is, how long it is kept, how it fits the retention rules.
+**How.**
+
+1. Decide what a version is: a diff entry as above, or a whole snapshot (simpler, larger).
+2. Decide persistence. OpenMAIC's line lives in memory only, so a reload loses it [R]. For MiniMe the point is surviving a bad regeneration, which suggests persisting at least the step before each regeneration [U].
+3. Decide retention against the retention rules, and what happens to media a step refers to.
 
 **Done when.** A reviewed design exists.
 
-### UB-061: Export to PPTX and HTML (M)
+**Notes.** The memory-only choice in OpenMAIC is the cheap part to copy and the weak part to rely on.
 
-> Let users download generated slides or notebooks as PowerPoint and standalone HTML.
+### UB-061: A self-contained HTML export (S)
 
-**Product** MiniMe · **Source** OpenMAIC [R], Plan 6.2; slide-generation references in UB-080 · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [U]
+> Let users download a notebook or note as one HTML file that opens offline, with no scripts.
 
-**What.** Two export formats.
+**Product** MiniMe · **Source** OpenMAIC `lib/export/standalone-html/` (MIT at HEAD, read at `7df05ba9`) [R], Plan 6.2, my idea for the writer · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [V✓] [U]
 
-**Why.** Users want to take the work elsewhere.
+**What.** A new `html` format in `agents/exporter.py`. PowerPoint export already exists: `SUPPORTED_FORMATS` is docx, pptx, xlsx, csv, pdf, md and json, and notes export calls `export_artifact` (`api/routes/workspace_data.py` line 336) [V✓]. Only the HTML half of the first plan is a gap.
 
-**Where.** The notebook export code (`backend/api/routes/notebooks.py`) and the frontend.
+**Why.** One file that opens from mail or a phone, prints well and needs no account. OpenMAIC's standalone export inlines media, warns above 100 MB and switches to a ZIP above 400 MB [R `standalone-html/limits.ts`]; MiniMe's text artifacts are small, so none of that is needed.
+
+**Where.** `backend/agents/exporter.py` (add `_write_html`, add `html` to `SUPPORTED_FORMATS`) and the format picker where notes export is offered.
 
 **How.**
 
-1. Choose a library for PPTX (check its licence and the audit gate).
-2. Keep the sandboxed-iframe model when previewing HTML; sanitise slide HTML on export.
+1. Write `_write_html(artifact, path)` from the common `{title, sections}` shape. Escape every string with `html.escape`, inline the CSS, use no script and no external URL, and add `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">` so a missed escape still cannot run code [U].
+2. Tests: a section containing `<script>` and an `onerror` attribute comes out as visible text, and the file contains no `http` URL.
+3. Add the format to the picker.
 
-**Done when.** A generated deck opens in PowerPoint and the HTML export opens offline.
+**Done when.** Both tests pass and a note exports to a file that opens offline.
+
+**Notes.** No code is reused. OpenMAIC's exporter is browser-side TypeScript tied to its scene model, and its PPTX maths path imports an LGPL package (`lib/export/latex-to-omml.ts` imports `mathml2omml`) [R]: never copy it (section 6). `exporter.py` does not handle LaTeX today [V✓: no match for latex, math or omml]; if notes need it, show the LaTeX source as text first.
 
 ### UB-062: A knowledge base with @-mentions (M)
 
 > Attach sources to a workspace and mention them by name in chat.
 
-**Product** MiniMe · **Source** OpenMAIC [R], Plan 6.2 · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [U]
+**Product** MiniMe · **Source** OpenMAIC `lib/workbench/material-mention.ts` (MIT at HEAD, read at `7df05ba9`) [R], Plan 6.2 · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [V✓] [U]
 
-**What.** Named sources and a mention picker.
+**What.** Named sources and a mention picker, with the rules of OpenMAIC's picker [R]. `@` lists the owner's ready sources, newest first, filtered by the typed text, at most 20 rows. A pick is a selection shown as a pill; nothing is attached until the message is sent, so removing the pill attaches nothing, and picking twice does nothing. Each row says whether the conversation already has the source. A source whose extraction failed cannot be attached; the library page explains why and offers to parse it again.
 
-**Why.** Makes grounding explicit and easy.
+**Why.** Makes grounding explicit and easy. MiniMe's chat composer has no picker (the only `mention` match in `frontend/app` is in `SettingsTab.jsx`), and `api/routes/chats.py` takes no source ids [V✓: no `source_ids`, `material_ids` or `attach`].
 
-**Where.** `backend/agents/source_manager.py` and the chat composer.
+**Where.** `backend/agents/source_manager.py`, `backend/api/routes/chats.py` and the chat composer.
 
-**How.** Design first: how a mention resolves to a source and how tenant isolation is kept.
+**How.**
 
-**Done when.** A reviewed design exists.
+1. Design first: how a mention resolves to a source on the server, and how tenant isolation is kept. The server must re-check at send time that every id belongs to the sender; never trust the pill [U].
+2. Write the five picker rules as one pure function in `frontend/app/lib/` with `node --test` tests. OpenMAIC's is pure apart from the fetch, so it is testable without a DOM [R].
+3. Add the failed-extraction state and the re-parse action.
 
-### UB-063: Use OpenMAIC's published advisories as a free test checklist (S)
+**Done when.** A reviewed design exists, the pure-function tests cover the five rules, and a request that names another user's source id is refused by a test.
 
-> Its security advisory list names the classes of bug a study app has; check each against MiniMe.
+**Notes.** MIT, but the original is TypeScript for React 19; rewrite it in JavaScript. The server-side materials code of OpenMAIC was not read beyond file names.
 
-**Product** MiniMe · **Source** OpenMAIC advisories [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R]
+### UB-063: Use OpenMAIC's published advisories as a free test checklist (XS)
 
-**What.** A short table: advisory class, does MiniMe have the same path, where it is tested.
+> Its advisories name classes of bug a study app has; three are closed in B11, the rest are checks to run.
 
-**Why.** The plan lists: sanitised slide HTML, validated provider addresses and refused redirects, expiring access tokens, a render-service network policy and hardened document parsing. Several are covered by the SX series; the rest are checks to run.
+**Product** MiniMe · **Source** OpenMAIC README advisory list and `SECURITY.md` (MIT at HEAD, read at `7df05ba9`) [README] [R]; MiniMe checks [V✓] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [README] [V✓]
 
-**Where.** A table in the docs or the report.
+**What.** A short list: advisory class, does MiniMe have the same path, where it is tested. The advisory pages themselves could not be fetched, so each class is known from the README line only.
 
-**How.** Read the advisories (for example `GHSA-g87c-cm4q-cw5x` for addresses and redirects) and mark each as covered, open or not applicable.
+**Why.** The classes: sanitised slide HTML, validated provider addresses and refused redirects, expiring access tokens, a render-service network policy and hardened document parsing. Three are now closed:
 
-**Done when.** Every class has a row and each open row is a candidate feature or a test.
+1. **Sanitised slide HTML** (`GHSA-6c52-8h4v-5xvg`): MiniMe runs model-written HTML and SVG only in `srcDoc` iframes with `sandbox="allow-scripts"`, and `ArtifactRenderer.jsx` sends SVG through the same iframe instead of using `dangerouslySetInnerHTML` with a sanitiser, on purpose (its own comment). `dangerouslySetInnerHTML` is used four times in three files (`LandingPage.jsx` twice, `LoadingScreen.jsx`, `AssistantAvatar.jsx`), and each use injects a constant CSS or markup string (one CSS block interpolates the constant `FILL_COLOR`); none was seen to take model or user text [V✓: definitions read]. Covered by design; UB-124 adds the missing test.
+2. **Validated addresses and refused redirects** (`GHSA-g87c-cm4q-cw5x`): `backend/utils/url_guard.py` (SX-05) connects to the checked address and follows redirects by hand, each hop validated, and no call site sets `follow_redirects=True` or `allow_redirects=True` [V✓]. Covered; UB-007 still audits the other fetches.
+3. **Hardened MinerU Cloud parsing** (`GHSA-cpjc-vgjh-c5jp`): there is no MinerU in the backend [V✓]. Not applicable.
+
+**Where.** This entry.
+
+**How.** Check the two classes still open: expiring access tokens (SSE tickets expire in `api/routes/tasks.py` through `redeem_ticket` [V✓]; the other tokens are unchecked) and the render-service network policy (MiniMe may have no render service: check). Mark each as covered, open or not applicable.
+
+**Done when.** Every class has a result and each open one is a candidate feature or a test.
+
+**Notes.** OpenMAIC's `SECURITY.md` is also a good model for a public security policy (private reporting, severity by CVSS, a credit line); it was read, not compared with MiniMe's.
 
 ### UB-064: A repeatable skills pipeline: select, scan, rewrite, evaluate, label, regress (M)
 
 > A written process and a small scanner so every seed skill is vetted the same way before it is kept.
 
-**Product** Shared · **Source** Plan section 7, ponytail (method) [README], Hermes `tools/skills_guard.py` (MIT, read at `c84e8d7f`) [R], Ouroboros skill gates (MIT, read at `7c8fc5c`) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [T] [README] [R]
+**Product** Shared · **Source** Plan section 7, ponytail `benchmarks/agentic/` (MIT, read at `ebd8654c`) [R], Hermes `tools/skills_guard.py` (MIT, read at `c84e8d7f`) [R], Ouroboros skill gates (MIT, read at `7c8fc5c`) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [T] [R]
 
 **What.** The six steps from the plan, with a scanner script and a before-and-after eval method.
 
@@ -1996,11 +2055,11 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 **How.**
 
-1. **Select** one skill for a named need. 2. **Scan** for hidden Unicode, injection phrases, pipe-to-shell, credential paths and exfiltration domains. 3. **Rewrite** in your own words to the Agent Skills format and record the origin in `metadata.adapted_from`. 4. **Evaluate**: same agent with and without the skill on 10 to 20 real tasks (ponytail ran 39 tasks, five runs each [README]). 5. **Label trust**: built-in, user or third-party. Hermes's guard has four tiers (builtin, trusted, community, agent-created) and one table that maps tier and scan verdict to an action: builtin allows all three verdicts; trusted allows safe and caution and blocks dangerous; community allows only safe; agent-created allows safe and caution and asks on dangerous [R `INSTALL_POLICY`]. Use that table as the install policy. 6. **Regress** whenever the model changes.
+1. **Select** one skill for a named need. 2. **Scan** for hidden Unicode, injection phrases, pipe-to-shell, credential paths and exfiltration domains. 3. **Rewrite** in your own words to the Agent Skills format and record the origin in `metadata.adapted_from`. 4. **Evaluate**: same agent with and without the skill on 10 to 20 real tasks, through the paired runner of UB-093. From ponytail's agentic benchmark [R `benchmarks/agentic/README.md`, `tasks.py`]: score what the agent leaves behind and not what it says; give each safety-relevant task a hidden check that runs the produced code on adversarial input; keep a known-bad reference answer for each check (right on the happy path, unsafe on the adversarial input) to prove it can fail; add a control arm with a one-line prompt; count source lines without tests, and count tests written as a gain. It ran 39 tasks, five runs each [R]. 5. **Label trust**: built-in, user or third-party. Hermes's guard has four tiers (builtin, trusted, community, agent-created) and one table that maps tier and scan verdict to an action: builtin allows all three verdicts; trusted allows safe and caution and blocks dangerous; community allows only safe; agent-created allows safe and caution and asks on dangerous [R `INSTALL_POLICY`]. Use that table as the install policy. 6. **Regress** whenever the model changes.
 
 **Done when.** One skill has gone through all six steps and the result is recorded. A skill file changed after its review loses its acceptance until it is reviewed again.
 
-**Notes.** The Hermes scanner's own header lists a known gap: language file-write calls aimed at the agent's own configuration are only low severity [R]. Cover that case in your scan. Do not copy skills out of the Hermes repo without reading each folder's licence: 17 nested `LICENSE` or `NOTICE` files exist under `skills/`, `optional-skills/`, `plugins/` and one desktop plugin, and their terms were not read (section 7). B10 (Ouroboros) adds three rules for step 5 [R `ouroboros/skill_acceptance.py`, `tools/skill_preflight.py`, `docs/CHECKLISTS.md`]: the review is bound to a digest of the skill's content, so any change makes it unreviewed; the owner's acceptance is stored outside the skill's own files, so the skill cannot forge it; and one checklist item asks whether the permissions a skill declares match what its code does. The rest of that system (executable plugins, extensions, a marketplace) is heavier than a `SKILL.md` pipeline needs and was not taken.
+**Notes.** The Hermes scanner's own header lists a known gap: language file-write calls aimed at the agent's own configuration are only low severity [R]. Cover that case in your scan. Do not copy skills out of the Hermes repo without reading each folder's licence: 17 nested `LICENSE` or `NOTICE` files exist under `skills/`, `optional-skills/`, `plugins/` and one desktop plugin, and their terms were not read (section 7). B10 (Ouroboros) adds three rules for step 5 [R `ouroboros/skill_acceptance.py`, `tools/skill_preflight.py`, `docs/CHECKLISTS.md`]: the review is bound to a digest of the skill's content, so any change makes it unreviewed; the owner's acceptance is stored outside the skill's own files, so the skill cannot forge it; and one checklist item asks whether the permissions a skill declares match what its code does. The rest of that system (executable plugins, extensions, a marketplace) is heavier than a `SKILL.md` pipeline needs and was not taken. ponytail's harness starts agents with `--permission-mode bypassPermissions` and runs the code they write [R `benchmarks/agentic/run.py` line 321]: never run it outside a sandbox, and take the method only. The blender-skills setup document pipes a downloaded script into PowerShell (`irm` into `iex`) [R `docs/BLENDER_MCP_SETUP.md`]: use that line as a fixture for the scanner's pipe-to-shell rule.
 
 ### UB-065: Growth tab seed skills from marketingskills (M)
 
@@ -2611,7 +2670,7 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 > Run each case with and without a change, alternate which runs first, and report the lift with flags for no lift, negative, saturated, flaky.
 
-**Product** Shared · **Source** Pi `packages/evals/src/plan.ts` and `report.ts` (MIT, read at `f17b36a`) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [V✓] [U]
+**Product** Shared · **Source** Pi `packages/evals/src/plan.ts` and `report.ts` (MIT, read at `f17b36a`) [R], ponytail `benchmarks/` (MIT, read at `ebd8654c`) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [V✓] [U]
 
 **What.** Pi runs each eval case twice, `with_docs` and `without_docs`, and flips the order by run number (`runNumber % 2 === 1 ? ["without_docs", "with_docs"] : ["with_docs", "without_docs"]`, `plan.ts` line 54). `report.ts` works out the pass-rate lift and sets flags: `no-lift` when the rates are equal, `negative-delta` when the treatment is worse, `control-saturated` and `treatment-saturated` when an arm passes everything, and `flaky` when the outcome differs between repeats (lines 338 to 356) [R].
 
@@ -2628,7 +2687,7 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 **Done when.** A report for one skill shows both pass rates per case, the lift and the flags. Run twice with a stable model, the flags agree except for cases marked flaky. A deliberately broken skill shows `negative-delta`.
 
-**Notes.** Every case is paid for at least twice (the cost ledger of UB-075 counts it). With few cases the lift is noisy, so use it as advice and not as a CI gate [U]. Pi's code is TypeScript: take the flag rules.
+**Notes.** Every case is paid for at least twice (the cost ledger of UB-075 counts it). With few cases the lift is noisy, so use it as advice and not as a CI gate [U]. Pi's code is TypeScript: take the flag rules. ponytail adds two habits worth copying: a control arm that uses a one-line prompt, and dated result files, one of which corrects an earlier headline number [R `benchmarks/README.md`]. M2C's plan item Q02 already asks for a verifier the model never sees, repeated runs and a Wilson interval; this item adds the with-and-without pairing.
 
 ### UB-094: Heal half-written Markdown while a reply streams (S)
 
@@ -3284,3 +3343,127 @@ Every change of status, and every general decision about this backlog. `--set-st
 **Done when.** For a paused automation, one inside quiet hours and one over budget, the report names each reason. The preview of the next three runs matches what the scheduler later does. The window table passes.
 
 **Notes.** Nightshift has no missed-run handling [R], so section 5.3 of the Menux guide is ahead of it. One maintainer, and the last commit is from 2026-08-19.
+
+## Batch B11 (2026-11-29): Review of blender-skills, hyperresearch, OpenMAIC and ponytail
+
+*Source:* a review of four repos (21 capability rows in a first pass that stayed at README level for OpenMAIC and ponytail, and a second pass that read OpenMAIC's generation run, undo, export, PBL v3 and mention picker, and ponytail's skills, benchmark harness and hooks), read from source with nothing installed or run, made against MiniMe `121e06c`; the rest of this file was written at `cd0bc23`. Reference commits read: blender-skills `904f095d`, hyperresearch `8f192b88`, OpenMAIC `7df05ba9`, ponytail `ebd8654c`. The four licences were read. In this batch `[R]` is a reading of those repos, `[V✓]` is a check of MiniMe `121e06c` made while writing it, `[U]` is a design nobody has run, and `[README]` is a README only. **The decision column of the review was empty, so the review's recommendations are applied as the decisions**, as in the earlier review batches. Every new feature is a `candidate`; nothing is accepted. Two old features changed status because the code showed that their premise was wrong: UB-055 is dropped and UB-059 is parked. Change one with `--set-status`.
+
+**Corrections to the review found while writing:** (1) The first pass described ponytail as a skills-vetting method. It is a prompt for coding agents with review, audit and debt commands, a cost and test status band, and a benchmark harness. UB-064 only borrows its with-and-without method, which is now `[R]` and no longer `[README]`; the other uses are UB-031, UB-045, UB-093 and UB-125. (2) Section 7 said OpenMAIC is "MIT (since June 2026)". That is true at HEAD, but two facts were missing: it was AGPL-3.0 from 2026-03-13 to 2026-06-17 and was relicensed by one maintainer commit with no contributor agreement found, and it bundles an LGPL-3.0 package (`packages/mathml2omml`) that its PPTX maths export imports. Section 7 now says so, and the recipe in section 3 has one new sentence so a root `LICENSE` read is never the only check. (3) UB-059 assumed MiniMe cannot select an element and ask about it. The build workbench already does (step W6.5), and MiniMe has no slide renderer for it to apply to. (4) UB-061 assumed MiniMe has no PowerPoint export. It has (`SUPPORTED_FORMATS` in `agents/exporter.py`); only a standalone HTML file is missing. (5) UB-058 is larger than the entry said: OpenMAIC's project mode runs learner code in a hosted sandbox and ships only hand-made projects. (6) UB-063 can be mostly closed now: three of its advisory classes are covered or not applicable in MiniMe. (7) hyperresearch's retraction flag and open-access recovery were README claims in the first pass; both are now read in code and became UB-123 and UB-122.
+
+**Not read or not verified:** the three OpenMAIC advisory pages could not be fetched, so their classes are README level; OpenMAIC's video export, whiteboard, multi-agent classroom, speech, interactive simulations, `eval/`, `render-service/` and `skills/` were not read; of blender-skills' 94 skills I read five and two references; hyperresearch's pipeline prompts other than the cite-check step, its provider code and its cost were not read or measured; ponytail's hooks were scanned only for network calls. **Decision needed from you:** whether to copy any OpenMAIC code at all. Its relicence from AGPL-3.0 to MIT was done by one commit and the repo shows no contributor agreement; ask a lawyer before copying more than a snippet, or keep to ideas as this batch does.
+
+### UB-121: Deterministic quote and number checks on source-grounded text (S)
+
+> Before any model-based check, compare quoted spans and figures in generated text with the source text. No model call.
+
+**Product** MiniMe · **Source** hyperresearch `src/hyperresearch/cli/lint.py`, rules `quote-integrity` and `numeric-consistency` (MIT, read at `8f192b88`) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [V✓] [U]
+
+**What.** A pure function `check_grounding(text, source_text)` in a new `backend/agents/grounding_check.py`. Quote check: every quoted span of five or more words must appear in the source after case and whitespace are normalised; an unmatched span is an error and the nearest source text is shown. Number check: every figure in the text must appear in the source; an unmatched figure is a warning. hyperresearch does both without a model call [R `_check_quote_integrity`, `_check_numeric_consistency`].
+
+**Why.** `agents/topic_note_writer.py` relies on prompt lines ("never invent content", "don't write what the excerpts didn't support") and checks nothing after the model answers [V✓]. The writer already builds the source excerpt (`_excerpt_for_topic`), so a check costs a few string operations.
+
+**Where.** New `backend/agents/grounding_check.py`; called in `backend/agents/topic_note_writer.py` before the note candidate is proposed, and later by UB-056 as its first stage.
+
+**How.**
+
+1. Port the two rules as pure functions over strings. hyperresearch matches quotes through its SQLite full-text index; MiniMe only needs a normalised substring test over the excerpt, so do not copy the index code [R].
+2. Check figures against the **cited source's own text**. hyperresearch checks them against the whole evidence pool, so a figure that appears in an unrelated source passes [R `_check_numeric_consistency`]; this is the improvement.
+3. Return flags on the note candidate and show them in the review step that already exists. Do not reject: a model may round a figure on purpose, so the user decides [U].
+4. Fixtures: a note that invents a figure, a note that changes one word of a quote, and a clean note.
+
+**Done when.** The three fixtures give the expected flags by deterministic asserts, and the false-flag rate on 20 real note candidates is written down.
+
+**Notes.** MIT: copy with the notice kept, or rewrite (about 50 lines). Number matching has traps: thousands separators, "3.5 million" against "3,500,000", percent against fraction. Start strict and widen only after reading the false flags [U]. The quote check only bites where an output quotes its source; whether MiniMe notes do is open, and the number check is the part that always applies.
+
+### UB-122: Open-access full text for scholarly results (M)
+
+> When a paper has a legal open-access copy, fetch its text instead of storing only the abstract.
+
+**Product** MiniMe · **Source** hyperresearch `src/hyperresearch/core/oa.py` and `tests/test_core/test_oa_*.py` (MIT, read at `8f192b88`) [R] · **Status** candidate · **Depends** UB-007 · **Decision** none · **Evidence** [R] [V✓] [U]
+
+**What.** For each result with a DOI, look for a legal copy in three places in order: Europe PMC (biomedical, no key), Unpaywall (needs a contact email) and CORE (needs an API key). hyperresearch skips a route when its credential is missing [R `oa.py` docstring]. Convert the best copy to text, record its version (submitted, accepted or published), and tell the reader to check quotes against the published version [R].
+
+**Why.** `agents/academic_search.py` stores `abstract or title` as the node content (line 250) and never follows an open-access link [V✓]. Notes and answers built on an abstract cannot be grounded in the paper, which also limits UB-121 and UB-056.
+
+**Where.** `backend/agents/academic_search.py` (the node content and the `_search_*` functions), a new `backend/agents/oa_resolver.py`, `backend/utils/url_guard.py` for every fetch, `backend/agents/pdf_ingestor.py` for PDF copies.
+
+**How.**
+
+1. Start with Europe PMC only: no key, no email, structured full text that hyperresearch turns into Markdown (`jats_to_markdown`) [R].
+2. Send every fetch through `url_guard` (SX-05). An open-access URL comes from a third-party API, so it is user-influenced input (UB-007). Cap size and time per paper.
+3. Add Unpaywall (a real contact email in settings, never a placeholder) and CORE (a key) only if step 1 leaves too many misses.
+4. Count full-text fetches in the ingest quotas (UB-008, UB-009): a paper is far larger than an abstract.
+5. Store the text under the existing retention rules (the same "no content at rest" check as UB-057).
+
+**Done when.** Five known open-access DOIs return text with a version label; a paywalled DOI returns the abstract with a clear "abstract only" flag; a URL that points to a private address is refused by a test.
+
+**Notes.** MIT. hyperresearch has its own SSRF helper with a documented DNS-rebinding window, so do not copy `web/safe_http.py` (section 6). The size estimate assumes Europe PMC first; the other two routes add API terms to read.
+
+### UB-123: A retraction flag on scholarly results (S)
+
+> Carry OpenAlex's retraction flag with each paper and warn before a retracted paper is used as a source.
+
+**Product** MiniMe · **Source** hyperresearch `src/hyperresearch/core/scholar.py` (MIT, read at `8f192b88`) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [V✓] [U]
+
+**What.** `_search_openalex` in `agents/academic_search.py` receives the whole work record but builds its result without `is_retracted` (lines 168 to 186) [V✓]. Keep the value, store it on the node, and show a visible warning.
+
+**Why.** A retracted paper should not be cited quietly. Semantic Scholar has no retraction flag (hyperresearch sets it to `None` for that provider), so OpenAlex is the only source for it in this stack [R `scholar.py`].
+
+**Where.** `backend/agents/academic_search.py`, the node metadata it writes, and the node and report views.
+
+**How.**
+
+1. Add `is_retracted` to the OpenAlex result and keep `None` for the other three providers. hyperresearch asks for the field explicitly (`select=cited_by_count,primary_location,is_retracted`), so it exists; check that MiniMe's plain `search` call returns it, and add `select` if it does not [R] [U].
+2. Merge rule from hyperresearch: an unknown value (an error, a timeout, a provider without the flag) never clears a known `True` [R `scholar.py`, comment near line 452].
+3. Show a warning chip on the node and in any report that cites it. Do not hide the paper.
+4. Test the merge rule and the chip.
+
+**Done when.** A fixture work with `is_retracted: true` shows the warning, and a later failed lookup keeps it.
+
+**Notes.** Size S rather than XS because of the chip and the report text. Only the lookup code and its merge comment were read, not the rest of `scholar.py`.
+
+### UB-124: A static test that no iframe combines allow-scripts with allow-same-origin (XS)
+
+> A source-scanning test fails the build if an iframe gets both allow-scripts and allow-same-origin, with one named exception.
+
+**Product** MiniMe · **Source** OpenMAIC `tests/security/iframe-sandbox.test.ts` (MIT at HEAD, read at `7df05ba9`) [R], my idea for steps 3 and 4 · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [V✓] [U]
+
+**What.** OpenMAIC's test reads the source files that render iframes, extracts every `sandbox="..."` value, and fails if one has both `allow-scripts` and `allow-same-origin`: together they let a same-origin framed page remove its own sandbox [R].
+
+**Why.** MiniMe renders model-written code in `srcDoc` iframes with `sandbox="allow-scripts"` only (`PreviewPane.jsx` line 392, `ArtifactRenderer.jsx` line 309) [V✓]. `UrlPreview.jsx` line 328 uses five tokens, including both, on purpose: its header explains that the framed page is a loopback dev server and never MiniMe's own origin, enforced by `normalizePreviewUrl` [V✓]. No test guards either rule: no existing test mentions the tokens [V✓].
+
+**Where.** A new test under `frontend/app/` (the `test` script is `node --test "app/**/*.test.mjs"` [V✓]), for example `frontend/app/lib/preview/iframeSandbox.test.mjs`.
+
+**How.**
+
+1. Read the three component files as text and extract their sandbox strings.
+2. Assert that `PreviewPane.jsx` and `ArtifactRenderer.jsx` never combine the two tokens.
+3. Allow `UrlPreview.jsx` as the single exception, and assert in the same test that it still calls `normalizePreviewUrl` before it sets `src`. The exception is safe only while that guard exists [U].
+4. Fail when a new `<iframe` appears anywhere in `frontend/app/` that the test does not list, so every new iframe forces a decision. A text scan cannot see a sandbox string built at run time; this rule covers that gap [U].
+
+**Done when.** The test passes now, and adding `allow-same-origin` to `PreviewPane.jsx` makes it fail.
+
+**Notes.** MIT, and the idea is small enough to write fresh. This also closes the first row of UB-063.
+
+### UB-125: Test a "smallest complete change" prompt rule on M2C before adopting it (S)
+
+> Two pieces of prompt text from ponytail, kept only if your own paired eval shows a gain.
+
+**Product** M2C · **Source** ponytail `skills/ponytail/SKILL.md` and `benchmarks/` (MIT, read at `ebd8654c`) [R], my idea for the gate · **Status** candidate · **Depends** UB-031, UB-093 · **Decision** none · **Evidence** [R] [U]
+
+**What.** ponytail is a 52-line prompt for coding agents. The parts worth a trial: (a) a ladder before writing code: does it need to exist, is it already in the codebase, does the standard library or platform do it, is a dependency already installed; (b) a never-cut list: validation at trust boundaries, error handling that prevents data loss, security, accessibility; (c) every reply ends with one or two lines on what was skipped or not checked, and any risk [R].
+
+**Why.** The author reports less code (-53%), cost (-26%) and time (-41%) against the same agent without the prompt on 39 tasks, five runs each [R `benchmarks/README.md`]. Those are the author's own numbers on one model family. The same file shows the author withdrawing an earlier single-shot figure (80 to 94% less code) as overstated after an issue pointed it out [R]. Treat every number as a lead and measure on your own tasks.
+
+**Where.** The M2C system prompt or a skill (UB-029); the paired runner of UB-093 over the golden tasks of UB-031.
+
+**How.**
+
+1. Write the three pieces in your own words behind a config flag.
+2. Run the golden tasks with and without them, plus a control arm with a one-line prompt ("Follow YAGNI principles."), as ponytail does [R `benchmarks/agentic/README.md`].
+3. Record pass rate, source lines changed (tests not counted), tests written and cost.
+4. Keep the text only if the pass rate does not drop and cost or lines fall. Otherwise add a row to section 6.
+
+**Done when.** A report with both arms and the control arm exists, and the decision is written.
+
+**Notes.** MIT: text may be copied with the notice kept; rewrite anyway. Do not run ponytail's own harness (section 6).
