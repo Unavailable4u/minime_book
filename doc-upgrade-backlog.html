@@ -242,7 +242,7 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/shell.css">
-</head><body data-page="doc-upgrade-backlog"><main><h1>Upgrade Backlog: Features To Build Later (an incremental register)</h1><p class="sub">Appendix C. 72,081 words. <a href="data/docs/upgrade_backlog.md" download>Download .md</a></p><div class="bk-banner">
+</head><body data-page="doc-upgrade-backlog"><main><h1>Upgrade Backlog: Features To Build Later (an incremental register)</h1><p class="sub">Appendix C. 77,096 words. <a href="data/docs/upgrade_backlog.md" download>Download .md</a></p><div class="bk-banner">
   <div class="bk-top">
     <div>
       <span class="bk-part">Appendix C · Upgrade backlog</span>
@@ -256,7 +256,7 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
   </div>
   <p class="bk-desc">An incremental register of features to build later. Every feature has a source (a repository, a plan section or an idea of your own), one line in a generated top table, and a detailed entry: what it is, why, where in the code, how it would be added and when it counts as done. It grows by batches, and a script keeps its tables and this page in step with the entries.</p>
   <div class="bk-meta">
-    <span><b>72,081</b> words (~328 min read)</span><span>·</span><span><b>145</b> sections</span><span>·</span><span><b>8</b> tables</span>
+    <span><b>77,096</b> words (~350 min read)</span><span>·</span><span><b>156</b> sections</span><span>·</span><span><b>8</b> tables</span>
   </div>
   <div class="bk-prevnext"><a href="docs.html" class="bk-nav-btn">← Back to the book</a><a href="doc-provider-consolidation.html" class="bk-nav-btn bk-next">Appendix B: Provider Consolidation Guide →</a></div>
 </div><div class="doc"><article><h1 id="upgrade-backlog-features-to-build-later-an-incremental-register">Upgrade Backlog: Features To Build Later (an incremental register)</h1>
@@ -267,7 +267,7 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 <p><strong>Sections 0, 1 and 2 are generated</strong> from the entries by <code>python scripts/check_backlog.py --write</code>. Never edit them by hand; edit an entry and run the script.</p>
 <h2 id="0-at-a-glance">0. At a glance</h2>
 <p><em>Generated from the entries by <code>python scripts/check_backlog.py --write</code>. Do not edit by hand.</em></p>
-<p><strong>125 features</strong> in 11 batches: 118 candidate · 0 accepted · 0 building · 0 done · 5 parked · 2 dropped.</p>
+<p><strong>135 features</strong> in 12 batches: 128 candidate · 0 accepted · 0 building · 0 done · 5 parked · 2 dropped.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -284,33 +284,33 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 <tbody>
 <tr>
 <td>MiniMe</td>
-<td>49</td>
+<td>57</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
 <td>2</td>
 <td>0</td>
-<td>51</td>
+<td>59</td>
 </tr>
 <tr>
 <td>M2C</td>
-<td>34</td>
+<td>35</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
 <td>2</td>
 <td>0</td>
-<td>36</td>
+<td>37</td>
 </tr>
 <tr>
 <td>Menux</td>
-<td>15</td>
+<td>16</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
 <td>1</td>
 <td>2</td>
-<td>18</td>
+<td>19</td>
 </tr>
 <tr>
 <td>Shared</td>
@@ -334,13 +334,13 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 </tr>
 <tr>
 <td><strong>All</strong></td>
-<td><strong>118</strong></td>
+<td><strong>128</strong></td>
 <td><strong>0</strong></td>
 <td><strong>0</strong></td>
 <td><strong>0</strong></td>
 <td><strong>5</strong></td>
 <td><strong>2</strong></td>
-<td><strong>125</strong></td>
+<td><strong>135</strong></td>
 </tr>
 </tbody>
 </table></div>
@@ -1610,6 +1610,106 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 <td>candidate</td>
 <td>B11</td>
 </tr>
+<tr>
+<td>UB-126</td>
+<td>A review queue for missed quiz questions and flashcards</td>
+<td>Give missed quiz questions and flashcards a next-due date in Leitner boxes so study sessions bring them back.</td>
+<td>MiniMe</td>
+<td>my idea; mattpocock/skills <code>skills/productivity/teach</code> (MIT, <code>bbadaa6</code>)</td>
+<td>S</td>
+<td>candidate</td>
+<td>B12</td>
+</tr>
+<tr>
+<td>UB-127</td>
+<td>Growth Analytics: a tracking-plan builder with a naming check</td>
+<td>Fill the empty Growth Analytics sub-tab with a tracking-plan table and a rule check on event names.</td>
+<td>MiniMe</td>
+<td>marketingskills <code>skills/analytics</code> (MIT, <code>2bf95ed</code>)</td>
+<td>S</td>
+<td>candidate</td>
+<td>B12</td>
+</tr>
+<tr>
+<td>UB-128</td>
+<td>A deterministic A/B test calculator</td>
+<td>Sample size and significance for Growth Analytics, written with the standard library and scipy so the maths never comes from a model.</td>
+<td>MiniMe</td>
+<td>marketingskills <code>skills/ab-testing</code> (MIT, <code>2bf95ed</code>); my own check of the formula</td>
+<td>S</td>
+<td>candidate</td>
+<td>B12</td>
+</tr>
+<tr>
+<td>UB-129</td>
+<td>Follow-up check questions after Plan and Research outputs</td>
+<td>After a substantive Plan or Research answer, offer two or three specific questions that help the reader check it, once per conversation.</td>
+<td>MiniMe</td>
+<td>anthropics/skills <code>skills/discernment-nudge</code> (Apache-2.0, <code>e4bb5d9</code>)</td>
+<td>S</td>
+<td>candidate</td>
+<td>B12</td>
+</tr>
+<tr>
+<td>UB-130</td>
+<td>Verify cited DOIs and export BibTeX</td>
+<td>Check every DOI in a Research report against Crossref by title, first author and year, flag duplicates, and offer BibTeX.</td>
+<td>MiniMe</td>
+<td>scientific-agent-skills <code>skills/citation-management</code> (its <code>license:</code> field says "MIT License"; root MIT; <code>c21d13b3</code>)</td>
+<td>S</td>
+<td>candidate</td>
+<td>B12</td>
+</tr>
+<tr>
+<td>UB-131</td>
+<td>A <code>/retro</code> command for M2C that proposes environment changes</td>
+<td>Read a finished session's transcript and propose changes to the agent's environment, as a file the person applies by hand.</td>
+<td>M2C</td>
+<td>mattpocock/skills <code>skills/engineering/retro</code> (MIT, <code>bbadaa6</code>)</td>
+<td>S</td>
+<td>candidate</td>
+<td>B12</td>
+</tr>
+<tr>
+<td>UB-132</td>
+<td>Interview in rounds with a recommended answer, and a questionnaire export</td>
+<td>Change <code>question_forcer</code> to ask in rounds with a recommended answer on each question, and add an export of questions for someone else.</td>
+<td>MiniMe</td>
+<td>mattpocock/skills <code>skills/productivity/grilling</code> and <code>skills/productivity/to-questionnaire</code> (MIT, <code>bbadaa6</code>)</td>
+<td>S</td>
+<td>candidate</td>
+<td>B12</td>
+</tr>
+<tr>
+<td>UB-133</td>
+<td>Recipe gates for Menux automations: acts-when, self-check, cooldown, bail-out</td>
+<td>Add optional fields so an automation can decide not to act, check itself first, wait out a cooldown, and stop on its own.</td>
+<td>Menux</td>
+<td>marketingskills <code>skills/marketing-loops</code> (MIT, <code>2bf95ed</code>)</td>
+<td>S</td>
+<td>candidate</td>
+<td>B12</td>
+</tr>
+<tr>
+<td>UB-134</td>
+<td>Prove that vcrpy and Sentry still see Anthropic SDK 1.x calls</td>
+<td>Before the provider move (PD-2), test whether request recording and error tracing still see calls made by the new Anthropic SDK.</td>
+<td>MiniMe</td>
+<td>anthropics/skills <code>skills/claude-api/python/claude-api/sdk-upgrade.md</code> (Apache-2.0, <code>e4bb5d9</code>); provider consolidation guide H4</td>
+<td>XS</td>
+<td>candidate</td>
+<td>B12</td>
+</tr>
+<tr>
+<td>UB-135</td>
+<td>Copy-editing sweeps for the Growth tab</td>
+<td>A role that edits copy in seven ordered passes and reports what changed in each.</td>
+<td>MiniMe</td>
+<td>marketingskills <code>skills/copy-editing</code> (MIT, <code>2bf95ed</code>)</td>
+<td>S</td>
+<td>candidate</td>
+<td>B12</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="2-batches">2. Batches</h2>
@@ -1701,6 +1801,13 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 <td>Review of blender-skills, hyperresearch, OpenMAIC and ponytail</td>
 <td>5</td>
 <td>UB-121 to UB-125</td>
+</tr>
+<tr>
+<td>B12</td>
+<td>2026-11-29</td>
+<td>Review of marketingskills, scientific-agent-skills, anthropics/skills and mattpocock/skills</td>
+<td>10</td>
+<td>UB-126 to UB-135</td>
 </tr>
 </tbody>
 </table></div>
@@ -2805,6 +2912,61 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <td>Do not run it: it starts agents with <code>--permission-mode bypassPermissions</code> and executes the code they write [R, run.py line 321]. The method is taken (UB-031, UB-064, UB-093)</td>
 <td>never</td>
 </tr>
+<tr>
+<td>anthropics/skills <code>skill-creator</code> description optimiser (<code>run_loop.py</code>)</td>
+<td>The runner needs the <code>claude -p</code> command line and writes into <code>.claude/commands/</code> [R]; it needs the loader (UB-029) and over ten skills first</td>
+<td>UB-029 is built and there are over ten skills</td>
+</tr>
+<tr>
+<td>anthropics/skills OOXML validators and schemas (docx, pptx, xlsx)</td>
+<td>You write files with python-pptx and python-docx; the validators target hand-edited XML, and the bundled schemas are not in that repo's notices file [R]</td>
+<td>you edit OOXML by hand</td>
+</tr>
+<tr>
+<td>anthropics/skills <code>claude-api</code> reference</td>
+<td>Its model table is cached 2026-10-06 and it says to always use Opus, against PD-1; your guide was checked 2026-11-18 [R]. One finding is kept as UB-134</td>
+<td>never as copy</td>
+</tr>
+<tr>
+<td>anthropics/skills <code>webapp-testing</code>, <code>academy-guide</code></td>
+<td><code>with_server.py</code> is a thin <code>shell=True</code> wrapper [R], and UB-116 already plans Playwright tests against a scripted fake model; <code>academy-guide</code> is a guide to Claude products only [R]</td>
+<td>never</td>
+</tr>
+<tr>
+<td>anthropics/skills <code>doc-coauthoring</code> reader test</td>
+<td>No licence file, so ideas only [R]. The idea: a fresh-context model answers predicted reader questions and checks a draft for ambiguity; useful as a check on <code>prd_writer</code> output</td>
+<td>you want a PRD check; write your own prompt</td>
+</tr>
+<tr>
+<td>marketingskills <code>marketing-council</code></td>
+<td>It simulates twelve real, mostly living people [R]; keep only the idea of disagreeing framework lenses, not named people</td>
+<td>you add a Plan-tab panel</td>
+</tr>
+<tr>
+<td>marketingskills <code>competitor-profiling</code> dated snapshots</td>
+<td>Needs paid scraping and SEO APIs [R]; the layout (raw pulls under a dated folder, then a profile) fits Menux's site-change template</td>
+<td>the Menux templates are built</td>
+</tr>
+<tr>
+<td>marketingskills <code>tools/clis</code> (67 Node command-line tools)</td>
+<td>Node, keys from the environment, some send email or write data [R]; conflicts with Menux's local vault (O1)</td>
+<td>never</td>
+</tr>
+<tr>
+<td>scientific-agent-skills <code>statistical-power</code>, <code>experimental-design</code></td>
+<td><code>statistical-power</code> needs <code>statsmodels</code>, which is not in your requirements [R]; UB-128 covers the A/B case</td>
+<td>users ask for power analysis beyond A/B tests</td>
+</tr>
+<tr>
+<td>mattpocock/skills <code>wayfinder</code>, <code>triage</code>, <code>research</code></td>
+<td><code>wayfinder</code> and <code>triage</code> need an issue tracker (<code>triage</code> judged by its description only); <code>research</code> duplicates <code>web_researcher</code> and UB-056 [R]</td>
+<td>never</td>
+</tr>
+<tr>
+<td>Sub-agent depth guard (mattpocock/skills <code>.out-of-scope/subagent-recursion.md</code>)</td>
+<td>Its position is that the harness must cap depth. Already designed: the M2C build plan's L02 says subagents get no further spawning [V✓]</td>
+<td>never</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="7-sources-register">7. Sources register</h2>
@@ -3295,35 +3457,35 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 </tr>
 <tr>
 <td>marketingskills</td>
-<td>—</td>
-<td>MIT</td>
+<td>https://github.com/coreyhaines31/marketingskills</td>
+<td>MIT (<code>LICENSE</code> read at <code>2bf95ed</code>, Corey Haines)</td>
 <td>SEEDS</td>
-<td>UB-065</td>
-<td>—</td>
+<td>UB-065, UB-127, UB-128, UB-133, UB-135</td>
+<td>2026-11-29: <code>LICENSE</code> read. Skill text carries sponsor markers; <code>tools/clis</code> is not for reuse</td>
 </tr>
 <tr>
 <td>scientific-agent-skills</td>
-<td>—</td>
-<td>not stated</td>
+<td>https://github.com/K-Dense-AI/scientific-agent-skills</td>
+<td>root MIT (<code>LICENSE.md</code> read at <code>c21d13b3</code>, K-Dense Inc); 16 of 177 skills not permissive or not stated (UB-066)</td>
 <td>SEEDS</td>
-<td>UB-066</td>
-<td>—</td>
+<td>UB-064, UB-066, UB-130</td>
+<td>2026-11-29: root and each skill's <code>license:</code> field read; <code>citation-management</code> says MIT</td>
 </tr>
 <tr>
 <td>anthropics/skills</td>
-<td>—</td>
-<td>not stated</td>
+<td>https://github.com/anthropics/skills</td>
+<td>Apache-2.0 in 17 of 18 skill folders (<code>LICENSE.txt</code> read, unmodified; docx, pdf, pptx, xlsx leave the copyright line as a template); no root LICENSE; <code>doc-coauthoring</code> has none, so ideas only</td>
 <td>READ, SEEDS</td>
-<td>UB-067</td>
-<td>—</td>
+<td>UB-029, UB-031, UB-061, UB-064, UB-067, UB-093, UB-129, UB-134</td>
+<td>2026-11-29: read at <code>e4bb5d9</code>. Notices list FFmpeg (GPL-3.0); the bundled office schemas are not listed</td>
 </tr>
 <tr>
 <td>mattpocock/skills</td>
-<td>—</td>
-<td>not stated</td>
+<td>https://github.com/mattpocock/skills</td>
+<td>MIT (<code>LICENSE</code> read at <code>bbadaa6</code>, Matt Pocock)</td>
 <td>SEEDS</td>
-<td>UB-067</td>
-<td>—</td>
+<td>UB-029, UB-042, UB-043, UB-045, UB-058, UB-067, UB-126, UB-131, UB-132</td>
+<td>2026-11-29: <code>LICENSE</code> read; skills assume an issue tracker</td>
 </tr>
 <tr>
 <td>addyosmani/agent-skills</td>
@@ -3596,6 +3758,12 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <td>UB-059</td>
 <td>candidate -&gt; parked</td>
 <td>the build workbench already has click-to-element chat (W6.5) and MiniMe has no slide renderer to apply it to; reopen when slides are rendered (batch B11)</td>
+</tr>
+<tr>
+<td>2026-11-29</td>
+<td>—</td>
+<td>batch B12 created</td>
+<td>four skills repos (marketingskills, scientific-agent-skills, anthropics/skills, mattpocock/skills) read and their licences recorded; the review's recommendations applied as the decisions: existing entries extended in place (UB-029, UB-031, UB-042, UB-043, UB-045, UB-058, UB-061, UB-064, UB-065, UB-066, UB-067, UB-093), UB-126 to UB-135 added, eleven items recorded in section 6. UB-065's open question answered (the Growth roles exist under other names). Other chapters not edited</td>
 </tr>
 </tbody>
 </table></div>
@@ -4082,6 +4250,7 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 </ol>
 <p><strong>Done when.</strong> A bad name or oversize description is rejected; a skill cannot call a tool outside its <code>allowed-tools</code>; an untrusted folder's skill is not loaded; a skill in <code>.agents/skills/</code> works end to end.</p>
 <p><strong>Notes.</strong> Third-party skills often tell agents to run <code>curl | bash</code> installers [R], which is why step 5 matters.</p>
+<p><strong>Added in B12 (frontmatter and authoring rules).</strong> anthropics/skills <code>skills/skill-creator/scripts/quick_validate.py</code> (Apache-2.0, read at <code>e4bb5d9</code>) accepts only these keys: name, description, license, allowed-tools, metadata, compatibility; a name of at most 64 characters with no leading, trailing or double hyphen; a description of at most 1024 characters with no <code>&lt;</code> or <code>&gt;</code>; compatibility of at most 500 [R]. That repo's <code>spec/agent-skills-spec.md</code> is only a pointer to agentskills.io, so re-read the spec there before coding. marketingskills' <code>AGENTS.md</code> caps a description at 500 characters [R]; take the stricter cap as your budget (my suggestion [U]). mattpocock/skills has <code>scripts/check-frontmatter.mjs</code> because a skill with bad YAML is skipped silently on install [R]: the loader must list every invalid skill with the reason and never skip one quietly. Its <code>writing-for-agents</code> (MIT) treats a description as a "context pointer": put the trigger first, one trigger per branch, cut identity the body already carries [R].</p>
 <h3 id="ub-030-add-promptfoos-coding-agent-risk-categories-to-the-q07-corpus-and-list-the-gaps-s">UB-030: Add promptfoo's coding-agent risk categories to the Q07 corpus and list the gaps (S)</h3>
 <blockquote>
 <p>Q07 is already planned; take promptfoo's coding-agent risk categories and write rows only for what the current tests miss.</p>
@@ -4116,6 +4285,7 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <li>For tasks about a safety property (path escape, injection, forged token), add a hidden check that runs the produced code on adversarial input inside the sandbox, and a known-bad reference answer that passes the happy path and fails the check, so each check is proven able to fail. Count source lines changed without tests, and count tests written as a gain, not as bloat [R ponytail <code>benchmarks/agentic/README.md</code>]. Never copy its harness: it starts agents with <code>bypassPermissions</code> [R].</li>
 </ol>
 <p><strong>Done when.</strong> A baseline table exists and has been rerun once after a change.</p>
+<p><strong>Added in B12.</strong> anthropics/skills <code>skills/skill-creator/agents/grader.md</code> (Apache-2.0) has the grader also criticise the eval itself: flag assertions that pass trivially and suggest more discriminating ones [R]. It complements the known-bad reference answers in this entry, which prove a hidden check can fail: the grader review catches weak tests that have no such reference. After the ten tasks are written, run it once and replace any task that cannot fail.</p>
 <h3 id="ub-032-local-mcp-client-for-m2c-l">UB-032: Local MCP client for M2C (L)</h3>
 <blockquote>
 <p>Run MCP servers under M2C's sandbox and network policy, with approval-time hashing of each tool definition.</p>
@@ -4310,6 +4480,7 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <p><strong>Notes.</strong> Compaction here is still mechanical (clear the oldest tool outputs, cap large results, repeat the person's messages) [V✓ docstring of <code>context.py</code>], so steps 4 to 6 are for the model summary that does not exist yet. Hermes also replaces secrets with <code>[REDACTED]</code> in the summary input [S]; the server side would need its own redactor for that. Write your own wording: Gemini's template is Apache-2.0, so copied text would need its notice. B10 re-read two of the sources named above. The OpenHands checkout holds only its frontend; it shows condensation events that list the forgotten event ids and an optional summary while the event log stays [R <code>src/types/agent-server/core/events/condensation-event.ts</code>], so it supports the lossless-log half and shows <strong>no goal re-injection</strong>. Its condenser lives in a repo that was not read. UNCUT sends the whole history on every call and has no compaction [R <code>internal/harness/run.go</code>]. Ouroboros writes an exact private checkpoint before compacting and keeps the originals restorable [R <code>ouroboros/context_compaction.py</code>, docstring], the same lossless idea.</p>
 <p><strong>Added in B05 (for <code>L03</code>; the plan was not edited).</strong> Pi's compaction (<code>packages/coding-agent/src/core/compaction/compaction.ts</code> and <code>utils.ts</code>, MIT, read at <code>f17b36a</code>) has three rules worth putting in the template of step 4 [R]. (a) A cut that falls in the middle of a turn is flagged (<code>isSplitTurn</code>) and the early part of that turn is summarised on its own (<code>turnPrefixMessages</code>), so the cut never splits a turn silently. (b) The lists of files read and files edited are carried across compactions. (c) A later summary updates the earlier one under a rule to keep all existing information, and moves finished items from "In Progress" to "Done", instead of summarising from scratch. Pi also counts file calls made inside code-mode scripts (<code>nestedCalls</code>); that matters only if code mode is ever added (section 6 says it is not). Pi's retry on a context-overflow error is described in its docs and I did not read the code, so check it before copying.</p>
 <p><strong>Added in B07 (a second template).</strong> Open-code-review's compression prompt asks for five headed sections only (identified code issues, tool call conclusions, completed tasks, pending tasks, current focus) and five rules: no specific code, only file paths and issue types; no repetition; omit a section with nothing in it; tasks as complete sentences; current focus in at most one sentence [R]. It is shorter than Gemini's seven sections and suits review runs. For step 4 treat its "current focus" line as the place to put the goal envelope, and keep Hermes's "Unverified" section, which it lacks [U].</p>
+<p><strong>Added in B12 (a <code>/handoff</code> command).</strong> mattpocock/skills <code>skills/productivity/handoff</code> (MIT, read at <code>bbadaa6</code>) is 16 lines: write a document that lets a fresh agent continue; save it outside the workspace (the temp directory); point to specs, plans, issues and commits by path instead of copying them; redact secrets; end with a "suggested skills" section [R]. M2C already has a redactor to reuse (<code>m2c/src/m2c/secrets/redact.py</code> [V✓]).</p>
 <h3 id="ub-043-an-independent-verifier-context-and-step-graph-validation-l">UB-043: An independent verifier context and step-graph validation (L)</h3>
 <blockquote>
 <p>A second, separate model context checks the result; a multi-step plan is validated before any step starts.</p>
@@ -4328,6 +4499,7 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 </ol>
 <p><strong>Done when.</strong> The plan checker rejects each of the five cases in step 1 and accepts a valid plan; a verifier that tries to write a file fails the run; the verifier cannot see the author's reasoning.</p>
 <p><strong>Notes.</strong> Open-code-review's <code>--analysis</code> mode runs a separate read-only investigation of a change, reading files from the chosen revisions and not from the working tree, with its own token budget [R README]. For this entry's verifier: give it the commit being judged as a snapshot, so a later edit in the work tree cannot change what it reads [U]. Size stays L for both halves; half (a) alone is about M [U]. The zeroshot licence is MIT: the root <code>LICENSE</code> and the three nested ones under <code>sdks/python</code> and <code>plugins/</code> were all read (section 7).</p>
+<p><strong>Added in B12 (slicing rules).</strong> mattpocock/skills <code>skills/engineering/to-tickets</code> (MIT) cuts work into vertical slices through every layer (schema, API, UI, tests), each demoable alone and sized for one fresh context, and gives every ticket the tickets that block it; a wide mechanical refactor is the exception and is sequenced as expand (add the new form beside the old), migrate in batches, then contract (delete the old) [R]. The blocking edges are exactly the graph this feature validates: reject cycles and any blocker that names no ticket. Its latest commit also has each ticket's Parent section name the parent issue's title followed by its reference [R <code>bbadaa6</code>].</p>
 <h3 id="ub-044-plan-mode-that-is-structural-plus-a-spec-first-interview-m">UB-044: Plan mode that is structural, plus a spec-first interview (M)</h3>
 <blockquote>
 <p>In plan mode only a plan file is writable; add a spec-first interview that ends in checkable acceptance criteria.</p>
@@ -4367,6 +4539,7 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 </ol>
 <p><strong>Done when.</strong> You have your own precision and cost figures; a fixture finding with no concrete case is rejected; The filter pass removes a planted wrong comment and keeps a true one; a removed comment appears in the run record with its reason; a comment whose anchor text was altered is re-located or reported unplaced; the review ends with PASS or FAIL.</p>
 <p><strong>Notes.</strong> Open-code-review and Mixdog are both Apache-2.0, so prompt text and rule files may be copied with the notice kept and changes marked; rewrite anyway, because the prompts are tuned to their own tools. Steps 5, 6 and 10 are prompt text (XS to S) and can be tried first; step 9 is the large one. ponytail is MIT, so its review text may be copied with the notice kept. The vendor numbers in Why are README level.</p>
+<p><strong>Added in B12 (a Spec axis).</strong> mattpocock/skills <code>skills/engineering/code-review</code> (MIT) reviews a diff on two axes run as parallel fresh-context sub-agents: Standards (the repo's documented standards plus a fixed baseline of Fowler code smells that a repo rule overrides) and Spec (does the diff match the originating spec) [R]. Add the Spec axis, fed by the acceptance criteria of UB-044. It also fails early on a bad ref or an empty diff, before any sub-agent starts.</p>
 <h3 id="ub-046-add-a-hash-chain-to-the-local-event-store-s">UB-046: Add a hash chain to the local event store (S)</h3>
 <blockquote>
 <p>A previous-hash and entry-hash on each event plus a verify function; the M2C plan already names MiniLocker's chain.py as the model.</p>
@@ -4600,6 +4773,7 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 </ol>
 <p><strong>Done when.</strong> A reviewed design exists, including who or what may mark a milestone done.</p>
 <p><strong>Notes.</strong> Ideas only. OpenMAIC's PBL v3 needs its agent runtime, a hosted sandbox, PostgreSQL progress and React 19, and ships only hand-made installed projects: generated v3 projects are not enabled [R]. The stack gap and the relicence caveat in section 7 make copying a poor deal.</p>
+<p><strong>Added in B12.</strong> mattpocock/skills <code>skills/productivity/teach</code> (MIT) keeps a mission file (why the learner wants this), numbered learning records used to choose the next lesson, and a resource list, and it separates in-the-moment fluency from long-term storage strength, using retrieval practice, spacing and interleaving [R]. For the milestone tutor, store one short mission per project and one short learning record per milestone. Spacing does not exist in MiniMe yet; see UB-126.</p>
 <h3 id="ub-059-chat-about-any-slide-element-m">UB-059: Chat about any slide element (M)</h3>
 <blockquote>
 <p>Select an element on a generated slide and ask about it.</p>
@@ -4643,6 +4817,7 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 </ol>
 <p><strong>Done when.</strong> Both tests pass and a note exports to a file that opens offline.</p>
 <p><strong>Notes.</strong> No code is reused. OpenMAIC's exporter is browser-side TypeScript tied to its scene model, and its PPTX maths path imports an LGPL package (<code>lib/export/latex-to-omml.ts</code> imports <code>mathml2omml</code>) [R]: never copy it (section 6). <code>exporter.py</code> does not handle LaTeX today [V✓: no match for latex, math or omml]; if notes need it, show the LaTeX source as text first.</p>
+<p><strong>Added in B12.</strong> This entry is now the HTML export only. One idea from anthropics/skills <code>skills/pptx</code> (Apache-2.0) is left for later: make visual QA a required step, rendering the slides to images and looking at them before delivery [R]. It is not needed for HTML, and it would need LibreOffice where PPTX export runs (not checked); today's <code>_write_pptx</code> is a default-template text dump with no overflow handling [V✓ <code>backend/agents/exporter.py</code> at <code>121e06c</code>]. The skill's OOXML validators are not worth copying: they target hand-edited XML, and the schemas bundled in its docx, pptx and xlsx skills are not listed in that repo's third-party notices file [R].</p>
 <h3 id="ub-062-a-knowledge-base-with-mentions-m">UB-062: A knowledge base with @-mentions (M)</h3>
 <blockquote>
 <p>Attach sources to a workspace and mention them by name in chat.</p>
@@ -4689,11 +4864,12 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 </ol>
 <p><strong>Done when.</strong> One skill has gone through all six steps and the result is recorded. A skill file changed after its review loses its acceptance until it is reviewed again.</p>
 <p><strong>Notes.</strong> The Hermes scanner's own header lists a known gap: language file-write calls aimed at the agent's own configuration are only low severity [R]. Cover that case in your scan. Do not copy skills out of the Hermes repo without reading each folder's licence: 17 nested <code>LICENSE</code> or <code>NOTICE</code> files exist under <code>skills/</code>, <code>optional-skills/</code>, <code>plugins/</code> and one desktop plugin, and their terms were not read (section 7). B10 (Ouroboros) adds three rules for step 5 [R <code>ouroboros/skill_acceptance.py</code>, <code>tools/skill_preflight.py</code>, <code>docs/CHECKLISTS.md</code>]: the review is bound to a digest of the skill's content, so any change makes it unreviewed; the owner's acceptance is stored outside the skill's own files, so the skill cannot forge it; and one checklist item asks whether the permissions a skill declares match what its code does. The rest of that system (executable plugins, extensions, a marketplace) is heavier than a <code>SKILL.md</code> pipeline needs and was not taken. ponytail's harness starts agents with <code>--permission-mode bypassPermissions</code> and runs the code they write [R <code>benchmarks/agentic/run.py</code> line 321]: never run it outside a sandbox, and take the method only. The blender-skills setup document pipes a downloaded script into PowerShell (<code>irm</code> into <code>iex</code>) [R <code>docs/BLENDER_MCP_SETUP.md</code>]: use that line as a fixture for the scanner's pipe-to-shell rule.</p>
+<p><strong>Added in B12.</strong> (a) scientific-agent-skills (MIT root, K-Dense) publishes a scan of its 177 skills: 32 critical and 21 high findings, 159 skills rated safe by the scanner, made with the third-party package <code>cisco-ai-skill-scanner</code> 2.3.2 and an LLM analyser [R <code>docs/security-report.json</code>]. Its own triage says most CRITICAL findings are credential reads and substring false positives, and that the scanner's <code>is_safe</code> is not a certification [R]. Use the triage method; the package's licence was not read. (b) An import lint (my idea [U]): reject third-party skill text that names a model or a price and strip sponsor markers. Examples: anthropics/skills <code>skills/claude-api/SKILL.md</code> says to always use <code>claude-opus-5-5</code> [R], which would work against the cheaper-model plan in the provider guide (PD-1), and marketingskills marks paid partners with a diamond and keeps a <code>partners.json</code> [R]. (c) Never run bundled scripts during import: <code>skills/webapp-testing/scripts/with_server.py</code> uses <code>shell=True</code>, and skill-creator's <code>run_eval.py</code> runs <code>claude -p</code> and writes into <code>.claude/commands/</code> [R].</p>
 <h3 id="ub-065-growth-tab-seed-skills-from-marketingskills-m">UB-065: Growth tab seed skills from marketingskills (M)</h3>
 <blockquote>
 <p>Rewrite a marketing skill set as seeds for the Growth tab roles, after confirming those roles exist.</p>
 </blockquote>
-<p><strong>Product</strong> MiniMe · <strong>Source</strong> marketingskills (MIT as reported), Spec P2, Plan 6.3 · <strong>Status</strong> candidate · <strong>Depends</strong> UB-064 · <strong>Decision</strong> Do <code>seo_auditor</code> and <code>growth_strategist</code> exist or still need building? · <strong>Evidence</strong> [V✓] [R]</p>
+<p><strong>Product</strong> MiniMe · <strong>Source</strong> marketingskills (MIT as reported), Spec P2, Plan 6.3 · <strong>Status</strong> candidate · <strong>Depends</strong> UB-064 · <strong>Decision</strong> none · <strong>Evidence</strong> [V✓] [R]</p>
 <p><strong>What.</strong> Seeds for <code>growth_strategist</code> and <code>seo_auditor</code>.</p>
 <p><strong>Why.</strong> <strong>A mismatch to resolve first:</strong> the book's feature guide lists <code>seo_auditor.py</code> and <code>growth_strategist.py</code> as modules, but neither exists in MiniMe at <code>cd0bc23</code> and neither appears anywhere in git history [V✓]. So either the roles are still to be built (then this feature belongs to that work) or the guide is wrong.</p>
 <p><strong>Where.</strong> <code>backend/eo/skill_library.py</code>: <code>_load_skills()</code> seeds <code>SKILL_SEED</code> into the live store <strong>once</strong>, so editing the seed does not reach an existing deployment; new seeds go through <code>write_skill(title, doc_text, source=...)</code> [V✓].</p>
@@ -4704,6 +4880,7 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <li>Run each skill through UB-064; add with <code>write_skill</code> in a one-off script.</li>
 </ol>
 <p><strong>Done when.</strong> Each kept skill beat its "without" run on your tasks.</p>
+<p><strong>Added in B12 (the mismatch is resolved).</strong> At <code>121e06c</code> the Growth tab has roles under other names: <code>seo_structure_auditor</code>, <code>brand_voice_checker</code>, <code>content_calendar_builder</code> and <code>outreach_categorizer</code> in <code>backend/eo/registry.py</code>, with four built sub-tabs (Content Fan-out, Brand Voice, Calendar, Content Audit) [V✓]. <code>seo_auditor</code> and <code>growth_strategist</code> still do not exist, so seed those four roles instead. The Analytics sub-tab is not built (see UB-127 and UB-128). The <code>seo_structure_auditor</code> prompt is already detailed (E-E-A-T, schema, answer-engine readiness), so a seed has to beat it in the with-and-without run. Licence checked: marketingskills is MIT (<code>LICENSE</code>, read at <code>2bf95ed</code>) [R]. It ships <code>skills/*/evals/evals.json</code> (a prompt plus an expected-output rubric for each of its 53 skills) and <code>evals/triggers/heldout*.json</code>, prompts written from skill bodies without reading the descriptions; reuse them as the test cases for UB-093 [R]. Remove its sponsor mentions (a diamond marker; Ploy appears in six skills) before reuse [R].</p>
 <h3 id="ub-066-research-and-notebooks-seeds-from-scientific-agent-skills-m">UB-066: Research and notebooks seeds from scientific-agent-skills (M)</h3>
 <blockquote>
 <p>Pick a handful of the 177 science skills by actual usage, rewrite them as seeds.</p>
@@ -4714,6 +4891,7 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <p><strong>Where.</strong> <code>backend/eo/skill_library.py</code> through <code>write_skill</code>.</p>
 <p><strong>How.</strong> Choose by what users actually ask for, then UB-064.</p>
 <p><strong>Done when.</strong> Each kept skill beat its "without" run.</p>
+<p><strong>Added in B12 (licence check).</strong> The root <code>LICENSE.md</code> of scientific-agent-skills is MIT (K-Dense Inc, read at <code>c21d13b3</code>), but each skill carries its own <code>license:</code> field and 16 of the 177 are not permissive or not stated [R]. PolyForm-Noncommercial: <code>deepspot-m</code>. GPL: <code>bioservices</code> (GPLv3), <code>cobrapy</code> (GPL-2.0), <code>etetoolkit</code> (GPL-3.0-or-later). Proprietary: <code>rowan</code>. Unknown: <code>glycoengineering</code>, <code>phylogenetics</code>, <code>primekg</code>. None stated: <code>hugging-science</code>, <code>infographics</code>, <code>latex-posters</code>, <code>pyhealth</code>. Other terms: <code>biopython</code>, <code>bids</code>, <code>depmap</code>, <code>imaging-data-commons</code>. Read a skill's folder before picking it. Read the bodies of <code>scientific-critical-thinking</code>, <code>peer-review</code> and <code>hypothesis-generation</code> first (only their descriptions were read). Skip <code>statistical-power</code> (it needs <code>statsmodels</code>, which is not in <code>backend/requirements.txt</code>; UB-128 covers the A/B case). Never load <code>autoskill</code>: it reads Screenpipe screen history. Several skills send queries to OpenRouter, Parallel or NCBI, which the repo's own triage says is service authentication by design [R]. Citation checking has its own entry, UB-130.</p>
 <h3 id="ub-067-m2c-built-in-skills-and-a-behaviour-baseline-m">UB-067: M2C built-in skills and a behaviour baseline (M)</h3>
 <blockquote>
 <p>Rewrite skills from anthropics/skills, mattpocock/skills, addyosmani/agent-skills and one Karpathy-style CLAUDE.md as M2C built-ins.</p>
@@ -4724,6 +4902,7 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <p><strong>Where.</strong> M2C built-in skills (new).</p>
 <p><strong>How.</strong> For each source: read the licence, rewrite in your words, run UB-064. The Karpathy file is small enough to rewrite and evaluate.</p>
 <p><strong>Done when.</strong> Each built-in passed its before-and-after run.</p>
+<p><strong>Added in B12 (picks and limits).</strong> From mattpocock/skills (MIT, <code>bbadaa6</code>): <code>tdd</code> (agree the test seams with the user before any test is written), <code>diagnosing-bugs</code> (build a tight pass-or-fail loop first, then tighten it, redacting secrets) and <code>grilling</code> (see UB-132) [R]. From anthropics/skills (Apache-2.0 per skill, <code>e4bb5d9</code>): the validation rules in UB-029. <code>doc-coauthoring</code> has no licence file, so take ideas only. M2C's system prompt is capped at 1,800 characters by tests (<code>backend/codeagent/prompts.py</code> [V✓]), so these go in through the loader and not the prompt. Pocock's skills assume an issue tracker and a one-time <code>setup-matt-pocock-skills</code> run; rewrite those parts. Do not load <code>claude-api</code> (see UB-064).</p>
 <h3 id="ub-068-security-reviewer-prompts-and-a-vetted-security-skills-library-m">UB-068: Security reviewer prompts and a vetted security skills library (M)</h3>
 <blockquote>
 <p>Turn Strix's playbooks into security_reviewer prompts and the 818 community security skills into a reference library.</p>
@@ -5133,6 +5312,7 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 </ol>
 <p><strong>Done when.</strong> A report for one skill shows both pass rates per case, the lift and the flags. Run twice with a stable model, the flags agree except for cases marked flaky. A deliberately broken skill shows <code>negative-delta</code>.</p>
 <p><strong>Notes.</strong> Every case is paid for at least twice (the cost ledger of UB-075 counts it). With few cases the lift is noisy, so use it as advice and not as a CI gate [U]. Pi's code is TypeScript: take the flag rules. ponytail adds two habits worth copying: a control arm that uses a one-line prompt, and dated result files, one of which corrects an earlier headline number [R <code>benchmarks/README.md</code>]. M2C's plan item Q02 already asks for a verifier the model never sees, repeated runs and a Wilson interval; this item adds the with-and-without pairing.</p>
+<p><strong>Added in B12.</strong> anthropics/skills <code>skills/skill-creator</code> (Apache-2.0) adds three things [R]. <code>scripts/aggregate_benchmark.py</code> reports mean, standard deviation, minimum and maximum of pass rate, time and tokens for each arm, plus the difference between arms. <code>agents/comparator.md</code> is a blind A-or-B judge that scores content and structure from 1 to 5 before the sources are revealed, and <code>agents/analyzer.md</code> explains the result. Take the deviation and the time and token difference into this report, and use the blind judge for subjective output such as marketing copy, which has no pass-or-fail assertions (UB-065). Keep Pi's order alternation and flags. Its runners need the <code>claude -p</code> command line, so do not reuse them.</p>
 <h3 id="ub-094-heal-half-written-markdown-while-a-reply-streams-s">UB-094: Heal half-written Markdown while a reply streams (S)</h3>
 <blockquote>
 <p>Close or hide an unfinished bold marker, link or formula at the end of a streaming block; port OpenCode's healer only if flicker shows.</p>
@@ -5702,7 +5882,167 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <li>Keep the text only if the pass rate does not drop and cost or lines fall. Otherwise add a row to section 6.</li>
 </ol>
 <p><strong>Done when.</strong> A report with both arms and the control arm exists, and the decision is written.</p>
-<p><strong>Notes.</strong> MIT: text may be copied with the notice kept; rewrite anyway. Do not run ponytail's own harness (section 6).</p></article><div class="toc"><b>On this page</b><a class="t2" href="#0-at-a-glance">0. At a glance</a><a class="t2" href="#1-register">1. Register</a><a class="t2" href="#2-batches">2. Batches</a><a class="t2" href="#3-how-to-add-features-the-patch-recipe">3. How to add features (the patch recipe)</a><a class="t2" href="#4-field-vocabulary-and-rules">4. Field vocabulary and rules</a><a class="t2" href="#5-where-the-original-upgrade-plan-went">5. Where the original upgrade plan went</a><a class="t2" href="#6-considered-not-added">6. Considered, not added</a><a class="t2" href="#7-sources-register">7. Sources register</a><a class="t2" href="#8-decision-log">8. Decision log</a><a class="t2" href="#batch-b01-2026-11-24-upgrade-plan-and-verified-spec-of-21-nov-2026-minus-the-finished-sx-series">Batch B01 (2026-11-24): Upgrade plan and verified spec of 21 ...</a><a class="t3" href="#ub-001-move-the-web-app-from-nextjs-14-to-a-supported-line-l">UB-001: Move the web app from Next.js 14 to a supported line (L)</a><a class="t3" href="#ub-002-decide-pillow-against-moviepy-then-act-m">UB-002: Decide Pillow against moviepy, then act (M)</a><a class="t3" href="#ub-003-move-e2b-bracex-and-wcmatch-together-m">UB-003: Move e2b, bracex and wcmatch together (M)</a><a class="t3" href="#ub-004-put-the-caddy-config-in-the-repo-and-set-the-edge-limits-m">UB-004: Put the Caddy config in the repo and set the edge lim...</a><a class="t3" href="#ub-005-block-cloud-metadata-and-link-local-addresses-at-the-host-firewall-s">UB-005: Block cloud-metadata and link-local addresses at the ...</a><a class="t3" href="#ub-006-run-url-fetches-behind-an-egress-proxy-or-in-the-sandbox-m">UB-006: Run URL fetches behind an egress proxy or in the sand...</a><a class="t3" href="#ub-007-audit-every-other-server-side-fetch-of-a-user-influenced-url-m">UB-007: Audit every other server-side fetch of a user-influen...</a><a class="t3" href="#ub-008-per-user-ingest-quotas-m">UB-008: Per-user ingest quotas (M)</a><a class="t3" href="#ub-009-daily-ingest-cost-cap-tied-to-the-usage-ledger-m">UB-009: Daily ingest cost cap tied to the usage ledger (M)</a><a class="t3" href="#ub-010-cap-voice-length-before-transcribing-s">UB-010: Cap voice length before transcribing (S)</a><a class="t3" href="#ub-011-re-set-the-size-caps-with-a-cost-model-s">UB-011: Re-set the size caps with a cost model (S)</a><a class="t3" href="#ub-012-turn-the-report-only-csp-into-an-enforced-one-m">UB-012: Turn the report-only CSP into an enforced one (M)</a><a class="t3" href="#ub-013-a-small-blocking-promptfoo-gate-m">UB-013: A small blocking promptfoo gate (M)</a><a class="t3" href="#ub-014-run-the-promptfoo-red-team-with-a-two-tenant-provider-m">UB-014: Run the promptfoo red-team with a two-tenant provider...</a><a class="t3" href="#ub-015-first-strix-run-on-staging-m">UB-015: First Strix run on staging (M)</a><a class="t3" href="#ub-016-property-tests-with-hypothesis-m">UB-016: Property tests with Hypothesis (M)</a><a class="t3" href="#ub-017-nightly-api-fuzzing-with-schemathesis-m">UB-017: Nightly API fuzzing with Schemathesis (M)</a><a class="t3" href="#ub-018-add-cost-per-task-and-web-product-scenarios-to-the-load-harness-m">UB-018: Add cost-per-task and web-product scenarios to the lo...</a><a class="t3" href="#ub-019-a-practice-lab-on-your-own-machine-a-small-fastapi-app-behind-caddy-s">UB-019: A practice lab on your own machine: a small FastAPI a...</a><a class="t3" href="#ub-020-pre-audit-package-for-the-daemon-m">UB-020: Pre-audit package for the daemon (M)</a><a class="t3" href="#ub-021-sbom-on-release-and-a-licence-allow-list-gate-m">UB-021: SBOM on release, and a licence allow-list gate (M)</a><a class="t3" href="#ub-022-pin-scanner-binaries-and-images-by-digest-s">UB-022: Pin scanner binaries and images by digest (S)</a><a class="t3" href="#ub-023-lurkr-as-an-advisory-ci-step-s">UB-023: Lurkr as an advisory CI step (S)</a><a class="t3" href="#ub-024-dependabot-for-the-docker-images-xs">UB-024: Dependabot for the Docker images (XS)</a><a class="t3" href="#ub-025-security-headers-for-the-book-site-xs">UB-025: Security headers for the book site (XS)</a><a class="t3" href="#ub-026-record-the-fix-patch-guide-in-the-book-s">UB-026: Record the fix patch guide in the book (S)</a><a class="t3" href="#ub-027-refresh-the-book-after-the-fixes-and-upgrades-m">UB-027: Refresh the book after the fixes and upgrades (M)</a><a class="t3" href="#ub-028-verify-on-stop-in-the-agent-loop-m">UB-028: Verify-on-stop in the agent loop (M)</a><a class="t3" href="#ub-029-skills-loader-for-m2c-m">UB-029: Skills loader for M2C (M)</a><a class="t3" href="#ub-030-add-promptfoos-coding-agent-risk-categories-to-the-q07-corpus-and-list-the-gaps-s">UB-030: Add promptfoo&#x27;s coding-agent risk categories to the Q...</a><a class="t3" href="#ub-031-golden-tasks-for-the-coding-agent-m">UB-031: Golden tasks for the coding agent (M)</a><a class="t3" href="#ub-032-local-mcp-client-for-m2c-l">UB-032: Local MCP client for M2C (L)</a><a class="t3" href="#ub-033-deferred-tool-loading-with-search-over-tool-specs-m">UB-033: Deferred tool loading with search over tool specs (M)</a><a class="t3" href="#ub-034-offer-codebase-memory-mcp-as-an-optional-local-server-s">UB-034: Offer codebase-memory-mcp as an optional local server...</a><a class="t3" href="#ub-035-rehearse-mcp-attacks-against-m2c-with-a-red-team-tool-you-still-have-to-name-s">UB-035: Rehearse MCP attacks against M2C with a red-team tool...</a><a class="t3" href="#ub-036-stuck-detection-beyond-identical-failures-m">UB-036: Stuck detection beyond identical failures (M)</a><a class="t3" href="#ub-037-mid-turn-user-steering-m">UB-037: Mid-turn user steering (M)</a><a class="t3" href="#ub-038-an-instruction-hierarchy-contract-in-the-system-prompt-s">UB-038: An instruction-hierarchy contract in the system promp...</a><a class="t3" href="#ub-039-observe-mode-before-enforce-mode-for-new-policy-rules-m">UB-039: Observe mode before enforce mode for new policy rules...</a><a class="t3" href="#ub-040-store-sandbox-denials-and-explain-them-to-the-model-m">UB-040: Store sandbox denials and explain them to the model (M)</a><a class="t3" href="#ub-041-signed-narrowing-grants-for-subagents-l">UB-041: Signed, narrowing grants for subagents (L)</a><a class="t3" href="#ub-042-compaction-that-re-injects-the-task-goal-with-a-lossless-log-m">UB-042: Compaction that re-injects the task goal, with a loss...</a><a class="t3" href="#ub-043-an-independent-verifier-context-and-step-graph-validation-l">UB-043: An independent verifier context and step-graph valida...</a><a class="t3" href="#ub-044-plan-mode-that-is-structural-plus-a-spec-first-interview-m">UB-044: Plan mode that is structural, plus a spec-first inter...</a><a class="t3" href="#ub-045-a-precision-first-review-command-l">UB-045: A precision-first review command (L)</a><a class="t3" href="#ub-046-add-a-hash-chain-to-the-local-event-store-s">UB-046: Add a hash chain to the local event store (S)</a><a class="t3" href="#ub-047-menux-memory-store-with-sources-validity-and-fts5-m">UB-047: Menux memory store with sources, validity and FTS5 (M)</a><a class="t3" href="#ub-048-trust-rule-and-a-review-queue-for-new-memories-m">UB-048: Trust rule and a review queue for new memories (M)</a><a class="t3" href="#ub-049-correcting-a-source-retires-its-dependents-and-deletes-cascade-m">UB-049: Correcting a source retires its dependents, and delet...</a><a class="t3" href="#ub-050-show-the-working-memory-before-a-task-and-report-what-was-used-m">UB-050: Show the working memory before a task, and report wha...</a><a class="t3" href="#ub-051-retention-scores-and-hot-warm-and-cold-tiers-m">UB-051: Retention scores and hot, warm and cold tiers (M)</a><a class="t3" href="#ub-052-learned-workflows-per-site-memory-a-lesson-writer-and-a-no-model-replay-l">UB-052: Learned workflows: per-site memory, a lesson writer a...</a><a class="t3" href="#ub-053-crawl4ai-as-an-optional-web-reader-s">UB-053: crawl4ai as an optional web reader (S)</a><a class="t3" href="#ub-054-a-capability-listing-command-xs">UB-054: A capability-listing command (XS)</a><a class="t3" href="#ub-055-a-blender-skill-pack-m">UB-055: A Blender skill pack (M)</a><a class="t3" href="#ub-056-an-independent-claim-check-pass-for-research-reports-m">UB-056: An independent claim-check pass for research reports (M)</a><a class="t3" href="#ub-057-generation-that-survives-a-closed-tab-l">UB-057: Generation that survives a closed tab (L)</a><a class="t3" href="#ub-058-project-based-learning-with-an-ai-tutor-milestone-by-milestone-l">UB-058: Project-based learning with an AI tutor, milestone by...</a><a class="t3" href="#ub-059-chat-about-any-slide-element-m">UB-059: Chat about any slide element (M)</a><a class="t3" href="#ub-060-course-level-undo-m">UB-060: Course-level undo (M)</a><a class="t3" href="#ub-061-a-self-contained-html-export-s">UB-061: A self-contained HTML export (S)</a><a class="t3" href="#ub-062-a-knowledge-base-with-mentions-m">UB-062: A knowledge base with @-mentions (M)</a><a class="t3" href="#ub-063-use-openmaics-published-advisories-as-a-free-test-checklist-xs">UB-063: Use OpenMAIC&#x27;s published advisories as a free test ch...</a><a class="t3" href="#ub-064-a-repeatable-skills-pipeline-select-scan-rewrite-evaluate-label-regress-m">UB-064: A repeatable skills pipeline: select, scan, rewrite, ...</a><a class="t3" href="#ub-065-growth-tab-seed-skills-from-marketingskills-m">UB-065: Growth tab seed skills from marketingskills (M)</a><a class="t3" href="#ub-066-research-and-notebooks-seeds-from-scientific-agent-skills-m">UB-066: Research and notebooks seeds from scientific-agent-sk...</a><a class="t3" href="#ub-067-m2c-built-in-skills-and-a-behaviour-baseline-m">UB-067: M2C built-in skills and a behaviour baseline (M)</a><a class="t3" href="#ub-068-security-reviewer-prompts-and-a-vetted-security-skills-library-m">UB-068: Security reviewer prompts and a vetted security skill...</a><a class="t3" href="#ub-069-role-ideas-from-gstack-and-bmad-s">UB-069: Role ideas from gstack and BMAD (S)</a><a class="t3" href="#ub-070-an-optional-writing-quality-pass-from-humanizer-s">UB-070: An optional writing-quality pass from humanizer (S)</a><a class="t3" href="#ub-071-the-overhang-and-draft-check-in-the-mechanical-engine-m">UB-071: The overhang and draft check in the mechanical engine...</a><a class="t3" href="#ub-072-compare-text-to-cads-per-process-rules-with-yours-s">UB-072: Compare text-to-cad&#x27;s per-process rules with yours (S)</a><a class="t3" href="#ub-073-spike-can-build123d-replace-freecad-inside-the-e2b-template-m">UB-073: Spike: can build123d replace FreeCAD inside the E2B t...</a><a class="t3" href="#ub-074-an-analyse-this-part-stress-check-l">UB-074: An &quot;analyse this part&quot; stress check (L)</a><a class="t3" href="#ub-075-cost-experiments-before-adopting-any-compressor-or-router-m">UB-075: Cost experiments before adopting any compressor or ro...</a><a class="t3" href="#ub-076-design-and-build-techniques-from-impeccable-taste-skill-and-ui-ux-pro-max-m">UB-076: Design and build techniques from impeccable, taste-sk...</a><a class="t3" href="#ub-077-screenshot-to-code-for-the-wireframe-flow-m">UB-077: Screenshot-to-code for the wireframe flow (M)</a><a class="t3" href="#ub-078-a-diagram-generator-from-diagram-design-m">UB-078: A diagram generator from diagram-design (M)</a><a class="t3" href="#ub-079-spike-html-to-deterministic-video-with-hyperframes-m">UB-079: Spike: HTML to deterministic video with hyperframes (M)</a><a class="t3" href="#ub-080-study-slide-generation-references-s">UB-080: Study slide-generation references (S)</a><a class="t2" href="#batch-b02-2026-11-24-rust-anything-and-fast-anything-from-a-trial-on-m2c">Batch B02 (2026-11-24): rust-anything and fast-anything, from...</a><a class="t3" href="#ub-081-cross-check-the-mg-z10-spike-with-rust-anything-m">UB-081: Cross-check the MG-Z10 spike with rust-anything (M)</a><a class="t3" href="#ub-082-port-only-profiled-hot-functions-with-fast-anything-m">UB-082: Port only profiled hot functions with fast-anything (M)</a><a class="t3" href="#ub-083-break-the-import-cycle-so-m2c-units-can-be-bridged-one-by-one-m">UB-083: Break the import cycle so m2c units can be bridged on...</a><a class="t2" href="#batch-b03-2026-11-26-review-of-promptfoo-strix-hypothesis-schemathesis-and-locust">Batch B03 (2026-11-26): Review of promptfoo, Strix, Hypothesi...</a><a class="t3" href="#ub-084-record-what-a-run-created-so-undo-and-approvals-touch-only-that-s">UB-084: Record what a run created, so undo and approvals touc...</a><a class="t2" href="#batch-b04-2026-11-26-review-of-gemini-cli-hermes-agent-mistral-vibe-and-codex">Batch B04 (2026-11-26): Review of gemini-cli, hermes-agent, m...</a><a class="t3" href="#ub-085-switch-off-core-dumps-and-debugger-attach-for-the-m2c-client-at-start-xs">UB-085: Switch off core dumps and debugger attach for the M2C...</a><a class="t3" href="#ub-086-session-goal-mode-with-a-token-budget-and-a-no-progress-stop-m">UB-086: Session goal mode with a token budget and a no-progre...</a><a class="t3" href="#ub-087-one-helper-that-frames-text-the-model-must-treat-as-data-s">UB-087: One helper that frames text the model must treat as d...</a><a class="t2" href="#batch-b05-2026-11-26-review-of-opencode-pi-tenuo-and-prismor">Batch B05 (2026-11-26): Review of OpenCode, Pi, Tenuo and Pri...</a><a class="t3" href="#ub-088-reject-repeated-json-keys-in-tool-arguments-xs">UB-088: Reject repeated JSON keys in tool arguments (XS)</a><a class="t3" href="#ub-089-ask-before-the-agent-edits-its-own-instruction-files-s">UB-089: Ask before the agent edits its own instruction files (S)</a><a class="t3" href="#ub-090-keep-the-full-tool-output-in-a-file-the-model-can-read-later-m">UB-090: Keep the full tool output in a file the model can rea...</a><a class="t3" href="#ub-091-canary-files-that-raise-an-alarm-when-the-agent-opens-them-s">UB-091: Canary files that raise an alarm when the agent opens...</a><a class="t3" href="#ub-092-credentials-the-model-can-use-but-never-see-m">UB-092: Credentials the model can use but never see (M)</a><a class="t3" href="#ub-093-prove-a-skill-or-prompt-change-helps-with-paired-with-and-without-evals-m">UB-093: Prove a skill or prompt change helps, with paired wit...</a><a class="t3" href="#ub-094-heal-half-written-markdown-while-a-reply-streams-s">UB-094: Heal half-written Markdown while a reply streams (S)</a><a class="t3" href="#ub-095-every-guard-fails-closed-proved-by-one-crash-test-per-guard-s">UB-095: Every guard fails closed, proved by one crash test pe...</a><a class="t2" href="#batch-b06-2026-11-26-review-of-sandbox-runtime-codebase-memory-mcp-django-and-argus">Batch B06 (2026-11-26): Review of sandbox-runtime, codebase-m...</a><a class="t3" href="#ub-096-close-the-sandboxs-protected-path-gaps-more-names-absent-paths-nested-repos-m">UB-096: Close the sandbox&#x27;s protected-path gaps: more names, ...</a><a class="t2" href="#batch-b07-2026-11-27-review-of-open-code-review-mixdog-cordum-preloop-caura-and-orca">Batch B07 (2026-11-27): Review of open-code-review, mixdog, c...</a><a class="t3" href="#ub-097-collapse-repeated-and-noisy-tool-output-before-it-is-sent-again-s">UB-097: Collapse repeated and noisy tool output before it is ...</a><a class="t3" href="#ub-098-a-static-gate-on-the-code-paths-that-can-step-around-row-level-security-m">UB-098: A static gate on the code paths that can step around ...</a><a class="t3" href="#ub-099-destructive-git-commands-ask-even-when-an-allow-rule-matches-s">UB-099: Destructive git commands ask even when an allow rule ...</a><a class="t3" href="#ub-100-a-drafting-eval-for-the-menux-planner-m">UB-100: A drafting eval for the Menux Planner (M)</a><a class="t2" href="#batch-b08-2026-11-27-review-of-mnemosyne-memosync-agentmemory-mempalace-claude-mem-and-graphiti">Batch B08 (2026-11-27): Review of Mnemosyne, MemoSync, agentm...</a><a class="t3" href="#ub-101-a-near-duplicate-filter-for-the-nightly-consolidation-job-s">UB-101: A near-duplicate filter for the nightly consolidation...</a><a class="t3" href="#ub-102-an-import-can-never-carry-its-own-provenance-xs">UB-102: An import can never carry its own provenance (XS)</a><a class="t3" href="#ub-103-text-marked-private-is-never-stored-xs">UB-103: Text marked private is never stored (XS)</a><a class="t3" href="#ub-104-re-check-stored-memory-against-todays-secret-rules-s">UB-104: Re-check stored memory against today&#x27;s secret rules (S)</a><a class="t3" href="#ub-105-memory-checkup-conflicts-and-staleness-each-with-a-reason-m">UB-105: Memory checkup: conflicts and staleness, each with a ...</a><a class="t3" href="#ub-106-one-memory-test-pack-written-as-data-that-every-memory-feature-must-pass-s">UB-106: One memory test pack, written as data, that every mem...</a><a class="t3" href="#ub-107-four-read-first-checks-before-borrowing-more-from-the-memory-repos-s">UB-107: Four read-first checks before borrowing more from the...</a><a class="t2" href="#batch-b09-2026-11-27-review-of-webcmd-crawl4ai-agent-desktop-browser-use-and-agent-reach">Batch B09 (2026-11-27): Review of webcmd, crawl4ai, agent-des...</a><a class="t3" href="#ub-108-correct-four-places-in-the-menux-guide-from-the-agent-desktop-131-re-read-xs">UB-108: Correct four places in the Menux guide from the agent...</a><a class="t3" href="#ub-109-add-webcmds-redaction-cases-to-the-mg-z04-vectors-and-check-an-ntlm-gap-xs">UB-109: Add webcmd&#x27;s redaction cases to the MG-Z04 vectors an...</a><a class="t3" href="#ub-110-warn-when-a-clipped-page-looks-like-a-bot-check-or-a-consent-wall-s">UB-110: Warn when a clipped page looks like a bot check or a ...</a><a class="t3" href="#ub-111-a-browser-tool-returns-only-what-changed-within-a-budget-m">UB-111: A browser tool returns only what changed, within a bu...</a><a class="t3" href="#ub-112-run-tools-that-keep-a-login-with-a-private-home-directory-s">UB-112: Run tools that keep a login with a private home direc...</a><a class="t2" href="#batch-b10-2026-11-29-review-of-uncut-openhands-zeroshot-ouroboros-and-nightshift">Batch B10 (2026-11-29): Review of UNCUT, OpenHands, zeroshot,...</a><a class="t3" href="#ub-113-let-the-agent-ask-for-a-secret-without-the-model-ever-seeing-it-s">UB-113: Let the agent ask for a secret without the model ever...</a><a class="t3" href="#ub-114-reserve-the-cost-before-each-model-call-and-never-record-an-unknown-cost-as-zero-m">UB-114: Reserve the cost before each model call and never rec...</a><a class="t3" href="#ub-115-tell-the-model-when-a-tool-argument-was-ignored-or-refused-s">UB-115: Tell the model when a tool argument was ignored or re...</a><a class="t3" href="#ub-116-browser-tests-of-the-web-app-against-a-scripted-fake-model-m">UB-116: Browser tests of the web app against a scripted fake ...</a><a class="t3" href="#ub-117-check-whether-a-detached-grandchild-survives-m2cs-command-kill-s">UB-117: Check whether a detached grandchild survives M2C&#x27;s co...</a><a class="t3" href="#ub-118-report-step-limit-and-repeated-failure-stops-in-headless-mode-as-what-they-are-xs">UB-118: Report step-limit and repeated-failure stops in headl...</a><a class="t3" href="#ub-119-keep-part-of-the-shared-pool-free-for-interactive-use-when-menux-runs-s">UB-119: Keep part of the shared pool free for interactive use...</a><a class="t3" href="#ub-120-show-why-a-menux-run-will-not-happen-and-what-runs-next-before-it-runs-s">UB-120: Show why a Menux run will not happen, and what runs n...</a><a class="t2" href="#batch-b11-2026-11-29-review-of-blender-skills-hyperresearch-openmaic-and-ponytail">Batch B11 (2026-11-29): Review of blender-skills, hyperresear...</a><a class="t3" href="#ub-121-deterministic-quote-and-number-checks-on-source-grounded-text-s">UB-121: Deterministic quote and number checks on source-groun...</a><a class="t3" href="#ub-122-open-access-full-text-for-scholarly-results-m">UB-122: Open-access full text for scholarly results (M)</a><a class="t3" href="#ub-123-a-retraction-flag-on-scholarly-results-s">UB-123: A retraction flag on scholarly results (S)</a><a class="t3" href="#ub-124-a-static-test-that-no-iframe-combines-allow-scripts-with-allow-same-origin-xs">UB-124: A static test that no iframe combines allow-scripts w...</a><a class="t3" href="#ub-125-test-a-smallest-complete-change-prompt-rule-on-m2c-before-adopting-it-s">UB-125: Test a &quot;smallest complete change&quot; prompt rule on M2C ...</a></div></div></main><small class="mm-built">Private. Built 2026-11-28 from commit e4003e3.</small><script id="bk-chapter-script">
+<p><strong>Notes.</strong> MIT: text may be copied with the notice kept; rewrite anyway. Do not run ponytail's own harness (section 6).</p>
+<h2 id="batch-b12-2026-11-29-review-of-marketingskills-scientific-agent-skills-anthropicsskills-and-mattpocockskills">Batch B12 (2026-11-29): Review of marketingskills, scientific-agent-skills, anthropics/skills and mattpocock/skills</h2>
+<p>Four skills repositories were cloned read-only and read at <code>2bf95ed</code>, <code>c21d13b3</code>, <code>e4bb5d9</code> and <code>bbadaa6</code>; mattpocock/skills was re-read at <code>bbadaa6</code> after upstream moved, and only one line of <code>to-tickets</code> changed among the skills cited here. Nothing from them was run or installed. Their <code>LICENSE</code> files were read (section 7). The review's recommendations are applied as the decisions, as in B03 to B11: existing entries are extended in place (UB-029, UB-031, UB-042, UB-043, UB-045, UB-058, UB-061, UB-064, UB-065, UB-066, UB-067, UB-093), UB-126 to UB-135 are added as candidates, and the rejected items are recorded in section 6. MiniMe was read at <code>121e06c</code>. B09 to B11 were added by other reviews while this one was written, so this is B12; none of their entries duplicates these, and the new entries link to UB-116 and UB-120 to UB-123 where they touch.</p>
+<h3 id="ub-126-a-review-queue-for-missed-quiz-questions-and-flashcards-s">UB-126: A review queue for missed quiz questions and flashcards (S)</h3>
+<blockquote>
+<p>Give missed quiz questions and flashcards a next-due date in Leitner boxes so study sessions bring them back.</p>
+</blockquote>
+<p><strong>Product</strong> MiniMe · <strong>Source</strong> my idea; mattpocock/skills <code>skills/productivity/teach</code> (MIT, <code>bbadaa6</code>) · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> none · <strong>Evidence</strong> [V✓] [R] [U]</p>
+<p><strong>What.</strong> A due-date queue with boxes of 1, 3, 7 and 21 days: a right answer moves the item up a box and a wrong answer sends it back to box 1.</p>
+<p><strong>Why.</strong> MiniMe makes flashcards, quizzes and study guides (<code>flashcard_writer</code>, <code>quiz_writer</code>, <code>study_guide_writer</code>) and stores quiz attempts, but nothing brings a missed item back [V✓]. <code>teach</code> separates fluency from storage strength and names retrieval practice, spacing and interleaving [R].</p>
+<p><strong>Where.</strong> <code>backend/eo/quiz_progress.py</code> records attempts with <code>created_at</code> and already has <code>get_missed_questions</code> [V✓]; it uses a JSON file, <code>data/study/_quiz_progress.json</code>. New: a small <code>backend/eo/review_queue.py</code> and one route in <code>backend/api/routes/notebooks.py</code>.</p>
+<p><strong>How.</strong></p>
+<ol>
+<li>Add a state record per workspace, quiz node and question: box number and due date. Check first whether flashcards have stable ids; quiz questions are keyed by quiz node and question number [V✓].</li>
+<li>Update the boxes inside <code>record_attempt</code>.</li>
+<li>Add a route that returns only the items due now.</li>
+<li>Add a "Review due" button to the study tools.</li>
+</ol>
+<p><strong>Done when.</strong> A test with a fake clock shows a missed question due the next day and, after three right answers, due after 21 days; the route returns only due items.</p>
+<p><strong>Notes.</strong> A design idea that nobody has run [U]. Plain Leitner boxes need no library. FSRS is a possible later swap; its licence was not checked.</p>
+<h3 id="ub-127-growth-analytics-a-tracking-plan-builder-with-a-naming-check-s">UB-127: Growth Analytics: a tracking-plan builder with a naming check (S)</h3>
+<blockquote>
+<p>Fill the empty Growth Analytics sub-tab with a tracking-plan table and a rule check on event names.</p>
+</blockquote>
+<p><strong>Product</strong> MiniMe · <strong>Source</strong> marketingskills <code>skills/analytics</code> (MIT, <code>2bf95ed</code>) · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> none · <strong>Evidence</strong> [V✓] [R]</p>
+<p><strong>What.</strong> From a product description, produce a table of event name, category, properties, trigger and notes. A plain function checks the names: lowercase with underscores, object_action form, no spaces, and provider-defined names (for example the GA4 <code>purchase</code> event) left as they are.</p>
+<p><strong>Why.</strong> The Analytics sub-tab of the Growth tab is not built; the four built sub-tabs are Content Fan-out, Brand Voice, Calendar and Content Audit [V✓]. The skill's tracking-plan table and naming rules are small enough to rewrite and check by machine [R].</p>
+<p><strong>Where.</strong> <code>frontend/app/components/tabs/GrowthTab.jsx</code>; a new role in <code>backend/eo/registry.py</code>; the check as a small module beside it.</p>
+<p><strong>How.</strong></p>
+<ol>
+<li>Write the role prompt in your own words from the table layout and the naming rules.</li>
+<li>Write the name check (about 30 lines) with an allow-list for provider-defined names.</li>
+<li>Add the sub-tab.</li>
+</ol>
+<p><strong>Done when.</strong> The check rejects <code>Button Clicked</code> and accepts <code>signup_completed</code>; a sample plan for a test product shows in the sub-tab.</p>
+<p><strong>Notes.</strong> The skill is prose, so rewrite it. Remove any sponsor mention (UB-065).</p>
+<h3 id="ub-128-a-deterministic-ab-test-calculator-s">UB-128: A deterministic A/B test calculator (S)</h3>
+<blockquote>
+<p>Sample size and significance for Growth Analytics, written with the standard library and scipy so the maths never comes from a model.</p>
+</blockquote>
+<p><strong>Product</strong> MiniMe · <strong>Source</strong> marketingskills <code>skills/ab-testing</code> (MIT, <code>2bf95ed</code>); my own check of the formula · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> none · <strong>Evidence</strong> [V✓] [R] [T]</p>
+<p><strong>What.</strong> Two functions: the sample size per variant (baseline rate, relative lift, 95% confidence two-sided, 80% power) and a two-proportion z-test.</p>
+<p><strong>Why.</strong> The skill's quick-reference table matches the standard formula: I recomputed it and the cell for a 3% baseline and a 20% lift is 13,914, where the repo says "14k" [T]. Its eval asks whether 37 of 900 against 29 of 910 is enough to ship [R]; the test gives z = 1.049 and p = 0.294, so no [T]. A model should call a calculator for this. <code>scipy==1.17.1</code> is pinned [V✓]; <code>statsmodels</code> is not in <code>backend/requirements.txt</code>.</p>
+<p><strong>Where.</strong> A new module such as <code>backend/eo/ab_calc.py</code>, exposed as a tool to the Growth role. No change to <code>requirements.txt</code>.</p>
+<p><strong>How.</strong></p>
+<ol>
+<li>Implement n = (z(1-a/2) * sqrt(2 * pbar * qbar) + z(power) * sqrt(p1 * q1 + p2 * q2))^2 / (p2 - p1)^2 with <code>statistics.NormalDist</code>.</li>
+<li>Test it against four cells of the skill's table (my recomputed values: 1% and 10% lift gives 163,095; 3% and 20% gives 13,914; 5% and 50% gives 1,471; 10% and 20% gives 3,841).</li>
+<li>Let the Growth role call it; the role explains the result and the peeking and duration advice stays in prose.</li>
+</ol>
+<p><strong>Done when.</strong> The tests reproduce the four values and report the 37 of 900 case as not significant at 0.05.</p>
+<p><strong>Notes.</strong> The figures marked [T] come from my own run of the formula, not from code in the repo.</p>
+<h3 id="ub-129-follow-up-check-questions-after-plan-and-research-outputs-s">UB-129: Follow-up check questions after Plan and Research outputs (S)</h3>
+<blockquote>
+<p>After a substantive Plan or Research answer, offer two or three specific questions that help the reader check it, once per conversation.</p>
+</blockquote>
+<p><strong>Product</strong> MiniMe · <strong>Source</strong> anthropics/skills <code>skills/discernment-nudge</code> (Apache-2.0, <code>e4bb5d9</code>) · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> none · <strong>Evidence</strong> [R] [U]</p>
+<p><strong>What.</strong> A short block of questions about this answer: what to verify, what reasoning to probe, what context may be missing. About 120 characters each, once per conversation, and skipped for code, trivial facts and emotional conversations.</p>
+<p><strong>Why.</strong> MiniMe has roles that challenge an idea (<code>devils_advocate</code>, <code>fact_checker</code>, <code>feasibility_estimator</code> [V✓]), but the workflow runs them; the reader is never handed questions to check the answer. The frontend was not checked for existing follow-up chips [U].</p>
+<p><strong>Where.</strong> The output of the Plan and Research tabs; a role in <code>backend/eo/registry.py</code>; the frontend.</p>
+<p><strong>How.</strong></p>
+<ol>
+<li>Search the frontend for existing follow-up chips. If they exist, extend them and stop.</li>
+<li>Write the prompt in your own words with the skill's rules: specific to this answer, short, once per conversation, a skip list.</li>
+<li>Prove it with UB-093.</li>
+</ol>
+<p><strong>Done when.</strong> On ten saved answers the questions name something in the answer itself, and none appears for a code or trivial reply.</p>
+<p><strong>Notes.</strong> The skill is a prompt of about 200 lines with strict gating. Apache-2.0 means copied text needs its notice, so write your own.</p>
+<h3 id="ub-130-verify-cited-dois-and-export-bibtex-s">UB-130: Verify cited DOIs and export BibTeX (S)</h3>
+<blockquote>
+<p>Check every DOI in a Research report against Crossref by title, first author and year, flag duplicates, and offer BibTeX.</p>
+</blockquote>
+<p><strong>Product</strong> MiniMe · <strong>Source</strong> scientific-agent-skills <code>skills/citation-management</code> (its <code>license:</code> field says "MIT License"; root MIT; <code>c21d13b3</code>) · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> none · <strong>Evidence</strong> [V✓] [R]</p>
+<p><strong>What.</strong> For each reference with a DOI: resolve it through Crossref, compare normalised title, first author and year, and flag a mismatch or a DOI that does not resolve. Flag duplicate references. Offer a BibTeX download.</p>
+<p><strong>Why.</strong> MiniMe searches OpenAlex, Crossref, Semantic Scholar and arXiv (<code>backend/agents/academic_search.py</code>) and <code>source_quality_flagger.py</code> uses DOIs, but nothing resolves a DOI to check it and nothing writes BibTeX [V✓]. UB-056 checks a claim against its source; this checks that the source exists. The skill's <code>scripts/validate_citations.py</code> (713 lines) has <code>verify_doi</code>, <code>detect_duplicates</code> and a BibTeX parser [R].</p>
+<p><strong>Where.</strong> A new function beside <code>academic_search.py</code>; a section in the Research output.</p>
+<p><strong>How.</strong></p>
+<ol>
+<li>Write about 100 lines of your own, reusing the Crossref call already in <code>academic_search.py</code>.</li>
+<li>Compare normalised titles with a similarity threshold you choose and record it.</li>
+<li>Write the BibTeX output.</li>
+<li>Test with recorded responses (<code>vcrpy</code> is already in <code>backend/requirements.txt</code>).</li>
+</ol>
+<p><strong>Done when.</strong> A report holding one invented DOI flags it, a real DOI passes, and the BibTeX file opens in a reference manager.</p>
+<p><strong>Notes.</strong> Do not copy the skill's venue reference-count table: its own comment calls those figures editorial rules of thumb [R]. PubMed search is not needed. Neighbours: UB-121 checks quotes and figures in generated text, UB-122 fetches open-access text by DOI and UB-123 carries a retraction flag; run this check in the same pass as UB-123 so each paper is looked up once [U]. UB-056 starts with UB-121; this check sits one step earlier and asks only whether the source exists.</p>
+<h3 id="ub-131-a-retro-command-for-m2c-that-proposes-environment-changes-s">UB-131: A <code>/retro</code> command for M2C that proposes environment changes (S)</h3>
+<blockquote>
+<p>Read a finished session's transcript and propose changes to the agent's environment, as a file the person applies by hand.</p>
+</blockquote>
+<p><strong>Product</strong> M2C · <strong>Source</strong> mattpocock/skills <code>skills/engineering/retro</code> (MIT, <code>bbadaa6</code>) · <strong>Status</strong> candidate · <strong>Depends</strong> UB-042, UB-048 · <strong>Decision</strong> none · <strong>Evidence</strong> [R] [U]</p>
+<p><strong>What.</strong> The command reads the lossless transcript (UB-042) and proposes changes in three groups: navigation pointers (when the agent took long to find something), automated checks (a mistake a check could catch, or a repo with no guardrail), and rules for the reviewer. It writes a proposal file and edits nothing else.</p>
+<p><strong>Why.</strong> M2C has no way to learn from a long session. Instructions written by an agent are a prompt-injection path, so the output stays a proposal and follows the trust rule of UB-048.</p>
+<p><strong>Where.</strong> A new M2C slash command; the transcript from UB-042; <code>m2c/src/m2c/context/instructions.py</code> for how instructions load today.</p>
+<p><strong>How.</strong></p>
+<ol>
+<li>Wait for the transcript log of UB-042.</li>
+<li>Write the prompt in your own words with the three groups.</li>
+<li>Write the proposal to a scratch path and show it; never edit instruction files automatically.</li>
+</ol>
+<p><strong>Done when.</strong> On a recorded session where the agent searched long for a file, the proposal holds a navigation pointer, and no file under the project changed.</p>
+<h3 id="ub-132-interview-in-rounds-with-a-recommended-answer-and-a-questionnaire-export-s">UB-132: Interview in rounds with a recommended answer, and a questionnaire export (S)</h3>
+<blockquote>
+<p>Change <code>question_forcer</code> to ask in rounds with a recommended answer on each question, and add an export of questions for someone else.</p>
+</blockquote>
+<p><strong>Product</strong> MiniMe · <strong>Source</strong> mattpocock/skills <code>skills/productivity/grilling</code> and <code>skills/productivity/to-questionnaire</code> (MIT, <code>bbadaa6</code>) · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> none · <strong>Evidence</strong> [V✓] [R] [U]</p>
+<p><strong>What.</strong> Each round asks every question whose prerequisites are settled, numbered, with a recommended answer, worded so that "yes" accepts it; later rounds follow from the answers. A second action writes a Markdown questionnaire for another person: interview the user only about the recipient and what they need back, then write questions aimed at that gap.</p>
+<p><strong>Why.</strong> <code>question_forcer</code> asks three to five questions in one go with no recommended answers, and <code>intake_interviewer</code> restates the idea [V✓ <code>backend/eo/registry.py</code>]. The round format gets answers faster, and no questionnaire export exists. The repo's out-of-scope notes say it sets no hard cap on questions and relies on the person stopping or steering [R].</p>
+<p><strong>Where.</strong> The <code>question_forcer</code> prompt in <code>backend/eo/registry.py</code>; the Plan tab frontend; a new export route.</p>
+<p><strong>How.</strong></p>
+<ol>
+<li>Rewrite the prompt in your own words.</li>
+<li>Add a round loop to the Plan tab: the answers feed the next round and the person can stop at any time. My addition [U]: pause after the third round and ask whether to continue, because each round costs a model call.</li>
+<li>Add the questionnaire export.</li>
+</ol>
+<p><strong>Done when.</strong> A test idea gives a first round in which every question carries a recommended answer; round two holds only questions that depend on round one; the export holds only gap questions.</p>
+<h3 id="ub-133-recipe-gates-for-menux-automations-acts-when-self-check-cooldown-bail-out-s">UB-133: Recipe gates for Menux automations: acts-when, self-check, cooldown, bail-out (S)</h3>
+<blockquote>
+<p>Add optional fields so an automation can decide not to act, check itself first, wait out a cooldown, and stop on its own.</p>
+</blockquote>
+<p><strong>Product</strong> Menux · <strong>Source</strong> marketingskills <code>skills/marketing-loops</code> (MIT, <code>2bf95ed</code>) · <strong>Status</strong> candidate · <strong>Depends</strong> UB-120 · <strong>Decision</strong> none · <strong>Evidence</strong> [V✓] [R] [U]</p>
+<p><strong>What.</strong> Four optional fields on an automation or recipe: <code>acts_when</code> (the condition for doing anything), <code>self_check</code> (a verification before acting), a cooldown or "already handled" state, and <code>bail_out</code> (when to skip, escalate or disable itself, and what to do on error).</p>
+<p><strong>Why.</strong> The Menux guide covers duplicate runs, leases and missed runs (section 5) and the definition fields, including <code>kind: recipe</code> (section 4), but a search of it finds no cooldown, no bail-out and no self-check [V✓]. marketing-loops says most runs of a good loop are "checked, nothing to do", that every scheduled loop needs a stop condition and remembered state, and that a loop missing them is a liability [R]. UB-120 adds skip reasons for scheduler-level causes (disabled, quiet hours, over budget); these gates are recipe-level causes and should feed the same list.</p>
+<p><strong>Where.</strong> <code>menux_feature_guide.md</code>, section 4 (the definition fields) and section 4.6 (recipes). This batch does not edit that chapter.</p>
+<p><strong>How.</strong></p>
+<ol>
+<li>Decide whether a recipe's <code>acts_when</code> is a condition from the closed action catalogue, so it still needs no model.</li>
+<li>Add the four fields to section 4 in its own patch (the HTML page is edited by hand under the rules in section 3).</li>
+<li>Feed a failed gate into UB-120's skip-reason list instead of building a second one.</li>
+</ol>
+<p><strong>Done when.</strong> Section 4 lists the four fields; a failed gate appears in UB-120's skip-reason list; a test shows a cooldown stops a second action inside its window.</p>
+<p><strong>Notes.</strong> A design idea that nobody has run [U].</p>
+<h3 id="ub-134-prove-that-vcrpy-and-sentry-still-see-anthropic-sdk-1x-calls-xs">UB-134: Prove that vcrpy and Sentry still see Anthropic SDK 1.x calls (XS)</h3>
+<blockquote>
+<p>Before the provider move (PD-2), test whether request recording and error tracing still see calls made by the new Anthropic SDK.</p>
+</blockquote>
+<p><strong>Product</strong> MiniMe · <strong>Source</strong> anthropics/skills <code>skills/claude-api/python/claude-api/sdk-upgrade.md</code> (Apache-2.0, <code>e4bb5d9</code>); provider consolidation guide H4 · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> none · <strong>Evidence</strong> [V✓] [R] [U]</p>
+<p><strong>What.</strong> A small test that makes one SDK call under <code>vcrpy</code> and checks the request was recorded, and checks that Sentry's httpx integration creates a span. If either is blind, call the SDK's <code>httpx2</code> alias at startup.</p>
+<p><strong>Why.</strong> Guide H4 says current <code>anthropic</code> releases need <code>httpx2</code> and pins <code>httpx2==2.16.0</code>, but not what follows from it [V✓]. The skill says tools that hook <code>httpx</code> (vcrpy, respx, pytest-httpx, OpenTelemetry, Sentry) silently stop seeing the SDK's requests, and that the fix is <code>httpx2.alias_httpx()</code> at the entry point [R]. MiniMe pins <code>httpx==0.28.1</code>, <code>vcrpy==8.3.0</code> and <code>sentry-sdk==2.19.2</code> [V✓ <code>backend/requirements.txt</code>].</p>
+<p><strong>Where.</strong> <code>backend/requirements.txt</code>; the provider layer; a test under <code>backend/tests</code>.</p>
+<p><strong>How.</strong></p>
+<ol>
+<li>In a throwaway virtual environment built from the guide's pins, run the test.</li>
+<li>If either tool is blind, add the alias at the entry point and note it in guide H4 the next time that chapter is edited.</li>
+</ol>
+<p><strong>Done when.</strong> The test passes with a recorded cassette and a Sentry span, or the decision to alias is recorded.</p>
+<p><strong>Notes.</strong> The claim comes from the skill [R]; the test decides. Scrub auth headers from any cassette.</p>
+<h3 id="ub-135-copy-editing-sweeps-for-the-growth-tab-s">UB-135: Copy-editing sweeps for the Growth tab (S)</h3>
+<blockquote>
+<p>A role that edits copy in seven ordered passes and reports what changed in each.</p>
+</blockquote>
+<p><strong>Product</strong> MiniMe · <strong>Source</strong> marketingskills <code>skills/copy-editing</code> (MIT, <code>2bf95ed</code>) · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> none · <strong>Evidence</strong> [V✓] [R]</p>
+<p><strong>What.</strong> Seven passes in order: Clarity, Voice and Tone, So What, Prove It, Specificity, Heightened Emotion, Zero Risk, returning the edits for each pass.</p>
+<p><strong>Why.</strong> <code>brand_voice_checker</code> covers only whether the voice is consistent [V✓], which is one of the seven. Lowest priority of this batch.</p>
+<p><strong>Where.</strong> <code>backend/eo/registry.py</code>; a new sub-tab in <code>frontend/app/components/tabs/GrowthTab.jsx</code>.</p>
+<p><strong>How.</strong></p>
+<ol>
+<li>Read the body of sweeps 3 to 7 (only sweeps 1 and 2 were read in full; the rest by title).</li>
+<li>Write one role prompt in your own words.</li>
+<li>Add the sub-tab and prove it with UB-093.</li>
+</ol>
+<p><strong>Done when.</strong> On five pieces of real copy the role's edits beat the unedited text in a blind comparison.</p></article><div class="toc"><b>On this page</b><a class="t2" href="#0-at-a-glance">0. At a glance</a><a class="t2" href="#1-register">1. Register</a><a class="t2" href="#2-batches">2. Batches</a><a class="t2" href="#3-how-to-add-features-the-patch-recipe">3. How to add features (the patch recipe)</a><a class="t2" href="#4-field-vocabulary-and-rules">4. Field vocabulary and rules</a><a class="t2" href="#5-where-the-original-upgrade-plan-went">5. Where the original upgrade plan went</a><a class="t2" href="#6-considered-not-added">6. Considered, not added</a><a class="t2" href="#7-sources-register">7. Sources register</a><a class="t2" href="#8-decision-log">8. Decision log</a><a class="t2" href="#batch-b01-2026-11-24-upgrade-plan-and-verified-spec-of-21-nov-2026-minus-the-finished-sx-series">Batch B01 (2026-11-24): Upgrade plan and verified spec of 21 ...</a><a class="t3" href="#ub-001-move-the-web-app-from-nextjs-14-to-a-supported-line-l">UB-001: Move the web app from Next.js 14 to a supported line (L)</a><a class="t3" href="#ub-002-decide-pillow-against-moviepy-then-act-m">UB-002: Decide Pillow against moviepy, then act (M)</a><a class="t3" href="#ub-003-move-e2b-bracex-and-wcmatch-together-m">UB-003: Move e2b, bracex and wcmatch together (M)</a><a class="t3" href="#ub-004-put-the-caddy-config-in-the-repo-and-set-the-edge-limits-m">UB-004: Put the Caddy config in the repo and set the edge lim...</a><a class="t3" href="#ub-005-block-cloud-metadata-and-link-local-addresses-at-the-host-firewall-s">UB-005: Block cloud-metadata and link-local addresses at the ...</a><a class="t3" href="#ub-006-run-url-fetches-behind-an-egress-proxy-or-in-the-sandbox-m">UB-006: Run URL fetches behind an egress proxy or in the sand...</a><a class="t3" href="#ub-007-audit-every-other-server-side-fetch-of-a-user-influenced-url-m">UB-007: Audit every other server-side fetch of a user-influen...</a><a class="t3" href="#ub-008-per-user-ingest-quotas-m">UB-008: Per-user ingest quotas (M)</a><a class="t3" href="#ub-009-daily-ingest-cost-cap-tied-to-the-usage-ledger-m">UB-009: Daily ingest cost cap tied to the usage ledger (M)</a><a class="t3" href="#ub-010-cap-voice-length-before-transcribing-s">UB-010: Cap voice length before transcribing (S)</a><a class="t3" href="#ub-011-re-set-the-size-caps-with-a-cost-model-s">UB-011: Re-set the size caps with a cost model (S)</a><a class="t3" href="#ub-012-turn-the-report-only-csp-into-an-enforced-one-m">UB-012: Turn the report-only CSP into an enforced one (M)</a><a class="t3" href="#ub-013-a-small-blocking-promptfoo-gate-m">UB-013: A small blocking promptfoo gate (M)</a><a class="t3" href="#ub-014-run-the-promptfoo-red-team-with-a-two-tenant-provider-m">UB-014: Run the promptfoo red-team with a two-tenant provider...</a><a class="t3" href="#ub-015-first-strix-run-on-staging-m">UB-015: First Strix run on staging (M)</a><a class="t3" href="#ub-016-property-tests-with-hypothesis-m">UB-016: Property tests with Hypothesis (M)</a><a class="t3" href="#ub-017-nightly-api-fuzzing-with-schemathesis-m">UB-017: Nightly API fuzzing with Schemathesis (M)</a><a class="t3" href="#ub-018-add-cost-per-task-and-web-product-scenarios-to-the-load-harness-m">UB-018: Add cost-per-task and web-product scenarios to the lo...</a><a class="t3" href="#ub-019-a-practice-lab-on-your-own-machine-a-small-fastapi-app-behind-caddy-s">UB-019: A practice lab on your own machine: a small FastAPI a...</a><a class="t3" href="#ub-020-pre-audit-package-for-the-daemon-m">UB-020: Pre-audit package for the daemon (M)</a><a class="t3" href="#ub-021-sbom-on-release-and-a-licence-allow-list-gate-m">UB-021: SBOM on release, and a licence allow-list gate (M)</a><a class="t3" href="#ub-022-pin-scanner-binaries-and-images-by-digest-s">UB-022: Pin scanner binaries and images by digest (S)</a><a class="t3" href="#ub-023-lurkr-as-an-advisory-ci-step-s">UB-023: Lurkr as an advisory CI step (S)</a><a class="t3" href="#ub-024-dependabot-for-the-docker-images-xs">UB-024: Dependabot for the Docker images (XS)</a><a class="t3" href="#ub-025-security-headers-for-the-book-site-xs">UB-025: Security headers for the book site (XS)</a><a class="t3" href="#ub-026-record-the-fix-patch-guide-in-the-book-s">UB-026: Record the fix patch guide in the book (S)</a><a class="t3" href="#ub-027-refresh-the-book-after-the-fixes-and-upgrades-m">UB-027: Refresh the book after the fixes and upgrades (M)</a><a class="t3" href="#ub-028-verify-on-stop-in-the-agent-loop-m">UB-028: Verify-on-stop in the agent loop (M)</a><a class="t3" href="#ub-029-skills-loader-for-m2c-m">UB-029: Skills loader for M2C (M)</a><a class="t3" href="#ub-030-add-promptfoos-coding-agent-risk-categories-to-the-q07-corpus-and-list-the-gaps-s">UB-030: Add promptfoo&#x27;s coding-agent risk categories to the Q...</a><a class="t3" href="#ub-031-golden-tasks-for-the-coding-agent-m">UB-031: Golden tasks for the coding agent (M)</a><a class="t3" href="#ub-032-local-mcp-client-for-m2c-l">UB-032: Local MCP client for M2C (L)</a><a class="t3" href="#ub-033-deferred-tool-loading-with-search-over-tool-specs-m">UB-033: Deferred tool loading with search over tool specs (M)</a><a class="t3" href="#ub-034-offer-codebase-memory-mcp-as-an-optional-local-server-s">UB-034: Offer codebase-memory-mcp as an optional local server...</a><a class="t3" href="#ub-035-rehearse-mcp-attacks-against-m2c-with-a-red-team-tool-you-still-have-to-name-s">UB-035: Rehearse MCP attacks against M2C with a red-team tool...</a><a class="t3" href="#ub-036-stuck-detection-beyond-identical-failures-m">UB-036: Stuck detection beyond identical failures (M)</a><a class="t3" href="#ub-037-mid-turn-user-steering-m">UB-037: Mid-turn user steering (M)</a><a class="t3" href="#ub-038-an-instruction-hierarchy-contract-in-the-system-prompt-s">UB-038: An instruction-hierarchy contract in the system promp...</a><a class="t3" href="#ub-039-observe-mode-before-enforce-mode-for-new-policy-rules-m">UB-039: Observe mode before enforce mode for new policy rules...</a><a class="t3" href="#ub-040-store-sandbox-denials-and-explain-them-to-the-model-m">UB-040: Store sandbox denials and explain them to the model (M)</a><a class="t3" href="#ub-041-signed-narrowing-grants-for-subagents-l">UB-041: Signed, narrowing grants for subagents (L)</a><a class="t3" href="#ub-042-compaction-that-re-injects-the-task-goal-with-a-lossless-log-m">UB-042: Compaction that re-injects the task goal, with a loss...</a><a class="t3" href="#ub-043-an-independent-verifier-context-and-step-graph-validation-l">UB-043: An independent verifier context and step-graph valida...</a><a class="t3" href="#ub-044-plan-mode-that-is-structural-plus-a-spec-first-interview-m">UB-044: Plan mode that is structural, plus a spec-first inter...</a><a class="t3" href="#ub-045-a-precision-first-review-command-l">UB-045: A precision-first review command (L)</a><a class="t3" href="#ub-046-add-a-hash-chain-to-the-local-event-store-s">UB-046: Add a hash chain to the local event store (S)</a><a class="t3" href="#ub-047-menux-memory-store-with-sources-validity-and-fts5-m">UB-047: Menux memory store with sources, validity and FTS5 (M)</a><a class="t3" href="#ub-048-trust-rule-and-a-review-queue-for-new-memories-m">UB-048: Trust rule and a review queue for new memories (M)</a><a class="t3" href="#ub-049-correcting-a-source-retires-its-dependents-and-deletes-cascade-m">UB-049: Correcting a source retires its dependents, and delet...</a><a class="t3" href="#ub-050-show-the-working-memory-before-a-task-and-report-what-was-used-m">UB-050: Show the working memory before a task, and report wha...</a><a class="t3" href="#ub-051-retention-scores-and-hot-warm-and-cold-tiers-m">UB-051: Retention scores and hot, warm and cold tiers (M)</a><a class="t3" href="#ub-052-learned-workflows-per-site-memory-a-lesson-writer-and-a-no-model-replay-l">UB-052: Learned workflows: per-site memory, a lesson writer a...</a><a class="t3" href="#ub-053-crawl4ai-as-an-optional-web-reader-s">UB-053: crawl4ai as an optional web reader (S)</a><a class="t3" href="#ub-054-a-capability-listing-command-xs">UB-054: A capability-listing command (XS)</a><a class="t3" href="#ub-055-a-blender-skill-pack-m">UB-055: A Blender skill pack (M)</a><a class="t3" href="#ub-056-an-independent-claim-check-pass-for-research-reports-m">UB-056: An independent claim-check pass for research reports (M)</a><a class="t3" href="#ub-057-generation-that-survives-a-closed-tab-l">UB-057: Generation that survives a closed tab (L)</a><a class="t3" href="#ub-058-project-based-learning-with-an-ai-tutor-milestone-by-milestone-l">UB-058: Project-based learning with an AI tutor, milestone by...</a><a class="t3" href="#ub-059-chat-about-any-slide-element-m">UB-059: Chat about any slide element (M)</a><a class="t3" href="#ub-060-course-level-undo-m">UB-060: Course-level undo (M)</a><a class="t3" href="#ub-061-a-self-contained-html-export-s">UB-061: A self-contained HTML export (S)</a><a class="t3" href="#ub-062-a-knowledge-base-with-mentions-m">UB-062: A knowledge base with @-mentions (M)</a><a class="t3" href="#ub-063-use-openmaics-published-advisories-as-a-free-test-checklist-xs">UB-063: Use OpenMAIC&#x27;s published advisories as a free test ch...</a><a class="t3" href="#ub-064-a-repeatable-skills-pipeline-select-scan-rewrite-evaluate-label-regress-m">UB-064: A repeatable skills pipeline: select, scan, rewrite, ...</a><a class="t3" href="#ub-065-growth-tab-seed-skills-from-marketingskills-m">UB-065: Growth tab seed skills from marketingskills (M)</a><a class="t3" href="#ub-066-research-and-notebooks-seeds-from-scientific-agent-skills-m">UB-066: Research and notebooks seeds from scientific-agent-sk...</a><a class="t3" href="#ub-067-m2c-built-in-skills-and-a-behaviour-baseline-m">UB-067: M2C built-in skills and a behaviour baseline (M)</a><a class="t3" href="#ub-068-security-reviewer-prompts-and-a-vetted-security-skills-library-m">UB-068: Security reviewer prompts and a vetted security skill...</a><a class="t3" href="#ub-069-role-ideas-from-gstack-and-bmad-s">UB-069: Role ideas from gstack and BMAD (S)</a><a class="t3" href="#ub-070-an-optional-writing-quality-pass-from-humanizer-s">UB-070: An optional writing-quality pass from humanizer (S)</a><a class="t3" href="#ub-071-the-overhang-and-draft-check-in-the-mechanical-engine-m">UB-071: The overhang and draft check in the mechanical engine...</a><a class="t3" href="#ub-072-compare-text-to-cads-per-process-rules-with-yours-s">UB-072: Compare text-to-cad&#x27;s per-process rules with yours (S)</a><a class="t3" href="#ub-073-spike-can-build123d-replace-freecad-inside-the-e2b-template-m">UB-073: Spike: can build123d replace FreeCAD inside the E2B t...</a><a class="t3" href="#ub-074-an-analyse-this-part-stress-check-l">UB-074: An &quot;analyse this part&quot; stress check (L)</a><a class="t3" href="#ub-075-cost-experiments-before-adopting-any-compressor-or-router-m">UB-075: Cost experiments before adopting any compressor or ro...</a><a class="t3" href="#ub-076-design-and-build-techniques-from-impeccable-taste-skill-and-ui-ux-pro-max-m">UB-076: Design and build techniques from impeccable, taste-sk...</a><a class="t3" href="#ub-077-screenshot-to-code-for-the-wireframe-flow-m">UB-077: Screenshot-to-code for the wireframe flow (M)</a><a class="t3" href="#ub-078-a-diagram-generator-from-diagram-design-m">UB-078: A diagram generator from diagram-design (M)</a><a class="t3" href="#ub-079-spike-html-to-deterministic-video-with-hyperframes-m">UB-079: Spike: HTML to deterministic video with hyperframes (M)</a><a class="t3" href="#ub-080-study-slide-generation-references-s">UB-080: Study slide-generation references (S)</a><a class="t2" href="#batch-b02-2026-11-24-rust-anything-and-fast-anything-from-a-trial-on-m2c">Batch B02 (2026-11-24): rust-anything and fast-anything, from...</a><a class="t3" href="#ub-081-cross-check-the-mg-z10-spike-with-rust-anything-m">UB-081: Cross-check the MG-Z10 spike with rust-anything (M)</a><a class="t3" href="#ub-082-port-only-profiled-hot-functions-with-fast-anything-m">UB-082: Port only profiled hot functions with fast-anything (M)</a><a class="t3" href="#ub-083-break-the-import-cycle-so-m2c-units-can-be-bridged-one-by-one-m">UB-083: Break the import cycle so m2c units can be bridged on...</a><a class="t2" href="#batch-b03-2026-11-26-review-of-promptfoo-strix-hypothesis-schemathesis-and-locust">Batch B03 (2026-11-26): Review of promptfoo, Strix, Hypothesi...</a><a class="t3" href="#ub-084-record-what-a-run-created-so-undo-and-approvals-touch-only-that-s">UB-084: Record what a run created, so undo and approvals touc...</a><a class="t2" href="#batch-b04-2026-11-26-review-of-gemini-cli-hermes-agent-mistral-vibe-and-codex">Batch B04 (2026-11-26): Review of gemini-cli, hermes-agent, m...</a><a class="t3" href="#ub-085-switch-off-core-dumps-and-debugger-attach-for-the-m2c-client-at-start-xs">UB-085: Switch off core dumps and debugger attach for the M2C...</a><a class="t3" href="#ub-086-session-goal-mode-with-a-token-budget-and-a-no-progress-stop-m">UB-086: Session goal mode with a token budget and a no-progre...</a><a class="t3" href="#ub-087-one-helper-that-frames-text-the-model-must-treat-as-data-s">UB-087: One helper that frames text the model must treat as d...</a><a class="t2" href="#batch-b05-2026-11-26-review-of-opencode-pi-tenuo-and-prismor">Batch B05 (2026-11-26): Review of OpenCode, Pi, Tenuo and Pri...</a><a class="t3" href="#ub-088-reject-repeated-json-keys-in-tool-arguments-xs">UB-088: Reject repeated JSON keys in tool arguments (XS)</a><a class="t3" href="#ub-089-ask-before-the-agent-edits-its-own-instruction-files-s">UB-089: Ask before the agent edits its own instruction files (S)</a><a class="t3" href="#ub-090-keep-the-full-tool-output-in-a-file-the-model-can-read-later-m">UB-090: Keep the full tool output in a file the model can rea...</a><a class="t3" href="#ub-091-canary-files-that-raise-an-alarm-when-the-agent-opens-them-s">UB-091: Canary files that raise an alarm when the agent opens...</a><a class="t3" href="#ub-092-credentials-the-model-can-use-but-never-see-m">UB-092: Credentials the model can use but never see (M)</a><a class="t3" href="#ub-093-prove-a-skill-or-prompt-change-helps-with-paired-with-and-without-evals-m">UB-093: Prove a skill or prompt change helps, with paired wit...</a><a class="t3" href="#ub-094-heal-half-written-markdown-while-a-reply-streams-s">UB-094: Heal half-written Markdown while a reply streams (S)</a><a class="t3" href="#ub-095-every-guard-fails-closed-proved-by-one-crash-test-per-guard-s">UB-095: Every guard fails closed, proved by one crash test pe...</a><a class="t2" href="#batch-b06-2026-11-26-review-of-sandbox-runtime-codebase-memory-mcp-django-and-argus">Batch B06 (2026-11-26): Review of sandbox-runtime, codebase-m...</a><a class="t3" href="#ub-096-close-the-sandboxs-protected-path-gaps-more-names-absent-paths-nested-repos-m">UB-096: Close the sandbox&#x27;s protected-path gaps: more names, ...</a><a class="t2" href="#batch-b07-2026-11-27-review-of-open-code-review-mixdog-cordum-preloop-caura-and-orca">Batch B07 (2026-11-27): Review of open-code-review, mixdog, c...</a><a class="t3" href="#ub-097-collapse-repeated-and-noisy-tool-output-before-it-is-sent-again-s">UB-097: Collapse repeated and noisy tool output before it is ...</a><a class="t3" href="#ub-098-a-static-gate-on-the-code-paths-that-can-step-around-row-level-security-m">UB-098: A static gate on the code paths that can step around ...</a><a class="t3" href="#ub-099-destructive-git-commands-ask-even-when-an-allow-rule-matches-s">UB-099: Destructive git commands ask even when an allow rule ...</a><a class="t3" href="#ub-100-a-drafting-eval-for-the-menux-planner-m">UB-100: A drafting eval for the Menux Planner (M)</a><a class="t2" href="#batch-b08-2026-11-27-review-of-mnemosyne-memosync-agentmemory-mempalace-claude-mem-and-graphiti">Batch B08 (2026-11-27): Review of Mnemosyne, MemoSync, agentm...</a><a class="t3" href="#ub-101-a-near-duplicate-filter-for-the-nightly-consolidation-job-s">UB-101: A near-duplicate filter for the nightly consolidation...</a><a class="t3" href="#ub-102-an-import-can-never-carry-its-own-provenance-xs">UB-102: An import can never carry its own provenance (XS)</a><a class="t3" href="#ub-103-text-marked-private-is-never-stored-xs">UB-103: Text marked private is never stored (XS)</a><a class="t3" href="#ub-104-re-check-stored-memory-against-todays-secret-rules-s">UB-104: Re-check stored memory against today&#x27;s secret rules (S)</a><a class="t3" href="#ub-105-memory-checkup-conflicts-and-staleness-each-with-a-reason-m">UB-105: Memory checkup: conflicts and staleness, each with a ...</a><a class="t3" href="#ub-106-one-memory-test-pack-written-as-data-that-every-memory-feature-must-pass-s">UB-106: One memory test pack, written as data, that every mem...</a><a class="t3" href="#ub-107-four-read-first-checks-before-borrowing-more-from-the-memory-repos-s">UB-107: Four read-first checks before borrowing more from the...</a><a class="t2" href="#batch-b09-2026-11-27-review-of-webcmd-crawl4ai-agent-desktop-browser-use-and-agent-reach">Batch B09 (2026-11-27): Review of webcmd, crawl4ai, agent-des...</a><a class="t3" href="#ub-108-correct-four-places-in-the-menux-guide-from-the-agent-desktop-131-re-read-xs">UB-108: Correct four places in the Menux guide from the agent...</a><a class="t3" href="#ub-109-add-webcmds-redaction-cases-to-the-mg-z04-vectors-and-check-an-ntlm-gap-xs">UB-109: Add webcmd&#x27;s redaction cases to the MG-Z04 vectors an...</a><a class="t3" href="#ub-110-warn-when-a-clipped-page-looks-like-a-bot-check-or-a-consent-wall-s">UB-110: Warn when a clipped page looks like a bot check or a ...</a><a class="t3" href="#ub-111-a-browser-tool-returns-only-what-changed-within-a-budget-m">UB-111: A browser tool returns only what changed, within a bu...</a><a class="t3" href="#ub-112-run-tools-that-keep-a-login-with-a-private-home-directory-s">UB-112: Run tools that keep a login with a private home direc...</a><a class="t2" href="#batch-b10-2026-11-29-review-of-uncut-openhands-zeroshot-ouroboros-and-nightshift">Batch B10 (2026-11-29): Review of UNCUT, OpenHands, zeroshot,...</a><a class="t3" href="#ub-113-let-the-agent-ask-for-a-secret-without-the-model-ever-seeing-it-s">UB-113: Let the agent ask for a secret without the model ever...</a><a class="t3" href="#ub-114-reserve-the-cost-before-each-model-call-and-never-record-an-unknown-cost-as-zero-m">UB-114: Reserve the cost before each model call and never rec...</a><a class="t3" href="#ub-115-tell-the-model-when-a-tool-argument-was-ignored-or-refused-s">UB-115: Tell the model when a tool argument was ignored or re...</a><a class="t3" href="#ub-116-browser-tests-of-the-web-app-against-a-scripted-fake-model-m">UB-116: Browser tests of the web app against a scripted fake ...</a><a class="t3" href="#ub-117-check-whether-a-detached-grandchild-survives-m2cs-command-kill-s">UB-117: Check whether a detached grandchild survives M2C&#x27;s co...</a><a class="t3" href="#ub-118-report-step-limit-and-repeated-failure-stops-in-headless-mode-as-what-they-are-xs">UB-118: Report step-limit and repeated-failure stops in headl...</a><a class="t3" href="#ub-119-keep-part-of-the-shared-pool-free-for-interactive-use-when-menux-runs-s">UB-119: Keep part of the shared pool free for interactive use...</a><a class="t3" href="#ub-120-show-why-a-menux-run-will-not-happen-and-what-runs-next-before-it-runs-s">UB-120: Show why a Menux run will not happen, and what runs n...</a><a class="t2" href="#batch-b11-2026-11-29-review-of-blender-skills-hyperresearch-openmaic-and-ponytail">Batch B11 (2026-11-29): Review of blender-skills, hyperresear...</a><a class="t3" href="#ub-121-deterministic-quote-and-number-checks-on-source-grounded-text-s">UB-121: Deterministic quote and number checks on source-groun...</a><a class="t3" href="#ub-122-open-access-full-text-for-scholarly-results-m">UB-122: Open-access full text for scholarly results (M)</a><a class="t3" href="#ub-123-a-retraction-flag-on-scholarly-results-s">UB-123: A retraction flag on scholarly results (S)</a><a class="t3" href="#ub-124-a-static-test-that-no-iframe-combines-allow-scripts-with-allow-same-origin-xs">UB-124: A static test that no iframe combines allow-scripts w...</a><a class="t3" href="#ub-125-test-a-smallest-complete-change-prompt-rule-on-m2c-before-adopting-it-s">UB-125: Test a &quot;smallest complete change&quot; prompt rule on M2C ...</a><a class="t2" href="#batch-b12-2026-11-29-review-of-marketingskills-scientific-agent-skills-anthropicsskills-and-mattpocockskills">Batch B12 (2026-11-29): Review of marketingskills, scientific...</a><a class="t3" href="#ub-126-a-review-queue-for-missed-quiz-questions-and-flashcards-s">UB-126: A review queue for missed quiz questions and flashcar...</a><a class="t3" href="#ub-127-growth-analytics-a-tracking-plan-builder-with-a-naming-check-s">UB-127: Growth Analytics: a tracking-plan builder with a nami...</a><a class="t3" href="#ub-128-a-deterministic-ab-test-calculator-s">UB-128: A deterministic A/B test calculator (S)</a><a class="t3" href="#ub-129-follow-up-check-questions-after-plan-and-research-outputs-s">UB-129: Follow-up check questions after Plan and Research out...</a><a class="t3" href="#ub-130-verify-cited-dois-and-export-bibtex-s">UB-130: Verify cited DOIs and export BibTeX (S)</a><a class="t3" href="#ub-131-a-retro-command-for-m2c-that-proposes-environment-changes-s">UB-131: A /retro command for M2C that proposes environment ch...</a><a class="t3" href="#ub-132-interview-in-rounds-with-a-recommended-answer-and-a-questionnaire-export-s">UB-132: Interview in rounds with a recommended answer, and a ...</a><a class="t3" href="#ub-133-recipe-gates-for-menux-automations-acts-when-self-check-cooldown-bail-out-s">UB-133: Recipe gates for Menux automations: acts-when, self-c...</a><a class="t3" href="#ub-134-prove-that-vcrpy-and-sentry-still-see-anthropic-sdk-1x-calls-xs">UB-134: Prove that vcrpy and Sentry still see Anthropic SDK 1...</a><a class="t3" href="#ub-135-copy-editing-sweeps-for-the-growth-tab-s">UB-135: Copy-editing sweeps for the Growth tab (S)</a></div></div></main><small class="mm-built">Private. Built 2026-11-28 from commit 41ac2c6.</small><script id="bk-chapter-script">
 (function(){
   // Reading progress bar
   var bar = document.querySelector('.bk-progress');
@@ -5753,5 +6093,5 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
     });
   }
 })();
-</script><script type="module" src="assets/js/shell.js"></script><!-- source: data/docs/upgrade_backlog.md sha256=fb914adb346cc790fa4463ede1738d373ead75c6624d47279ee884904e0b3c81 -->
+</script><script type="module" src="assets/js/shell.js"></script><!-- source: data/docs/upgrade_backlog.md sha256=c3daa54ca4a5ec56a9f143e06c654e3efb9a6d7cba06bded07285733b6c06ecf -->
 </body></html>

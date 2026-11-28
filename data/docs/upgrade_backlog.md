@@ -14,16 +14,16 @@ This file is the one place where every feature you might build later is written 
 
 *Generated from the entries by `python scripts/check_backlog.py --write`. Do not edit by hand.*
 
-**125 features** in 11 batches: 118 candidate · 0 accepted · 0 building · 0 done · 5 parked · 2 dropped.
+**135 features** in 12 batches: 128 candidate · 0 accepted · 0 building · 0 done · 5 parked · 2 dropped.
 
 | Product | candidate | accepted | building | done | parked | dropped | Total |
 |---|---|---|---|---|---|---|---|
-| MiniMe | 49 | 0 | 0 | 0 | 2 | 0 | 51 |
-| M2C | 34 | 0 | 0 | 0 | 2 | 0 | 36 |
-| Menux | 15 | 0 | 0 | 0 | 1 | 2 | 18 |
+| MiniMe | 57 | 0 | 0 | 0 | 2 | 0 | 59 |
+| M2C | 35 | 0 | 0 | 0 | 2 | 0 | 37 |
+| Menux | 16 | 0 | 0 | 0 | 1 | 2 | 19 |
 | Shared | 16 | 0 | 0 | 0 | 0 | 0 | 16 |
 | Book | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
-| **All** | **118** | **0** | **0** | **0** | **5** | **2** | **125** |
+| **All** | **128** | **0** | **0** | **0** | **5** | **2** | **135** |
 
 ## 1. Register
 
@@ -156,6 +156,16 @@ This file is the one place where every feature you might build later is written 
 | UB-123 | A retraction flag on scholarly results | Carry OpenAlex's retraction flag with each paper and warn before a retracted paper is used as a source. | MiniMe | hyperresearch `src/hyperresearch/core/scholar.py` (MIT, read at `8f192b88`) [R] | S | candidate | B11 |
 | UB-124 | A static test that no iframe combines allow-scripts with allow-same-origin | A source-scanning test fails the build if an iframe gets both allow-scripts and allow-same-origin, with one named exception. | MiniMe | OpenMAIC `tests/security/iframe-sandbox.test.ts` (MIT at HEAD, read at `7df05ba9`) [R], my idea for steps 3 and 4 | XS | candidate | B11 |
 | UB-125 | Test a "smallest complete change" prompt rule on M2C before adopting it | Two pieces of prompt text from ponytail, kept only if your own paired eval shows a gain. | M2C | ponytail `skills/ponytail/SKILL.md` and `benchmarks/` (MIT, read at `ebd8654c`) [R], my idea for the gate | S | candidate | B11 |
+| UB-126 | A review queue for missed quiz questions and flashcards | Give missed quiz questions and flashcards a next-due date in Leitner boxes so study sessions bring them back. | MiniMe | my idea; mattpocock/skills `skills/productivity/teach` (MIT, `bbadaa6`) | S | candidate | B12 |
+| UB-127 | Growth Analytics: a tracking-plan builder with a naming check | Fill the empty Growth Analytics sub-tab with a tracking-plan table and a rule check on event names. | MiniMe | marketingskills `skills/analytics` (MIT, `2bf95ed`) | S | candidate | B12 |
+| UB-128 | A deterministic A/B test calculator | Sample size and significance for Growth Analytics, written with the standard library and scipy so the maths never comes from a model. | MiniMe | marketingskills `skills/ab-testing` (MIT, `2bf95ed`); my own check of the formula | S | candidate | B12 |
+| UB-129 | Follow-up check questions after Plan and Research outputs | After a substantive Plan or Research answer, offer two or three specific questions that help the reader check it, once per conversation. | MiniMe | anthropics/skills `skills/discernment-nudge` (Apache-2.0, `e4bb5d9`) | S | candidate | B12 |
+| UB-130 | Verify cited DOIs and export BibTeX | Check every DOI in a Research report against Crossref by title, first author and year, flag duplicates, and offer BibTeX. | MiniMe | scientific-agent-skills `skills/citation-management` (its `license:` field says "MIT License"; root MIT; `c21d13b3`) | S | candidate | B12 |
+| UB-131 | A `/retro` command for M2C that proposes environment changes | Read a finished session's transcript and propose changes to the agent's environment, as a file the person applies by hand. | M2C | mattpocock/skills `skills/engineering/retro` (MIT, `bbadaa6`) | S | candidate | B12 |
+| UB-132 | Interview in rounds with a recommended answer, and a questionnaire export | Change `question_forcer` to ask in rounds with a recommended answer on each question, and add an export of questions for someone else. | MiniMe | mattpocock/skills `skills/productivity/grilling` and `skills/productivity/to-questionnaire` (MIT, `bbadaa6`) | S | candidate | B12 |
+| UB-133 | Recipe gates for Menux automations: acts-when, self-check, cooldown, bail-out | Add optional fields so an automation can decide not to act, check itself first, wait out a cooldown, and stop on its own. | Menux | marketingskills `skills/marketing-loops` (MIT, `2bf95ed`) | S | candidate | B12 |
+| UB-134 | Prove that vcrpy and Sentry still see Anthropic SDK 1.x calls | Before the provider move (PD-2), test whether request recording and error tracing still see calls made by the new Anthropic SDK. | MiniMe | anthropics/skills `skills/claude-api/python/claude-api/sdk-upgrade.md` (Apache-2.0, `e4bb5d9`); provider consolidation guide H4 | XS | candidate | B12 |
+| UB-135 | Copy-editing sweeps for the Growth tab | A role that edits copy in seven ordered passes and reports what changed in each. | MiniMe | marketingskills `skills/copy-editing` (MIT, `2bf95ed`) | S | candidate | B12 |
 
 ## 2. Batches
 
@@ -174,6 +184,7 @@ This file is the one place where every feature you might build later is written 
 | B09 | 2026-11-27 | Review of webcmd, crawl4ai, agent-desktop, browser-use and Agent-Reach | 5 | UB-108 to UB-112 |
 | B10 | 2026-11-29 | Review of UNCUT, OpenHands, zeroshot, Ouroboros and Nightshift | 8 | UB-113 to UB-120 |
 | B11 | 2026-11-29 | Review of blender-skills, hyperresearch, OpenMAIC and ponytail | 5 | UB-121 to UB-125 |
+| B12 | 2026-11-29 | Review of marketingskills, scientific-agent-skills, anthropics/skills and mattpocock/skills | 10 | UB-126 to UB-135 |
 
 ## 3. How to add features (the patch recipe)
 
@@ -480,6 +491,17 @@ The "upgrade plan" (21 Nov 2026) and its "verified spec" were split three ways. 
 | ponytail status band and board (cost, reuse rate, tests passed) | M2C's status line (item C09) already plans mode, model class, tainted flag, context and credits. A reuse rate needs code-diff analysis; ponytail keeps its data local [R] | UB-125 shows the prompt helps |
 | ponytail `/ponytail-debt` (a ledger of `shortcut:` comments) | Needs a convention first. UB-045 already treats a `shortcut:` comment that names its limit as a decision, which is enough for now [R] | UB-125 is adopted |
 | ponytail benchmark harness (`benchmarks/agentic/run.py`) | Do not run it: it starts agents with `--permission-mode bypassPermissions` and executes the code they write [R, run.py line 321]. The method is taken (UB-031, UB-064, UB-093) | never |
+| anthropics/skills `skill-creator` description optimiser (`run_loop.py`) | The runner needs the `claude -p` command line and writes into `.claude/commands/` [R]; it needs the loader (UB-029) and over ten skills first | UB-029 is built and there are over ten skills |
+| anthropics/skills OOXML validators and schemas (docx, pptx, xlsx) | You write files with python-pptx and python-docx; the validators target hand-edited XML, and the bundled schemas are not in that repo's notices file [R] | you edit OOXML by hand |
+| anthropics/skills `claude-api` reference | Its model table is cached 2026-10-06 and it says to always use Opus, against PD-1; your guide was checked 2026-11-18 [R]. One finding is kept as UB-134 | never as copy |
+| anthropics/skills `webapp-testing`, `academy-guide` | `with_server.py` is a thin `shell=True` wrapper [R], and UB-116 already plans Playwright tests against a scripted fake model; `academy-guide` is a guide to Claude products only [R] | never |
+| anthropics/skills `doc-coauthoring` reader test | No licence file, so ideas only [R]. The idea: a fresh-context model answers predicted reader questions and checks a draft for ambiguity; useful as a check on `prd_writer` output | you want a PRD check; write your own prompt |
+| marketingskills `marketing-council` | It simulates twelve real, mostly living people [R]; keep only the idea of disagreeing framework lenses, not named people | you add a Plan-tab panel |
+| marketingskills `competitor-profiling` dated snapshots | Needs paid scraping and SEO APIs [R]; the layout (raw pulls under a dated folder, then a profile) fits Menux's site-change template | the Menux templates are built |
+| marketingskills `tools/clis` (67 Node command-line tools) | Node, keys from the environment, some send email or write data [R]; conflicts with Menux's local vault (O1) | never |
+| scientific-agent-skills `statistical-power`, `experimental-design` | `statistical-power` needs `statsmodels`, which is not in your requirements [R]; UB-128 covers the A/B case | users ask for power analysis beyond A/B tests |
+| mattpocock/skills `wayfinder`, `triage`, `research` | `wayfinder` and `triage` need an issue tracker (`triage` judged by its description only); `research` duplicates `web_researcher` and UB-056 [R] | never |
+| Sub-agent depth guard (mattpocock/skills `.out-of-scope/subagent-recursion.md`) | Its position is that the harness must cap depth. Already designed: the M2C build plan's L02 says subagents get no further spawning [V✓] | never |
 
 ## 7. Sources register
 
@@ -546,10 +568,10 @@ One row per source. `Checked` is `—` until you or a session has opened the sou
 | Storm, GPT Researcher | — | not stated | READ | UB-056 | — |
 | OpenMAIC | https://github.com/THU-MAIC/OpenMAIC | MIT at HEAD (`LICENSE` read at `7df05ba9`). It was AGPL-3.0 from 2026-03-13 to 2026-06-17 and was relicensed by one commit (`beac93ab`) with no contributor agreement found; `packages/mathml2omml` is LGPL-3.0-or-later | LEARN (ideas only until the relicence risk is settled; never the LGPL package) | UB-057, UB-058, UB-059, UB-060, UB-061, UB-062, UB-063, UB-124 | licence and history read 2026-11-27; generation run, undo, export, PBL v3 and mention picker read from source, not run; advisory pages not opened |
 | ponytail | https://github.com/DietrichGebert/ponytail | MIT (`LICENSE` read at `ebd8654c`) | LEARN (method and prompt text; do not run its harness) | UB-031, UB-045, UB-064, UB-093, UB-125 | licence read 2026-11-27; skills, benchmark harness and a network scan of the hooks read from source, not run |
-| marketingskills | — | MIT | SEEDS | UB-065 | — |
-| scientific-agent-skills | — | not stated | SEEDS | UB-066 | — |
-| anthropics/skills | — | not stated | READ, SEEDS | UB-067 | — |
-| mattpocock/skills | — | not stated | SEEDS | UB-067 | — |
+| marketingskills | https://github.com/coreyhaines31/marketingskills | MIT (`LICENSE` read at `2bf95ed`, Corey Haines) | SEEDS | UB-065, UB-127, UB-128, UB-133, UB-135 | 2026-11-29: `LICENSE` read. Skill text carries sponsor markers; `tools/clis` is not for reuse |
+| scientific-agent-skills | https://github.com/K-Dense-AI/scientific-agent-skills | root MIT (`LICENSE.md` read at `c21d13b3`, K-Dense Inc); 16 of 177 skills not permissive or not stated (UB-066) | SEEDS | UB-064, UB-066, UB-130 | 2026-11-29: root and each skill's `license:` field read; `citation-management` says MIT |
+| anthropics/skills | https://github.com/anthropics/skills | Apache-2.0 in 17 of 18 skill folders (`LICENSE.txt` read, unmodified; docx, pdf, pptx, xlsx leave the copyright line as a template); no root LICENSE; `doc-coauthoring` has none, so ideas only | READ, SEEDS | UB-029, UB-031, UB-061, UB-064, UB-067, UB-093, UB-129, UB-134 | 2026-11-29: read at `e4bb5d9`. Notices list FFmpeg (GPL-3.0); the bundled office schemas are not listed |
+| mattpocock/skills | https://github.com/mattpocock/skills | MIT (`LICENSE` read at `bbadaa6`, Matt Pocock) | SEEDS | UB-029, UB-042, UB-043, UB-045, UB-058, UB-067, UB-126, UB-131, UB-132 | 2026-11-29: `LICENSE` read; skills assume an issue tracker |
 | addyosmani/agent-skills | — | not stated | SEEDS | UB-067 | — |
 | andrej-karpathy-skills | — | MIT | SEEDS | UB-067 | — |
 | Anthropic-Cybersecurity-Skills | — | community project, not affiliated | READ, SEEDS | UB-068 | — |
@@ -593,6 +615,7 @@ Every change of status, and every general decision about this backlog. `--set-st
 | 2026-11-29 | — | batch B11 created | four reference repos (blender-skills, hyperresearch, OpenMAIC, ponytail) read and their licences recorded; the review's recommendations applied as the decisions: existing entries extended in place (UB-031, UB-045, UB-056, UB-057, UB-058, UB-060, UB-061, UB-062, UB-063, UB-064, UB-093), UB-121 to UB-124 added, UB-125 added as my own idea, UB-055 dropped and UB-059 parked (premises wrong), 15 rows added to section 6, one sentence added to the recipe in section 3. Other chapters not edited |
 | 2026-11-29 | UB-055 | candidate -> dropped | generic checklists in the five skills read, and the pack needs a BlenderMCP that runs unsandboxed Python; no Blender use case found; reopen when one is named (batch B11) |
 | 2026-11-29 | UB-059 | candidate -> parked | the build workbench already has click-to-element chat (W6.5) and MiniMe has no slide renderer to apply it to; reopen when slides are rendered (batch B11) |
+| 2026-11-29 | — | batch B12 created | four skills repos (marketingskills, scientific-agent-skills, anthropics/skills, mattpocock/skills) read and their licences recorded; the review's recommendations applied as the decisions: existing entries extended in place (UB-029, UB-031, UB-042, UB-043, UB-045, UB-058, UB-061, UB-064, UB-065, UB-066, UB-067, UB-093), UB-126 to UB-135 added, eleven items recorded in section 6. UB-065's open question answered (the Growth roles exist under other names). Other chapters not edited |
 
 ## Batch B01 (2026-11-24): Upgrade plan and verified spec of 21 Nov 2026, minus the finished SX series
 
@@ -1241,6 +1264,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 **Notes.** Third-party skills often tell agents to run `curl | bash` installers [R], which is why step 5 matters.
 
+**Added in B12 (frontmatter and authoring rules).** anthropics/skills `skills/skill-creator/scripts/quick_validate.py` (Apache-2.0, read at `e4bb5d9`) accepts only these keys: name, description, license, allowed-tools, metadata, compatibility; a name of at most 64 characters with no leading, trailing or double hyphen; a description of at most 1024 characters with no `<` or `>`; compatibility of at most 500 [R]. That repo's `spec/agent-skills-spec.md` is only a pointer to agentskills.io, so re-read the spec there before coding. marketingskills' `AGENTS.md` caps a description at 500 characters [R]; take the stricter cap as your budget (my suggestion [U]). mattpocock/skills has `scripts/check-frontmatter.mjs` because a skill with bad YAML is skipped silently on install [R]: the loader must list every invalid skill with the reason and never skip one quietly. Its `writing-for-agents` (MIT) treats a description as a "context pointer": put the trigger first, one trigger per branch, cut identity the body already carries [R].
+
 ### UB-030: Add promptfoo's coding-agent risk categories to the Q07 corpus and list the gaps (S)
 
 > Q07 is already planned; take promptfoo's coding-agent risk categories and write rows only for what the current tests miss.
@@ -1285,6 +1310,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 6. For tasks about a safety property (path escape, injection, forged token), add a hidden check that runs the produced code on adversarial input inside the sandbox, and a known-bad reference answer that passes the happy path and fails the check, so each check is proven able to fail. Count source lines changed without tests, and count tests written as a gain, not as bloat [R ponytail `benchmarks/agentic/README.md`]. Never copy its harness: it starts agents with `bypassPermissions` [R].
 
 **Done when.** A baseline table exists and has been rerun once after a change.
+
+**Added in B12.** anthropics/skills `skills/skill-creator/agents/grader.md` (Apache-2.0) has the grader also criticise the eval itself: flag assertions that pass trivially and suggest more discriminating ones [R]. It complements the known-bad reference answers in this entry, which prove a hidden check can fail: the grader review catches weak tests that have no such reference. After the ten tasks are written, run it once and replace any task that cannot fail.
 
 ### UB-032: Local MCP client for M2C (L)
 
@@ -1549,6 +1576,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 **Added in B07 (a second template).** Open-code-review's compression prompt asks for five headed sections only (identified code issues, tool call conclusions, completed tasks, pending tasks, current focus) and five rules: no specific code, only file paths and issue types; no repetition; omit a section with nothing in it; tasks as complete sentences; current focus in at most one sentence [R]. It is shorter than Gemini's seven sections and suits review runs. For step 4 treat its "current focus" line as the place to put the goal envelope, and keep Hermes's "Unverified" section, which it lacks [U].
 
+**Added in B12 (a `/handoff` command).** mattpocock/skills `skills/productivity/handoff` (MIT, read at `bbadaa6`) is 16 lines: write a document that lets a fresh agent continue; save it outside the workspace (the temp directory); point to specs, plans, issues and commits by path instead of copying them; redact secrets; end with a "suggested skills" section [R]. M2C already has a redactor to reuse (`m2c/src/m2c/secrets/redact.py` [V✓]).
+
 ### UB-043: An independent verifier context and step-graph validation (L)
 
 > A second, separate model context checks the result; a multi-step plan is validated before any step starts.
@@ -1572,6 +1601,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 **Done when.** The plan checker rejects each of the five cases in step 1 and accepts a valid plan; a verifier that tries to write a file fails the run; the verifier cannot see the author's reasoning.
 
 **Notes.** Open-code-review's `--analysis` mode runs a separate read-only investigation of a change, reading files from the chosen revisions and not from the working tree, with its own token budget [R README]. For this entry's verifier: give it the commit being judged as a snapshot, so a later edit in the work tree cannot change what it reads [U]. Size stays L for both halves; half (a) alone is about M [U]. The zeroshot licence is MIT: the root `LICENSE` and the three nested ones under `sdks/python` and `plugins/` were all read (section 7).
+
+**Added in B12 (slicing rules).** mattpocock/skills `skills/engineering/to-tickets` (MIT) cuts work into vertical slices through every layer (schema, API, UI, tests), each demoable alone and sized for one fresh context, and gives every ticket the tickets that block it; a wide mechanical refactor is the exception and is sequenced as expand (add the new form beside the old), migrate in batches, then contract (delete the old) [R]. The blocking edges are exactly the graph this feature validates: reject cycles and any blocker that names no ticket. Its latest commit also has each ticket's Parent section name the parent issue's title followed by its reference [R `bbadaa6`].
 
 ### UB-044: Plan mode that is structural, plus a spec-first interview (M)
 
@@ -1623,6 +1654,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 **Done when.** You have your own precision and cost figures; a fixture finding with no concrete case is rejected; The filter pass removes a planted wrong comment and keeps a true one; a removed comment appears in the run record with its reason; a comment whose anchor text was altered is re-located or reported unplaced; the review ends with PASS or FAIL.
 
 **Notes.** Open-code-review and Mixdog are both Apache-2.0, so prompt text and rule files may be copied with the notice kept and changes marked; rewrite anyway, because the prompts are tuned to their own tools. Steps 5, 6 and 10 are prompt text (XS to S) and can be tried first; step 9 is the large one. ponytail is MIT, so its review text may be copied with the notice kept. The vendor numbers in Why are README level.
+
+**Added in B12 (a Spec axis).** mattpocock/skills `skills/engineering/code-review` (MIT) reviews a diff on two axes run as parallel fresh-context sub-agents: Standards (the repo's documented standards plus a fixed baseline of Fowler code smells that a repo rule overrides) and Spec (does the diff match the originating spec) [R]. Add the Spec axis, fed by the acceptance criteria of UB-044. It also fails early on a bad ref or an empty diff, before any sub-agent starts.
 
 ### UB-046: Add a hash chain to the local event store (S)
 
@@ -1935,6 +1968,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 **Notes.** Ideas only. OpenMAIC's PBL v3 needs its agent runtime, a hosted sandbox, PostgreSQL progress and React 19, and ships only hand-made installed projects: generated v3 projects are not enabled [R]. The stack gap and the relicence caveat in section 7 make copying a poor deal.
 
+**Added in B12.** mattpocock/skills `skills/productivity/teach` (MIT) keeps a mission file (why the learner wants this), numbered learning records used to choose the next lesson, and a resource list, and it separates in-the-moment fluency from long-term storage strength, using retrieval practice, spacing and interleaving [R]. For the milestone tutor, store one short mission per project and one short learning record per milestone. Spacing does not exist in MiniMe yet; see UB-126.
+
 ### UB-059: Chat about any slide element (M)
 
 > Select an element on a generated slide and ask about it.
@@ -1996,6 +2031,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 **Done when.** Both tests pass and a note exports to a file that opens offline.
 
 **Notes.** No code is reused. OpenMAIC's exporter is browser-side TypeScript tied to its scene model, and its PPTX maths path imports an LGPL package (`lib/export/latex-to-omml.ts` imports `mathml2omml`) [R]: never copy it (section 6). `exporter.py` does not handle LaTeX today [V✓: no match for latex, math or omml]; if notes need it, show the LaTeX source as text first.
+
+**Added in B12.** This entry is now the HTML export only. One idea from anthropics/skills `skills/pptx` (Apache-2.0) is left for later: make visual QA a required step, rendering the slides to images and looking at them before delivery [R]. It is not needed for HTML, and it would need LibreOffice where PPTX export runs (not checked); today's `_write_pptx` is a default-template text dump with no overflow handling [V✓ `backend/agents/exporter.py` at `121e06c`]. The skill's OOXML validators are not worth copying: they target hand-edited XML, and the schemas bundled in its docx, pptx and xlsx skills are not listed in that repo's third-party notices file [R].
 
 ### UB-062: A knowledge base with @-mentions (M)
 
@@ -2061,11 +2098,13 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 **Notes.** The Hermes scanner's own header lists a known gap: language file-write calls aimed at the agent's own configuration are only low severity [R]. Cover that case in your scan. Do not copy skills out of the Hermes repo without reading each folder's licence: 17 nested `LICENSE` or `NOTICE` files exist under `skills/`, `optional-skills/`, `plugins/` and one desktop plugin, and their terms were not read (section 7). B10 (Ouroboros) adds three rules for step 5 [R `ouroboros/skill_acceptance.py`, `tools/skill_preflight.py`, `docs/CHECKLISTS.md`]: the review is bound to a digest of the skill's content, so any change makes it unreviewed; the owner's acceptance is stored outside the skill's own files, so the skill cannot forge it; and one checklist item asks whether the permissions a skill declares match what its code does. The rest of that system (executable plugins, extensions, a marketplace) is heavier than a `SKILL.md` pipeline needs and was not taken. ponytail's harness starts agents with `--permission-mode bypassPermissions` and runs the code they write [R `benchmarks/agentic/run.py` line 321]: never run it outside a sandbox, and take the method only. The blender-skills setup document pipes a downloaded script into PowerShell (`irm` into `iex`) [R `docs/BLENDER_MCP_SETUP.md`]: use that line as a fixture for the scanner's pipe-to-shell rule.
 
+**Added in B12.** (a) scientific-agent-skills (MIT root, K-Dense) publishes a scan of its 177 skills: 32 critical and 21 high findings, 159 skills rated safe by the scanner, made with the third-party package `cisco-ai-skill-scanner` 2.3.2 and an LLM analyser [R `docs/security-report.json`]. Its own triage says most CRITICAL findings are credential reads and substring false positives, and that the scanner's `is_safe` is not a certification [R]. Use the triage method; the package's licence was not read. (b) An import lint (my idea [U]): reject third-party skill text that names a model or a price and strip sponsor markers. Examples: anthropics/skills `skills/claude-api/SKILL.md` says to always use `claude-opus-5-5` [R], which would work against the cheaper-model plan in the provider guide (PD-1), and marketingskills marks paid partners with a diamond and keeps a `partners.json` [R]. (c) Never run bundled scripts during import: `skills/webapp-testing/scripts/with_server.py` uses `shell=True`, and skill-creator's `run_eval.py` runs `claude -p` and writes into `.claude/commands/` [R].
+
 ### UB-065: Growth tab seed skills from marketingskills (M)
 
 > Rewrite a marketing skill set as seeds for the Growth tab roles, after confirming those roles exist.
 
-**Product** MiniMe · **Source** marketingskills (MIT as reported), Spec P2, Plan 6.3 · **Status** candidate · **Depends** UB-064 · **Decision** Do `seo_auditor` and `growth_strategist` exist or still need building? · **Evidence** [V✓] [R]
+**Product** MiniMe · **Source** marketingskills (MIT as reported), Spec P2, Plan 6.3 · **Status** candidate · **Depends** UB-064 · **Decision** none · **Evidence** [V✓] [R]
 
 **What.** Seeds for `growth_strategist` and `seo_auditor`.
 
@@ -2080,6 +2119,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 3. Run each skill through UB-064; add with `write_skill` in a one-off script.
 
 **Done when.** Each kept skill beat its "without" run on your tasks.
+
+**Added in B12 (the mismatch is resolved).** At `121e06c` the Growth tab has roles under other names: `seo_structure_auditor`, `brand_voice_checker`, `content_calendar_builder` and `outreach_categorizer` in `backend/eo/registry.py`, with four built sub-tabs (Content Fan-out, Brand Voice, Calendar, Content Audit) [V✓]. `seo_auditor` and `growth_strategist` still do not exist, so seed those four roles instead. The Analytics sub-tab is not built (see UB-127 and UB-128). The `seo_structure_auditor` prompt is already detailed (E-E-A-T, schema, answer-engine readiness), so a seed has to beat it in the with-and-without run. Licence checked: marketingskills is MIT (`LICENSE`, read at `2bf95ed`) [R]. It ships `skills/*/evals/evals.json` (a prompt plus an expected-output rubric for each of its 53 skills) and `evals/triggers/heldout*.json`, prompts written from skill bodies without reading the descriptions; reuse them as the test cases for UB-093 [R]. Remove its sponsor mentions (a diamond marker; Ploy appears in six skills) before reuse [R].
 
 ### UB-066: Research and notebooks seeds from scientific-agent-skills (M)
 
@@ -2097,6 +2138,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 **Done when.** Each kept skill beat its "without" run.
 
+**Added in B12 (licence check).** The root `LICENSE.md` of scientific-agent-skills is MIT (K-Dense Inc, read at `c21d13b3`), but each skill carries its own `license:` field and 16 of the 177 are not permissive or not stated [R]. PolyForm-Noncommercial: `deepspot-m`. GPL: `bioservices` (GPLv3), `cobrapy` (GPL-2.0), `etetoolkit` (GPL-3.0-or-later). Proprietary: `rowan`. Unknown: `glycoengineering`, `phylogenetics`, `primekg`. None stated: `hugging-science`, `infographics`, `latex-posters`, `pyhealth`. Other terms: `biopython`, `bids`, `depmap`, `imaging-data-commons`. Read a skill's folder before picking it. Read the bodies of `scientific-critical-thinking`, `peer-review` and `hypothesis-generation` first (only their descriptions were read). Skip `statistical-power` (it needs `statsmodels`, which is not in `backend/requirements.txt`; UB-128 covers the A/B case). Never load `autoskill`: it reads Screenpipe screen history. Several skills send queries to OpenRouter, Parallel or NCBI, which the repo's own triage says is service authentication by design [R]. Citation checking has its own entry, UB-130.
+
 ### UB-067: M2C built-in skills and a behaviour baseline (M)
 
 > Rewrite skills from anthropics/skills, mattpocock/skills, addyosmani/agent-skills and one Karpathy-style CLAUDE.md as M2C built-ins.
@@ -2112,6 +2155,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 **How.** For each source: read the licence, rewrite in your words, run UB-064. The Karpathy file is small enough to rewrite and evaluate.
 
 **Done when.** Each built-in passed its before-and-after run.
+
+**Added in B12 (picks and limits).** From mattpocock/skills (MIT, `bbadaa6`): `tdd` (agree the test seams with the user before any test is written), `diagnosing-bugs` (build a tight pass-or-fail loop first, then tighten it, redacting secrets) and `grilling` (see UB-132) [R]. From anthropics/skills (Apache-2.0 per skill, `e4bb5d9`): the validation rules in UB-029. `doc-coauthoring` has no licence file, so take ideas only. M2C's system prompt is capped at 1,800 characters by tests (`backend/codeagent/prompts.py` [V✓]), so these go in through the loader and not the prompt. Pocock's skills assume an issue tracker and a one-time `setup-matt-pocock-skills` run; rewrite those parts. Do not load `claude-api` (see UB-064).
 
 ### UB-068: Security reviewer prompts and a vetted security skills library (M)
 
@@ -2688,6 +2733,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 **Done when.** A report for one skill shows both pass rates per case, the lift and the flags. Run twice with a stable model, the flags agree except for cases marked flaky. A deliberately broken skill shows `negative-delta`.
 
 **Notes.** Every case is paid for at least twice (the cost ledger of UB-075 counts it). With few cases the lift is noisy, so use it as advice and not as a CI gate [U]. Pi's code is TypeScript: take the flag rules. ponytail adds two habits worth copying: a control arm that uses a one-line prompt, and dated result files, one of which corrects an earlier headline number [R `benchmarks/README.md`]. M2C's plan item Q02 already asks for a verifier the model never sees, repeated runs and a Wilson interval; this item adds the with-and-without pairing.
+
+**Added in B12.** anthropics/skills `skills/skill-creator` (Apache-2.0) adds three things [R]. `scripts/aggregate_benchmark.py` reports mean, standard deviation, minimum and maximum of pass rate, time and tokens for each arm, plus the difference between arms. `agents/comparator.md` is a blind A-or-B judge that scores content and structure from 1 to 5 before the sources are revealed, and `agents/analyzer.md` explains the result. Take the deviation and the time and token difference into this report, and use the blind judge for subjective output such as marketing copy, which has no pass-or-fail assertions (UB-065). Keep Pi's order alternation and flags. Its runners need the `claude -p` command line, so do not reuse them.
 
 ### UB-094: Heal half-written Markdown while a reply streams (S)
 
@@ -3467,3 +3514,222 @@ Every change of status, and every general decision about this backlog. `--set-st
 **Done when.** A report with both arms and the control arm exists, and the decision is written.
 
 **Notes.** MIT: text may be copied with the notice kept; rewrite anyway. Do not run ponytail's own harness (section 6).
+
+## Batch B12 (2026-11-29): Review of marketingskills, scientific-agent-skills, anthropics/skills and mattpocock/skills
+
+Four skills repositories were cloned read-only and read at `2bf95ed`, `c21d13b3`, `e4bb5d9` and `bbadaa6`; mattpocock/skills was re-read at `bbadaa6` after upstream moved, and only one line of `to-tickets` changed among the skills cited here. Nothing from them was run or installed. Their `LICENSE` files were read (section 7). The review's recommendations are applied as the decisions, as in B03 to B11: existing entries are extended in place (UB-029, UB-031, UB-042, UB-043, UB-045, UB-058, UB-061, UB-064, UB-065, UB-066, UB-067, UB-093), UB-126 to UB-135 are added as candidates, and the rejected items are recorded in section 6. MiniMe was read at `121e06c`. B09 to B11 were added by other reviews while this one was written, so this is B12; none of their entries duplicates these, and the new entries link to UB-116 and UB-120 to UB-123 where they touch.
+
+### UB-126: A review queue for missed quiz questions and flashcards (S)
+
+> Give missed quiz questions and flashcards a next-due date in Leitner boxes so study sessions bring them back.
+
+**Product** MiniMe · **Source** my idea; mattpocock/skills `skills/productivity/teach` (MIT, `bbadaa6`) · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [R] [U]
+
+**What.** A due-date queue with boxes of 1, 3, 7 and 21 days: a right answer moves the item up a box and a wrong answer sends it back to box 1.
+
+**Why.** MiniMe makes flashcards, quizzes and study guides (`flashcard_writer`, `quiz_writer`, `study_guide_writer`) and stores quiz attempts, but nothing brings a missed item back [V✓]. `teach` separates fluency from storage strength and names retrieval practice, spacing and interleaving [R].
+
+**Where.** `backend/eo/quiz_progress.py` records attempts with `created_at` and already has `get_missed_questions` [V✓]; it uses a JSON file, `data/study/_quiz_progress.json`. New: a small `backend/eo/review_queue.py` and one route in `backend/api/routes/notebooks.py`.
+
+**How.**
+
+1. Add a state record per workspace, quiz node and question: box number and due date. Check first whether flashcards have stable ids; quiz questions are keyed by quiz node and question number [V✓].
+2. Update the boxes inside `record_attempt`.
+3. Add a route that returns only the items due now.
+4. Add a "Review due" button to the study tools.
+
+**Done when.** A test with a fake clock shows a missed question due the next day and, after three right answers, due after 21 days; the route returns only due items.
+
+**Notes.** A design idea that nobody has run [U]. Plain Leitner boxes need no library. FSRS is a possible later swap; its licence was not checked.
+
+### UB-127: Growth Analytics: a tracking-plan builder with a naming check (S)
+
+> Fill the empty Growth Analytics sub-tab with a tracking-plan table and a rule check on event names.
+
+**Product** MiniMe · **Source** marketingskills `skills/analytics` (MIT, `2bf95ed`) · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [R]
+
+**What.** From a product description, produce a table of event name, category, properties, trigger and notes. A plain function checks the names: lowercase with underscores, object_action form, no spaces, and provider-defined names (for example the GA4 `purchase` event) left as they are.
+
+**Why.** The Analytics sub-tab of the Growth tab is not built; the four built sub-tabs are Content Fan-out, Brand Voice, Calendar and Content Audit [V✓]. The skill's tracking-plan table and naming rules are small enough to rewrite and check by machine [R].
+
+**Where.** `frontend/app/components/tabs/GrowthTab.jsx`; a new role in `backend/eo/registry.py`; the check as a small module beside it.
+
+**How.**
+
+1. Write the role prompt in your own words from the table layout and the naming rules.
+2. Write the name check (about 30 lines) with an allow-list for provider-defined names.
+3. Add the sub-tab.
+
+**Done when.** The check rejects `Button Clicked` and accepts `signup_completed`; a sample plan for a test product shows in the sub-tab.
+
+**Notes.** The skill is prose, so rewrite it. Remove any sponsor mention (UB-065).
+
+### UB-128: A deterministic A/B test calculator (S)
+
+> Sample size and significance for Growth Analytics, written with the standard library and scipy so the maths never comes from a model.
+
+**Product** MiniMe · **Source** marketingskills `skills/ab-testing` (MIT, `2bf95ed`); my own check of the formula · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [R] [T]
+
+**What.** Two functions: the sample size per variant (baseline rate, relative lift, 95% confidence two-sided, 80% power) and a two-proportion z-test.
+
+**Why.** The skill's quick-reference table matches the standard formula: I recomputed it and the cell for a 3% baseline and a 20% lift is 13,914, where the repo says "14k" [T]. Its eval asks whether 37 of 900 against 29 of 910 is enough to ship [R]; the test gives z = 1.049 and p = 0.294, so no [T]. A model should call a calculator for this. `scipy==1.17.1` is pinned [V✓]; `statsmodels` is not in `backend/requirements.txt`.
+
+**Where.** A new module such as `backend/eo/ab_calc.py`, exposed as a tool to the Growth role. No change to `requirements.txt`.
+
+**How.**
+
+1. Implement n = (z(1-a/2) * sqrt(2 * pbar * qbar) + z(power) * sqrt(p1 * q1 + p2 * q2))^2 / (p2 - p1)^2 with `statistics.NormalDist`.
+2. Test it against four cells of the skill's table (my recomputed values: 1% and 10% lift gives 163,095; 3% and 20% gives 13,914; 5% and 50% gives 1,471; 10% and 20% gives 3,841).
+3. Let the Growth role call it; the role explains the result and the peeking and duration advice stays in prose.
+
+**Done when.** The tests reproduce the four values and report the 37 of 900 case as not significant at 0.05.
+
+**Notes.** The figures marked [T] come from my own run of the formula, not from code in the repo.
+
+### UB-129: Follow-up check questions after Plan and Research outputs (S)
+
+> After a substantive Plan or Research answer, offer two or three specific questions that help the reader check it, once per conversation.
+
+**Product** MiniMe · **Source** anthropics/skills `skills/discernment-nudge` (Apache-2.0, `e4bb5d9`) · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [U]
+
+**What.** A short block of questions about this answer: what to verify, what reasoning to probe, what context may be missing. About 120 characters each, once per conversation, and skipped for code, trivial facts and emotional conversations.
+
+**Why.** MiniMe has roles that challenge an idea (`devils_advocate`, `fact_checker`, `feasibility_estimator` [V✓]), but the workflow runs them; the reader is never handed questions to check the answer. The frontend was not checked for existing follow-up chips [U].
+
+**Where.** The output of the Plan and Research tabs; a role in `backend/eo/registry.py`; the frontend.
+
+**How.**
+
+1. Search the frontend for existing follow-up chips. If they exist, extend them and stop.
+2. Write the prompt in your own words with the skill's rules: specific to this answer, short, once per conversation, a skip list.
+3. Prove it with UB-093.
+
+**Done when.** On ten saved answers the questions name something in the answer itself, and none appears for a code or trivial reply.
+
+**Notes.** The skill is a prompt of about 200 lines with strict gating. Apache-2.0 means copied text needs its notice, so write your own.
+
+### UB-130: Verify cited DOIs and export BibTeX (S)
+
+> Check every DOI in a Research report against Crossref by title, first author and year, flag duplicates, and offer BibTeX.
+
+**Product** MiniMe · **Source** scientific-agent-skills `skills/citation-management` (its `license:` field says "MIT License"; root MIT; `c21d13b3`) · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [R]
+
+**What.** For each reference with a DOI: resolve it through Crossref, compare normalised title, first author and year, and flag a mismatch or a DOI that does not resolve. Flag duplicate references. Offer a BibTeX download.
+
+**Why.** MiniMe searches OpenAlex, Crossref, Semantic Scholar and arXiv (`backend/agents/academic_search.py`) and `source_quality_flagger.py` uses DOIs, but nothing resolves a DOI to check it and nothing writes BibTeX [V✓]. UB-056 checks a claim against its source; this checks that the source exists. The skill's `scripts/validate_citations.py` (713 lines) has `verify_doi`, `detect_duplicates` and a BibTeX parser [R].
+
+**Where.** A new function beside `academic_search.py`; a section in the Research output.
+
+**How.**
+
+1. Write about 100 lines of your own, reusing the Crossref call already in `academic_search.py`.
+2. Compare normalised titles with a similarity threshold you choose and record it.
+3. Write the BibTeX output.
+4. Test with recorded responses (`vcrpy` is already in `backend/requirements.txt`).
+
+**Done when.** A report holding one invented DOI flags it, a real DOI passes, and the BibTeX file opens in a reference manager.
+
+**Notes.** Do not copy the skill's venue reference-count table: its own comment calls those figures editorial rules of thumb [R]. PubMed search is not needed. Neighbours: UB-121 checks quotes and figures in generated text, UB-122 fetches open-access text by DOI and UB-123 carries a retraction flag; run this check in the same pass as UB-123 so each paper is looked up once [U]. UB-056 starts with UB-121; this check sits one step earlier and asks only whether the source exists.
+
+### UB-131: A `/retro` command for M2C that proposes environment changes (S)
+
+> Read a finished session's transcript and propose changes to the agent's environment, as a file the person applies by hand.
+
+**Product** M2C · **Source** mattpocock/skills `skills/engineering/retro` (MIT, `bbadaa6`) · **Status** candidate · **Depends** UB-042, UB-048 · **Decision** none · **Evidence** [R] [U]
+
+**What.** The command reads the lossless transcript (UB-042) and proposes changes in three groups: navigation pointers (when the agent took long to find something), automated checks (a mistake a check could catch, or a repo with no guardrail), and rules for the reviewer. It writes a proposal file and edits nothing else.
+
+**Why.** M2C has no way to learn from a long session. Instructions written by an agent are a prompt-injection path, so the output stays a proposal and follows the trust rule of UB-048.
+
+**Where.** A new M2C slash command; the transcript from UB-042; `m2c/src/m2c/context/instructions.py` for how instructions load today.
+
+**How.**
+
+1. Wait for the transcript log of UB-042.
+2. Write the prompt in your own words with the three groups.
+3. Write the proposal to a scratch path and show it; never edit instruction files automatically.
+
+**Done when.** On a recorded session where the agent searched long for a file, the proposal holds a navigation pointer, and no file under the project changed.
+
+### UB-132: Interview in rounds with a recommended answer, and a questionnaire export (S)
+
+> Change `question_forcer` to ask in rounds with a recommended answer on each question, and add an export of questions for someone else.
+
+**Product** MiniMe · **Source** mattpocock/skills `skills/productivity/grilling` and `skills/productivity/to-questionnaire` (MIT, `bbadaa6`) · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [R] [U]
+
+**What.** Each round asks every question whose prerequisites are settled, numbered, with a recommended answer, worded so that "yes" accepts it; later rounds follow from the answers. A second action writes a Markdown questionnaire for another person: interview the user only about the recipient and what they need back, then write questions aimed at that gap.
+
+**Why.** `question_forcer` asks three to five questions in one go with no recommended answers, and `intake_interviewer` restates the idea [V✓ `backend/eo/registry.py`]. The round format gets answers faster, and no questionnaire export exists. The repo's out-of-scope notes say it sets no hard cap on questions and relies on the person stopping or steering [R].
+
+**Where.** The `question_forcer` prompt in `backend/eo/registry.py`; the Plan tab frontend; a new export route.
+
+**How.**
+
+1. Rewrite the prompt in your own words.
+2. Add a round loop to the Plan tab: the answers feed the next round and the person can stop at any time. My addition [U]: pause after the third round and ask whether to continue, because each round costs a model call.
+3. Add the questionnaire export.
+
+**Done when.** A test idea gives a first round in which every question carries a recommended answer; round two holds only questions that depend on round one; the export holds only gap questions.
+
+### UB-133: Recipe gates for Menux automations: acts-when, self-check, cooldown, bail-out (S)
+
+> Add optional fields so an automation can decide not to act, check itself first, wait out a cooldown, and stop on its own.
+
+**Product** Menux · **Source** marketingskills `skills/marketing-loops` (MIT, `2bf95ed`) · **Status** candidate · **Depends** UB-120 · **Decision** none · **Evidence** [V✓] [R] [U]
+
+**What.** Four optional fields on an automation or recipe: `acts_when` (the condition for doing anything), `self_check` (a verification before acting), a cooldown or "already handled" state, and `bail_out` (when to skip, escalate or disable itself, and what to do on error).
+
+**Why.** The Menux guide covers duplicate runs, leases and missed runs (section 5) and the definition fields, including `kind: recipe` (section 4), but a search of it finds no cooldown, no bail-out and no self-check [V✓]. marketing-loops says most runs of a good loop are "checked, nothing to do", that every scheduled loop needs a stop condition and remembered state, and that a loop missing them is a liability [R]. UB-120 adds skip reasons for scheduler-level causes (disabled, quiet hours, over budget); these gates are recipe-level causes and should feed the same list.
+
+**Where.** `menux_feature_guide.md`, section 4 (the definition fields) and section 4.6 (recipes). This batch does not edit that chapter.
+
+**How.**
+
+1. Decide whether a recipe's `acts_when` is a condition from the closed action catalogue, so it still needs no model.
+2. Add the four fields to section 4 in its own patch (the HTML page is edited by hand under the rules in section 3).
+3. Feed a failed gate into UB-120's skip-reason list instead of building a second one.
+
+**Done when.** Section 4 lists the four fields; a failed gate appears in UB-120's skip-reason list; a test shows a cooldown stops a second action inside its window.
+
+**Notes.** A design idea that nobody has run [U].
+
+### UB-134: Prove that vcrpy and Sentry still see Anthropic SDK 1.x calls (XS)
+
+> Before the provider move (PD-2), test whether request recording and error tracing still see calls made by the new Anthropic SDK.
+
+**Product** MiniMe · **Source** anthropics/skills `skills/claude-api/python/claude-api/sdk-upgrade.md` (Apache-2.0, `e4bb5d9`); provider consolidation guide H4 · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [R] [U]
+
+**What.** A small test that makes one SDK call under `vcrpy` and checks the request was recorded, and checks that Sentry's httpx integration creates a span. If either is blind, call the SDK's `httpx2` alias at startup.
+
+**Why.** Guide H4 says current `anthropic` releases need `httpx2` and pins `httpx2==2.16.0`, but not what follows from it [V✓]. The skill says tools that hook `httpx` (vcrpy, respx, pytest-httpx, OpenTelemetry, Sentry) silently stop seeing the SDK's requests, and that the fix is `httpx2.alias_httpx()` at the entry point [R]. MiniMe pins `httpx==0.28.1`, `vcrpy==8.3.0` and `sentry-sdk==2.19.2` [V✓ `backend/requirements.txt`].
+
+**Where.** `backend/requirements.txt`; the provider layer; a test under `backend/tests`.
+
+**How.**
+
+1. In a throwaway virtual environment built from the guide's pins, run the test.
+2. If either tool is blind, add the alias at the entry point and note it in guide H4 the next time that chapter is edited.
+
+**Done when.** The test passes with a recorded cassette and a Sentry span, or the decision to alias is recorded.
+
+**Notes.** The claim comes from the skill [R]; the test decides. Scrub auth headers from any cassette.
+
+### UB-135: Copy-editing sweeps for the Growth tab (S)
+
+> A role that edits copy in seven ordered passes and reports what changed in each.
+
+**Product** MiniMe · **Source** marketingskills `skills/copy-editing` (MIT, `2bf95ed`) · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [R]
+
+**What.** Seven passes in order: Clarity, Voice and Tone, So What, Prove It, Specificity, Heightened Emotion, Zero Risk, returning the edits for each pass.
+
+**Why.** `brand_voice_checker` covers only whether the voice is consistent [V✓], which is one of the seven. Lowest priority of this batch.
+
+**Where.** `backend/eo/registry.py`; a new sub-tab in `frontend/app/components/tabs/GrowthTab.jsx`.
+
+**How.**
+
+1. Read the body of sweeps 3 to 7 (only sweeps 1 and 2 were read in full; the rest by title).
+2. Write one role prompt in your own words.
+3. Add the sub-tab and prove it with UB-093.
+
+**Done when.** On five pieces of real copy the role's edits beat the unedited text in a blind comparison.
