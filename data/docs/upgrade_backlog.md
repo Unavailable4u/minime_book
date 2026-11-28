@@ -14,16 +14,16 @@ This file is the one place where every feature you might build later is written 
 
 *Generated from the entries by `python scripts/check_backlog.py --write`. Do not edit by hand.*
 
-**135 features** in 12 batches: 128 candidate · 0 accepted · 0 building · 0 done · 5 parked · 2 dropped.
+**141 features** in 13 batches: 134 candidate · 0 accepted · 0 building · 0 done · 5 parked · 2 dropped.
 
 | Product | candidate | accepted | building | done | parked | dropped | Total |
 |---|---|---|---|---|---|---|---|
-| MiniMe | 57 | 0 | 0 | 0 | 2 | 0 | 59 |
-| M2C | 35 | 0 | 0 | 0 | 2 | 0 | 37 |
-| Menux | 16 | 0 | 0 | 0 | 1 | 2 | 19 |
+| MiniMe | 60 | 0 | 0 | 0 | 2 | 0 | 62 |
+| M2C | 37 | 0 | 0 | 0 | 2 | 0 | 39 |
+| Menux | 17 | 0 | 0 | 0 | 1 | 2 | 20 |
 | Shared | 16 | 0 | 0 | 0 | 0 | 0 | 16 |
 | Book | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
-| **All** | **128** | **0** | **0** | **0** | **5** | **2** | **135** |
+| **All** | **134** | **0** | **0** | **0** | **5** | **2** | **141** |
 
 ## 1. Register
 
@@ -39,7 +39,7 @@ This file is the one place where every feature you might build later is written 
 | UB-006 | Run URL fetches behind an egress proxy or in the sandbox | Optional extra layer: do the risky fetching in the E2B sandbox or behind a proxy that enforces the same rules. | MiniMe | Plan S1 (defence in depth), sandbox-runtime `docs/srt-proxy.md` (Apache-2.0, read at `0bbebed0`) [R] | M | candidate | B01 |
 | UB-007 | Audit every other server-side fetch of a user-influenced URL | Find any remaining fetch whose URL comes from a user, a search result or a server reply, and route it through url_guard. | MiniMe | Plan S1 ("other fetchers"), MCP spec guidance [W], crawl4ai `SECURITY.md` advisories (Apache-2.0 plus an attribution clause, read at `4e4bab5d`) [R] | M | candidate | B01 |
 | UB-008 | Per-user ingest quotas | One user cannot run unlimited clips, videos, imports, PDFs and voice notes: a quota that answers 429 with Retry-After. | MiniMe | Spec U5.5, Plan S5 | M | candidate | B01 |
-| UB-009 | Daily ingest cost cap tied to the usage ledger | Refuse an ingest when the user's pool or day budget is spent, so ingestion cannot push COGS past the 45% target. | MiniMe | Spec U5.6 | M | candidate | B01 |
+| UB-009 | Daily ingest cost cap tied to the usage ledger | Refuse an ingest when the user's pool or day budget is spent, so ingestion cannot push COGS past the 45% target. | MiniMe | Spec U5.6; Cognee `modules/improve/admission.py` (Apache-2.0, read at `1961133`) [R] | M | candidate | B01 |
 | UB-010 | Cap voice length before transcribing | Only file size is capped on voice notes; refuse long recordings before faster-whisper starts. | MiniMe | Spec U5.3, fix guide (patch 23 left unused) | S | candidate | B01 |
 | UB-011 | Re-set the size caps with a cost model | The caps from the fix series are placeholders; set them from measured cost. | MiniMe | Fix guide D-3 | S | candidate | B01 |
 | UB-012 | Turn the report-only CSP into an enforced one | Collect violation reports for a week, fix them, then enforce the policy from SX-29. | MiniMe | SX-29 follow-up, Plan S3, Spec U4.4, Django `django/middleware/csp.py` and `django/views/decorators/csp.py` (BSD-3-Clause, read at `baa7a809`) [R] | M | candidate | B01 |
@@ -72,16 +72,16 @@ This file is the one place where every feature you might build later is written 
 | UB-039 | Observe mode before enforce mode for new policy rules | Ship each new rule in a log-only mode first, record what it would have blocked, then enforce. | M2C | Prismor (Plan 4.2), Cordum `core/policyshadow/types.go` (BUSL-1.1: ideas only) [R] | M | candidate | B01 |
 | UB-040 | Store sandbox denials and explain them to the model | Tie each network denial to its command, store file denials, and tell the model what to do instead of a bare refusal. | M2C | Spec M6, sandbox-runtime `src/sandbox/sandbox-manager.ts` and `request-filter.ts` (Apache-2.0, read at `0bbebed0`) [R] | M | candidate | B01 |
 | UB-041 | Signed, narrowing grants for subagents | Each handoff to a subagent can only narrow what it may do: tools, argument limits, expiry. | M2C | Tenuo [R] | L | candidate | B01 |
-| UB-042 | Compaction that re-injects the task goal, with a lossless log | When the context is compacted, put the original goals back in; keep the full transcript so only the model's view shrinks. | M2C | Mistral Vibe, Gemini CLI, UNCUT, OpenHands (Plan 4.2), Gemini CLI `prompts/snippets.ts` and `context/chatCompressionService.ts` (Apache-2.0, read at `60f8082`) [R], Hermes `agent/context_compressor.py` and `context_compressor_prompt_rules.py` (MIT, read at `c84e8d7f`) [R], open-code-review `internal/config/template/prompts/memory_compression_task_system.md` (Apache-2.0, read at `d4f568f7`) [R] | M | candidate | B01 |
+| UB-042 | Compaction that re-injects the task goal, with a lossless log | When the context is compacted, put the original goals back in; keep the full transcript so only the model's view shrinks. | M2C | Mistral Vibe, Gemini CLI, UNCUT, OpenHands (Plan 4.2), Gemini CLI `prompts/snippets.ts` and `context/chatCompressionService.ts` (Apache-2.0, read at `60f8082`) [R], Hermes `agent/context_compressor.py` and `context_compressor_prompt_rules.py` (MIT, read at `c84e8d7f`) [R], open-code-review `internal/config/template/prompts/memory_compression_task_system.md` (Apache-2.0, read at `d4f568f7`) [R]; Letta `services/summarizer/` (Apache-2.0, `archive` branch, read at `56ba9c2`), Mem0 `configs/prompts.py` (Apache-2.0, read at `a330119`), OpenViking `session/` (AGPL-3.0, idea only, read at `fa93533`) [R] | M | candidate | B01 |
 | UB-043 | An independent verifier context and step-graph validation | A second, separate model context checks the result; a multi-step plan is validated before any step starts. | M2C | zeroshot (MIT, read at `614a636`) [R], open-code-review `internal/behaviortask/README.md` (Apache-2.0, read at `d4f568f7`) [R], Ouroboros `ouroboros/tools/plan_review.py` (MIT, `7c8fc5c`, docstring) [R] | L | candidate | B01 |
 | UB-044 | Plan mode that is structural, plus a spec-first interview | In plan mode only a plan file is writable; add a spec-first interview that ends in checkable acceptance criteria. | M2C | Mistral Vibe, Ouroboros, Nightshift (Plan 4.2) | M | candidate | B01 |
 | UB-045 | A precision-first review command | A diff reviewer that gives line-level comments and favours few, correct findings over many. | M2C | open-code-review `internal/config/template/prompts/` (`review_filter_task_system.md`, `re_location_task_system.md`), `internal/config/rules/rule_docs/` and `internal/agent/estimate.go` (Apache-2.0, read at `d4f568f7`) [R], Mixdog `src/agents/reviewer/AGENT.md` (Apache-2.0, read at `8382c929`) [R], Strix `skills/scan_modes/diff.md` (Apache-2.0, read at `9ed84f9`) [R], ponytail `skills/ponytail-review/SKILL.md` (MIT, read at `ebd8654c`) [R], codebase-memory-mcp `detect_changes` (MIT, read at `9a4da7a3`) [R], Plan 4.2 | L | candidate | B01 |
-| UB-046 | Add a hash chain to the local event store | A previous-hash and entry-hash on each event plus a verify function; the M2C plan already names MiniLocker's chain.py as the model. | Shared | M2C build plan C02 and section 11.6 (MiniLocker `ledger/chain.py`, your own project), Spec 6.1; ZizkaDB (idea only) | S | candidate | B01 |
-| UB-047 | Menux memory store with sources, validity and FTS5 | One migration for sources, memories with valid-from and valid-to, dependencies and a full-text index. | Menux | Spec 6.1, Plan 5.2 (Mnemosyne, Graphiti/Zep, mempalace, claude-mem); Graphiti `edges.py`, `utils/maintenance/edge_operations.py` and `temporal_edge_utils.py` (Apache-2.0, read at `b8ea9c5`) [R] | M | candidate | B01 |
-| UB-048 | Trust rule and a review queue for new memories | Anything from a web page, tool output or an imported CLAUDE.md enters as an untrusted candidate; only a user action promotes it. | Menux | Spec 6.1, Plan 5.2 (MemoSync, promptfoo memory-poisoning plugin), Gemini CLI `agents/skill-extraction-agent.ts` (Apache-2.0, read at `60f8082`) [R]; MemoSync `src/server/memory/` (MIT, read at `f2e9930`), mempalace `fact_checker.py` (MIT, read at `7ea916d`), Graphiti `ingestion/change_set.py` (Apache-2.0, read at `b8ea9c5`) [R]; browser-use `browser_use/agent/judge.py` (MIT, read at `456ff150`) [R] | M | candidate | B01 |
-| UB-049 | Correcting a source retires its dependents, and deletes cascade | Fix or delete a source and everything derived from it leaves retrieval but stays readable in a history view. | Menux | Spec 6.1, Plan 5.2 (Mnemosyne, agentmemory), Caura `common/events/memory_corrected.py` (Apache-2.0, read at `85519c72`) [R] | M | candidate | B01 |
+| UB-046 | Add a hash chain to the local event store | A previous-hash and entry-hash on each event plus a verify function; the M2C plan already names MiniLocker's chain.py as the model. | Shared | M2C build plan C02 and section 11.6 (MiniLocker `ledger/chain.py`, your own project), Spec 6.1; ZizkaDB (idea only); Cognee `modules/provenance/` (Apache-2.0, read at `1961133`), ZizkaDB `core/services/audit_chain.py` (AGPL-3.0, idea only, read at `342cf83`) [R] | S | candidate | B01 |
+| UB-047 | Menux memory store with sources, validity and FTS5 | One migration for sources, memories with valid-from and valid-to, dependencies and a full-text index. | Menux | Spec 6.1, Plan 5.2 (Mnemosyne, Graphiti/Zep, mempalace, claude-mem); Graphiti `edges.py`, `utils/maintenance/edge_operations.py` and `temporal_edge_utils.py` (Apache-2.0, read at `b8ea9c5`) [R]; Mem0 `utils/scoring.py` (Apache-2.0, read at `a330119`), ZizkaDB `core/services/memory_rank.py` (AGPL-3.0, idea only, read at `342cf83`), Zep `benchmarks/locomo/` (Apache-2.0, read at `5e9f35d`) [R] | M | candidate | B01 |
+| UB-048 | Trust rule and a review queue for new memories | Anything from a web page, tool output or an imported CLAUDE.md enters as an untrusted candidate; only a user action promotes it. | Menux | Spec 6.1, Plan 5.2 (MemoSync, promptfoo memory-poisoning plugin), Gemini CLI `agents/skill-extraction-agent.ts` (Apache-2.0, read at `60f8082`) [R]; MemoSync `src/server/memory/` (MIT, read at `f2e9930`), mempalace `fact_checker.py` (MIT, read at `7ea916d`), Graphiti `ingestion/change_set.py` (Apache-2.0, read at `b8ea9c5`) [R]; browser-use `browser_use/agent/judge.py` (MIT, read at `456ff150`) [R]; Mem0 `memory/main.py` (Apache-2.0, read at `a330119`), Cognee `modules/conflicts/` (Apache-2.0, read at `1961133`), Letta `groups/` (Apache-2.0, `archive` branch, read at `56ba9c2`) [R] | M | candidate | B01 |
+| UB-049 | Correcting a source retires its dependents, and deletes cascade | Fix or delete a source and everything derived from it leaves retrieval but stays readable in a history view. | Menux | Spec 6.1, Plan 5.2 (Mnemosyne, agentmemory), Caura `common/events/memory_corrected.py` (Apache-2.0, read at `85519c72`) [R]; ZizkaDB `core/services/audit_chain.py` (AGPL-3.0, idea only, read at `342cf83`), Cognee `modules/provenance/tombstones.py` (Apache-2.0, read at `1961133`) [R] | M | candidate | B01 |
 | UB-050 | Show the working memory before a task, and report what was used | Before each task list the memories the agent intends to use with a reason; after it, show which were followed. | Menux | Spec 6.1, Plan 5.2 (MemoSync UX); MemoSync `src/server/memory/trace.ts`, `use-plan.ts` and `injection.ts` (MIT, read at `f2e9930`) [R] | M | candidate | B01 |
-| UB-051 | Retention scores and hot, warm and cold tiers | Decay plus access boost to prune memory. Both documents say to skip this until volume is measured. | Menux | agentmemory (Plan 5.2), Spec 6.1.6; claude-mem `src/services/reinforcement/` (Apache-2.0, read at `372dbab`) [R] | M | parked | B01 |
+| UB-051 | Retention scores and hot, warm and cold tiers | Decay plus access boost to prune memory. Both documents say to skip this until volume is measured. | Menux | agentmemory (Plan 5.2), Spec 6.1.6; claude-mem `src/services/reinforcement/` (Apache-2.0, read at `372dbab`) [R]; ZizkaDB `core/services/memory_rank.py` (AGPL-3.0, idea only, read at `342cf83`) [R] | M | parked | B01 |
 | UB-052 | Learned workflows: per-site memory, a lesson writer and a no-model replay | Per-site memory the agent proposes and you promote, a separate lesson writer, and a no-model replay for repeatable reads. Design only. | Menux | webcmd (Apache-2.0, `LICENSE` and `NOTICE` read at `0493346c`) [R], crawl4ai (Apache-2.0 plus an attribution clause, read at `4e4bab5d`) [R], browser-use (MIT, read at `456ff150`) [R], Plan 5.3 | L | candidate | B01 |
 | UB-053 | crawl4ai as an optional web reader | A self-hostable crawler to Markdown, only after the licence record and with every URL through url_guard rules. | Menux | crawl4ai (Apache-2.0 as reported) [R] | S | dropped | B01 |
 | UB-054 | A capability-listing command | A `menux capabilities` style command that tells the user what the agent can do, borrowed from Agent-Reach. | Menux | Agent-Reach (UX idea and the probe rule only; MIT, `LICENSE` read at `8d9ecc1f`) [R] | XS | candidate | B01 |
@@ -166,6 +166,12 @@ This file is the one place where every feature you might build later is written 
 | UB-133 | Recipe gates for Menux automations: acts-when, self-check, cooldown, bail-out | Add optional fields so an automation can decide not to act, check itself first, wait out a cooldown, and stop on its own. | Menux | marketingskills `skills/marketing-loops` (MIT, `2bf95ed`) | S | candidate | B12 |
 | UB-134 | Prove that vcrpy and Sentry still see Anthropic SDK 1.x calls | Before the provider move (PD-2), test whether request recording and error tracing still see calls made by the new Anthropic SDK. | MiniMe | anthropics/skills `skills/claude-api/python/claude-api/sdk-upgrade.md` (Apache-2.0, `e4bb5d9`); provider consolidation guide H4 | XS | candidate | B12 |
 | UB-135 | Copy-editing sweeps for the Growth tab | A role that edits copy in seven ordered passes and reports what changed in each. | MiniMe | marketingskills `skills/copy-editing` (MIT, `2bf95ed`) | S | candidate | B12 |
+| UB-136 | A recall test for MiniMe memory search, run before any change to it | A small question set sent through the real write and search path, so a retrieval change is judged by numbers and not by feel. | MiniMe | Zep `benchmarks/locomo/evaluation.py` and `prompts.py` (Apache-2.0, read at `5e9f35d`) [R]; my idea | M | candidate | B13 |
+| UB-137 | A keyword leg beside the vector search, only if UB-136 shows misses | Mem0 adds a keyword score to the vector score and shows the parts; try it with Postgres full-text search after measuring. | MiniMe | Mem0 `mem0/utils/scoring.py` and `mem0/memory/main.py` (Apache-2.0, read at `a330119`) [R]; my idea | M | candidate | B13 |
+| UB-138 | Link each M2C event to the event that caused it, and add a `why` command | An optional `parent_seq` inside the event JSON, so "why did it run that?" walks back to the prompt; no migration needed. | M2C | ZizkaDB `core/api/events.py` and `core/services/why_analysis.py` (AGPL-3.0, read at `342cf83`: idea only) [R]; my idea | S | candidate | B13 |
+| UB-139 | Typed lessons from finished sessions, the auto-memory part of L03 | A job reads a finished session and proposes typed lessons with a "seen in N sessions" count and a watermark, so no session is read twice. | M2C | Cognee `cognee/modules/session_distillation/` (`distill.py`, `lesson_store.py`; Apache-2.0, read at `1961133`) [R]; M2C build plan `L03` | M | candidate | B13 |
+| UB-140 | Check how four vector-filter strings are built in MiniMe | Four vector queries build their filter with an f-string, and one fallback puts the user's idea text in it. Trace the inputs, then validate. | MiniMe | my idea (found while reading MiniMe for the memory-repo review) | XS | candidate | B13 |
+| UB-141 | Decide whether the Menux memory store is encrypted at rest | Screen memory is encrypted on the device; the guide says nothing of the memory store. Decide, with the Markdown files in view. | Menux | OpenViking `openviking/crypto/encryptor.py` (AGPL-3.0, docstring read at `fa93533`: idea only) [R]; Menux feature guide CX4 and its screen-memory section [V✓] | S | candidate | B13 |
 
 ## 2. Batches
 
@@ -185,6 +191,7 @@ This file is the one place where every feature you might build later is written 
 | B10 | 2026-11-29 | Review of UNCUT, OpenHands, zeroshot, Ouroboros and Nightshift | 8 | UB-113 to UB-120 |
 | B11 | 2026-11-29 | Review of blender-skills, hyperresearch, OpenMAIC and ponytail | 5 | UB-121 to UB-125 |
 | B12 | 2026-11-29 | Review of marketingskills, scientific-agent-skills, anthropics/skills and mattpocock/skills | 10 | UB-126 to UB-135 |
+| B13 | 2026-11-29 | Review of Zep, Mem0, Letta, Cognee, ZizkaDB and OpenViking | 6 | UB-136 to UB-141 |
 
 ## 3. How to add features (the patch recipe)
 
@@ -329,7 +336,7 @@ The "upgrade plan" (21 Nov 2026) and its "verified spec" were split three ways. 
 | `openclaude`, any leaked Claude Code source | Hard rule: never used in any form | never |
 | `nginx` | You use Caddy | never |
 | `x64dbg-mcp-server` | Not relevant (a debugger plugin; an example of GUI-as-MCP) | never |
-| `OpenMontage`, `openvid`, `OpenViking`, `ZizkaDB`, `academic-research-skills` | AGPL or non-commercial licences as reported: ideas only, no code | a licence is checked and fits |
+| `OpenMontage`, `openvid`, `academic-research-skills` | AGPL or non-commercial licences as reported: ideas only, no code | a licence is checked and fits |
 | `ECC` (1,089 skills) | Read only: mixed provenance, including share-alike material | — |
 | `BMAD-METHOD` | Heavy; ideas only (see UB-069) | — |
 | `h5i` | The repo the awesome-list links to is a Rust web framework, not the tool described | the right repo is found |
@@ -502,6 +509,17 @@ The "upgrade plan" (21 Nov 2026) and its "verified spec" were split three ways. 
 | scientific-agent-skills `statistical-power`, `experimental-design` | `statistical-power` needs `statsmodels`, which is not in your requirements [R]; UB-128 covers the A/B case | users ask for power analysis beyond A/B tests |
 | mattpocock/skills `wayfinder`, `triage`, `research` | `wayfinder` and `triage` need an issue tracker (`triage` judged by its description only); `research` duplicates `web_researcher` and UB-056 [R] | never |
 | Sub-agent depth guard (mattpocock/skills `.out-of-scope/subagent-recursion.md`) | Its position is that the harness must cap depth. Already designed: the M2C build plan's L02 says subagents get no further spawning [V✓] | never |
+| OpenViking and ZizkaDB (code and text) | Their licences were read at B13: AGPL-3.0 for OpenViking (`LICENSE`, `pyproject.toml`) and for ZizkaDB's `core/`, `dashboard/`, `sdk/` and `integrations/` (`NOTICE`). Ideas only: no code and no wording is copied, and every entry that uses them says "idea only" | the owners offer another licence |
+| Zep repo tooling: alias canonicaliser, chunk contextualiser, ingest guardrails, default ontology (getzep/zep) | Not taken: they serve Zep Cloud and a graph store; the repo is client tooling and the engine is Graphiti (B08). Only the benchmark method is kept (UB-136) | a graph store is chosen |
+| Mem0: memory expiration date, per-memory history table, pluggable rerankers | Expiry is `invalid_at` (UB-047); history is the retired rows plus the chain (UB-049); a reranker is one more model call, and UB-136 must first show that recall needs it | UB-136 and UB-137 show a gap that rank fusion does not close |
+| Mem0 entity store with a linked-memory boost | Idea only: it needs spaCy, a second embedding collection and a model download at run time, against D9 (no embeddings in Menux) and D14 (M2C is stdlib plus three pinned packages) | UB-137 is built and exact-name recall still fails |
+| Letta: agent-editable memory blocks, git-backed memory, archival and conversation search tools | Not taken: the agent edits its own memory with no review, against UB-048; `MT-M01` already gives Markdown files you can put in git; search is UB-047 and UB-137 | an ask-first edit mode is wanted |
+| Letta portable agent file | Idea only: it bundles a whole agent (blocks, messages, tools, skills, MCP servers). A memory export with provenance is a smaller design of your own; the format was not read | a memory export is wanted (the UB-049 history view comes first) |
+| Cognee: search-type router, truth-subspace reranker, user-preference graph | Not taken: each needs a graph or a model call per query; one search is enough until UB-136 shows queries of different kinds failing | UB-136 shows that |
+| ZizkaDB MCP server (the MIT folder `mcp/`) | The licence is fine, but it is a client for a ZizkaDB server, which is AGPL and not used | never |
+| ZizkaDB drift score and time-travel or session replay | VERIFY FIRST. Read at README level only (plus one string in `core/services/suggestions/evidence.py`). Before any entry, read the code: is the drift score more than event counts, and is replay real? UB-047 validity windows may already cover as-of reads | those two reads are done |
+| OpenViking: abstract and overview files per folder, subtree-scoped retrieval with a query planner, hotness score, replay of other agents' logs, privacy scan with restore, Apache-2.0 Rust crates (`ragfs`, `ov_cli`) | Not taken: a virtual file system for memory is a second design beside UB-047; hotness repeats UB-051 (ZizkaDB's formula is simpler); `m2c.secrets` already redacts. The crates (`crates/LICENSE` is Apache-2.0) were not read | the Rust port (`DM-3`) needs a file-system layer |
+| Cognee code graph through the external `enola` binary; Zep agent skills compiled from traces | VERIFY FIRST. README level only. For `enola`: its licence, what it executes and whether it runs offline were not read, and UB-034 already offers codebase-memory-mcp. For Zep: the compile step is a hosted service; whether the with-and-without-skill test can be used alone is unread | those reads are done |
 
 ## 7. Sources register
 
@@ -551,12 +569,15 @@ One row per source. `Checked` is `—` until you or a session has opened the sou
 | mempalace | https://github.com/MemPalace/mempalace | MIT (root and plugin `LICENSE` read at `7ea916d`) | LEARN (Python and chromadb) | UB-047, UB-048 | licence read 2026-11-27; read from source, not run; its telemetry is switched off in code |
 | claude-mem | https://github.com/thedotmack/claude-mem | Apache-2.0 at HEAD (`LICENSE` and `NOTICE` read at `372dbab`). It was AGPL-3.0 until v13.0.0 (2026-05-08); `cowork/.claude-plugin/plugin.json` says PolyForm-Noncommercial; it is open-core (`docs/ip-boundary.md`); no CLA file seen | LEARN (copy only from HEAD, never from older tags or forks; `cowork/` is ideas only) | UB-047, UB-051, UB-101 | licence read 2026-11-27; read from source, not run; the relicensing has not been checked with a lawyer |
 | Graphiti / Zep | https://github.com/getzep/graphiti | Apache-2.0 (`LICENSE` read at `b8ea9c5`; has a CLA file) | LEARN (needs a graph database; PostHog telemetry is on by default) | UB-047, UB-048, UB-107 | licence read 2026-11-27; read from source, not run |
-| Mem0, Letta, Cognee | — | not stated | READ | — | — |
-| ZizkaDB | — | AGPL | ideas only | UB-046 | — |
+| Mem0 | https://github.com/mem0ai/mem0 | Apache-2.0 (`LICENSE` read at `a330119`; the nested licences under `skills/` and `integrations/` are Apache-2.0, and `integrations/n8n-nodes-mem0/` is MIT) | LEARN (a telemetry switch `MEM0_TELEMETRY` exists; its default was not read) | UB-042, UB-047, UB-048, UB-137 | licence read 2026-11-27; read from source, not run |
+| Letta | https://github.com/letta-ai/letta | Apache-2.0 (`LICENSE` read at `8816d3a` on the main branch and at `56ba9c2` on the `archive` branch, where the summariser and sleep-time code now live) | LEARN | UB-042, UB-048 | licence read 2026-11-27; read from source, not run |
+| Cognee | https://github.com/topoteretes/cognee | Apache-2.0 (`LICENSE` read at `1961133`; `NOTICE.md` names Topoteretes UG; the connector folders carry their own Apache-2.0 files; telemetry is switched off with `TELEMETRY_DISABLED`) | LEARN | UB-009, UB-046, UB-048, UB-049, UB-139 | licence read 2026-11-27; read from source, not run |
+| Zep repo (client tooling) | https://github.com/getzep/zep | Apache-2.0 (`LICENSE` read at `5e9f35d`; `ingestion/` and `integrations/` carry their own Apache-2.0 files) | LEARN (the method only; the code calls the Zep Cloud API) | UB-047, UB-136 | licence read 2026-11-27; read from source, not run |
+| ZizkaDB | https://github.com/ZIZKA-AI-SL/ZizkaDB | AGPL-3.0 for `core/`, `dashboard/`, `sdk/` and `integrations/`; MIT for `mcp/` (`LICENSE`, `NOTICE` and `mcp/LICENSE` read at `342cf83`) | ideas only (no code, no wording) | UB-046, UB-047, UB-049, UB-051, UB-138 | licence read 2026-11-27; read from source, not run |
 | MiniLocker (your own project) | — | own work | REUSE (optional) | UB-046 | — |
 | rust-anything | https://github.com/erkamyaman/rust-anything | MIT (`LICENSE` read at `b5025d4`) | TRY (optional tooling) | UB-081, UB-083 | licence read 2026-11-24; not audited, not run here |
 | fast-anything | https://github.com/EL4CTEO/fast-anything | MIT (`LICENSE` read at `ccf46b4`) | TRY (optional tooling) | UB-082 | licence read 2026-11-24; not audited, not run here |
-| OpenViking | — | AGPL | ideas only | — | — |
+| OpenViking | https://github.com/volcengine/OpenViking | AGPL-3.0 (`LICENSE` and `pyproject.toml` read at `fa93533`); `crates/`, `examples/` and an icon folder are Apache-2.0; `bot/license` and `examples/hermes-plugin/` are MIT; its own tracing switch is off by default | ideas only (no code, no wording) | UB-042, UB-141 | licence read 2026-11-27; read from source, not run |
 | webcmd | https://github.com/agentrhq/webcmd | Apache-2.0 (`LICENSE` and `NOTICE` read at `0493346c`); the `NOTICE` records code derived from opencli (Apache-2.0) and from dev-browser, libretto and barebrowse (MIT): keep those notices if code is copied | LEARN (TypeScript; last commit 2026-10-20. A first visit to a new site calls `api.webcmd.dev`, stopped by `WEBCMD_GLOBAL_MEMORY=off`; a public-IP lookup to `api.ipify.org` is stopped by `WEBCMD_CANDIDATE_PUBLIC_IP=off`; `postinstall` writes shell completions into the home folder; `prepare` was not read) | UB-052, UB-109, UB-111, section 6 | licence read 2026-11-27; read from source, not run |
 | crawl4ai | https://github.com/unclecode/crawl4ai | Apache-2.0 plus an extra attribution requirement appended to `LICENSE` (read at `4e4bab5d`): a copy or distribution must show their attribution text prominently. Have a lawyer read it before any copy | LEARN (not a dependency: UB-053 is dropped. 34 listed dependencies; prints promotional banners, stopped by `CRAWL4AI_NO_CLOUD_NOTICE=1`; analytics not checked; its `SECURITY.md` lists about nine critical advisories) | UB-007, UB-052, UB-110, section 6 | licence read 2026-11-27; read from source, not run (one aborted import of `types.py`, see batch B09) |
 | agent-desktop | https://github.com/vercel-labs/agent-desktop | Apache-2.0 (`LICENSE` read at `ce2ddf07`, v1.3.1) | USE as a separate process, as the guide plans (Rust; telemetry not checked) | UB-108, section 6 | licence read 2026-11-27; read from source, not run |
@@ -616,6 +637,7 @@ Every change of status, and every general decision about this backlog. `--set-st
 | 2026-11-29 | UB-055 | candidate -> dropped | generic checklists in the five skills read, and the pack needs a BlenderMCP that runs unsandboxed Python; no Blender use case found; reopen when one is named (batch B11) |
 | 2026-11-29 | UB-059 | candidate -> parked | the build workbench already has click-to-element chat (W6.5) and MiniMe has no slide renderer to apply it to; reopen when slides are rendered (batch B11) |
 | 2026-11-29 | — | batch B12 created | four skills repos (marketingskills, scientific-agent-skills, anthropics/skills, mattpocock/skills) read and their licences recorded; the review's recommendations applied as the decisions: existing entries extended in place (UB-029, UB-031, UB-042, UB-043, UB-045, UB-058, UB-061, UB-064, UB-065, UB-066, UB-067, UB-093), UB-126 to UB-135 added, eleven items recorded in section 6. UB-065's open question answered (the Growth roles exist under other names). Other chapters not edited |
+| 2026-11-29 | — | batch B13 created | six memory repos (Zep, Mem0, Letta, Cognee, ZizkaDB, OpenViking) read and their licences recorded; the review's recommendations applied as the decisions: existing entries extended in place (UB-009, UB-042, UB-046, UB-047, UB-048, UB-049, UB-051), UB-136 to UB-141 added, eleven rows put in section 6, the per-repo licence rows in section 7 filled in |
 
 ## Batch B01 (2026-11-24): Upgrade plan and verified spec of 21 Nov 2026, minus the finished SX series
 
@@ -812,7 +834,7 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 > Refuse an ingest when the user's pool or day budget is spent, so ingestion cannot push COGS past the 45% target.
 
-**Product** MiniMe · **Source** Spec U5.6 · **Status** candidate · **Depends** UB-008 · **Decision** D-3: a cost model per ingest kind · **Evidence** [V✓]
+**Product** MiniMe · **Source** Spec U5.6; Cognee `modules/improve/admission.py` (Apache-2.0, read at `1961133`) [R] · **Status** candidate · **Depends** UB-008 · **Decision** D-3: a cost model per ingest kind · **Evidence** [V✓] [R] [U]
 
 **What.** Before an ingest starts, estimate its cost and call the ledger; refuse with a clear message when the budget is gone; record the real cost after.
 
@@ -827,6 +849,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 3. Show the user a plain message when refused.
 
 **Done when.** A user near the cap is refused before any outbound fetch; the ledger shows the ingest rows.
+
+**Added in B13 (background jobs, not only ingests).** Cognee asks a check that the host registers before its automatic improve job runs: the check is async, answers whether to go on and gives a reason string, and a failure inside it must never reach the caller (`cognee/modules/improve/admission.py`, Apache-2.0, read at `1961133`) [R]. Make the `check` of step 2 the one gate for every background job that calls a model, not only for ingests: the Menux queue extraction (UB-048), the consolidation job (UB-101, UB-105), the recall test of UB-136 and the MiniMe analysers. A refused job writes its reason to the ledger and is skipped without an error; if the ledger cannot be reached the job is skipped as well, because a skipped background job costs nothing and an unbounded one does [U]. The book already has the per-ingest cap here; this only widens who must ask first.
 
 ### UB-010: Cap voice length before transcribing (S)
 
@@ -1551,7 +1575,7 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 > When the context is compacted, put the original goals back in; keep the full transcript so only the model's view shrinks.
 
-**Product** M2C · **Source** Mistral Vibe, Gemini CLI, UNCUT, OpenHands (Plan 4.2), Gemini CLI `prompts/snippets.ts` and `context/chatCompressionService.ts` (Apache-2.0, read at `60f8082`) [R], Hermes `agent/context_compressor.py` and `context_compressor_prompt_rules.py` (MIT, read at `c84e8d7f`) [R], open-code-review `internal/config/template/prompts/memory_compression_task_system.md` (Apache-2.0, read at `d4f568f7`) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [R]
+**Product** M2C · **Source** Mistral Vibe, Gemini CLI, UNCUT, OpenHands (Plan 4.2), Gemini CLI `prompts/snippets.ts` and `context/chatCompressionService.ts` (Apache-2.0, read at `60f8082`) [R], Hermes `agent/context_compressor.py` and `context_compressor_prompt_rules.py` (MIT, read at `c84e8d7f`) [R], open-code-review `internal/config/template/prompts/memory_compression_task_system.md` (Apache-2.0, read at `d4f568f7`) [R]; Letta `services/summarizer/` (Apache-2.0, `archive` branch, read at `56ba9c2`), Mem0 `configs/prompts.py` (Apache-2.0, read at `a330119`), OpenViking `session/` (AGPL-3.0, idea only, read at `fa93533`) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [R] [U]
 
 **What.** Re-injection of the original task statement after a compaction, and a guarantee that nothing is deleted from the stored log.
 
@@ -1577,6 +1601,16 @@ Every change of status, and every general decision about this backlog. `--set-st
 **Added in B07 (a second template).** Open-code-review's compression prompt asks for five headed sections only (identified code issues, tool call conclusions, completed tasks, pending tasks, current focus) and five rules: no specific code, only file paths and issue types; no repetition; omit a section with nothing in it; tasks as complete sentences; current focus in at most one sentence [R]. It is shorter than Gemini's seven sections and suits review runs. For step 4 treat its "current focus" line as the place to put the goal envelope, and keep Hermes's "Unverified" section, which it lacks [U].
 
 **Added in B12 (a `/handoff` command).** mattpocock/skills `skills/productivity/handoff` (MIT, read at `bbadaa6`) is 16 lines: write a document that lets a fresh agent continue; save it outside the workspace (the temp directory); point to specs, plans, issues and commits by path instead of copying them; redact secrets; end with a "suggested skills" section [R]. M2C already has a redactor to reuse (`m2c/src/m2c/secrets/redact.py` [V✓]).
+
+**Added in B13 (token counting, a store for big outputs, two summary shapes).** Four additions from the memory-repo review; none is built.
+
+(a) Count what the model will really see. Letta's summariser counts the tool schemas as well as the messages, multiplies an approximate count by 1.3 as a margin, and triggers early for some models (`services/summarizer/` on its `archive` branch, Apache-2.0, read at `56ba9c2`) [R]. `context.py` caps results by size [V✓ lines 33-53]; if it does not count the tool schemas, add them to the total before comparing with the 0.5 of step 6.
+
+(b) Move a big tool output to a store and leave a reference, instead of clearing it to a stub. The message keeps a `ref`, the sha256, the size and a short preview made by a fixed rule (head and tail, no model), and a tool can read the full text back. OpenViking does this (`session/tool_output_externalizer.py`, AGPL-3.0, docstring read at `fa93533`) [R]: idea only, write it fresh. In M2C the append-only `events` table can be the store, with `ref` = `(session_id, seq)`, if the tool-result event holds the whole output (not checked) [V✓ `store/migrations.py:184`]; the web side (`backend/codeagent`) has no such log, so there it needs a new table. A stub today loses the text for the model for good; a reference does not.
+
+(c) Mem0's summary prompt for an agent run asks for numbered steps, each with the action's result copied word for word, plus a progress line (`configs/prompts.py` around line 326, Apache-2.0, read at `a330119`) [R]. Compare it with the template of step 4: the word-for-word rule stops a summary from paraphrasing an error message.
+
+(d) OpenViking's working memory is one document of seven sections; each later commit decides section by section whether to keep, change or add, and the sections are merged, not rewritten (`session/working_memory.py`, docstring only, AGPL-3.0: idea only) [R]. If step 4's template is used, change only the sections that moved and leave the others as they were; that drifts less than re-summarising everything each time.
 
 ### UB-043: An independent verifier context and step-graph validation (L)
 
@@ -1661,7 +1695,7 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 > A previous-hash and entry-hash on each event plus a verify function; the M2C plan already names MiniLocker's chain.py as the model.
 
-**Product** Shared · **Source** M2C build plan C02 and section 11.6 (MiniLocker `ledger/chain.py`, your own project), Spec 6.1; ZizkaDB (idea only) · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [S]
+**Product** Shared · **Source** M2C build plan C02 and section 11.6 (MiniLocker `ledger/chain.py`, your own project), Spec 6.1; ZizkaDB (idea only); Cognee `modules/provenance/` (Apache-2.0, read at `1961133`), ZizkaDB `core/services/audit_chain.py` (AGPL-3.0, idea only, read at `342cf83`) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [S] [R] [U]
 
 **What.** `entry_hash = sha256(prev_hash + canonical entry)` in `m2c/src/m2c/store/events.py`, plus `verify_chain()`.
 
@@ -1681,11 +1715,19 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 **Notes.** Added in B05. Tenuo's signed receipt holds the request hash, a hash of the policy in force, a hash of the revocation list, and a link to the previous receipt (`tenuo-core/src/receipt.rs`, Apache-2.0, read at `4792253`) [R]. Add one field to the event for a policy decision: the sha256 of the rules in force (reuse the sha256 in `trust/fingerprint.py` [V✓ per section 6]), so an audit can tell which rules produced a decision. The signing, which the plan leaves out on purpose, stays out. Step 5 came from the B10 review (Ouroboros, MIT, read at `7c8fc5c`). It gives the chain something worth chaining and one more case for the crash tests of `Q09`. A design idea; nobody has run it here.
 
+**Added in B13 (rules for the hash, and where to keep the head).** Cognee is Apache-2.0; ZizkaDB's core is AGPL-3.0, so only its ideas are used.
+
+(a) Write down how an entry is turned into bytes before any hash code exists. Cognee hashes every column of the row together with the previous row's checksum, from canonical JSON (sorted keys, no spaces), and joins the fields with the unit-separator character `\x1f`, so that `("ab", "c")` and `("a", "bc")` cannot give the same bytes (`cognee/modules/provenance/integrity.py` and `storage.py`, Apache-2.0, read at `1961133`) [R]. Put the rules in a short spec and add a fixed run of three rows with their expected hashes to the UB-106 vector pack, so a Rust port has to compute the same bytes.
+
+(b) Two writers must not fork the chain. Cognee serialises appends with a lock, a Postgres advisory lock and a unique constraint on the sequence number [R `provenance/storage.py`]. M2C's primary key `(session_id, seq)` already refuses a duplicate [V✓ `migrations.py:184`]; the chain also needs the read of the last hash and the write of the new row in one transaction (`BEGIN IMMEDIATE` in SQLite) [U].
+
+(c) Say what the chain cannot stop. ZizkaDB's docstring states that its chain is unkeyed: anyone who can write the database can rewrite every row and recompute every hash, and the answer is to record the latest head where the database owner cannot edit it (`core/services/audit_chain.py`, AGPL-3.0, read at `342cf83`) [R]. Add to the done-when: `verify_chain()` takes an expected head, the head is printed when a session ends, and the person can copy it to a second place (a commit message, a file outside `.m2c`, a MiniLocker note). Without that, removing the last rows of a session goes unseen. Tombstones for deleted rows are in UB-049.
+
 ### UB-047: Menux memory store with sources, validity and FTS5 (M)
 
 > One migration for sources, memories with valid-from and valid-to, dependencies and a full-text index.
 
-**Product** Menux · **Source** Spec 6.1, Plan 5.2 (Mnemosyne, Graphiti/Zep, mempalace, claude-mem); Graphiti `edges.py`, `utils/maintenance/edge_operations.py` and `temporal_edge_utils.py` (Apache-2.0, read at `b8ea9c5`) [R] · **Status** candidate · **Depends** — · **Decision** Which is the source of truth: the Markdown files of `MT-M01` or these tables (see Notes) · **Evidence** [V✓] [R] [W] [U]
+**Product** Menux · **Source** Spec 6.1, Plan 5.2 (Mnemosyne, Graphiti/Zep, mempalace, claude-mem); Graphiti `edges.py`, `utils/maintenance/edge_operations.py` and `temporal_edge_utils.py` (Apache-2.0, read at `b8ea9c5`) [R]; Mem0 `utils/scoring.py` (Apache-2.0, read at `a330119`), ZizkaDB `core/services/memory_rank.py` (AGPL-3.0, idea only, read at `342cf83`), Zep `benchmarks/locomo/` (Apache-2.0, read at `5e9f35d`) [R] · **Status** candidate · **Depends** — · **Decision** Which is the source of truth: the Markdown files of `MT-M01` or these tables (see Notes) · **Evidence** [V✓] [R] [W] [U]
 
 **What.** Tables `sources`, `memories`, `memory_deps` and `memories_fts`, with `valid_at`, `invalid_at` and `superseded_by` windows in SQLite (no graph database).
 
@@ -1707,11 +1749,19 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 **Notes.** Graphiti is Apache-2.0 and needs a graph database: write the rules fresh and keep its notice if any text is copied. **`MT-M01` and this entry disagree about the store.** `MT-M01` makes plain Markdown files the truth under `~/.menux/memory/`, with an FTS5 index, and requires that an edit made in an editor is reindexed [V✓ Menux build guide]; this entry has tables. My suggestion [U]: keep the files as the truth and add a SQLite sidecar holding sources, provenance, validity and dependencies per memory line, with a stable id on each line (for example a trailing comment), so the editor workflow still works. Decide before the migration is written. **`MT-M02` says "newest wins unless flagged".** Newest should mean newest by `valid_at`, not by write time (step 5); that chapter was not edited.
 
+**Added in B13 (what to take from retrieval, and one more supersede rule).**
+
+(a) FTS5's `bm25()` is already the keyword score. Mem0's hybrid search squashes its keyword score with a sigmoid that depends on query length, adds it to the semantic and entity scores, divides by the largest possible total, and can return the parts of each score (`utils/scoring.py` and `memory/main.py` around 1642-1745, Apache-2.0, read at `a330119`) [R]. Menux has no embeddings (D9), so two ideas carry over: return the parts with each hit (`bm25`, scope, age), so "why did it show this one" has an answer; and do not tune any weight without a question set (UB-136 has the method). Do not copy their constants: they were fitted to embedding scores.
+
+(b) A second rule for hiding a memory. ZizkaDB hides a memory when a later one names it in `supersedes`, and also when a later state-set overwrites every key the earlier one set (`core/services/memory_rank.py`, first 50 lines, AGPL-3.0: idea only) [R]. It applies only to structured facts (a key and a value); free text has no keys. If the sidecar of the Notes gets a `key` column for such facts (for example `editor`), a later row with the same key and a later `valid_at` ends the earlier one; but when the earlier one was set by the owner and the later one is `untrusted`, flag the pair and end nothing [U].
+
+(c) The Q&A set of the done-when: Zep's benchmark tells its answering model that the time an event happened is not the time it was mentioned, and that the newest statement wins (`benchmarks/locomo/prompts.py`, Apache-2.0, read at `5e9f35d`) [R]. That is the late-old-fact case above; test it with that prompt rule.
+
 ### UB-048: Trust rule and a review queue for new memories (M)
 
 > Anything from a web page, tool output or an imported CLAUDE.md enters as an untrusted candidate; only a user action promotes it.
 
-**Product** Menux · **Source** Spec 6.1, Plan 5.2 (MemoSync, promptfoo memory-poisoning plugin), Gemini CLI `agents/skill-extraction-agent.ts` (Apache-2.0, read at `60f8082`) [R]; MemoSync `src/server/memory/` (MIT, read at `f2e9930`), mempalace `fact_checker.py` (MIT, read at `7ea916d`), Graphiti `ingestion/change_set.py` (Apache-2.0, read at `b8ea9c5`) [R]; browser-use `browser_use/agent/judge.py` (MIT, read at `456ff150`) [R] · **Status** candidate · **Depends** UB-047 · **Decision** none · **Evidence** [R] [W] [U]
+**Product** Menux · **Source** Spec 6.1, Plan 5.2 (MemoSync, promptfoo memory-poisoning plugin), Gemini CLI `agents/skill-extraction-agent.ts` (Apache-2.0, read at `60f8082`) [R]; MemoSync `src/server/memory/` (MIT, read at `f2e9930`), mempalace `fact_checker.py` (MIT, read at `7ea916d`), Graphiti `ingestion/change_set.py` (Apache-2.0, read at `b8ea9c5`) [R]; browser-use `browser_use/agent/judge.py` (MIT, read at `456ff150`) [R]; Mem0 `memory/main.py` (Apache-2.0, read at `a330119`), Cognee `modules/conflicts/` (Apache-2.0, read at `1961133`), Letta `groups/` (Apache-2.0, `archive` branch, read at `56ba9c2`) [R] · **Status** candidate · **Depends** UB-047 · **Decision** none · **Evidence** [R] [W] [U]
 
 **What.** A write path with trust tiers and a queue; no code path promotes automatically.
 
@@ -1735,11 +1785,19 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 **Notes.** promptfoo's `agentic:memory-poisoning` plugin is remote-only: its grader was read, but its cases are generated on `api.promptfoo.app` [R]. Use it only for the shape of the test and write the three turns yourself. The same plugin is in UB-014 step 2, where it returns nothing if remote generation is off. Two other reference repos write memory with no review step, so neither is copied as it is (section 6): Codex's second phase lets an agent write the memory folder with approvals set to never, and Hermes forks an agent after each turn that writes straight to its stores under a tool whitelist [S]. Two parts are safe to take: redact secrets before the extractor sees a transcript (Codex does this in its first phase [S]), and the fork-after-each-turn trick, if its output lands only in this queue. B10 added two more. zeroshot's docs describe a postmortem agent that proposes lessons after a run, which the workers never write, and which are later injected under token caps [README `docs/guides/active-memory.md`]; the code (`zeroshot/src/active_memory`) was not read, so verify it first, and here its output may only land in this queue. Ouroboros's duplicate check asks a model once whether a new memory repeats an old one, leans towards "duplicate", and lets the memory through if the call fails [R `ouroboros/semantic_dedup.py`]; use it only to keep duplicates out of the queue, never to promote anything. UB-101 (a near-duplicate filter with no model call) is the first stage; this check could be a second. The UB-046 chain must record only a hash of an erased sensitive item, never its text, or the erase is not real [U].
 
+**Added in B13 (extraction shape, two kinds of conflict, cadence).**
+
+(a) The extraction prompt. Mem0's current extractor is one model call that is shown the existing memories (numbered with small integers, never real ids), the recent messages and today's date, and returns only new memories, each with the numbers of the existing ones it links to; it never overwrites (`memory/main.py` around 881-1010, `configs/prompts.py` around 468, Apache-2.0, read at `a330119`) [R]. Use that shape for the candidates of step 2: the model sees what is stored, so it proposes fewer duplicates, and integer numbers stop it inventing ids. A candidate carries `links`; the person decides (step 3), which fits the retire-not-delete rule of UB-047.
+
+(b) Two kinds of conflict. Cognee records each conflict with a kind (`time_varying` or `fixed`), a status, the chosen fact, who resolved it and why (`modules/conflicts/models.py`, Apache-2.0, read at `1961133`) [R]. Add a queue item type `conflict`: for a time-varying fact (where I work, my editor) propose the newer one and let the person confirm; for a fixed fact (my birth date) choose nothing and ask. Keep the reason and the resolver in the row; UB-105 reads them. How Cognee finds a conflict was not read.
+
+(c) Cadence. Letta runs a background agent once every N turns, counted per group, to rewrite memory (`groups/sleeptime_multi_agent_v4.py`, `archive` branch, Apache-2.0, read at `56ba9c2`) [R]. For Menux: extract every N turns or at the end of a task, whichever comes first; write only to the queue, never to the memories; and pass the UB-009 gate first.
+
 ### UB-049: Correcting a source retires its dependents, and deletes cascade (M)
 
 > Fix or delete a source and everything derived from it leaves retrieval but stays readable in a history view.
 
-**Product** Menux · **Source** Spec 6.1, Plan 5.2 (Mnemosyne, agentmemory), Caura `common/events/memory_corrected.py` (Apache-2.0, read at `85519c72`) [R] · **Status** candidate · **Depends** UB-047, UB-046 · **Decision** none · **Evidence** [R]
+**Product** Menux · **Source** Spec 6.1, Plan 5.2 (Mnemosyne, agentmemory), Caura `common/events/memory_corrected.py` (Apache-2.0, read at `85519c72`) [R]; ZizkaDB `core/services/audit_chain.py` (AGPL-3.0, idea only, read at `342cf83`), Cognee `modules/provenance/tombstones.py` (Apache-2.0, read at `1961133`) [R] · **Status** candidate · **Depends** UB-047, UB-046 · **Decision** none · **Evidence** [R] [U]
 
 **What.** `invalid_at` set on dependents through `memory_deps`; cascade delete written to the hash chain.
 
@@ -1756,6 +1814,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 **Done when.** Dependents vanish from retrieval but remain inspectable; `verify_chain()` fails if a deletion row is altered. The old text of a corrected item is not shown in the history view until the person asks to see it.
 
 **Notes.** Caura's correction event carries a rule for the old text: the wrong text of a corrected memory may be shown only to an agent that had already read it [R docstring]. The reason applies to step 3: a correction often removes something that should not be repeated, such as a leaked secret or a wrong personal fact. Show a retired item in the history view as "corrected on <date>" with its content hidden until the person asks to see it, and write only a hash of the old text in the chain entry [U].
+
+**Added in B13 (what a deletion leaves behind).** ZizkaDB's chain keeps the link when a record is deleted but not its content, and returns an erasure receipt (`core/services/audit_chain.py`, AGPL-3.0, docstring read at `342cf83`) [R]; Cognee writes tombstone rows (`modules/provenance/tombstones.py`, Apache-2.0, read at `1961133`) [R]. For step 2 write, for each deleted memory, one chain entry holding the memory id, the time, who asked and a hash of the removed text, and no text; the chain stays verifiable and the data is gone. Give the person the entry's id and hash as the receipt. A hash alone lets someone who can guess the text confirm it, so for short or guessable text (a name, a PIN, a phone number) hash it with a secret per-user salt that is kept outside the chain and destroyed on a full erasure [U].
 
 ### UB-050: Show the working memory before a task, and report what was used (M)
 
@@ -1787,7 +1847,7 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 > Decay plus access boost to prune memory. Both documents say to skip this until volume is measured.
 
-**Product** Menux · **Source** agentmemory (Plan 5.2), Spec 6.1.6; claude-mem `src/services/reinforcement/` (Apache-2.0, read at `372dbab`) [R] · **Status** parked · **Depends** UB-047 · **Decision** none · **Evidence** [R]
+**Product** Menux · **Source** agentmemory (Plan 5.2), Spec 6.1.6; claude-mem `src/services/reinforcement/` (Apache-2.0, read at `372dbab`) [R]; ZizkaDB `core/services/memory_rank.py` (AGPL-3.0, idea only, read at `342cf83`) [R] · **Status** parked · **Depends** UB-047 · **Decision** none · **Evidence** [R]
 
 **What.** A retention score and three tiers.
 
@@ -1805,6 +1865,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 **Done when.** The Q&A set gives the same answers before and after pruning.
 
 **Notes.** Parked on the spec's own advice. The constants are now examined: agentmemory ships them as untuned defaults [R `src/functions/retention.ts:24-29`], so tune them on your own data. claude-mem's ranking is off by default (alpha is 0) [R `rank.ts`], so neither project has shown that it helps. Reopen when memory volume grows.
+
+**Added in B13.** ZizkaDB ranks with `relevance x (0.5 + importance) x 0.5^(age / 30 days)`: a half-life of 30 days and an importance between 0 and 1 (`core/services/memory_rank.py` lines 84-91, AGPL-3.0: idea only, read at `342cf83`) [R]. It is far simpler than the three tiers above and is the first thing to try when this is unparked: one half-life, one importance field, nothing deleted. OpenViking's cold, warm and hot score is in section 6 as not taken.
 
 ### UB-052: Learned workflows: per-site memory, a lesson writer and a no-model replay (L)
 
@@ -3733,3 +3795,149 @@ Four skills repositories were cloned read-only and read at `2bf95ed`, `c21d13b3`
 3. Add the sub-tab and prove it with UB-093.
 
 **Done when.** On five pieces of real copy the role's edits beat the unedited text in a blind comparison.
+
+## Batch B13 (2026-11-29): Review of Zep, Mem0, Letta, Cognee, ZizkaDB and OpenViking
+
+*Source:* a review of six memory repos (43 capabilities), read from source with nothing installed or run; no credentials were used and text inside the repos was treated as data. Reference commits read: Zep `5e9f35d`, Mem0 `a330119`, Letta `8816d3a` (the summariser and sleep-time code are on its `archive` branch, read at `56ba9c2`), Cognee `1961133`, ZizkaDB `342cf83`, OpenViking `fa93533`. The six licences were read: Zep, Mem0, Letta and Cognee are Apache-2.0; ZizkaDB (all but its `mcp/` folder) and OpenViking are AGPL-3.0, so from them only ideas are used and no code or wording. The review was made against MiniMe `121e06c`; the rest of this file was written at `cd0bc23`, and this batch was written at book commit `dca97bb`. In this batch `[R]` is a reading of those repos, `[V✓]` is a check of MiniMe `121e06c` made while writing it, `[U]` is a design nobody has run, and `[README]` is a README only. **The decision column of the review was empty, so the review's recommendations are applied as the decisions**, as in the earlier review batches. Every new feature is a `candidate`; nothing is accepted. Change one with `--set-status`.
+
+**Corrections to the review found while writing:** (1) The book moved on while the review ran: B09 to B12 were added, and B08 had already reviewed six other memory repos (Mnemosyne, MemoSync, agentmemory, mempalace, claude-mem, Graphiti) and written UB-101 to UB-107. This batch therefore extends UB-047, UB-048 and UB-049 in place and adds nothing that repeats those seven entries; the review's Graphiti and "Zep" rows were one project, and the Zep repo read here is its client tooling. (2) The review wrote "EXTEND L03". In this book `L03` is a plan item ("Compaction v1, auto-memory, scratchpad") with no entry of its own; UB-042 carries its compaction template, and the auto-memory half is a new entry, UB-139. (3) The review listed ZizkaDB's `parent_id` as an idea for the events table. UB-138 puts `parent_seq` inside the event JSON instead: no migration, and no clash with the columns UB-046 adds. (4) Not in the review, found while checking MiniMe: UB-140 (how four vector filters are built) and the refinements marked `[U]` in UB-009, UB-046, UB-049 and UB-137.
+
+### UB-136: A recall test for MiniMe memory search, run before any change to it (M)
+
+> A small question set sent through the real write and search path, so a retrieval change is judged by numbers and not by feel.
+
+**Product** MiniMe · **Source** Zep `benchmarks/locomo/evaluation.py` and `prompts.py` (Apache-2.0, read at `5e9f35d`) [R]; my idea · **Status** candidate · **Depends** UB-013 · **Decision** none · **Evidence** [V✓] [R] [U]
+
+**What.** About 30 question and answer pairs over seeded memories, run through MiniMe's own memory write and search code, with two scores: did the memory that holds the answer come back in the top k (retrieval), and did a grader judge the final answer right (answer).
+
+**Why.** Memory search is vector-only and filtered by `app_slug` [V✓ `backend/agents/memory_search.py:100-118`]. The promptfoo tests hold no recall case [V✓ only `contradiction_detector.yaml` and `output_organizer.yaml` besides the template], and a search for `locomo`, `longmemeval`, `recall@` and `memory_recall` found nothing. UB-137 and UB-047 both need a number to beat. Zep's harness ingests, retrieves, answers and grades, and writes each run to a timestamped folder with a copy of its settings; its prompt tells the answering model that the time of an event is not the time it was mentioned and that the newest statement wins [R]. It is wired to the Zep Cloud API, so take the method and none of the code.
+
+**Where.** `backend/evals/promptfoo/tests/` (a new `memory_recall.yaml`), a small seeding script, and the search call in `backend/agents/memory_search.py`.
+
+**How.**
+
+1. Write the cases yourself from fixtures, in seven kinds: a plain fact, a fact that changed (newest wins), a fact stated later but dated earlier, two sessions' facts that must not mix (the two-tenant idea of UB-014), a fact never stated (the answer is "not known"), a number, and a name spelt two ways.
+2. Seed through the real write path under a throw-away `app_slug`, and remove it after.
+3. Score retrieval and answer separately, so a retrieval change is not hidden by the answering model's noise.
+4. Save the date, commit, embedding model name and top k with each result.
+5. Start non-blocking inside the UB-013 gate; make it blocking only when the scores hold over three runs.
+
+**Done when.** One command runs the set and prints two numbers; a deliberately wrong filter (another `app_slug`) makes the "must not mix" cases fail.
+
+**Notes.** LoCoMo and LongMemEval, the public sets Zep uses, were not downloaded and their licences and sizes were not checked; use them later if your own set is too small. Thirty grader calls is a small cost [U], but pass it through the UB-009 gate like any other model call.
+
+### UB-137: A keyword leg beside the vector search, only if UB-136 shows misses (M)
+
+> Mem0 adds a keyword score to the vector score and shows the parts; try it with Postgres full-text search after measuring.
+
+**Product** MiniMe · **Source** Mem0 `mem0/utils/scoring.py` and `mem0/memory/main.py` (Apache-2.0, read at `a330119`) [R]; my idea · **Status** candidate · **Depends** UB-136 · **Decision** none · **Evidence** [V✓] [R] [U]
+
+**What.** A second search leg that scores keyword matches in Postgres, combined with the vector score, with the parts of the score shown on each hit.
+
+**Why.** MiniMe search is vector only (Upstash Vector, 384 dimensions, cosine) and no keyword, rerank or entity layer exists in `backend` [V✓ search for `bm25`, `tsvector`, `rerank`]. A small embedding model blurs exact names, numbers and ids. Mem0 squashes a BM25 score with a sigmoid that depends on the query length, adds it to the semantic score (and an entity score) and divides by the largest possible total, so the result stays between 0 and 1 [R]. Its constants were fitted to its own embeddings.
+
+**Where.** `backend/agents/memory_search.py` (the query is at line 118); a Postgres column that holds the chunk text (where that text lives was not checked).
+
+**How.**
+
+1. Run UB-136 and read the misses. If they are names and numbers, go on; if not, set this entry to dropped.
+2. Put the text in a `tsvector` column with a GIN index, under the same row-level security as the rest [V✓ Postgres with RLS].
+3. Take the top k from each leg and merge by rank (reciprocal rank fusion), which needs no constants. Try Mem0's weighting only if that is not enough.
+4. Return the parts of the score with each hit.
+5. Run UB-136 again; keep the change only if the retrieval score rises and the "must not mix" cases still pass.
+
+**Done when.** The retrieval score of UB-136 rises on the exact-name and number cases without falling on the others, and each hit shows its parts.
+
+**Notes.** Postgres `ts_rank` is not BM25; it is a cheaper start [U]. Upstash Vector may offer a hybrid index of its own; not checked. Mem0's entity boost (spaCy and a second collection) is not taken (section 6).
+
+### UB-138: Link each M2C event to the event that caused it, and add a `why` command (S)
+
+> An optional `parent_seq` inside the event JSON, so "why did it run that?" walks back to the prompt; no migration needed.
+
+**Product** M2C · **Source** ZizkaDB `core/api/events.py` and `core/services/why_analysis.py` (AGPL-3.0, read at `342cf83`: idea only) [R]; my idea · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [R] [U]
+
+**What.** Events gain an optional `parent_seq` in their JSON; `m2c why <session> <seq>` prints the parents back to the root and says if a link is missing.
+
+**Why.** The events table is `(session_id, seq, ts, type, json)` and append-only by trigger, with no parent [V✓ `m2c/src/m2c/store/migrations.py:184-204`]. ZizkaDB gives each event a `parent_id` and walks back to the root, checking that the chain is complete [R]. For an agent this answers which prompt led to a tool call and which approval allowed it. A field in the JSON needs no change to the table that UB-046 will also change, and old rows simply read as "no parent".
+
+**Where.** `m2c/src/m2c/store/events.py`; the command in the M2C command line; the loop that writes tool events.
+
+**How.**
+
+1. Write `parent_seq` when appending: a tool call points to the assistant message, a tool result to its call, an approval to the call it allows.
+2. `why` walks the parents, stops at a missing one, and prints one line per event.
+3. If UB-046 is built, the hash covers the JSON, so the links become tamper-evident without more work.
+
+**Done when.** For a tool call in a test session, `why` prints prompt, assistant message, call, approval and result in order; an old session with no parents prints "no parents recorded" and does not fail.
+
+**Notes.** Write it fresh; ZizkaDB is AGPL-3.0. `parent_seq` points inside one session; links across sessions (subagents) would need the session id as well, and are left out until a case needs them.
+
+### UB-139: Typed lessons from finished sessions, the auto-memory part of L03 (M)
+
+> A job reads a finished session and proposes typed lessons with a "seen in N sessions" count and a watermark, so no session is read twice.
+
+**Product** M2C · **Source** Cognee `cognee/modules/session_distillation/` (`distill.py`, `lesson_store.py`; Apache-2.0, read at `1961133`) [R]; M2C build plan `L03` · **Status** candidate · **Depends** UB-042 · **Decision** none · **Evidence** [V✓] [R] [U]
+
+**What.** After a session ends, a model reads its events in batches and a second pass decides which lessons to keep. A lesson has a type (`pitfall` or `state`), a `state_key` for a `state` lesson (a new value replaces the old), and a count of the sessions where it was seen. A watermark (the last `seq` read per session) skips work already done.
+
+**Why.** `m2c/src/m2c/context/memory.py` writes `MEMORY.md` only through approved writes, and `L03` lists auto-memory as not built [V✓ the plan's status table]. Without types and a watermark an auto-memory job repeats itself and fills the file with near-copies. Cognee's job does both [R docstrings only; its prompts were not read].
+
+**Where.** `m2c/src/m2c/context/memory.py` and `m2c/src/m2c/store/`.
+
+**How.**
+
+1. Keep the watermark as an event of type `distilled` holding the `seq`; the events table is append-only, so this needs no migration [U].
+2. Run at session end or by command, never in the middle of a task.
+3. Show lessons as proposals through the approved-write flow already in `memory.py`; nothing reaches `MEMORY.md` otherwise.
+4. A lesson that matches an existing one raises its count; exact match first (UB-101's rule if that is built).
+5. Pass the text through `m2c.secrets` before it goes to the model.
+
+**Done when.** Running the job twice on one session proposes nothing the second time; a pitfall seen in three sessions shows once, as "seen in 3"; a lesson the person declined does not come back.
+
+**Notes.** The job spends the person's own model key, so cap its tokens. Remembering declined lessons is my addition [U]; Cognee's handling of declines was not read.
+
+### UB-140: Check how four vector-filter strings are built in MiniMe (XS)
+
+> Four vector queries build their filter with an f-string, and one fallback puts the user's idea text in it. Trace the inputs, then validate.
+
+**Product** MiniMe · **Source** my idea (found while reading MiniMe for the memory-repo review) · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [U]
+
+**What.** One helper that builds an equality filter and refuses a bad value, used by all four calls.
+
+**Why.** [V✓] `backend/agents/memory_search.py:118` and `duplication_checker.py:122` filter with `f"app_slug = '{slug}'"`; `overlapping_checker.py:296` and `source_quality_flagger.py:183` with `f"workspace_id = '{workspace_id}'"`; a search of `backend` outside the tests found no other f-string filter. In `memory_search.py` and `duplication_checker.py` the slug is `get_current_app_slug()`, and when that is empty it is `read(KEYS["original_idea"], default="untitled")`, which is text the person typed [V✓ both `_app_slug()` functions]. An apostrophe in it breaks the filter. The filter is also what keeps users' vectors apart, so if the value can be shaped, it is a cross-tenant read [U]: Upstash's filter language was not read, and where `workspace_id` comes from was not traced.
+
+**Where.** The four lines above.
+
+**How.**
+
+1. Trace each value back to its source: a route parameter, a token, or typed text.
+2. Where it can be free text, check it first: a slug against `[a-z0-9-]{1,64}`, a workspace id as a parsed UUID.
+3. Write `eq_filter(field, value)` that refuses a bad value, and use it in all four places.
+4. Test with a quote, with `' OR workspace_id = '`, and with a second user's id.
+
+**Done when.** All four calls use the helper, the tests show a bad value is refused, and UB-014's two-tenant red-team has a case for it.
+
+**Notes.** Do not call this a vulnerability until step 1 shows that a person can reach it; it may only be a bug (a quote makes the search fail).
+
+### UB-141: Decide whether the Menux memory store is encrypted at rest (S)
+
+> Screen memory is encrypted on the device; the guide says nothing of the memory store. Decide, with the Markdown files in view.
+
+**Product** Menux · **Source** OpenViking `openviking/crypto/encryptor.py` (AGPL-3.0, docstring read at `fa93533`: idea only) [R]; Menux feature guide CX4 and its screen-memory section [V✓] · **Status** candidate · **Depends** UB-047 · **Decision** Is the memory store encrypted at rest, and which part of it · **Evidence** [V✓] [R] [U]
+
+**What.** A written decision, and a design if the answer is yes.
+
+**Why.** The guide encrypts screen memory with a key derived from the vault key (CX4 and the section on screen memory) [V✓]. The memory store will hold the same kind of personal facts, and the guide does not say. OpenViking wraps a separate key per file with an account key made from a root key, so a key change re-wraps small keys and not whole files [R docstring only].
+
+**Where.** The Menux build guide `MT-M01`; the sidecar of UB-047.
+
+**How.**
+
+1. `MT-M01` makes plain Markdown files, edited in an editor, the truth, so those files cannot be encrypted without breaking that workflow. Decide whether only the SQLite sidecar is encrypted, and whether the files rely on disk encryption.
+2. If yes, derive the key from the vault key as screen memory does. The standard-library `sqlite3` module has no encryption; the library to use, its licence and its build cost were not checked.
+3. Per-file key wrapping only if key rotation is needed.
+4. Write the decision, and the threat it covers, in the section 8 log.
+
+**Done when.** The decision is in the log and names its threat (a lost laptop, another local user, or a backup copy).
+
+**Notes.** A design nobody has run [U]. If the sidecar holds only ids, hashes and dates and the text stays in the files, its exposure is small, and that may settle the question.

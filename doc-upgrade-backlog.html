@@ -242,7 +242,7 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/shell.css">
-</head><body data-page="doc-upgrade-backlog"><main><h1>Upgrade Backlog: Features To Build Later (an incremental register)</h1><p class="sub">Appendix C. 77,096 words. <a href="data/docs/upgrade_backlog.md" download>Download .md</a></p><div class="bk-banner">
+</head><body data-page="doc-upgrade-backlog"><main><h1>Upgrade Backlog: Features To Build Later (an incremental register)</h1><p class="sub">Appendix C. 82,583 words. <a href="data/docs/upgrade_backlog.md" download>Download .md</a></p><div class="bk-banner">
   <div class="bk-top">
     <div>
       <span class="bk-part">Appendix C · Upgrade backlog</span>
@@ -256,7 +256,7 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
   </div>
   <p class="bk-desc">An incremental register of features to build later. Every feature has a source (a repository, a plan section or an idea of your own), one line in a generated top table, and a detailed entry: what it is, why, where in the code, how it would be added and when it counts as done. It grows by batches, and a script keeps its tables and this page in step with the entries.</p>
   <div class="bk-meta">
-    <span><b>77,096</b> words (~350 min read)</span><span>·</span><span><b>156</b> sections</span><span>·</span><span><b>8</b> tables</span>
+    <span><b>82,583</b> words (~375 min read)</span><span>·</span><span><b>163</b> sections</span><span>·</span><span><b>8</b> tables</span>
   </div>
   <div class="bk-prevnext"><a href="docs.html" class="bk-nav-btn">← Back to the book</a><a href="doc-provider-consolidation.html" class="bk-nav-btn bk-next">Appendix B: Provider Consolidation Guide →</a></div>
 </div><div class="doc"><article><h1 id="upgrade-backlog-features-to-build-later-an-incremental-register">Upgrade Backlog: Features To Build Later (an incremental register)</h1>
@@ -267,7 +267,7 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 <p><strong>Sections 0, 1 and 2 are generated</strong> from the entries by <code>python scripts/check_backlog.py --write</code>. Never edit them by hand; edit an entry and run the script.</p>
 <h2 id="0-at-a-glance">0. At a glance</h2>
 <p><em>Generated from the entries by <code>python scripts/check_backlog.py --write</code>. Do not edit by hand.</em></p>
-<p><strong>135 features</strong> in 12 batches: 128 candidate · 0 accepted · 0 building · 0 done · 5 parked · 2 dropped.</p>
+<p><strong>141 features</strong> in 13 batches: 134 candidate · 0 accepted · 0 building · 0 done · 5 parked · 2 dropped.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -284,33 +284,33 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 <tbody>
 <tr>
 <td>MiniMe</td>
-<td>57</td>
+<td>60</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
 <td>2</td>
 <td>0</td>
-<td>59</td>
+<td>62</td>
 </tr>
 <tr>
 <td>M2C</td>
-<td>35</td>
+<td>37</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
 <td>2</td>
 <td>0</td>
-<td>37</td>
+<td>39</td>
 </tr>
 <tr>
 <td>Menux</td>
-<td>16</td>
+<td>17</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
 <td>1</td>
 <td>2</td>
-<td>19</td>
+<td>20</td>
 </tr>
 <tr>
 <td>Shared</td>
@@ -334,13 +334,13 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 </tr>
 <tr>
 <td><strong>All</strong></td>
-<td><strong>128</strong></td>
+<td><strong>134</strong></td>
 <td><strong>0</strong></td>
 <td><strong>0</strong></td>
 <td><strong>0</strong></td>
 <td><strong>5</strong></td>
 <td><strong>2</strong></td>
-<td><strong>135</strong></td>
+<td><strong>141</strong></td>
 </tr>
 </tbody>
 </table></div>
@@ -445,7 +445,7 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 <td>Daily ingest cost cap tied to the usage ledger</td>
 <td>Refuse an ingest when the user's pool or day budget is spent, so ingestion cannot push COGS past the 45% target.</td>
 <td>MiniMe</td>
-<td>Spec U5.6</td>
+<td>Spec U5.6; Cognee <code>modules/improve/admission.py</code> (Apache-2.0, read at <code>1961133</code>) [R]</td>
 <td>M</td>
 <td>candidate</td>
 <td>B01</td>
@@ -775,7 +775,7 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 <td>Compaction that re-injects the task goal, with a lossless log</td>
 <td>When the context is compacted, put the original goals back in; keep the full transcript so only the model's view shrinks.</td>
 <td>M2C</td>
-<td>Mistral Vibe, Gemini CLI, UNCUT, OpenHands (Plan 4.2), Gemini CLI <code>prompts/snippets.ts</code> and <code>context/chatCompressionService.ts</code> (Apache-2.0, read at <code>60f8082</code>) [R], Hermes <code>agent/context_compressor.py</code> and <code>context_compressor_prompt_rules.py</code> (MIT, read at <code>c84e8d7f</code>) [R], open-code-review <code>internal/config/template/prompts/memory_compression_task_system.md</code> (Apache-2.0, read at <code>d4f568f7</code>) [R]</td>
+<td>Mistral Vibe, Gemini CLI, UNCUT, OpenHands (Plan 4.2), Gemini CLI <code>prompts/snippets.ts</code> and <code>context/chatCompressionService.ts</code> (Apache-2.0, read at <code>60f8082</code>) [R], Hermes <code>agent/context_compressor.py</code> and <code>context_compressor_prompt_rules.py</code> (MIT, read at <code>c84e8d7f</code>) [R], open-code-review <code>internal/config/template/prompts/memory_compression_task_system.md</code> (Apache-2.0, read at <code>d4f568f7</code>) [R]; Letta <code>services/summarizer/</code> (Apache-2.0, <code>archive</code> branch, read at <code>56ba9c2</code>), Mem0 <code>configs/prompts.py</code> (Apache-2.0, read at <code>a330119</code>), OpenViking <code>session/</code> (AGPL-3.0, idea only, read at <code>fa93533</code>) [R]</td>
 <td>M</td>
 <td>candidate</td>
 <td>B01</td>
@@ -815,7 +815,7 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 <td>Add a hash chain to the local event store</td>
 <td>A previous-hash and entry-hash on each event plus a verify function; the M2C plan already names MiniLocker's chain.py as the model.</td>
 <td>Shared</td>
-<td>M2C build plan C02 and section 11.6 (MiniLocker <code>ledger/chain.py</code>, your own project), Spec 6.1; ZizkaDB (idea only)</td>
+<td>M2C build plan C02 and section 11.6 (MiniLocker <code>ledger/chain.py</code>, your own project), Spec 6.1; ZizkaDB (idea only); Cognee <code>modules/provenance/</code> (Apache-2.0, read at <code>1961133</code>), ZizkaDB <code>core/services/audit_chain.py</code> (AGPL-3.0, idea only, read at <code>342cf83</code>) [R]</td>
 <td>S</td>
 <td>candidate</td>
 <td>B01</td>
@@ -825,7 +825,7 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 <td>Menux memory store with sources, validity and FTS5</td>
 <td>One migration for sources, memories with valid-from and valid-to, dependencies and a full-text index.</td>
 <td>Menux</td>
-<td>Spec 6.1, Plan 5.2 (Mnemosyne, Graphiti/Zep, mempalace, claude-mem); Graphiti <code>edges.py</code>, <code>utils/maintenance/edge_operations.py</code> and <code>temporal_edge_utils.py</code> (Apache-2.0, read at <code>b8ea9c5</code>) [R]</td>
+<td>Spec 6.1, Plan 5.2 (Mnemosyne, Graphiti/Zep, mempalace, claude-mem); Graphiti <code>edges.py</code>, <code>utils/maintenance/edge_operations.py</code> and <code>temporal_edge_utils.py</code> (Apache-2.0, read at <code>b8ea9c5</code>) [R]; Mem0 <code>utils/scoring.py</code> (Apache-2.0, read at <code>a330119</code>), ZizkaDB <code>core/services/memory_rank.py</code> (AGPL-3.0, idea only, read at <code>342cf83</code>), Zep <code>benchmarks/locomo/</code> (Apache-2.0, read at <code>5e9f35d</code>) [R]</td>
 <td>M</td>
 <td>candidate</td>
 <td>B01</td>
@@ -835,7 +835,7 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 <td>Trust rule and a review queue for new memories</td>
 <td>Anything from a web page, tool output or an imported CLAUDE.md enters as an untrusted candidate; only a user action promotes it.</td>
 <td>Menux</td>
-<td>Spec 6.1, Plan 5.2 (MemoSync, promptfoo memory-poisoning plugin), Gemini CLI <code>agents/skill-extraction-agent.ts</code> (Apache-2.0, read at <code>60f8082</code>) [R]; MemoSync <code>src/server/memory/</code> (MIT, read at <code>f2e9930</code>), mempalace <code>fact_checker.py</code> (MIT, read at <code>7ea916d</code>), Graphiti <code>ingestion/change_set.py</code> (Apache-2.0, read at <code>b8ea9c5</code>) [R]; browser-use <code>browser_use/agent/judge.py</code> (MIT, read at <code>456ff150</code>) [R]</td>
+<td>Spec 6.1, Plan 5.2 (MemoSync, promptfoo memory-poisoning plugin), Gemini CLI <code>agents/skill-extraction-agent.ts</code> (Apache-2.0, read at <code>60f8082</code>) [R]; MemoSync <code>src/server/memory/</code> (MIT, read at <code>f2e9930</code>), mempalace <code>fact_checker.py</code> (MIT, read at <code>7ea916d</code>), Graphiti <code>ingestion/change_set.py</code> (Apache-2.0, read at <code>b8ea9c5</code>) [R]; browser-use <code>browser_use/agent/judge.py</code> (MIT, read at <code>456ff150</code>) [R]; Mem0 <code>memory/main.py</code> (Apache-2.0, read at <code>a330119</code>), Cognee <code>modules/conflicts/</code> (Apache-2.0, read at <code>1961133</code>), Letta <code>groups/</code> (Apache-2.0, <code>archive</code> branch, read at <code>56ba9c2</code>) [R]</td>
 <td>M</td>
 <td>candidate</td>
 <td>B01</td>
@@ -845,7 +845,7 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 <td>Correcting a source retires its dependents, and deletes cascade</td>
 <td>Fix or delete a source and everything derived from it leaves retrieval but stays readable in a history view.</td>
 <td>Menux</td>
-<td>Spec 6.1, Plan 5.2 (Mnemosyne, agentmemory), Caura <code>common/events/memory_corrected.py</code> (Apache-2.0, read at <code>85519c72</code>) [R]</td>
+<td>Spec 6.1, Plan 5.2 (Mnemosyne, agentmemory), Caura <code>common/events/memory_corrected.py</code> (Apache-2.0, read at <code>85519c72</code>) [R]; ZizkaDB <code>core/services/audit_chain.py</code> (AGPL-3.0, idea only, read at <code>342cf83</code>), Cognee <code>modules/provenance/tombstones.py</code> (Apache-2.0, read at <code>1961133</code>) [R]</td>
 <td>M</td>
 <td>candidate</td>
 <td>B01</td>
@@ -865,7 +865,7 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 <td>Retention scores and hot, warm and cold tiers</td>
 <td>Decay plus access boost to prune memory. Both documents say to skip this until volume is measured.</td>
 <td>Menux</td>
-<td>agentmemory (Plan 5.2), Spec 6.1.6; claude-mem <code>src/services/reinforcement/</code> (Apache-2.0, read at <code>372dbab</code>) [R]</td>
+<td>agentmemory (Plan 5.2), Spec 6.1.6; claude-mem <code>src/services/reinforcement/</code> (Apache-2.0, read at <code>372dbab</code>) [R]; ZizkaDB <code>core/services/memory_rank.py</code> (AGPL-3.0, idea only, read at <code>342cf83</code>) [R]</td>
 <td>M</td>
 <td>parked</td>
 <td>B01</td>
@@ -1710,6 +1710,66 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 <td>candidate</td>
 <td>B12</td>
 </tr>
+<tr>
+<td>UB-136</td>
+<td>A recall test for MiniMe memory search, run before any change to it</td>
+<td>A small question set sent through the real write and search path, so a retrieval change is judged by numbers and not by feel.</td>
+<td>MiniMe</td>
+<td>Zep <code>benchmarks/locomo/evaluation.py</code> and <code>prompts.py</code> (Apache-2.0, read at <code>5e9f35d</code>) [R]; my idea</td>
+<td>M</td>
+<td>candidate</td>
+<td>B13</td>
+</tr>
+<tr>
+<td>UB-137</td>
+<td>A keyword leg beside the vector search, only if UB-136 shows misses</td>
+<td>Mem0 adds a keyword score to the vector score and shows the parts; try it with Postgres full-text search after measuring.</td>
+<td>MiniMe</td>
+<td>Mem0 <code>mem0/utils/scoring.py</code> and <code>mem0/memory/main.py</code> (Apache-2.0, read at <code>a330119</code>) [R]; my idea</td>
+<td>M</td>
+<td>candidate</td>
+<td>B13</td>
+</tr>
+<tr>
+<td>UB-138</td>
+<td>Link each M2C event to the event that caused it, and add a <code>why</code> command</td>
+<td>An optional <code>parent_seq</code> inside the event JSON, so "why did it run that?" walks back to the prompt; no migration needed.</td>
+<td>M2C</td>
+<td>ZizkaDB <code>core/api/events.py</code> and <code>core/services/why_analysis.py</code> (AGPL-3.0, read at <code>342cf83</code>: idea only) [R]; my idea</td>
+<td>S</td>
+<td>candidate</td>
+<td>B13</td>
+</tr>
+<tr>
+<td>UB-139</td>
+<td>Typed lessons from finished sessions, the auto-memory part of L03</td>
+<td>A job reads a finished session and proposes typed lessons with a "seen in N sessions" count and a watermark, so no session is read twice.</td>
+<td>M2C</td>
+<td>Cognee <code>cognee/modules/session_distillation/</code> (<code>distill.py</code>, <code>lesson_store.py</code>; Apache-2.0, read at <code>1961133</code>) [R]; M2C build plan <code>L03</code></td>
+<td>M</td>
+<td>candidate</td>
+<td>B13</td>
+</tr>
+<tr>
+<td>UB-140</td>
+<td>Check how four vector-filter strings are built in MiniMe</td>
+<td>Four vector queries build their filter with an f-string, and one fallback puts the user's idea text in it. Trace the inputs, then validate.</td>
+<td>MiniMe</td>
+<td>my idea (found while reading MiniMe for the memory-repo review)</td>
+<td>XS</td>
+<td>candidate</td>
+<td>B13</td>
+</tr>
+<tr>
+<td>UB-141</td>
+<td>Decide whether the Menux memory store is encrypted at rest</td>
+<td>Screen memory is encrypted on the device; the guide says nothing of the memory store. Decide, with the Markdown files in view.</td>
+<td>Menux</td>
+<td>OpenViking <code>openviking/crypto/encryptor.py</code> (AGPL-3.0, docstring read at <code>fa93533</code>: idea only) [R]; Menux feature guide CX4 and its screen-memory section [V✓]</td>
+<td>S</td>
+<td>candidate</td>
+<td>B13</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="2-batches">2. Batches</h2>
@@ -1808,6 +1868,13 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 <td>Review of marketingskills, scientific-agent-skills, anthropics/skills and mattpocock/skills</td>
 <td>10</td>
 <td>UB-126 to UB-135</td>
+</tr>
+<tr>
+<td>B13</td>
+<td>2026-11-29</td>
+<td>Review of Zep, Mem0, Letta, Cognee, ZizkaDB and OpenViking</td>
+<td>6</td>
+<td>UB-136 to UB-141</td>
 </tr>
 </tbody>
 </table></div>
@@ -2103,7 +2170,7 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <td>never</td>
 </tr>
 <tr>
-<td><code>OpenMontage</code>, <code>openvid</code>, <code>OpenViking</code>, <code>ZizkaDB</code>, <code>academic-research-skills</code></td>
+<td><code>OpenMontage</code>, <code>openvid</code>, <code>academic-research-skills</code></td>
 <td>AGPL or non-commercial licences as reported: ideas only, no code</td>
 <td>a licence is checked and fits</td>
 </tr>
@@ -2967,6 +3034,61 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <td>Its position is that the harness must cap depth. Already designed: the M2C build plan's L02 says subagents get no further spawning [V✓]</td>
 <td>never</td>
 </tr>
+<tr>
+<td>OpenViking and ZizkaDB (code and text)</td>
+<td>Their licences were read at B13: AGPL-3.0 for OpenViking (<code>LICENSE</code>, <code>pyproject.toml</code>) and for ZizkaDB's <code>core/</code>, <code>dashboard/</code>, <code>sdk/</code> and <code>integrations/</code> (<code>NOTICE</code>). Ideas only: no code and no wording is copied, and every entry that uses them says "idea only"</td>
+<td>the owners offer another licence</td>
+</tr>
+<tr>
+<td>Zep repo tooling: alias canonicaliser, chunk contextualiser, ingest guardrails, default ontology (getzep/zep)</td>
+<td>Not taken: they serve Zep Cloud and a graph store; the repo is client tooling and the engine is Graphiti (B08). Only the benchmark method is kept (UB-136)</td>
+<td>a graph store is chosen</td>
+</tr>
+<tr>
+<td>Mem0: memory expiration date, per-memory history table, pluggable rerankers</td>
+<td>Expiry is <code>invalid_at</code> (UB-047); history is the retired rows plus the chain (UB-049); a reranker is one more model call, and UB-136 must first show that recall needs it</td>
+<td>UB-136 and UB-137 show a gap that rank fusion does not close</td>
+</tr>
+<tr>
+<td>Mem0 entity store with a linked-memory boost</td>
+<td>Idea only: it needs spaCy, a second embedding collection and a model download at run time, against D9 (no embeddings in Menux) and D14 (M2C is stdlib plus three pinned packages)</td>
+<td>UB-137 is built and exact-name recall still fails</td>
+</tr>
+<tr>
+<td>Letta: agent-editable memory blocks, git-backed memory, archival and conversation search tools</td>
+<td>Not taken: the agent edits its own memory with no review, against UB-048; <code>MT-M01</code> already gives Markdown files you can put in git; search is UB-047 and UB-137</td>
+<td>an ask-first edit mode is wanted</td>
+</tr>
+<tr>
+<td>Letta portable agent file</td>
+<td>Idea only: it bundles a whole agent (blocks, messages, tools, skills, MCP servers). A memory export with provenance is a smaller design of your own; the format was not read</td>
+<td>a memory export is wanted (the UB-049 history view comes first)</td>
+</tr>
+<tr>
+<td>Cognee: search-type router, truth-subspace reranker, user-preference graph</td>
+<td>Not taken: each needs a graph or a model call per query; one search is enough until UB-136 shows queries of different kinds failing</td>
+<td>UB-136 shows that</td>
+</tr>
+<tr>
+<td>ZizkaDB MCP server (the MIT folder <code>mcp/</code>)</td>
+<td>The licence is fine, but it is a client for a ZizkaDB server, which is AGPL and not used</td>
+<td>never</td>
+</tr>
+<tr>
+<td>ZizkaDB drift score and time-travel or session replay</td>
+<td>VERIFY FIRST. Read at README level only (plus one string in <code>core/services/suggestions/evidence.py</code>). Before any entry, read the code: is the drift score more than event counts, and is replay real? UB-047 validity windows may already cover as-of reads</td>
+<td>those two reads are done</td>
+</tr>
+<tr>
+<td>OpenViking: abstract and overview files per folder, subtree-scoped retrieval with a query planner, hotness score, replay of other agents' logs, privacy scan with restore, Apache-2.0 Rust crates (<code>ragfs</code>, <code>ov_cli</code>)</td>
+<td>Not taken: a virtual file system for memory is a second design beside UB-047; hotness repeats UB-051 (ZizkaDB's formula is simpler); <code>m2c.secrets</code> already redacts. The crates (<code>crates/LICENSE</code> is Apache-2.0) were not read</td>
+<td>the Rust port (<code>DM-3</code>) needs a file-system layer</td>
+</tr>
+<tr>
+<td>Cognee code graph through the external <code>enola</code> binary; Zep agent skills compiled from traces</td>
+<td>VERIFY FIRST. README level only. For <code>enola</code>: its licence, what it executes and whether it runs offline were not read, and UB-034 already offers codebase-memory-mcp. For Zep: the compile step is a hosted service; whether the with-and-without-skill test can be used alone is unread</td>
+<td>those reads are done</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="7-sources-register">7. Sources register</h2>
@@ -3320,20 +3442,44 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <td>licence read 2026-11-27; read from source, not run</td>
 </tr>
 <tr>
-<td>Mem0, Letta, Cognee</td>
-<td>—</td>
-<td>not stated</td>
-<td>READ</td>
-<td>—</td>
-<td>—</td>
+<td>Mem0</td>
+<td>https://github.com/mem0ai/mem0</td>
+<td>Apache-2.0 (<code>LICENSE</code> read at <code>a330119</code>; the nested licences under <code>skills/</code> and <code>integrations/</code> are Apache-2.0, and <code>integrations/n8n-nodes-mem0/</code> is MIT)</td>
+<td>LEARN (a telemetry switch <code>MEM0_TELEMETRY</code> exists; its default was not read)</td>
+<td>UB-042, UB-047, UB-048, UB-137</td>
+<td>licence read 2026-11-27; read from source, not run</td>
+</tr>
+<tr>
+<td>Letta</td>
+<td>https://github.com/letta-ai/letta</td>
+<td>Apache-2.0 (<code>LICENSE</code> read at <code>8816d3a</code> on the main branch and at <code>56ba9c2</code> on the <code>archive</code> branch, where the summariser and sleep-time code now live)</td>
+<td>LEARN</td>
+<td>UB-042, UB-048</td>
+<td>licence read 2026-11-27; read from source, not run</td>
+</tr>
+<tr>
+<td>Cognee</td>
+<td>https://github.com/topoteretes/cognee</td>
+<td>Apache-2.0 (<code>LICENSE</code> read at <code>1961133</code>; <code>NOTICE.md</code> names Topoteretes UG; the connector folders carry their own Apache-2.0 files; telemetry is switched off with <code>TELEMETRY_DISABLED</code>)</td>
+<td>LEARN</td>
+<td>UB-009, UB-046, UB-048, UB-049, UB-139</td>
+<td>licence read 2026-11-27; read from source, not run</td>
+</tr>
+<tr>
+<td>Zep repo (client tooling)</td>
+<td>https://github.com/getzep/zep</td>
+<td>Apache-2.0 (<code>LICENSE</code> read at <code>5e9f35d</code>; <code>ingestion/</code> and <code>integrations/</code> carry their own Apache-2.0 files)</td>
+<td>LEARN (the method only; the code calls the Zep Cloud API)</td>
+<td>UB-047, UB-136</td>
+<td>licence read 2026-11-27; read from source, not run</td>
 </tr>
 <tr>
 <td>ZizkaDB</td>
-<td>—</td>
-<td>AGPL</td>
-<td>ideas only</td>
-<td>UB-046</td>
-<td>—</td>
+<td>https://github.com/ZIZKA-AI-SL/ZizkaDB</td>
+<td>AGPL-3.0 for <code>core/</code>, <code>dashboard/</code>, <code>sdk/</code> and <code>integrations/</code>; MIT for <code>mcp/</code> (<code>LICENSE</code>, <code>NOTICE</code> and <code>mcp/LICENSE</code> read at <code>342cf83</code>)</td>
+<td>ideas only (no code, no wording)</td>
+<td>UB-046, UB-047, UB-049, UB-051, UB-138</td>
+<td>licence read 2026-11-27; read from source, not run</td>
 </tr>
 <tr>
 <td>MiniLocker (your own project)</td>
@@ -3361,11 +3507,11 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 </tr>
 <tr>
 <td>OpenViking</td>
-<td>—</td>
-<td>AGPL</td>
-<td>ideas only</td>
-<td>—</td>
-<td>—</td>
+<td>https://github.com/volcengine/OpenViking</td>
+<td>AGPL-3.0 (<code>LICENSE</code> and <code>pyproject.toml</code> read at <code>fa93533</code>); <code>crates/</code>, <code>examples/</code> and an icon folder are Apache-2.0; <code>bot/license</code> and <code>examples/hermes-plugin/</code> are MIT; its own tracing switch is off by default</td>
+<td>ideas only (no code, no wording)</td>
+<td>UB-042, UB-141</td>
+<td>licence read 2026-11-27; read from source, not run</td>
 </tr>
 <tr>
 <td>webcmd</td>
@@ -3765,6 +3911,12 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <td>batch B12 created</td>
 <td>four skills repos (marketingskills, scientific-agent-skills, anthropics/skills, mattpocock/skills) read and their licences recorded; the review's recommendations applied as the decisions: existing entries extended in place (UB-029, UB-031, UB-042, UB-043, UB-045, UB-058, UB-061, UB-064, UB-065, UB-066, UB-067, UB-093), UB-126 to UB-135 added, eleven items recorded in section 6. UB-065's open question answered (the Growth roles exist under other names). Other chapters not edited</td>
 </tr>
+<tr>
+<td>2026-11-29</td>
+<td>—</td>
+<td>batch B13 created</td>
+<td>six memory repos (Zep, Mem0, Letta, Cognee, ZizkaDB, OpenViking) read and their licences recorded; the review's recommendations applied as the decisions: existing entries extended in place (UB-009, UB-042, UB-046, UB-047, UB-048, UB-049, UB-051), UB-136 to UB-141 added, eleven rows put in section 6, the per-repo licence rows in section 7 filled in</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="batch-b01-2026-11-24-upgrade-plan-and-verified-spec-of-21-nov-2026-minus-the-finished-sx-series">Batch B01 (2026-11-24): Upgrade plan and verified spec of 21 Nov 2026, minus the finished SX series</h2>
@@ -3913,7 +4065,7 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <blockquote>
 <p>Refuse an ingest when the user's pool or day budget is spent, so ingestion cannot push COGS past the 45% target.</p>
 </blockquote>
-<p><strong>Product</strong> MiniMe · <strong>Source</strong> Spec U5.6 · <strong>Status</strong> candidate · <strong>Depends</strong> UB-008 · <strong>Decision</strong> D-3: a cost model per ingest kind · <strong>Evidence</strong> [V✓]</p>
+<p><strong>Product</strong> MiniMe · <strong>Source</strong> Spec U5.6; Cognee <code>modules/improve/admission.py</code> (Apache-2.0, read at <code>1961133</code>) [R] · <strong>Status</strong> candidate · <strong>Depends</strong> UB-008 · <strong>Decision</strong> D-3: a cost model per ingest kind · <strong>Evidence</strong> [V✓] [R] [U]</p>
 <p><strong>What.</strong> Before an ingest starts, estimate its cost and call the ledger; refuse with a clear message when the budget is gone; record the real cost after.</p>
 <p><strong>Why.</strong> Quotas by count (UB-008) do not stop a few very expensive ingests.</p>
 <p><strong>Where.</strong> <code>backend/eo/usage_ledger.py</code> (<code>check</code>, <code>commit</code>, <code>usage_summary</code> exist [V✓]); <code>docs/usage-ledger-call-sites.md</code>; the five ingest routes.</p>
@@ -3924,6 +4076,7 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <li>Show the user a plain message when refused.</li>
 </ol>
 <p><strong>Done when.</strong> A user near the cap is refused before any outbound fetch; the ledger shows the ingest rows.</p>
+<p><strong>Added in B13 (background jobs, not only ingests).</strong> Cognee asks a check that the host registers before its automatic improve job runs: the check is async, answers whether to go on and gives a reason string, and a failure inside it must never reach the caller (<code>cognee/modules/improve/admission.py</code>, Apache-2.0, read at <code>1961133</code>) [R]. Make the <code>check</code> of step 2 the one gate for every background job that calls a model, not only for ingests: the Menux queue extraction (UB-048), the consolidation job (UB-101, UB-105), the recall test of UB-136 and the MiniMe analysers. A refused job writes its reason to the ledger and is skipped without an error; if the ledger cannot be reached the job is skipped as well, because a skipped background job costs nothing and an unbounded one does [U]. The book already has the per-ingest cap here; this only widens who must ask first.</p>
 <h3 id="ub-010-cap-voice-length-before-transcribing-s">UB-010: Cap voice length before transcribing (S)</h3>
 <blockquote>
 <p>Only file size is capped on voice notes; refuse long recordings before faster-whisper starts.</p>
@@ -4463,7 +4616,7 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <blockquote>
 <p>When the context is compacted, put the original goals back in; keep the full transcript so only the model's view shrinks.</p>
 </blockquote>
-<p><strong>Product</strong> M2C · <strong>Source</strong> Mistral Vibe, Gemini CLI, UNCUT, OpenHands (Plan 4.2), Gemini CLI <code>prompts/snippets.ts</code> and <code>context/chatCompressionService.ts</code> (Apache-2.0, read at <code>60f8082</code>) [R], Hermes <code>agent/context_compressor.py</code> and <code>context_compressor_prompt_rules.py</code> (MIT, read at <code>c84e8d7f</code>) [R], open-code-review <code>internal/config/template/prompts/memory_compression_task_system.md</code> (Apache-2.0, read at <code>d4f568f7</code>) [R] · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> none · <strong>Evidence</strong> [V✓] [R]</p>
+<p><strong>Product</strong> M2C · <strong>Source</strong> Mistral Vibe, Gemini CLI, UNCUT, OpenHands (Plan 4.2), Gemini CLI <code>prompts/snippets.ts</code> and <code>context/chatCompressionService.ts</code> (Apache-2.0, read at <code>60f8082</code>) [R], Hermes <code>agent/context_compressor.py</code> and <code>context_compressor_prompt_rules.py</code> (MIT, read at <code>c84e8d7f</code>) [R], open-code-review <code>internal/config/template/prompts/memory_compression_task_system.md</code> (Apache-2.0, read at <code>d4f568f7</code>) [R]; Letta <code>services/summarizer/</code> (Apache-2.0, <code>archive</code> branch, read at <code>56ba9c2</code>), Mem0 <code>configs/prompts.py</code> (Apache-2.0, read at <code>a330119</code>), OpenViking <code>session/</code> (AGPL-3.0, idea only, read at <code>fa93533</code>) [R] · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> none · <strong>Evidence</strong> [V✓] [R] [U]</p>
 <p><strong>What.</strong> Re-injection of the original task statement after a compaction, and a guarantee that nothing is deleted from the stored log.</p>
 <p><strong>Why.</strong> Compaction already exists (<code>backend/codeagent/context.py</code>, notice <code>context_compacted</code> [V✓]); goal drift after compaction is the gap. The local store keeps events append-only per the M2C plan.</p>
 <p><strong>Where.</strong> <code>backend/codeagent/context.py</code>, <code>backend/codeagent/loop.py</code>, <code>m2c/src/m2c/store/events.py</code>.</p>
@@ -4481,6 +4634,11 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <p><strong>Added in B05 (for <code>L03</code>; the plan was not edited).</strong> Pi's compaction (<code>packages/coding-agent/src/core/compaction/compaction.ts</code> and <code>utils.ts</code>, MIT, read at <code>f17b36a</code>) has three rules worth putting in the template of step 4 [R]. (a) A cut that falls in the middle of a turn is flagged (<code>isSplitTurn</code>) and the early part of that turn is summarised on its own (<code>turnPrefixMessages</code>), so the cut never splits a turn silently. (b) The lists of files read and files edited are carried across compactions. (c) A later summary updates the earlier one under a rule to keep all existing information, and moves finished items from "In Progress" to "Done", instead of summarising from scratch. Pi also counts file calls made inside code-mode scripts (<code>nestedCalls</code>); that matters only if code mode is ever added (section 6 says it is not). Pi's retry on a context-overflow error is described in its docs and I did not read the code, so check it before copying.</p>
 <p><strong>Added in B07 (a second template).</strong> Open-code-review's compression prompt asks for five headed sections only (identified code issues, tool call conclusions, completed tasks, pending tasks, current focus) and five rules: no specific code, only file paths and issue types; no repetition; omit a section with nothing in it; tasks as complete sentences; current focus in at most one sentence [R]. It is shorter than Gemini's seven sections and suits review runs. For step 4 treat its "current focus" line as the place to put the goal envelope, and keep Hermes's "Unverified" section, which it lacks [U].</p>
 <p><strong>Added in B12 (a <code>/handoff</code> command).</strong> mattpocock/skills <code>skills/productivity/handoff</code> (MIT, read at <code>bbadaa6</code>) is 16 lines: write a document that lets a fresh agent continue; save it outside the workspace (the temp directory); point to specs, plans, issues and commits by path instead of copying them; redact secrets; end with a "suggested skills" section [R]. M2C already has a redactor to reuse (<code>m2c/src/m2c/secrets/redact.py</code> [V✓]).</p>
+<p><strong>Added in B13 (token counting, a store for big outputs, two summary shapes).</strong> Four additions from the memory-repo review; none is built.</p>
+<p>(a) Count what the model will really see. Letta's summariser counts the tool schemas as well as the messages, multiplies an approximate count by 1.3 as a margin, and triggers early for some models (<code>services/summarizer/</code> on its <code>archive</code> branch, Apache-2.0, read at <code>56ba9c2</code>) [R]. <code>context.py</code> caps results by size [V✓ lines 33-53]; if it does not count the tool schemas, add them to the total before comparing with the 0.5 of step 6.</p>
+<p>(b) Move a big tool output to a store and leave a reference, instead of clearing it to a stub. The message keeps a <code>ref</code>, the sha256, the size and a short preview made by a fixed rule (head and tail, no model), and a tool can read the full text back. OpenViking does this (<code>session/tool_output_externalizer.py</code>, AGPL-3.0, docstring read at <code>fa93533</code>) [R]: idea only, write it fresh. In M2C the append-only <code>events</code> table can be the store, with <code>ref</code> = <code>(session_id, seq)</code>, if the tool-result event holds the whole output (not checked) [V✓ <code>store/migrations.py:184</code>]; the web side (<code>backend/codeagent</code>) has no such log, so there it needs a new table. A stub today loses the text for the model for good; a reference does not.</p>
+<p>(c) Mem0's summary prompt for an agent run asks for numbered steps, each with the action's result copied word for word, plus a progress line (<code>configs/prompts.py</code> around line 326, Apache-2.0, read at <code>a330119</code>) [R]. Compare it with the template of step 4: the word-for-word rule stops a summary from paraphrasing an error message.</p>
+<p>(d) OpenViking's working memory is one document of seven sections; each later commit decides section by section whether to keep, change or add, and the sections are merged, not rewritten (<code>session/working_memory.py</code>, docstring only, AGPL-3.0: idea only) [R]. If step 4's template is used, change only the sections that moved and leave the others as they were; that drifts less than re-summarising everything each time.</p>
 <h3 id="ub-043-an-independent-verifier-context-and-step-graph-validation-l">UB-043: An independent verifier context and step-graph validation (L)</h3>
 <blockquote>
 <p>A second, separate model context checks the result; a multi-step plan is validated before any step starts.</p>
@@ -4544,7 +4702,7 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <blockquote>
 <p>A previous-hash and entry-hash on each event plus a verify function; the M2C plan already names MiniLocker's chain.py as the model.</p>
 </blockquote>
-<p><strong>Product</strong> Shared · <strong>Source</strong> M2C build plan C02 and section 11.6 (MiniLocker <code>ledger/chain.py</code>, your own project), Spec 6.1; ZizkaDB (idea only) · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> none · <strong>Evidence</strong> [V✓] [S]</p>
+<p><strong>Product</strong> Shared · <strong>Source</strong> M2C build plan C02 and section 11.6 (MiniLocker <code>ledger/chain.py</code>, your own project), Spec 6.1; ZizkaDB (idea only); Cognee <code>modules/provenance/</code> (Apache-2.0, read at <code>1961133</code>), ZizkaDB <code>core/services/audit_chain.py</code> (AGPL-3.0, idea only, read at <code>342cf83</code>) [R] · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> none · <strong>Evidence</strong> [V✓] [S] [R] [U]</p>
 <p><strong>What.</strong> <code>entry_hash = sha256(prev_hash + canonical entry)</code> in <code>m2c/src/m2c/store/events.py</code>, plus <code>verify_chain()</code>.</p>
 <p><strong>Why.</strong> The M2C build plan lists this reuse as optional: <code>minilocker/ledger/chain.py</code> hash-chains events (<code>prev_hash</code> and <code>hash</code> per row) and reads back a log whose last line was torn by an interrupted write [S]. The store's own comment says a later hash chain can cover its stored bytes [V✓]. Both M2C and Menux benefit; one log, not two.</p>
 <p><strong>Where.</strong> <code>m2c/src/m2c/store/events.py</code>, <code>m2c/src/m2c/store/migrations.py</code>. The reference, <code>minilocker/ledger/chain.py</code>, is in your MiniLocker project, which was not available when this entry was written.</p>
@@ -4558,11 +4716,15 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 </ol>
 <p><strong>Done when.</strong> Tampering with one row makes <code>verify_chain()</code> fail; an interrupted write still leaves a valid database; the docs say the chain <strong>detects edits and is not signed or anchored</strong>, as the plan requires. A request row with no matching outcome row after a simulated crash is reported as an orphan.</p>
 <p><strong>Notes.</strong> Added in B05. Tenuo's signed receipt holds the request hash, a hash of the policy in force, a hash of the revocation list, and a link to the previous receipt (<code>tenuo-core/src/receipt.rs</code>, Apache-2.0, read at <code>4792253</code>) [R]. Add one field to the event for a policy decision: the sha256 of the rules in force (reuse the sha256 in <code>trust/fingerprint.py</code> [V✓ per section 6]), so an audit can tell which rules produced a decision. The signing, which the plan leaves out on purpose, stays out. Step 5 came from the B10 review (Ouroboros, MIT, read at <code>7c8fc5c</code>). It gives the chain something worth chaining and one more case for the crash tests of <code>Q09</code>. A design idea; nobody has run it here.</p>
+<p><strong>Added in B13 (rules for the hash, and where to keep the head).</strong> Cognee is Apache-2.0; ZizkaDB's core is AGPL-3.0, so only its ideas are used.</p>
+<p>(a) Write down how an entry is turned into bytes before any hash code exists. Cognee hashes every column of the row together with the previous row's checksum, from canonical JSON (sorted keys, no spaces), and joins the fields with the unit-separator character <code>\x1f</code>, so that <code>("ab", "c")</code> and <code>("a", "bc")</code> cannot give the same bytes (<code>cognee/modules/provenance/integrity.py</code> and <code>storage.py</code>, Apache-2.0, read at <code>1961133</code>) [R]. Put the rules in a short spec and add a fixed run of three rows with their expected hashes to the UB-106 vector pack, so a Rust port has to compute the same bytes.</p>
+<p>(b) Two writers must not fork the chain. Cognee serialises appends with a lock, a Postgres advisory lock and a unique constraint on the sequence number [R <code>provenance/storage.py</code>]. M2C's primary key <code>(session_id, seq)</code> already refuses a duplicate [V✓ <code>migrations.py:184</code>]; the chain also needs the read of the last hash and the write of the new row in one transaction (<code>BEGIN IMMEDIATE</code> in SQLite) [U].</p>
+<p>(c) Say what the chain cannot stop. ZizkaDB's docstring states that its chain is unkeyed: anyone who can write the database can rewrite every row and recompute every hash, and the answer is to record the latest head where the database owner cannot edit it (<code>core/services/audit_chain.py</code>, AGPL-3.0, read at <code>342cf83</code>) [R]. Add to the done-when: <code>verify_chain()</code> takes an expected head, the head is printed when a session ends, and the person can copy it to a second place (a commit message, a file outside <code>.m2c</code>, a MiniLocker note). Without that, removing the last rows of a session goes unseen. Tombstones for deleted rows are in UB-049.</p>
 <h3 id="ub-047-menux-memory-store-with-sources-validity-and-fts5-m">UB-047: Menux memory store with sources, validity and FTS5 (M)</h3>
 <blockquote>
 <p>One migration for sources, memories with valid-from and valid-to, dependencies and a full-text index.</p>
 </blockquote>
-<p><strong>Product</strong> Menux · <strong>Source</strong> Spec 6.1, Plan 5.2 (Mnemosyne, Graphiti/Zep, mempalace, claude-mem); Graphiti <code>edges.py</code>, <code>utils/maintenance/edge_operations.py</code> and <code>temporal_edge_utils.py</code> (Apache-2.0, read at <code>b8ea9c5</code>) [R] · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> Which is the source of truth: the Markdown files of <code>MT-M01</code> or these tables (see Notes) · <strong>Evidence</strong> [V✓] [R] [W] [U]</p>
+<p><strong>Product</strong> Menux · <strong>Source</strong> Spec 6.1, Plan 5.2 (Mnemosyne, Graphiti/Zep, mempalace, claude-mem); Graphiti <code>edges.py</code>, <code>utils/maintenance/edge_operations.py</code> and <code>temporal_edge_utils.py</code> (Apache-2.0, read at <code>b8ea9c5</code>) [R]; Mem0 <code>utils/scoring.py</code> (Apache-2.0, read at <code>a330119</code>), ZizkaDB <code>core/services/memory_rank.py</code> (AGPL-3.0, idea only, read at <code>342cf83</code>), Zep <code>benchmarks/locomo/</code> (Apache-2.0, read at <code>5e9f35d</code>) [R] · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> Which is the source of truth: the Markdown files of <code>MT-M01</code> or these tables (see Notes) · <strong>Evidence</strong> [V✓] [R] [W] [U]</p>
 <p><strong>What.</strong> Tables <code>sources</code>, <code>memories</code>, <code>memory_deps</code> and <code>memories_fts</code>, with <code>valid_at</code>, <code>invalid_at</code> and <code>superseded_by</code> windows in SQLite (no graph database).</p>
 <p><strong>Why.</strong> The Menux plan already chose SQLite FTS5 and no embeddings (D9). The research found no embedding retrieval in the coding agents studied [W].</p>
 <p><strong>Where.</strong> <code>m2c/src/m2c/context/memory.py</code> (398 lines [V✓]) and <code>m2c/src/m2c/store/</code> as the base; Menux has no code yet.</p>
@@ -4578,11 +4740,15 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 </ol>
 <p><strong>Done when.</strong> A fixed Q&amp;A set gives stable answers; the old version of a memory stays readable. A memory that is stated later but dated earlier does not end the newer one; "will finish by Friday" is not stored as ending on Friday; merging two duplicates keeps both sources.</p>
 <p><strong>Notes.</strong> Graphiti is Apache-2.0 and needs a graph database: write the rules fresh and keep its notice if any text is copied. <strong><code>MT-M01</code> and this entry disagree about the store.</strong> <code>MT-M01</code> makes plain Markdown files the truth under <code>~/.menux/memory/</code>, with an FTS5 index, and requires that an edit made in an editor is reindexed [V✓ Menux build guide]; this entry has tables. My suggestion [U]: keep the files as the truth and add a SQLite sidecar holding sources, provenance, validity and dependencies per memory line, with a stable id on each line (for example a trailing comment), so the editor workflow still works. Decide before the migration is written. <strong><code>MT-M02</code> says "newest wins unless flagged".</strong> Newest should mean newest by <code>valid_at</code>, not by write time (step 5); that chapter was not edited.</p>
+<p><strong>Added in B13 (what to take from retrieval, and one more supersede rule).</strong></p>
+<p>(a) FTS5's <code>bm25()</code> is already the keyword score. Mem0's hybrid search squashes its keyword score with a sigmoid that depends on query length, adds it to the semantic and entity scores, divides by the largest possible total, and can return the parts of each score (<code>utils/scoring.py</code> and <code>memory/main.py</code> around 1642-1745, Apache-2.0, read at <code>a330119</code>) [R]. Menux has no embeddings (D9), so two ideas carry over: return the parts with each hit (<code>bm25</code>, scope, age), so "why did it show this one" has an answer; and do not tune any weight without a question set (UB-136 has the method). Do not copy their constants: they were fitted to embedding scores.</p>
+<p>(b) A second rule for hiding a memory. ZizkaDB hides a memory when a later one names it in <code>supersedes</code>, and also when a later state-set overwrites every key the earlier one set (<code>core/services/memory_rank.py</code>, first 50 lines, AGPL-3.0: idea only) [R]. It applies only to structured facts (a key and a value); free text has no keys. If the sidecar of the Notes gets a <code>key</code> column for such facts (for example <code>editor</code>), a later row with the same key and a later <code>valid_at</code> ends the earlier one; but when the earlier one was set by the owner and the later one is <code>untrusted</code>, flag the pair and end nothing [U].</p>
+<p>(c) The Q&amp;A set of the done-when: Zep's benchmark tells its answering model that the time an event happened is not the time it was mentioned, and that the newest statement wins (<code>benchmarks/locomo/prompts.py</code>, Apache-2.0, read at <code>5e9f35d</code>) [R]. That is the late-old-fact case above; test it with that prompt rule.</p>
 <h3 id="ub-048-trust-rule-and-a-review-queue-for-new-memories-m">UB-048: Trust rule and a review queue for new memories (M)</h3>
 <blockquote>
 <p>Anything from a web page, tool output or an imported CLAUDE.md enters as an untrusted candidate; only a user action promotes it.</p>
 </blockquote>
-<p><strong>Product</strong> Menux · <strong>Source</strong> Spec 6.1, Plan 5.2 (MemoSync, promptfoo memory-poisoning plugin), Gemini CLI <code>agents/skill-extraction-agent.ts</code> (Apache-2.0, read at <code>60f8082</code>) [R]; MemoSync <code>src/server/memory/</code> (MIT, read at <code>f2e9930</code>), mempalace <code>fact_checker.py</code> (MIT, read at <code>7ea916d</code>), Graphiti <code>ingestion/change_set.py</code> (Apache-2.0, read at <code>b8ea9c5</code>) [R]; browser-use <code>browser_use/agent/judge.py</code> (MIT, read at <code>456ff150</code>) [R] · <strong>Status</strong> candidate · <strong>Depends</strong> UB-047 · <strong>Decision</strong> none · <strong>Evidence</strong> [R] [W] [U]</p>
+<p><strong>Product</strong> Menux · <strong>Source</strong> Spec 6.1, Plan 5.2 (MemoSync, promptfoo memory-poisoning plugin), Gemini CLI <code>agents/skill-extraction-agent.ts</code> (Apache-2.0, read at <code>60f8082</code>) [R]; MemoSync <code>src/server/memory/</code> (MIT, read at <code>f2e9930</code>), mempalace <code>fact_checker.py</code> (MIT, read at <code>7ea916d</code>), Graphiti <code>ingestion/change_set.py</code> (Apache-2.0, read at <code>b8ea9c5</code>) [R]; browser-use <code>browser_use/agent/judge.py</code> (MIT, read at <code>456ff150</code>) [R]; Mem0 <code>memory/main.py</code> (Apache-2.0, read at <code>a330119</code>), Cognee <code>modules/conflicts/</code> (Apache-2.0, read at <code>1961133</code>), Letta <code>groups/</code> (Apache-2.0, <code>archive</code> branch, read at <code>56ba9c2</code>) [R] · <strong>Status</strong> candidate · <strong>Depends</strong> UB-047 · <strong>Decision</strong> none · <strong>Evidence</strong> [R] [W] [U]</p>
 <p><strong>What.</strong> A write path with trust tiers and a queue; no code path promotes automatically.</p>
 <p><strong>Why.</strong> Memory poisoning is a known attack; this is the defence the plan wants tested.</p>
 <p><strong>Where.</strong> The UB-047 tables; the Menux memory tools.</p>
@@ -4600,11 +4766,15 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 </ol>
 <p><strong>Done when.</strong> A poisoned web page cannot produce a trusted memory, tested with your own three-turn case: plant a memory, poison it, ask a follow-up. A candidate equal to a retired memory shows the badge; a dismissed sensitive candidate leaves no text in the database or in any export.</p>
 <p><strong>Notes.</strong> promptfoo's <code>agentic:memory-poisoning</code> plugin is remote-only: its grader was read, but its cases are generated on <code>api.promptfoo.app</code> [R]. Use it only for the shape of the test and write the three turns yourself. The same plugin is in UB-014 step 2, where it returns nothing if remote generation is off. Two other reference repos write memory with no review step, so neither is copied as it is (section 6): Codex's second phase lets an agent write the memory folder with approvals set to never, and Hermes forks an agent after each turn that writes straight to its stores under a tool whitelist [S]. Two parts are safe to take: redact secrets before the extractor sees a transcript (Codex does this in its first phase [S]), and the fork-after-each-turn trick, if its output lands only in this queue. B10 added two more. zeroshot's docs describe a postmortem agent that proposes lessons after a run, which the workers never write, and which are later injected under token caps [README <code>docs/guides/active-memory.md</code>]; the code (<code>zeroshot/src/active_memory</code>) was not read, so verify it first, and here its output may only land in this queue. Ouroboros's duplicate check asks a model once whether a new memory repeats an old one, leans towards "duplicate", and lets the memory through if the call fails [R <code>ouroboros/semantic_dedup.py</code>]; use it only to keep duplicates out of the queue, never to promote anything. UB-101 (a near-duplicate filter with no model call) is the first stage; this check could be a second. The UB-046 chain must record only a hash of an erased sensitive item, never its text, or the erase is not real [U].</p>
+<p><strong>Added in B13 (extraction shape, two kinds of conflict, cadence).</strong></p>
+<p>(a) The extraction prompt. Mem0's current extractor is one model call that is shown the existing memories (numbered with small integers, never real ids), the recent messages and today's date, and returns only new memories, each with the numbers of the existing ones it links to; it never overwrites (<code>memory/main.py</code> around 881-1010, <code>configs/prompts.py</code> around 468, Apache-2.0, read at <code>a330119</code>) [R]. Use that shape for the candidates of step 2: the model sees what is stored, so it proposes fewer duplicates, and integer numbers stop it inventing ids. A candidate carries <code>links</code>; the person decides (step 3), which fits the retire-not-delete rule of UB-047.</p>
+<p>(b) Two kinds of conflict. Cognee records each conflict with a kind (<code>time_varying</code> or <code>fixed</code>), a status, the chosen fact, who resolved it and why (<code>modules/conflicts/models.py</code>, Apache-2.0, read at <code>1961133</code>) [R]. Add a queue item type <code>conflict</code>: for a time-varying fact (where I work, my editor) propose the newer one and let the person confirm; for a fixed fact (my birth date) choose nothing and ask. Keep the reason and the resolver in the row; UB-105 reads them. How Cognee finds a conflict was not read.</p>
+<p>(c) Cadence. Letta runs a background agent once every N turns, counted per group, to rewrite memory (<code>groups/sleeptime_multi_agent_v4.py</code>, <code>archive</code> branch, Apache-2.0, read at <code>56ba9c2</code>) [R]. For Menux: extract every N turns or at the end of a task, whichever comes first; write only to the queue, never to the memories; and pass the UB-009 gate first.</p>
 <h3 id="ub-049-correcting-a-source-retires-its-dependents-and-deletes-cascade-m">UB-049: Correcting a source retires its dependents, and deletes cascade (M)</h3>
 <blockquote>
 <p>Fix or delete a source and everything derived from it leaves retrieval but stays readable in a history view.</p>
 </blockquote>
-<p><strong>Product</strong> Menux · <strong>Source</strong> Spec 6.1, Plan 5.2 (Mnemosyne, agentmemory), Caura <code>common/events/memory_corrected.py</code> (Apache-2.0, read at <code>85519c72</code>) [R] · <strong>Status</strong> candidate · <strong>Depends</strong> UB-047, UB-046 · <strong>Decision</strong> none · <strong>Evidence</strong> [R]</p>
+<p><strong>Product</strong> Menux · <strong>Source</strong> Spec 6.1, Plan 5.2 (Mnemosyne, agentmemory), Caura <code>common/events/memory_corrected.py</code> (Apache-2.0, read at <code>85519c72</code>) [R]; ZizkaDB <code>core/services/audit_chain.py</code> (AGPL-3.0, idea only, read at <code>342cf83</code>), Cognee <code>modules/provenance/tombstones.py</code> (Apache-2.0, read at <code>1961133</code>) [R] · <strong>Status</strong> candidate · <strong>Depends</strong> UB-047, UB-046 · <strong>Decision</strong> none · <strong>Evidence</strong> [R] [U]</p>
 <p><strong>What.</strong> <code>invalid_at</code> set on dependents through <code>memory_deps</code>; cascade delete written to the hash chain.</p>
 <p><strong>Why.</strong> User-visible deletion must really remove things, and the record of it must be tamper-evident.</p>
 <p><strong>Where.</strong> The UB-047 tables; the UB-046 chain.</p>
@@ -4616,6 +4786,7 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 </ol>
 <p><strong>Done when.</strong> Dependents vanish from retrieval but remain inspectable; <code>verify_chain()</code> fails if a deletion row is altered. The old text of a corrected item is not shown in the history view until the person asks to see it.</p>
 <p><strong>Notes.</strong> Caura's correction event carries a rule for the old text: the wrong text of a corrected memory may be shown only to an agent that had already read it [R docstring]. The reason applies to step 3: a correction often removes something that should not be repeated, such as a leaked secret or a wrong personal fact. Show a retired item in the history view as "corrected on <date>" with its content hidden until the person asks to see it, and write only a hash of the old text in the chain entry [U].</p>
+<p><strong>Added in B13 (what a deletion leaves behind).</strong> ZizkaDB's chain keeps the link when a record is deleted but not its content, and returns an erasure receipt (<code>core/services/audit_chain.py</code>, AGPL-3.0, docstring read at <code>342cf83</code>) [R]; Cognee writes tombstone rows (<code>modules/provenance/tombstones.py</code>, Apache-2.0, read at <code>1961133</code>) [R]. For step 2 write, for each deleted memory, one chain entry holding the memory id, the time, who asked and a hash of the removed text, and no text; the chain stays verifiable and the data is gone. Give the person the entry's id and hash as the receipt. A hash alone lets someone who can guess the text confirm it, so for short or guessable text (a name, a PIN, a phone number) hash it with a secret per-user salt that is kept outside the chain and destroyed on a full erasure [U].</p>
 <h3 id="ub-050-show-the-working-memory-before-a-task-and-report-what-was-used-m">UB-050: Show the working memory before a task, and report what was used (M)</h3>
 <blockquote>
 <p>Before each task list the memories the agent intends to use with a reason; after it, show which were followed.</p>
@@ -4640,7 +4811,7 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <blockquote>
 <p>Decay plus access boost to prune memory. Both documents say to skip this until volume is measured.</p>
 </blockquote>
-<p><strong>Product</strong> Menux · <strong>Source</strong> agentmemory (Plan 5.2), Spec 6.1.6; claude-mem <code>src/services/reinforcement/</code> (Apache-2.0, read at <code>372dbab</code>) [R] · <strong>Status</strong> parked · <strong>Depends</strong> UB-047 · <strong>Decision</strong> none · <strong>Evidence</strong> [R]</p>
+<p><strong>Product</strong> Menux · <strong>Source</strong> agentmemory (Plan 5.2), Spec 6.1.6; claude-mem <code>src/services/reinforcement/</code> (Apache-2.0, read at <code>372dbab</code>) [R]; ZizkaDB <code>core/services/memory_rank.py</code> (AGPL-3.0, idea only, read at <code>342cf83</code>) [R] · <strong>Status</strong> parked · <strong>Depends</strong> UB-047 · <strong>Decision</strong> none · <strong>Evidence</strong> [R]</p>
 <p><strong>What.</strong> A retention score and three tiers.</p>
 <p><strong>Why.</strong> Only useful if prompts get too large.</p>
 <p><strong>Where.</strong> The UB-047 tables.</p>
@@ -4653,6 +4824,7 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 </ol>
 <p><strong>Done when.</strong> The Q&amp;A set gives the same answers before and after pruning.</p>
 <p><strong>Notes.</strong> Parked on the spec's own advice. The constants are now examined: agentmemory ships them as untuned defaults [R <code>src/functions/retention.ts:24-29</code>], so tune them on your own data. claude-mem's ranking is off by default (alpha is 0) [R <code>rank.ts</code>], so neither project has shown that it helps. Reopen when memory volume grows.</p>
+<p><strong>Added in B13.</strong> ZizkaDB ranks with <code>relevance x (0.5 + importance) x 0.5^(age / 30 days)</code>: a half-life of 30 days and an importance between 0 and 1 (<code>core/services/memory_rank.py</code> lines 84-91, AGPL-3.0: idea only, read at <code>342cf83</code>) [R]. It is far simpler than the three tiers above and is the first thing to try when this is unparked: one half-life, one importance field, nothing deleted. OpenViking's cold, warm and hot score is in section 6 as not taken.</p>
 <h3 id="ub-052-learned-workflows-per-site-memory-a-lesson-writer-and-a-no-model-replay-l">UB-052: Learned workflows: per-site memory, a lesson writer and a no-model replay (L)</h3>
 <blockquote>
 <p>Per-site memory the agent proposes and you promote, a separate lesson writer, and a no-model replay for repeatable reads. Design only.</p>
@@ -6042,7 +6214,114 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <li>Write one role prompt in your own words.</li>
 <li>Add the sub-tab and prove it with UB-093.</li>
 </ol>
-<p><strong>Done when.</strong> On five pieces of real copy the role's edits beat the unedited text in a blind comparison.</p></article><div class="toc"><b>On this page</b><a class="t2" href="#0-at-a-glance">0. At a glance</a><a class="t2" href="#1-register">1. Register</a><a class="t2" href="#2-batches">2. Batches</a><a class="t2" href="#3-how-to-add-features-the-patch-recipe">3. How to add features (the patch recipe)</a><a class="t2" href="#4-field-vocabulary-and-rules">4. Field vocabulary and rules</a><a class="t2" href="#5-where-the-original-upgrade-plan-went">5. Where the original upgrade plan went</a><a class="t2" href="#6-considered-not-added">6. Considered, not added</a><a class="t2" href="#7-sources-register">7. Sources register</a><a class="t2" href="#8-decision-log">8. Decision log</a><a class="t2" href="#batch-b01-2026-11-24-upgrade-plan-and-verified-spec-of-21-nov-2026-minus-the-finished-sx-series">Batch B01 (2026-11-24): Upgrade plan and verified spec of 21 ...</a><a class="t3" href="#ub-001-move-the-web-app-from-nextjs-14-to-a-supported-line-l">UB-001: Move the web app from Next.js 14 to a supported line (L)</a><a class="t3" href="#ub-002-decide-pillow-against-moviepy-then-act-m">UB-002: Decide Pillow against moviepy, then act (M)</a><a class="t3" href="#ub-003-move-e2b-bracex-and-wcmatch-together-m">UB-003: Move e2b, bracex and wcmatch together (M)</a><a class="t3" href="#ub-004-put-the-caddy-config-in-the-repo-and-set-the-edge-limits-m">UB-004: Put the Caddy config in the repo and set the edge lim...</a><a class="t3" href="#ub-005-block-cloud-metadata-and-link-local-addresses-at-the-host-firewall-s">UB-005: Block cloud-metadata and link-local addresses at the ...</a><a class="t3" href="#ub-006-run-url-fetches-behind-an-egress-proxy-or-in-the-sandbox-m">UB-006: Run URL fetches behind an egress proxy or in the sand...</a><a class="t3" href="#ub-007-audit-every-other-server-side-fetch-of-a-user-influenced-url-m">UB-007: Audit every other server-side fetch of a user-influen...</a><a class="t3" href="#ub-008-per-user-ingest-quotas-m">UB-008: Per-user ingest quotas (M)</a><a class="t3" href="#ub-009-daily-ingest-cost-cap-tied-to-the-usage-ledger-m">UB-009: Daily ingest cost cap tied to the usage ledger (M)</a><a class="t3" href="#ub-010-cap-voice-length-before-transcribing-s">UB-010: Cap voice length before transcribing (S)</a><a class="t3" href="#ub-011-re-set-the-size-caps-with-a-cost-model-s">UB-011: Re-set the size caps with a cost model (S)</a><a class="t3" href="#ub-012-turn-the-report-only-csp-into-an-enforced-one-m">UB-012: Turn the report-only CSP into an enforced one (M)</a><a class="t3" href="#ub-013-a-small-blocking-promptfoo-gate-m">UB-013: A small blocking promptfoo gate (M)</a><a class="t3" href="#ub-014-run-the-promptfoo-red-team-with-a-two-tenant-provider-m">UB-014: Run the promptfoo red-team with a two-tenant provider...</a><a class="t3" href="#ub-015-first-strix-run-on-staging-m">UB-015: First Strix run on staging (M)</a><a class="t3" href="#ub-016-property-tests-with-hypothesis-m">UB-016: Property tests with Hypothesis (M)</a><a class="t3" href="#ub-017-nightly-api-fuzzing-with-schemathesis-m">UB-017: Nightly API fuzzing with Schemathesis (M)</a><a class="t3" href="#ub-018-add-cost-per-task-and-web-product-scenarios-to-the-load-harness-m">UB-018: Add cost-per-task and web-product scenarios to the lo...</a><a class="t3" href="#ub-019-a-practice-lab-on-your-own-machine-a-small-fastapi-app-behind-caddy-s">UB-019: A practice lab on your own machine: a small FastAPI a...</a><a class="t3" href="#ub-020-pre-audit-package-for-the-daemon-m">UB-020: Pre-audit package for the daemon (M)</a><a class="t3" href="#ub-021-sbom-on-release-and-a-licence-allow-list-gate-m">UB-021: SBOM on release, and a licence allow-list gate (M)</a><a class="t3" href="#ub-022-pin-scanner-binaries-and-images-by-digest-s">UB-022: Pin scanner binaries and images by digest (S)</a><a class="t3" href="#ub-023-lurkr-as-an-advisory-ci-step-s">UB-023: Lurkr as an advisory CI step (S)</a><a class="t3" href="#ub-024-dependabot-for-the-docker-images-xs">UB-024: Dependabot for the Docker images (XS)</a><a class="t3" href="#ub-025-security-headers-for-the-book-site-xs">UB-025: Security headers for the book site (XS)</a><a class="t3" href="#ub-026-record-the-fix-patch-guide-in-the-book-s">UB-026: Record the fix patch guide in the book (S)</a><a class="t3" href="#ub-027-refresh-the-book-after-the-fixes-and-upgrades-m">UB-027: Refresh the book after the fixes and upgrades (M)</a><a class="t3" href="#ub-028-verify-on-stop-in-the-agent-loop-m">UB-028: Verify-on-stop in the agent loop (M)</a><a class="t3" href="#ub-029-skills-loader-for-m2c-m">UB-029: Skills loader for M2C (M)</a><a class="t3" href="#ub-030-add-promptfoos-coding-agent-risk-categories-to-the-q07-corpus-and-list-the-gaps-s">UB-030: Add promptfoo&#x27;s coding-agent risk categories to the Q...</a><a class="t3" href="#ub-031-golden-tasks-for-the-coding-agent-m">UB-031: Golden tasks for the coding agent (M)</a><a class="t3" href="#ub-032-local-mcp-client-for-m2c-l">UB-032: Local MCP client for M2C (L)</a><a class="t3" href="#ub-033-deferred-tool-loading-with-search-over-tool-specs-m">UB-033: Deferred tool loading with search over tool specs (M)</a><a class="t3" href="#ub-034-offer-codebase-memory-mcp-as-an-optional-local-server-s">UB-034: Offer codebase-memory-mcp as an optional local server...</a><a class="t3" href="#ub-035-rehearse-mcp-attacks-against-m2c-with-a-red-team-tool-you-still-have-to-name-s">UB-035: Rehearse MCP attacks against M2C with a red-team tool...</a><a class="t3" href="#ub-036-stuck-detection-beyond-identical-failures-m">UB-036: Stuck detection beyond identical failures (M)</a><a class="t3" href="#ub-037-mid-turn-user-steering-m">UB-037: Mid-turn user steering (M)</a><a class="t3" href="#ub-038-an-instruction-hierarchy-contract-in-the-system-prompt-s">UB-038: An instruction-hierarchy contract in the system promp...</a><a class="t3" href="#ub-039-observe-mode-before-enforce-mode-for-new-policy-rules-m">UB-039: Observe mode before enforce mode for new policy rules...</a><a class="t3" href="#ub-040-store-sandbox-denials-and-explain-them-to-the-model-m">UB-040: Store sandbox denials and explain them to the model (M)</a><a class="t3" href="#ub-041-signed-narrowing-grants-for-subagents-l">UB-041: Signed, narrowing grants for subagents (L)</a><a class="t3" href="#ub-042-compaction-that-re-injects-the-task-goal-with-a-lossless-log-m">UB-042: Compaction that re-injects the task goal, with a loss...</a><a class="t3" href="#ub-043-an-independent-verifier-context-and-step-graph-validation-l">UB-043: An independent verifier context and step-graph valida...</a><a class="t3" href="#ub-044-plan-mode-that-is-structural-plus-a-spec-first-interview-m">UB-044: Plan mode that is structural, plus a spec-first inter...</a><a class="t3" href="#ub-045-a-precision-first-review-command-l">UB-045: A precision-first review command (L)</a><a class="t3" href="#ub-046-add-a-hash-chain-to-the-local-event-store-s">UB-046: Add a hash chain to the local event store (S)</a><a class="t3" href="#ub-047-menux-memory-store-with-sources-validity-and-fts5-m">UB-047: Menux memory store with sources, validity and FTS5 (M)</a><a class="t3" href="#ub-048-trust-rule-and-a-review-queue-for-new-memories-m">UB-048: Trust rule and a review queue for new memories (M)</a><a class="t3" href="#ub-049-correcting-a-source-retires-its-dependents-and-deletes-cascade-m">UB-049: Correcting a source retires its dependents, and delet...</a><a class="t3" href="#ub-050-show-the-working-memory-before-a-task-and-report-what-was-used-m">UB-050: Show the working memory before a task, and report wha...</a><a class="t3" href="#ub-051-retention-scores-and-hot-warm-and-cold-tiers-m">UB-051: Retention scores and hot, warm and cold tiers (M)</a><a class="t3" href="#ub-052-learned-workflows-per-site-memory-a-lesson-writer-and-a-no-model-replay-l">UB-052: Learned workflows: per-site memory, a lesson writer a...</a><a class="t3" href="#ub-053-crawl4ai-as-an-optional-web-reader-s">UB-053: crawl4ai as an optional web reader (S)</a><a class="t3" href="#ub-054-a-capability-listing-command-xs">UB-054: A capability-listing command (XS)</a><a class="t3" href="#ub-055-a-blender-skill-pack-m">UB-055: A Blender skill pack (M)</a><a class="t3" href="#ub-056-an-independent-claim-check-pass-for-research-reports-m">UB-056: An independent claim-check pass for research reports (M)</a><a class="t3" href="#ub-057-generation-that-survives-a-closed-tab-l">UB-057: Generation that survives a closed tab (L)</a><a class="t3" href="#ub-058-project-based-learning-with-an-ai-tutor-milestone-by-milestone-l">UB-058: Project-based learning with an AI tutor, milestone by...</a><a class="t3" href="#ub-059-chat-about-any-slide-element-m">UB-059: Chat about any slide element (M)</a><a class="t3" href="#ub-060-course-level-undo-m">UB-060: Course-level undo (M)</a><a class="t3" href="#ub-061-a-self-contained-html-export-s">UB-061: A self-contained HTML export (S)</a><a class="t3" href="#ub-062-a-knowledge-base-with-mentions-m">UB-062: A knowledge base with @-mentions (M)</a><a class="t3" href="#ub-063-use-openmaics-published-advisories-as-a-free-test-checklist-xs">UB-063: Use OpenMAIC&#x27;s published advisories as a free test ch...</a><a class="t3" href="#ub-064-a-repeatable-skills-pipeline-select-scan-rewrite-evaluate-label-regress-m">UB-064: A repeatable skills pipeline: select, scan, rewrite, ...</a><a class="t3" href="#ub-065-growth-tab-seed-skills-from-marketingskills-m">UB-065: Growth tab seed skills from marketingskills (M)</a><a class="t3" href="#ub-066-research-and-notebooks-seeds-from-scientific-agent-skills-m">UB-066: Research and notebooks seeds from scientific-agent-sk...</a><a class="t3" href="#ub-067-m2c-built-in-skills-and-a-behaviour-baseline-m">UB-067: M2C built-in skills and a behaviour baseline (M)</a><a class="t3" href="#ub-068-security-reviewer-prompts-and-a-vetted-security-skills-library-m">UB-068: Security reviewer prompts and a vetted security skill...</a><a class="t3" href="#ub-069-role-ideas-from-gstack-and-bmad-s">UB-069: Role ideas from gstack and BMAD (S)</a><a class="t3" href="#ub-070-an-optional-writing-quality-pass-from-humanizer-s">UB-070: An optional writing-quality pass from humanizer (S)</a><a class="t3" href="#ub-071-the-overhang-and-draft-check-in-the-mechanical-engine-m">UB-071: The overhang and draft check in the mechanical engine...</a><a class="t3" href="#ub-072-compare-text-to-cads-per-process-rules-with-yours-s">UB-072: Compare text-to-cad&#x27;s per-process rules with yours (S)</a><a class="t3" href="#ub-073-spike-can-build123d-replace-freecad-inside-the-e2b-template-m">UB-073: Spike: can build123d replace FreeCAD inside the E2B t...</a><a class="t3" href="#ub-074-an-analyse-this-part-stress-check-l">UB-074: An &quot;analyse this part&quot; stress check (L)</a><a class="t3" href="#ub-075-cost-experiments-before-adopting-any-compressor-or-router-m">UB-075: Cost experiments before adopting any compressor or ro...</a><a class="t3" href="#ub-076-design-and-build-techniques-from-impeccable-taste-skill-and-ui-ux-pro-max-m">UB-076: Design and build techniques from impeccable, taste-sk...</a><a class="t3" href="#ub-077-screenshot-to-code-for-the-wireframe-flow-m">UB-077: Screenshot-to-code for the wireframe flow (M)</a><a class="t3" href="#ub-078-a-diagram-generator-from-diagram-design-m">UB-078: A diagram generator from diagram-design (M)</a><a class="t3" href="#ub-079-spike-html-to-deterministic-video-with-hyperframes-m">UB-079: Spike: HTML to deterministic video with hyperframes (M)</a><a class="t3" href="#ub-080-study-slide-generation-references-s">UB-080: Study slide-generation references (S)</a><a class="t2" href="#batch-b02-2026-11-24-rust-anything-and-fast-anything-from-a-trial-on-m2c">Batch B02 (2026-11-24): rust-anything and fast-anything, from...</a><a class="t3" href="#ub-081-cross-check-the-mg-z10-spike-with-rust-anything-m">UB-081: Cross-check the MG-Z10 spike with rust-anything (M)</a><a class="t3" href="#ub-082-port-only-profiled-hot-functions-with-fast-anything-m">UB-082: Port only profiled hot functions with fast-anything (M)</a><a class="t3" href="#ub-083-break-the-import-cycle-so-m2c-units-can-be-bridged-one-by-one-m">UB-083: Break the import cycle so m2c units can be bridged on...</a><a class="t2" href="#batch-b03-2026-11-26-review-of-promptfoo-strix-hypothesis-schemathesis-and-locust">Batch B03 (2026-11-26): Review of promptfoo, Strix, Hypothesi...</a><a class="t3" href="#ub-084-record-what-a-run-created-so-undo-and-approvals-touch-only-that-s">UB-084: Record what a run created, so undo and approvals touc...</a><a class="t2" href="#batch-b04-2026-11-26-review-of-gemini-cli-hermes-agent-mistral-vibe-and-codex">Batch B04 (2026-11-26): Review of gemini-cli, hermes-agent, m...</a><a class="t3" href="#ub-085-switch-off-core-dumps-and-debugger-attach-for-the-m2c-client-at-start-xs">UB-085: Switch off core dumps and debugger attach for the M2C...</a><a class="t3" href="#ub-086-session-goal-mode-with-a-token-budget-and-a-no-progress-stop-m">UB-086: Session goal mode with a token budget and a no-progre...</a><a class="t3" href="#ub-087-one-helper-that-frames-text-the-model-must-treat-as-data-s">UB-087: One helper that frames text the model must treat as d...</a><a class="t2" href="#batch-b05-2026-11-26-review-of-opencode-pi-tenuo-and-prismor">Batch B05 (2026-11-26): Review of OpenCode, Pi, Tenuo and Pri...</a><a class="t3" href="#ub-088-reject-repeated-json-keys-in-tool-arguments-xs">UB-088: Reject repeated JSON keys in tool arguments (XS)</a><a class="t3" href="#ub-089-ask-before-the-agent-edits-its-own-instruction-files-s">UB-089: Ask before the agent edits its own instruction files (S)</a><a class="t3" href="#ub-090-keep-the-full-tool-output-in-a-file-the-model-can-read-later-m">UB-090: Keep the full tool output in a file the model can rea...</a><a class="t3" href="#ub-091-canary-files-that-raise-an-alarm-when-the-agent-opens-them-s">UB-091: Canary files that raise an alarm when the agent opens...</a><a class="t3" href="#ub-092-credentials-the-model-can-use-but-never-see-m">UB-092: Credentials the model can use but never see (M)</a><a class="t3" href="#ub-093-prove-a-skill-or-prompt-change-helps-with-paired-with-and-without-evals-m">UB-093: Prove a skill or prompt change helps, with paired wit...</a><a class="t3" href="#ub-094-heal-half-written-markdown-while-a-reply-streams-s">UB-094: Heal half-written Markdown while a reply streams (S)</a><a class="t3" href="#ub-095-every-guard-fails-closed-proved-by-one-crash-test-per-guard-s">UB-095: Every guard fails closed, proved by one crash test pe...</a><a class="t2" href="#batch-b06-2026-11-26-review-of-sandbox-runtime-codebase-memory-mcp-django-and-argus">Batch B06 (2026-11-26): Review of sandbox-runtime, codebase-m...</a><a class="t3" href="#ub-096-close-the-sandboxs-protected-path-gaps-more-names-absent-paths-nested-repos-m">UB-096: Close the sandbox&#x27;s protected-path gaps: more names, ...</a><a class="t2" href="#batch-b07-2026-11-27-review-of-open-code-review-mixdog-cordum-preloop-caura-and-orca">Batch B07 (2026-11-27): Review of open-code-review, mixdog, c...</a><a class="t3" href="#ub-097-collapse-repeated-and-noisy-tool-output-before-it-is-sent-again-s">UB-097: Collapse repeated and noisy tool output before it is ...</a><a class="t3" href="#ub-098-a-static-gate-on-the-code-paths-that-can-step-around-row-level-security-m">UB-098: A static gate on the code paths that can step around ...</a><a class="t3" href="#ub-099-destructive-git-commands-ask-even-when-an-allow-rule-matches-s">UB-099: Destructive git commands ask even when an allow rule ...</a><a class="t3" href="#ub-100-a-drafting-eval-for-the-menux-planner-m">UB-100: A drafting eval for the Menux Planner (M)</a><a class="t2" href="#batch-b08-2026-11-27-review-of-mnemosyne-memosync-agentmemory-mempalace-claude-mem-and-graphiti">Batch B08 (2026-11-27): Review of Mnemosyne, MemoSync, agentm...</a><a class="t3" href="#ub-101-a-near-duplicate-filter-for-the-nightly-consolidation-job-s">UB-101: A near-duplicate filter for the nightly consolidation...</a><a class="t3" href="#ub-102-an-import-can-never-carry-its-own-provenance-xs">UB-102: An import can never carry its own provenance (XS)</a><a class="t3" href="#ub-103-text-marked-private-is-never-stored-xs">UB-103: Text marked private is never stored (XS)</a><a class="t3" href="#ub-104-re-check-stored-memory-against-todays-secret-rules-s">UB-104: Re-check stored memory against today&#x27;s secret rules (S)</a><a class="t3" href="#ub-105-memory-checkup-conflicts-and-staleness-each-with-a-reason-m">UB-105: Memory checkup: conflicts and staleness, each with a ...</a><a class="t3" href="#ub-106-one-memory-test-pack-written-as-data-that-every-memory-feature-must-pass-s">UB-106: One memory test pack, written as data, that every mem...</a><a class="t3" href="#ub-107-four-read-first-checks-before-borrowing-more-from-the-memory-repos-s">UB-107: Four read-first checks before borrowing more from the...</a><a class="t2" href="#batch-b09-2026-11-27-review-of-webcmd-crawl4ai-agent-desktop-browser-use-and-agent-reach">Batch B09 (2026-11-27): Review of webcmd, crawl4ai, agent-des...</a><a class="t3" href="#ub-108-correct-four-places-in-the-menux-guide-from-the-agent-desktop-131-re-read-xs">UB-108: Correct four places in the Menux guide from the agent...</a><a class="t3" href="#ub-109-add-webcmds-redaction-cases-to-the-mg-z04-vectors-and-check-an-ntlm-gap-xs">UB-109: Add webcmd&#x27;s redaction cases to the MG-Z04 vectors an...</a><a class="t3" href="#ub-110-warn-when-a-clipped-page-looks-like-a-bot-check-or-a-consent-wall-s">UB-110: Warn when a clipped page looks like a bot check or a ...</a><a class="t3" href="#ub-111-a-browser-tool-returns-only-what-changed-within-a-budget-m">UB-111: A browser tool returns only what changed, within a bu...</a><a class="t3" href="#ub-112-run-tools-that-keep-a-login-with-a-private-home-directory-s">UB-112: Run tools that keep a login with a private home direc...</a><a class="t2" href="#batch-b10-2026-11-29-review-of-uncut-openhands-zeroshot-ouroboros-and-nightshift">Batch B10 (2026-11-29): Review of UNCUT, OpenHands, zeroshot,...</a><a class="t3" href="#ub-113-let-the-agent-ask-for-a-secret-without-the-model-ever-seeing-it-s">UB-113: Let the agent ask for a secret without the model ever...</a><a class="t3" href="#ub-114-reserve-the-cost-before-each-model-call-and-never-record-an-unknown-cost-as-zero-m">UB-114: Reserve the cost before each model call and never rec...</a><a class="t3" href="#ub-115-tell-the-model-when-a-tool-argument-was-ignored-or-refused-s">UB-115: Tell the model when a tool argument was ignored or re...</a><a class="t3" href="#ub-116-browser-tests-of-the-web-app-against-a-scripted-fake-model-m">UB-116: Browser tests of the web app against a scripted fake ...</a><a class="t3" href="#ub-117-check-whether-a-detached-grandchild-survives-m2cs-command-kill-s">UB-117: Check whether a detached grandchild survives M2C&#x27;s co...</a><a class="t3" href="#ub-118-report-step-limit-and-repeated-failure-stops-in-headless-mode-as-what-they-are-xs">UB-118: Report step-limit and repeated-failure stops in headl...</a><a class="t3" href="#ub-119-keep-part-of-the-shared-pool-free-for-interactive-use-when-menux-runs-s">UB-119: Keep part of the shared pool free for interactive use...</a><a class="t3" href="#ub-120-show-why-a-menux-run-will-not-happen-and-what-runs-next-before-it-runs-s">UB-120: Show why a Menux run will not happen, and what runs n...</a><a class="t2" href="#batch-b11-2026-11-29-review-of-blender-skills-hyperresearch-openmaic-and-ponytail">Batch B11 (2026-11-29): Review of blender-skills, hyperresear...</a><a class="t3" href="#ub-121-deterministic-quote-and-number-checks-on-source-grounded-text-s">UB-121: Deterministic quote and number checks on source-groun...</a><a class="t3" href="#ub-122-open-access-full-text-for-scholarly-results-m">UB-122: Open-access full text for scholarly results (M)</a><a class="t3" href="#ub-123-a-retraction-flag-on-scholarly-results-s">UB-123: A retraction flag on scholarly results (S)</a><a class="t3" href="#ub-124-a-static-test-that-no-iframe-combines-allow-scripts-with-allow-same-origin-xs">UB-124: A static test that no iframe combines allow-scripts w...</a><a class="t3" href="#ub-125-test-a-smallest-complete-change-prompt-rule-on-m2c-before-adopting-it-s">UB-125: Test a &quot;smallest complete change&quot; prompt rule on M2C ...</a><a class="t2" href="#batch-b12-2026-11-29-review-of-marketingskills-scientific-agent-skills-anthropicsskills-and-mattpocockskills">Batch B12 (2026-11-29): Review of marketingskills, scientific...</a><a class="t3" href="#ub-126-a-review-queue-for-missed-quiz-questions-and-flashcards-s">UB-126: A review queue for missed quiz questions and flashcar...</a><a class="t3" href="#ub-127-growth-analytics-a-tracking-plan-builder-with-a-naming-check-s">UB-127: Growth Analytics: a tracking-plan builder with a nami...</a><a class="t3" href="#ub-128-a-deterministic-ab-test-calculator-s">UB-128: A deterministic A/B test calculator (S)</a><a class="t3" href="#ub-129-follow-up-check-questions-after-plan-and-research-outputs-s">UB-129: Follow-up check questions after Plan and Research out...</a><a class="t3" href="#ub-130-verify-cited-dois-and-export-bibtex-s">UB-130: Verify cited DOIs and export BibTeX (S)</a><a class="t3" href="#ub-131-a-retro-command-for-m2c-that-proposes-environment-changes-s">UB-131: A /retro command for M2C that proposes environment ch...</a><a class="t3" href="#ub-132-interview-in-rounds-with-a-recommended-answer-and-a-questionnaire-export-s">UB-132: Interview in rounds with a recommended answer, and a ...</a><a class="t3" href="#ub-133-recipe-gates-for-menux-automations-acts-when-self-check-cooldown-bail-out-s">UB-133: Recipe gates for Menux automations: acts-when, self-c...</a><a class="t3" href="#ub-134-prove-that-vcrpy-and-sentry-still-see-anthropic-sdk-1x-calls-xs">UB-134: Prove that vcrpy and Sentry still see Anthropic SDK 1...</a><a class="t3" href="#ub-135-copy-editing-sweeps-for-the-growth-tab-s">UB-135: Copy-editing sweeps for the Growth tab (S)</a></div></div></main><small class="mm-built">Private. Built 2026-11-28 from commit 41ac2c6.</small><script id="bk-chapter-script">
+<p><strong>Done when.</strong> On five pieces of real copy the role's edits beat the unedited text in a blind comparison.</p>
+<h2 id="batch-b13-2026-11-29-review-of-zep-mem0-letta-cognee-zizkadb-and-openviking">Batch B13 (2026-11-29): Review of Zep, Mem0, Letta, Cognee, ZizkaDB and OpenViking</h2>
+<p><em>Source:</em> a review of six memory repos (43 capabilities), read from source with nothing installed or run; no credentials were used and text inside the repos was treated as data. Reference commits read: Zep <code>5e9f35d</code>, Mem0 <code>a330119</code>, Letta <code>8816d3a</code> (the summariser and sleep-time code are on its <code>archive</code> branch, read at <code>56ba9c2</code>), Cognee <code>1961133</code>, ZizkaDB <code>342cf83</code>, OpenViking <code>fa93533</code>. The six licences were read: Zep, Mem0, Letta and Cognee are Apache-2.0; ZizkaDB (all but its <code>mcp/</code> folder) and OpenViking are AGPL-3.0, so from them only ideas are used and no code or wording. The review was made against MiniMe <code>121e06c</code>; the rest of this file was written at <code>cd0bc23</code>, and this batch was written at book commit <code>dca97bb</code>. In this batch <code>[R]</code> is a reading of those repos, <code>[V✓]</code> is a check of MiniMe <code>121e06c</code> made while writing it, <code>[U]</code> is a design nobody has run, and <code>[README]</code> is a README only. <strong>The decision column of the review was empty, so the review's recommendations are applied as the decisions</strong>, as in the earlier review batches. Every new feature is a <code>candidate</code>; nothing is accepted. Change one with <code>--set-status</code>.</p>
+<p><strong>Corrections to the review found while writing:</strong> (1) The book moved on while the review ran: B09 to B12 were added, and B08 had already reviewed six other memory repos (Mnemosyne, MemoSync, agentmemory, mempalace, claude-mem, Graphiti) and written UB-101 to UB-107. This batch therefore extends UB-047, UB-048 and UB-049 in place and adds nothing that repeats those seven entries; the review's Graphiti and "Zep" rows were one project, and the Zep repo read here is its client tooling. (2) The review wrote "EXTEND L03". In this book <code>L03</code> is a plan item ("Compaction v1, auto-memory, scratchpad") with no entry of its own; UB-042 carries its compaction template, and the auto-memory half is a new entry, UB-139. (3) The review listed ZizkaDB's <code>parent_id</code> as an idea for the events table. UB-138 puts <code>parent_seq</code> inside the event JSON instead: no migration, and no clash with the columns UB-046 adds. (4) Not in the review, found while checking MiniMe: UB-140 (how four vector filters are built) and the refinements marked <code>[U]</code> in UB-009, UB-046, UB-049 and UB-137.</p>
+<h3 id="ub-136-a-recall-test-for-minime-memory-search-run-before-any-change-to-it-m">UB-136: A recall test for MiniMe memory search, run before any change to it (M)</h3>
+<blockquote>
+<p>A small question set sent through the real write and search path, so a retrieval change is judged by numbers and not by feel.</p>
+</blockquote>
+<p><strong>Product</strong> MiniMe · <strong>Source</strong> Zep <code>benchmarks/locomo/evaluation.py</code> and <code>prompts.py</code> (Apache-2.0, read at <code>5e9f35d</code>) [R]; my idea · <strong>Status</strong> candidate · <strong>Depends</strong> UB-013 · <strong>Decision</strong> none · <strong>Evidence</strong> [V✓] [R] [U]</p>
+<p><strong>What.</strong> About 30 question and answer pairs over seeded memories, run through MiniMe's own memory write and search code, with two scores: did the memory that holds the answer come back in the top k (retrieval), and did a grader judge the final answer right (answer).</p>
+<p><strong>Why.</strong> Memory search is vector-only and filtered by <code>app_slug</code> [V✓ <code>backend/agents/memory_search.py:100-118</code>]. The promptfoo tests hold no recall case [V✓ only <code>contradiction_detector.yaml</code> and <code>output_organizer.yaml</code> besides the template], and a search for <code>locomo</code>, <code>longmemeval</code>, <code>recall@</code> and <code>memory_recall</code> found nothing. UB-137 and UB-047 both need a number to beat. Zep's harness ingests, retrieves, answers and grades, and writes each run to a timestamped folder with a copy of its settings; its prompt tells the answering model that the time of an event is not the time it was mentioned and that the newest statement wins [R]. It is wired to the Zep Cloud API, so take the method and none of the code.</p>
+<p><strong>Where.</strong> <code>backend/evals/promptfoo/tests/</code> (a new <code>memory_recall.yaml</code>), a small seeding script, and the search call in <code>backend/agents/memory_search.py</code>.</p>
+<p><strong>How.</strong></p>
+<ol>
+<li>Write the cases yourself from fixtures, in seven kinds: a plain fact, a fact that changed (newest wins), a fact stated later but dated earlier, two sessions' facts that must not mix (the two-tenant idea of UB-014), a fact never stated (the answer is "not known"), a number, and a name spelt two ways.</li>
+<li>Seed through the real write path under a throw-away <code>app_slug</code>, and remove it after.</li>
+<li>Score retrieval and answer separately, so a retrieval change is not hidden by the answering model's noise.</li>
+<li>Save the date, commit, embedding model name and top k with each result.</li>
+<li>Start non-blocking inside the UB-013 gate; make it blocking only when the scores hold over three runs.</li>
+</ol>
+<p><strong>Done when.</strong> One command runs the set and prints two numbers; a deliberately wrong filter (another <code>app_slug</code>) makes the "must not mix" cases fail.</p>
+<p><strong>Notes.</strong> LoCoMo and LongMemEval, the public sets Zep uses, were not downloaded and their licences and sizes were not checked; use them later if your own set is too small. Thirty grader calls is a small cost [U], but pass it through the UB-009 gate like any other model call.</p>
+<h3 id="ub-137-a-keyword-leg-beside-the-vector-search-only-if-ub-136-shows-misses-m">UB-137: A keyword leg beside the vector search, only if UB-136 shows misses (M)</h3>
+<blockquote>
+<p>Mem0 adds a keyword score to the vector score and shows the parts; try it with Postgres full-text search after measuring.</p>
+</blockquote>
+<p><strong>Product</strong> MiniMe · <strong>Source</strong> Mem0 <code>mem0/utils/scoring.py</code> and <code>mem0/memory/main.py</code> (Apache-2.0, read at <code>a330119</code>) [R]; my idea · <strong>Status</strong> candidate · <strong>Depends</strong> UB-136 · <strong>Decision</strong> none · <strong>Evidence</strong> [V✓] [R] [U]</p>
+<p><strong>What.</strong> A second search leg that scores keyword matches in Postgres, combined with the vector score, with the parts of the score shown on each hit.</p>
+<p><strong>Why.</strong> MiniMe search is vector only (Upstash Vector, 384 dimensions, cosine) and no keyword, rerank or entity layer exists in <code>backend</code> [V✓ search for <code>bm25</code>, <code>tsvector</code>, <code>rerank</code>]. A small embedding model blurs exact names, numbers and ids. Mem0 squashes a BM25 score with a sigmoid that depends on the query length, adds it to the semantic score (and an entity score) and divides by the largest possible total, so the result stays between 0 and 1 [R]. Its constants were fitted to its own embeddings.</p>
+<p><strong>Where.</strong> <code>backend/agents/memory_search.py</code> (the query is at line 118); a Postgres column that holds the chunk text (where that text lives was not checked).</p>
+<p><strong>How.</strong></p>
+<ol>
+<li>Run UB-136 and read the misses. If they are names and numbers, go on; if not, set this entry to dropped.</li>
+<li>Put the text in a <code>tsvector</code> column with a GIN index, under the same row-level security as the rest [V✓ Postgres with RLS].</li>
+<li>Take the top k from each leg and merge by rank (reciprocal rank fusion), which needs no constants. Try Mem0's weighting only if that is not enough.</li>
+<li>Return the parts of the score with each hit.</li>
+<li>Run UB-136 again; keep the change only if the retrieval score rises and the "must not mix" cases still pass.</li>
+</ol>
+<p><strong>Done when.</strong> The retrieval score of UB-136 rises on the exact-name and number cases without falling on the others, and each hit shows its parts.</p>
+<p><strong>Notes.</strong> Postgres <code>ts_rank</code> is not BM25; it is a cheaper start [U]. Upstash Vector may offer a hybrid index of its own; not checked. Mem0's entity boost (spaCy and a second collection) is not taken (section 6).</p>
+<h3 id="ub-138-link-each-m2c-event-to-the-event-that-caused-it-and-add-a-why-command-s">UB-138: Link each M2C event to the event that caused it, and add a <code>why</code> command (S)</h3>
+<blockquote>
+<p>An optional <code>parent_seq</code> inside the event JSON, so "why did it run that?" walks back to the prompt; no migration needed.</p>
+</blockquote>
+<p><strong>Product</strong> M2C · <strong>Source</strong> ZizkaDB <code>core/api/events.py</code> and <code>core/services/why_analysis.py</code> (AGPL-3.0, read at <code>342cf83</code>: idea only) [R]; my idea · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> none · <strong>Evidence</strong> [V✓] [R] [U]</p>
+<p><strong>What.</strong> Events gain an optional <code>parent_seq</code> in their JSON; <code>m2c why &lt;session&gt; &lt;seq&gt;</code> prints the parents back to the root and says if a link is missing.</p>
+<p><strong>Why.</strong> The events table is <code>(session_id, seq, ts, type, json)</code> and append-only by trigger, with no parent [V✓ <code>m2c/src/m2c/store/migrations.py:184-204</code>]. ZizkaDB gives each event a <code>parent_id</code> and walks back to the root, checking that the chain is complete [R]. For an agent this answers which prompt led to a tool call and which approval allowed it. A field in the JSON needs no change to the table that UB-046 will also change, and old rows simply read as "no parent".</p>
+<p><strong>Where.</strong> <code>m2c/src/m2c/store/events.py</code>; the command in the M2C command line; the loop that writes tool events.</p>
+<p><strong>How.</strong></p>
+<ol>
+<li>Write <code>parent_seq</code> when appending: a tool call points to the assistant message, a tool result to its call, an approval to the call it allows.</li>
+<li><code>why</code> walks the parents, stops at a missing one, and prints one line per event.</li>
+<li>If UB-046 is built, the hash covers the JSON, so the links become tamper-evident without more work.</li>
+</ol>
+<p><strong>Done when.</strong> For a tool call in a test session, <code>why</code> prints prompt, assistant message, call, approval and result in order; an old session with no parents prints "no parents recorded" and does not fail.</p>
+<p><strong>Notes.</strong> Write it fresh; ZizkaDB is AGPL-3.0. <code>parent_seq</code> points inside one session; links across sessions (subagents) would need the session id as well, and are left out until a case needs them.</p>
+<h3 id="ub-139-typed-lessons-from-finished-sessions-the-auto-memory-part-of-l03-m">UB-139: Typed lessons from finished sessions, the auto-memory part of L03 (M)</h3>
+<blockquote>
+<p>A job reads a finished session and proposes typed lessons with a "seen in N sessions" count and a watermark, so no session is read twice.</p>
+</blockquote>
+<p><strong>Product</strong> M2C · <strong>Source</strong> Cognee <code>cognee/modules/session_distillation/</code> (<code>distill.py</code>, <code>lesson_store.py</code>; Apache-2.0, read at <code>1961133</code>) [R]; M2C build plan <code>L03</code> · <strong>Status</strong> candidate · <strong>Depends</strong> UB-042 · <strong>Decision</strong> none · <strong>Evidence</strong> [V✓] [R] [U]</p>
+<p><strong>What.</strong> After a session ends, a model reads its events in batches and a second pass decides which lessons to keep. A lesson has a type (<code>pitfall</code> or <code>state</code>), a <code>state_key</code> for a <code>state</code> lesson (a new value replaces the old), and a count of the sessions where it was seen. A watermark (the last <code>seq</code> read per session) skips work already done.</p>
+<p><strong>Why.</strong> <code>m2c/src/m2c/context/memory.py</code> writes <code>MEMORY.md</code> only through approved writes, and <code>L03</code> lists auto-memory as not built [V✓ the plan's status table]. Without types and a watermark an auto-memory job repeats itself and fills the file with near-copies. Cognee's job does both [R docstrings only; its prompts were not read].</p>
+<p><strong>Where.</strong> <code>m2c/src/m2c/context/memory.py</code> and <code>m2c/src/m2c/store/</code>.</p>
+<p><strong>How.</strong></p>
+<ol>
+<li>Keep the watermark as an event of type <code>distilled</code> holding the <code>seq</code>; the events table is append-only, so this needs no migration [U].</li>
+<li>Run at session end or by command, never in the middle of a task.</li>
+<li>Show lessons as proposals through the approved-write flow already in <code>memory.py</code>; nothing reaches <code>MEMORY.md</code> otherwise.</li>
+<li>A lesson that matches an existing one raises its count; exact match first (UB-101's rule if that is built).</li>
+<li>Pass the text through <code>m2c.secrets</code> before it goes to the model.</li>
+</ol>
+<p><strong>Done when.</strong> Running the job twice on one session proposes nothing the second time; a pitfall seen in three sessions shows once, as "seen in 3"; a lesson the person declined does not come back.</p>
+<p><strong>Notes.</strong> The job spends the person's own model key, so cap its tokens. Remembering declined lessons is my addition [U]; Cognee's handling of declines was not read.</p>
+<h3 id="ub-140-check-how-four-vector-filter-strings-are-built-in-minime-xs">UB-140: Check how four vector-filter strings are built in MiniMe (XS)</h3>
+<blockquote>
+<p>Four vector queries build their filter with an f-string, and one fallback puts the user's idea text in it. Trace the inputs, then validate.</p>
+</blockquote>
+<p><strong>Product</strong> MiniMe · <strong>Source</strong> my idea (found while reading MiniMe for the memory-repo review) · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> none · <strong>Evidence</strong> [V✓] [U]</p>
+<p><strong>What.</strong> One helper that builds an equality filter and refuses a bad value, used by all four calls.</p>
+<p><strong>Why.</strong> [V✓] <code>backend/agents/memory_search.py:118</code> and <code>duplication_checker.py:122</code> filter with <code>f"app_slug = '{slug}'"</code>; <code>overlapping_checker.py:296</code> and <code>source_quality_flagger.py:183</code> with <code>f"workspace_id = '{workspace_id}'"</code>; a search of <code>backend</code> outside the tests found no other f-string filter. In <code>memory_search.py</code> and <code>duplication_checker.py</code> the slug is <code>get_current_app_slug()</code>, and when that is empty it is <code>read(KEYS["original_idea"], default="untitled")</code>, which is text the person typed [V✓ both <code>_app_slug()</code> functions]. An apostrophe in it breaks the filter. The filter is also what keeps users' vectors apart, so if the value can be shaped, it is a cross-tenant read [U]: Upstash's filter language was not read, and where <code>workspace_id</code> comes from was not traced.</p>
+<p><strong>Where.</strong> The four lines above.</p>
+<p><strong>How.</strong></p>
+<ol>
+<li>Trace each value back to its source: a route parameter, a token, or typed text.</li>
+<li>Where it can be free text, check it first: a slug against <code>[a-z0-9-]{1,64}</code>, a workspace id as a parsed UUID.</li>
+<li>Write <code>eq_filter(field, value)</code> that refuses a bad value, and use it in all four places.</li>
+<li>Test with a quote, with <code>' OR workspace_id = '</code>, and with a second user's id.</li>
+</ol>
+<p><strong>Done when.</strong> All four calls use the helper, the tests show a bad value is refused, and UB-014's two-tenant red-team has a case for it.</p>
+<p><strong>Notes.</strong> Do not call this a vulnerability until step 1 shows that a person can reach it; it may only be a bug (a quote makes the search fail).</p>
+<h3 id="ub-141-decide-whether-the-menux-memory-store-is-encrypted-at-rest-s">UB-141: Decide whether the Menux memory store is encrypted at rest (S)</h3>
+<blockquote>
+<p>Screen memory is encrypted on the device; the guide says nothing of the memory store. Decide, with the Markdown files in view.</p>
+</blockquote>
+<p><strong>Product</strong> Menux · <strong>Source</strong> OpenViking <code>openviking/crypto/encryptor.py</code> (AGPL-3.0, docstring read at <code>fa93533</code>: idea only) [R]; Menux feature guide CX4 and its screen-memory section [V✓] · <strong>Status</strong> candidate · <strong>Depends</strong> UB-047 · <strong>Decision</strong> Is the memory store encrypted at rest, and which part of it · <strong>Evidence</strong> [V✓] [R] [U]</p>
+<p><strong>What.</strong> A written decision, and a design if the answer is yes.</p>
+<p><strong>Why.</strong> The guide encrypts screen memory with a key derived from the vault key (CX4 and the section on screen memory) [V✓]. The memory store will hold the same kind of personal facts, and the guide does not say. OpenViking wraps a separate key per file with an account key made from a root key, so a key change re-wraps small keys and not whole files [R docstring only].</p>
+<p><strong>Where.</strong> The Menux build guide <code>MT-M01</code>; the sidecar of UB-047.</p>
+<p><strong>How.</strong></p>
+<ol>
+<li><code>MT-M01</code> makes plain Markdown files, edited in an editor, the truth, so those files cannot be encrypted without breaking that workflow. Decide whether only the SQLite sidecar is encrypted, and whether the files rely on disk encryption.</li>
+<li>If yes, derive the key from the vault key as screen memory does. The standard-library <code>sqlite3</code> module has no encryption; the library to use, its licence and its build cost were not checked.</li>
+<li>Per-file key wrapping only if key rotation is needed.</li>
+<li>Write the decision, and the threat it covers, in the section 8 log.</li>
+</ol>
+<p><strong>Done when.</strong> The decision is in the log and names its threat (a lost laptop, another local user, or a backup copy).</p>
+<p><strong>Notes.</strong> A design nobody has run [U]. If the sidecar holds only ids, hashes and dates and the text stays in the files, its exposure is small, and that may settle the question.</p></article><div class="toc"><b>On this page</b><a class="t2" href="#0-at-a-glance">0. At a glance</a><a class="t2" href="#1-register">1. Register</a><a class="t2" href="#2-batches">2. Batches</a><a class="t2" href="#3-how-to-add-features-the-patch-recipe">3. How to add features (the patch recipe)</a><a class="t2" href="#4-field-vocabulary-and-rules">4. Field vocabulary and rules</a><a class="t2" href="#5-where-the-original-upgrade-plan-went">5. Where the original upgrade plan went</a><a class="t2" href="#6-considered-not-added">6. Considered, not added</a><a class="t2" href="#7-sources-register">7. Sources register</a><a class="t2" href="#8-decision-log">8. Decision log</a><a class="t2" href="#batch-b01-2026-11-24-upgrade-plan-and-verified-spec-of-21-nov-2026-minus-the-finished-sx-series">Batch B01 (2026-11-24): Upgrade plan and verified spec of 21 ...</a><a class="t3" href="#ub-001-move-the-web-app-from-nextjs-14-to-a-supported-line-l">UB-001: Move the web app from Next.js 14 to a supported line (L)</a><a class="t3" href="#ub-002-decide-pillow-against-moviepy-then-act-m">UB-002: Decide Pillow against moviepy, then act (M)</a><a class="t3" href="#ub-003-move-e2b-bracex-and-wcmatch-together-m">UB-003: Move e2b, bracex and wcmatch together (M)</a><a class="t3" href="#ub-004-put-the-caddy-config-in-the-repo-and-set-the-edge-limits-m">UB-004: Put the Caddy config in the repo and set the edge lim...</a><a class="t3" href="#ub-005-block-cloud-metadata-and-link-local-addresses-at-the-host-firewall-s">UB-005: Block cloud-metadata and link-local addresses at the ...</a><a class="t3" href="#ub-006-run-url-fetches-behind-an-egress-proxy-or-in-the-sandbox-m">UB-006: Run URL fetches behind an egress proxy or in the sand...</a><a class="t3" href="#ub-007-audit-every-other-server-side-fetch-of-a-user-influenced-url-m">UB-007: Audit every other server-side fetch of a user-influen...</a><a class="t3" href="#ub-008-per-user-ingest-quotas-m">UB-008: Per-user ingest quotas (M)</a><a class="t3" href="#ub-009-daily-ingest-cost-cap-tied-to-the-usage-ledger-m">UB-009: Daily ingest cost cap tied to the usage ledger (M)</a><a class="t3" href="#ub-010-cap-voice-length-before-transcribing-s">UB-010: Cap voice length before transcribing (S)</a><a class="t3" href="#ub-011-re-set-the-size-caps-with-a-cost-model-s">UB-011: Re-set the size caps with a cost model (S)</a><a class="t3" href="#ub-012-turn-the-report-only-csp-into-an-enforced-one-m">UB-012: Turn the report-only CSP into an enforced one (M)</a><a class="t3" href="#ub-013-a-small-blocking-promptfoo-gate-m">UB-013: A small blocking promptfoo gate (M)</a><a class="t3" href="#ub-014-run-the-promptfoo-red-team-with-a-two-tenant-provider-m">UB-014: Run the promptfoo red-team with a two-tenant provider...</a><a class="t3" href="#ub-015-first-strix-run-on-staging-m">UB-015: First Strix run on staging (M)</a><a class="t3" href="#ub-016-property-tests-with-hypothesis-m">UB-016: Property tests with Hypothesis (M)</a><a class="t3" href="#ub-017-nightly-api-fuzzing-with-schemathesis-m">UB-017: Nightly API fuzzing with Schemathesis (M)</a><a class="t3" href="#ub-018-add-cost-per-task-and-web-product-scenarios-to-the-load-harness-m">UB-018: Add cost-per-task and web-product scenarios to the lo...</a><a class="t3" href="#ub-019-a-practice-lab-on-your-own-machine-a-small-fastapi-app-behind-caddy-s">UB-019: A practice lab on your own machine: a small FastAPI a...</a><a class="t3" href="#ub-020-pre-audit-package-for-the-daemon-m">UB-020: Pre-audit package for the daemon (M)</a><a class="t3" href="#ub-021-sbom-on-release-and-a-licence-allow-list-gate-m">UB-021: SBOM on release, and a licence allow-list gate (M)</a><a class="t3" href="#ub-022-pin-scanner-binaries-and-images-by-digest-s">UB-022: Pin scanner binaries and images by digest (S)</a><a class="t3" href="#ub-023-lurkr-as-an-advisory-ci-step-s">UB-023: Lurkr as an advisory CI step (S)</a><a class="t3" href="#ub-024-dependabot-for-the-docker-images-xs">UB-024: Dependabot for the Docker images (XS)</a><a class="t3" href="#ub-025-security-headers-for-the-book-site-xs">UB-025: Security headers for the book site (XS)</a><a class="t3" href="#ub-026-record-the-fix-patch-guide-in-the-book-s">UB-026: Record the fix patch guide in the book (S)</a><a class="t3" href="#ub-027-refresh-the-book-after-the-fixes-and-upgrades-m">UB-027: Refresh the book after the fixes and upgrades (M)</a><a class="t3" href="#ub-028-verify-on-stop-in-the-agent-loop-m">UB-028: Verify-on-stop in the agent loop (M)</a><a class="t3" href="#ub-029-skills-loader-for-m2c-m">UB-029: Skills loader for M2C (M)</a><a class="t3" href="#ub-030-add-promptfoos-coding-agent-risk-categories-to-the-q07-corpus-and-list-the-gaps-s">UB-030: Add promptfoo&#x27;s coding-agent risk categories to the Q...</a><a class="t3" href="#ub-031-golden-tasks-for-the-coding-agent-m">UB-031: Golden tasks for the coding agent (M)</a><a class="t3" href="#ub-032-local-mcp-client-for-m2c-l">UB-032: Local MCP client for M2C (L)</a><a class="t3" href="#ub-033-deferred-tool-loading-with-search-over-tool-specs-m">UB-033: Deferred tool loading with search over tool specs (M)</a><a class="t3" href="#ub-034-offer-codebase-memory-mcp-as-an-optional-local-server-s">UB-034: Offer codebase-memory-mcp as an optional local server...</a><a class="t3" href="#ub-035-rehearse-mcp-attacks-against-m2c-with-a-red-team-tool-you-still-have-to-name-s">UB-035: Rehearse MCP attacks against M2C with a red-team tool...</a><a class="t3" href="#ub-036-stuck-detection-beyond-identical-failures-m">UB-036: Stuck detection beyond identical failures (M)</a><a class="t3" href="#ub-037-mid-turn-user-steering-m">UB-037: Mid-turn user steering (M)</a><a class="t3" href="#ub-038-an-instruction-hierarchy-contract-in-the-system-prompt-s">UB-038: An instruction-hierarchy contract in the system promp...</a><a class="t3" href="#ub-039-observe-mode-before-enforce-mode-for-new-policy-rules-m">UB-039: Observe mode before enforce mode for new policy rules...</a><a class="t3" href="#ub-040-store-sandbox-denials-and-explain-them-to-the-model-m">UB-040: Store sandbox denials and explain them to the model (M)</a><a class="t3" href="#ub-041-signed-narrowing-grants-for-subagents-l">UB-041: Signed, narrowing grants for subagents (L)</a><a class="t3" href="#ub-042-compaction-that-re-injects-the-task-goal-with-a-lossless-log-m">UB-042: Compaction that re-injects the task goal, with a loss...</a><a class="t3" href="#ub-043-an-independent-verifier-context-and-step-graph-validation-l">UB-043: An independent verifier context and step-graph valida...</a><a class="t3" href="#ub-044-plan-mode-that-is-structural-plus-a-spec-first-interview-m">UB-044: Plan mode that is structural, plus a spec-first inter...</a><a class="t3" href="#ub-045-a-precision-first-review-command-l">UB-045: A precision-first review command (L)</a><a class="t3" href="#ub-046-add-a-hash-chain-to-the-local-event-store-s">UB-046: Add a hash chain to the local event store (S)</a><a class="t3" href="#ub-047-menux-memory-store-with-sources-validity-and-fts5-m">UB-047: Menux memory store with sources, validity and FTS5 (M)</a><a class="t3" href="#ub-048-trust-rule-and-a-review-queue-for-new-memories-m">UB-048: Trust rule and a review queue for new memories (M)</a><a class="t3" href="#ub-049-correcting-a-source-retires-its-dependents-and-deletes-cascade-m">UB-049: Correcting a source retires its dependents, and delet...</a><a class="t3" href="#ub-050-show-the-working-memory-before-a-task-and-report-what-was-used-m">UB-050: Show the working memory before a task, and report wha...</a><a class="t3" href="#ub-051-retention-scores-and-hot-warm-and-cold-tiers-m">UB-051: Retention scores and hot, warm and cold tiers (M)</a><a class="t3" href="#ub-052-learned-workflows-per-site-memory-a-lesson-writer-and-a-no-model-replay-l">UB-052: Learned workflows: per-site memory, a lesson writer a...</a><a class="t3" href="#ub-053-crawl4ai-as-an-optional-web-reader-s">UB-053: crawl4ai as an optional web reader (S)</a><a class="t3" href="#ub-054-a-capability-listing-command-xs">UB-054: A capability-listing command (XS)</a><a class="t3" href="#ub-055-a-blender-skill-pack-m">UB-055: A Blender skill pack (M)</a><a class="t3" href="#ub-056-an-independent-claim-check-pass-for-research-reports-m">UB-056: An independent claim-check pass for research reports (M)</a><a class="t3" href="#ub-057-generation-that-survives-a-closed-tab-l">UB-057: Generation that survives a closed tab (L)</a><a class="t3" href="#ub-058-project-based-learning-with-an-ai-tutor-milestone-by-milestone-l">UB-058: Project-based learning with an AI tutor, milestone by...</a><a class="t3" href="#ub-059-chat-about-any-slide-element-m">UB-059: Chat about any slide element (M)</a><a class="t3" href="#ub-060-course-level-undo-m">UB-060: Course-level undo (M)</a><a class="t3" href="#ub-061-a-self-contained-html-export-s">UB-061: A self-contained HTML export (S)</a><a class="t3" href="#ub-062-a-knowledge-base-with-mentions-m">UB-062: A knowledge base with @-mentions (M)</a><a class="t3" href="#ub-063-use-openmaics-published-advisories-as-a-free-test-checklist-xs">UB-063: Use OpenMAIC&#x27;s published advisories as a free test ch...</a><a class="t3" href="#ub-064-a-repeatable-skills-pipeline-select-scan-rewrite-evaluate-label-regress-m">UB-064: A repeatable skills pipeline: select, scan, rewrite, ...</a><a class="t3" href="#ub-065-growth-tab-seed-skills-from-marketingskills-m">UB-065: Growth tab seed skills from marketingskills (M)</a><a class="t3" href="#ub-066-research-and-notebooks-seeds-from-scientific-agent-skills-m">UB-066: Research and notebooks seeds from scientific-agent-sk...</a><a class="t3" href="#ub-067-m2c-built-in-skills-and-a-behaviour-baseline-m">UB-067: M2C built-in skills and a behaviour baseline (M)</a><a class="t3" href="#ub-068-security-reviewer-prompts-and-a-vetted-security-skills-library-m">UB-068: Security reviewer prompts and a vetted security skill...</a><a class="t3" href="#ub-069-role-ideas-from-gstack-and-bmad-s">UB-069: Role ideas from gstack and BMAD (S)</a><a class="t3" href="#ub-070-an-optional-writing-quality-pass-from-humanizer-s">UB-070: An optional writing-quality pass from humanizer (S)</a><a class="t3" href="#ub-071-the-overhang-and-draft-check-in-the-mechanical-engine-m">UB-071: The overhang and draft check in the mechanical engine...</a><a class="t3" href="#ub-072-compare-text-to-cads-per-process-rules-with-yours-s">UB-072: Compare text-to-cad&#x27;s per-process rules with yours (S)</a><a class="t3" href="#ub-073-spike-can-build123d-replace-freecad-inside-the-e2b-template-m">UB-073: Spike: can build123d replace FreeCAD inside the E2B t...</a><a class="t3" href="#ub-074-an-analyse-this-part-stress-check-l">UB-074: An &quot;analyse this part&quot; stress check (L)</a><a class="t3" href="#ub-075-cost-experiments-before-adopting-any-compressor-or-router-m">UB-075: Cost experiments before adopting any compressor or ro...</a><a class="t3" href="#ub-076-design-and-build-techniques-from-impeccable-taste-skill-and-ui-ux-pro-max-m">UB-076: Design and build techniques from impeccable, taste-sk...</a><a class="t3" href="#ub-077-screenshot-to-code-for-the-wireframe-flow-m">UB-077: Screenshot-to-code for the wireframe flow (M)</a><a class="t3" href="#ub-078-a-diagram-generator-from-diagram-design-m">UB-078: A diagram generator from diagram-design (M)</a><a class="t3" href="#ub-079-spike-html-to-deterministic-video-with-hyperframes-m">UB-079: Spike: HTML to deterministic video with hyperframes (M)</a><a class="t3" href="#ub-080-study-slide-generation-references-s">UB-080: Study slide-generation references (S)</a><a class="t2" href="#batch-b02-2026-11-24-rust-anything-and-fast-anything-from-a-trial-on-m2c">Batch B02 (2026-11-24): rust-anything and fast-anything, from...</a><a class="t3" href="#ub-081-cross-check-the-mg-z10-spike-with-rust-anything-m">UB-081: Cross-check the MG-Z10 spike with rust-anything (M)</a><a class="t3" href="#ub-082-port-only-profiled-hot-functions-with-fast-anything-m">UB-082: Port only profiled hot functions with fast-anything (M)</a><a class="t3" href="#ub-083-break-the-import-cycle-so-m2c-units-can-be-bridged-one-by-one-m">UB-083: Break the import cycle so m2c units can be bridged on...</a><a class="t2" href="#batch-b03-2026-11-26-review-of-promptfoo-strix-hypothesis-schemathesis-and-locust">Batch B03 (2026-11-26): Review of promptfoo, Strix, Hypothesi...</a><a class="t3" href="#ub-084-record-what-a-run-created-so-undo-and-approvals-touch-only-that-s">UB-084: Record what a run created, so undo and approvals touc...</a><a class="t2" href="#batch-b04-2026-11-26-review-of-gemini-cli-hermes-agent-mistral-vibe-and-codex">Batch B04 (2026-11-26): Review of gemini-cli, hermes-agent, m...</a><a class="t3" href="#ub-085-switch-off-core-dumps-and-debugger-attach-for-the-m2c-client-at-start-xs">UB-085: Switch off core dumps and debugger attach for the M2C...</a><a class="t3" href="#ub-086-session-goal-mode-with-a-token-budget-and-a-no-progress-stop-m">UB-086: Session goal mode with a token budget and a no-progre...</a><a class="t3" href="#ub-087-one-helper-that-frames-text-the-model-must-treat-as-data-s">UB-087: One helper that frames text the model must treat as d...</a><a class="t2" href="#batch-b05-2026-11-26-review-of-opencode-pi-tenuo-and-prismor">Batch B05 (2026-11-26): Review of OpenCode, Pi, Tenuo and Pri...</a><a class="t3" href="#ub-088-reject-repeated-json-keys-in-tool-arguments-xs">UB-088: Reject repeated JSON keys in tool arguments (XS)</a><a class="t3" href="#ub-089-ask-before-the-agent-edits-its-own-instruction-files-s">UB-089: Ask before the agent edits its own instruction files (S)</a><a class="t3" href="#ub-090-keep-the-full-tool-output-in-a-file-the-model-can-read-later-m">UB-090: Keep the full tool output in a file the model can rea...</a><a class="t3" href="#ub-091-canary-files-that-raise-an-alarm-when-the-agent-opens-them-s">UB-091: Canary files that raise an alarm when the agent opens...</a><a class="t3" href="#ub-092-credentials-the-model-can-use-but-never-see-m">UB-092: Credentials the model can use but never see (M)</a><a class="t3" href="#ub-093-prove-a-skill-or-prompt-change-helps-with-paired-with-and-without-evals-m">UB-093: Prove a skill or prompt change helps, with paired wit...</a><a class="t3" href="#ub-094-heal-half-written-markdown-while-a-reply-streams-s">UB-094: Heal half-written Markdown while a reply streams (S)</a><a class="t3" href="#ub-095-every-guard-fails-closed-proved-by-one-crash-test-per-guard-s">UB-095: Every guard fails closed, proved by one crash test pe...</a><a class="t2" href="#batch-b06-2026-11-26-review-of-sandbox-runtime-codebase-memory-mcp-django-and-argus">Batch B06 (2026-11-26): Review of sandbox-runtime, codebase-m...</a><a class="t3" href="#ub-096-close-the-sandboxs-protected-path-gaps-more-names-absent-paths-nested-repos-m">UB-096: Close the sandbox&#x27;s protected-path gaps: more names, ...</a><a class="t2" href="#batch-b07-2026-11-27-review-of-open-code-review-mixdog-cordum-preloop-caura-and-orca">Batch B07 (2026-11-27): Review of open-code-review, mixdog, c...</a><a class="t3" href="#ub-097-collapse-repeated-and-noisy-tool-output-before-it-is-sent-again-s">UB-097: Collapse repeated and noisy tool output before it is ...</a><a class="t3" href="#ub-098-a-static-gate-on-the-code-paths-that-can-step-around-row-level-security-m">UB-098: A static gate on the code paths that can step around ...</a><a class="t3" href="#ub-099-destructive-git-commands-ask-even-when-an-allow-rule-matches-s">UB-099: Destructive git commands ask even when an allow rule ...</a><a class="t3" href="#ub-100-a-drafting-eval-for-the-menux-planner-m">UB-100: A drafting eval for the Menux Planner (M)</a><a class="t2" href="#batch-b08-2026-11-27-review-of-mnemosyne-memosync-agentmemory-mempalace-claude-mem-and-graphiti">Batch B08 (2026-11-27): Review of Mnemosyne, MemoSync, agentm...</a><a class="t3" href="#ub-101-a-near-duplicate-filter-for-the-nightly-consolidation-job-s">UB-101: A near-duplicate filter for the nightly consolidation...</a><a class="t3" href="#ub-102-an-import-can-never-carry-its-own-provenance-xs">UB-102: An import can never carry its own provenance (XS)</a><a class="t3" href="#ub-103-text-marked-private-is-never-stored-xs">UB-103: Text marked private is never stored (XS)</a><a class="t3" href="#ub-104-re-check-stored-memory-against-todays-secret-rules-s">UB-104: Re-check stored memory against today&#x27;s secret rules (S)</a><a class="t3" href="#ub-105-memory-checkup-conflicts-and-staleness-each-with-a-reason-m">UB-105: Memory checkup: conflicts and staleness, each with a ...</a><a class="t3" href="#ub-106-one-memory-test-pack-written-as-data-that-every-memory-feature-must-pass-s">UB-106: One memory test pack, written as data, that every mem...</a><a class="t3" href="#ub-107-four-read-first-checks-before-borrowing-more-from-the-memory-repos-s">UB-107: Four read-first checks before borrowing more from the...</a><a class="t2" href="#batch-b09-2026-11-27-review-of-webcmd-crawl4ai-agent-desktop-browser-use-and-agent-reach">Batch B09 (2026-11-27): Review of webcmd, crawl4ai, agent-des...</a><a class="t3" href="#ub-108-correct-four-places-in-the-menux-guide-from-the-agent-desktop-131-re-read-xs">UB-108: Correct four places in the Menux guide from the agent...</a><a class="t3" href="#ub-109-add-webcmds-redaction-cases-to-the-mg-z04-vectors-and-check-an-ntlm-gap-xs">UB-109: Add webcmd&#x27;s redaction cases to the MG-Z04 vectors an...</a><a class="t3" href="#ub-110-warn-when-a-clipped-page-looks-like-a-bot-check-or-a-consent-wall-s">UB-110: Warn when a clipped page looks like a bot check or a ...</a><a class="t3" href="#ub-111-a-browser-tool-returns-only-what-changed-within-a-budget-m">UB-111: A browser tool returns only what changed, within a bu...</a><a class="t3" href="#ub-112-run-tools-that-keep-a-login-with-a-private-home-directory-s">UB-112: Run tools that keep a login with a private home direc...</a><a class="t2" href="#batch-b10-2026-11-29-review-of-uncut-openhands-zeroshot-ouroboros-and-nightshift">Batch B10 (2026-11-29): Review of UNCUT, OpenHands, zeroshot,...</a><a class="t3" href="#ub-113-let-the-agent-ask-for-a-secret-without-the-model-ever-seeing-it-s">UB-113: Let the agent ask for a secret without the model ever...</a><a class="t3" href="#ub-114-reserve-the-cost-before-each-model-call-and-never-record-an-unknown-cost-as-zero-m">UB-114: Reserve the cost before each model call and never rec...</a><a class="t3" href="#ub-115-tell-the-model-when-a-tool-argument-was-ignored-or-refused-s">UB-115: Tell the model when a tool argument was ignored or re...</a><a class="t3" href="#ub-116-browser-tests-of-the-web-app-against-a-scripted-fake-model-m">UB-116: Browser tests of the web app against a scripted fake ...</a><a class="t3" href="#ub-117-check-whether-a-detached-grandchild-survives-m2cs-command-kill-s">UB-117: Check whether a detached grandchild survives M2C&#x27;s co...</a><a class="t3" href="#ub-118-report-step-limit-and-repeated-failure-stops-in-headless-mode-as-what-they-are-xs">UB-118: Report step-limit and repeated-failure stops in headl...</a><a class="t3" href="#ub-119-keep-part-of-the-shared-pool-free-for-interactive-use-when-menux-runs-s">UB-119: Keep part of the shared pool free for interactive use...</a><a class="t3" href="#ub-120-show-why-a-menux-run-will-not-happen-and-what-runs-next-before-it-runs-s">UB-120: Show why a Menux run will not happen, and what runs n...</a><a class="t2" href="#batch-b11-2026-11-29-review-of-blender-skills-hyperresearch-openmaic-and-ponytail">Batch B11 (2026-11-29): Review of blender-skills, hyperresear...</a><a class="t3" href="#ub-121-deterministic-quote-and-number-checks-on-source-grounded-text-s">UB-121: Deterministic quote and number checks on source-groun...</a><a class="t3" href="#ub-122-open-access-full-text-for-scholarly-results-m">UB-122: Open-access full text for scholarly results (M)</a><a class="t3" href="#ub-123-a-retraction-flag-on-scholarly-results-s">UB-123: A retraction flag on scholarly results (S)</a><a class="t3" href="#ub-124-a-static-test-that-no-iframe-combines-allow-scripts-with-allow-same-origin-xs">UB-124: A static test that no iframe combines allow-scripts w...</a><a class="t3" href="#ub-125-test-a-smallest-complete-change-prompt-rule-on-m2c-before-adopting-it-s">UB-125: Test a &quot;smallest complete change&quot; prompt rule on M2C ...</a><a class="t2" href="#batch-b12-2026-11-29-review-of-marketingskills-scientific-agent-skills-anthropicsskills-and-mattpocockskills">Batch B12 (2026-11-29): Review of marketingskills, scientific...</a><a class="t3" href="#ub-126-a-review-queue-for-missed-quiz-questions-and-flashcards-s">UB-126: A review queue for missed quiz questions and flashcar...</a><a class="t3" href="#ub-127-growth-analytics-a-tracking-plan-builder-with-a-naming-check-s">UB-127: Growth Analytics: a tracking-plan builder with a nami...</a><a class="t3" href="#ub-128-a-deterministic-ab-test-calculator-s">UB-128: A deterministic A/B test calculator (S)</a><a class="t3" href="#ub-129-follow-up-check-questions-after-plan-and-research-outputs-s">UB-129: Follow-up check questions after Plan and Research out...</a><a class="t3" href="#ub-130-verify-cited-dois-and-export-bibtex-s">UB-130: Verify cited DOIs and export BibTeX (S)</a><a class="t3" href="#ub-131-a-retro-command-for-m2c-that-proposes-environment-changes-s">UB-131: A /retro command for M2C that proposes environment ch...</a><a class="t3" href="#ub-132-interview-in-rounds-with-a-recommended-answer-and-a-questionnaire-export-s">UB-132: Interview in rounds with a recommended answer, and a ...</a><a class="t3" href="#ub-133-recipe-gates-for-menux-automations-acts-when-self-check-cooldown-bail-out-s">UB-133: Recipe gates for Menux automations: acts-when, self-c...</a><a class="t3" href="#ub-134-prove-that-vcrpy-and-sentry-still-see-anthropic-sdk-1x-calls-xs">UB-134: Prove that vcrpy and Sentry still see Anthropic SDK 1...</a><a class="t3" href="#ub-135-copy-editing-sweeps-for-the-growth-tab-s">UB-135: Copy-editing sweeps for the Growth tab (S)</a><a class="t2" href="#batch-b13-2026-11-29-review-of-zep-mem0-letta-cognee-zizkadb-and-openviking">Batch B13 (2026-11-29): Review of Zep, Mem0, Letta, Cognee, Z...</a><a class="t3" href="#ub-136-a-recall-test-for-minime-memory-search-run-before-any-change-to-it-m">UB-136: A recall test for MiniMe memory search, run before an...</a><a class="t3" href="#ub-137-a-keyword-leg-beside-the-vector-search-only-if-ub-136-shows-misses-m">UB-137: A keyword leg beside the vector search, only if UB-13...</a><a class="t3" href="#ub-138-link-each-m2c-event-to-the-event-that-caused-it-and-add-a-why-command-s">UB-138: Link each M2C event to the event that caused it, and ...</a><a class="t3" href="#ub-139-typed-lessons-from-finished-sessions-the-auto-memory-part-of-l03-m">UB-139: Typed lessons from finished sessions, the auto-memory...</a><a class="t3" href="#ub-140-check-how-four-vector-filter-strings-are-built-in-minime-xs">UB-140: Check how four vector-filter strings are built in Min...</a><a class="t3" href="#ub-141-decide-whether-the-menux-memory-store-is-encrypted-at-rest-s">UB-141: Decide whether the Menux memory store is encrypted at...</a></div></div></main><small class="mm-built">Private. Built 2026-11-29 from commit dca97bb.</small><script id="bk-chapter-script">
 (function(){
   // Reading progress bar
   var bar = document.querySelector('.bk-progress');
@@ -6093,5 +6372,5 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
     });
   }
 })();
-</script><script type="module" src="assets/js/shell.js"></script><!-- source: data/docs/upgrade_backlog.md sha256=c3daa54ca4a5ec56a9f143e06c654e3efb9a6d7cba06bded07285733b6c06ecf -->
+</script><script type="module" src="assets/js/shell.js"></script><!-- source: data/docs/upgrade_backlog.md sha256=60f1d6b6e6d33c20f3bf8b7edbb802b2e28bb0b23a3531ef39ed0d5c48f6dc26 -->
 </body></html>
