@@ -242,7 +242,7 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/shell.css">
-</head><body data-page="doc-upgrade-backlog"><main><h1>Upgrade Backlog: Features To Build Later (an incremental register)</h1><p class="sub">Appendix C. 58,140 words. <a href="data/docs/upgrade_backlog.md" download>Download .md</a></p><div class="bk-banner">
+</head><body data-page="doc-upgrade-backlog"><main><h1>Upgrade Backlog: Features To Build Later (an incremental register)</h1><p class="sub">Appendix C. 66,207 words. <a href="data/docs/upgrade_backlog.md" download>Download .md</a></p><div class="bk-banner">
   <div class="bk-top">
     <div>
       <span class="bk-part">Appendix C · Upgrade backlog</span>
@@ -256,7 +256,7 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
   </div>
   <p class="bk-desc">An incremental register of features to build later. Every feature has a source (a repository, a plan section or an idea of your own), one line in a generated top table, and a detailed entry: what it is, why, where in the code, how it would be added and when it counts as done. It grows by batches, and a script keeps its tables and this page in step with the entries.</p>
   <div class="bk-meta">
-    <span><b>58,140</b> words (~264 min read)</span><span>·</span><span><b>130</b> sections</span><span>·</span><span><b>8</b> tables</span>
+    <span><b>66,207</b> words (~301 min read)</span><span>·</span><span><b>139</b> sections</span><span>·</span><span><b>8</b> tables</span>
   </div>
   <div class="bk-prevnext"><a href="docs.html" class="bk-nav-btn">← Back to the book</a><a href="doc-provider-consolidation.html" class="bk-nav-btn bk-next">Appendix B: Provider Consolidation Guide →</a></div>
 </div><div class="doc"><article><h1 id="upgrade-backlog-features-to-build-later-an-incremental-register">Upgrade Backlog: Features To Build Later (an incremental register)</h1>
@@ -267,7 +267,7 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 <p><strong>Sections 0, 1 and 2 are generated</strong> from the entries by <code>python scripts/check_backlog.py --write</code>. Never edit them by hand; edit an entry and run the script.</p>
 <h2 id="0-at-a-glance">0. At a glance</h2>
 <p><em>Generated from the entries by <code>python scripts/check_backlog.py --write</code>. Do not edit by hand.</em></p>
-<p><strong>112 features</strong> in 9 batches: 107 candidate · 0 accepted · 0 building · 0 done · 4 parked · 1 dropped.</p>
+<p><strong>120 features</strong> in 10 batches: 115 candidate · 0 accepted · 0 building · 0 done · 4 parked · 1 dropped.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -284,43 +284,43 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 <tbody>
 <tr>
 <td>MiniMe</td>
-<td>45</td>
+<td>46</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
 <td>1</td>
 <td>0</td>
-<td>46</td>
+<td>47</td>
 </tr>
 <tr>
 <td>M2C</td>
-<td>31</td>
+<td>33</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
 <td>2</td>
 <td>0</td>
-<td>33</td>
+<td>35</td>
 </tr>
 <tr>
 <td>Menux</td>
-<td>14</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>1</td>
-<td>1</td>
 <td>16</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>18</td>
 </tr>
 <tr>
 <td>Shared</td>
-<td>13</td>
+<td>16</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
-<td>13</td>
+<td>16</td>
 </tr>
 <tr>
 <td>Book</td>
@@ -334,13 +334,13 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 </tr>
 <tr>
 <td><strong>All</strong></td>
-<td><strong>107</strong></td>
+<td><strong>115</strong></td>
 <td><strong>0</strong></td>
 <td><strong>0</strong></td>
 <td><strong>0</strong></td>
 <td><strong>4</strong></td>
 <td><strong>1</strong></td>
-<td><strong>112</strong></td>
+<td><strong>120</strong></td>
 </tr>
 </tbody>
 </table></div>
@@ -635,7 +635,7 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 <td>Verify-on-stop in the agent loop</td>
 <td>If the model edits files and then stops without running a test or build, ask it once or twice to verify first.</td>
 <td>M2C</td>
-<td>Spec M1, Plan 4.2, Hermes <code>agent/verification_stop.py</code> and <code>agent/turn_stop_gates.py</code> (MIT, read at <code>c84e8d7f</code>) [R], Preloop <code>backend/preloop/agents/verification.py</code> and <code>agents/completion_nudge.py</code> (Apache-2.0, read at <code>8c17f51c</code>) [R], Mixdog <code>src/rules/shared/60-verification.md</code> (Apache-2.0, read at <code>8382c929</code>) [R]</td>
+<td>Spec M1, Plan 4.2, Hermes <code>agent/verification_stop.py</code> and <code>agent/turn_stop_gates.py</code> (MIT, read at <code>c84e8d7f</code>) [R], Preloop <code>backend/preloop/agents/verification.py</code> and <code>agents/completion_nudge.py</code> (Apache-2.0, read at <code>8c17f51c</code>) [R], Mixdog <code>src/rules/shared/60-verification.md</code> (Apache-2.0, read at <code>8382c929</code>) [R], Ouroboros <code>ouroboros/tools/verify.py</code> (MIT, read at <code>7c8fc5c</code>) [R], zeroshot (MIT, <code>614a636</code>) [R] [README], OpenHands <code>AGENTS.md</code> (MIT, <code>6deb332</code>) [R]</td>
 <td>M</td>
 <td>candidate</td>
 <td>B01</td>
@@ -785,7 +785,7 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 <td>An independent verifier context and step-graph validation</td>
 <td>A second, separate model context checks the result; a multi-step plan is validated before any step starts.</td>
 <td>M2C</td>
-<td>zeroshot [R], open-code-review <code>internal/behaviortask/README.md</code> (Apache-2.0, read at <code>d4f568f7</code>) [R]</td>
+<td>zeroshot (MIT, read at <code>614a636</code>) [R], open-code-review <code>internal/behaviortask/README.md</code> (Apache-2.0, read at <code>d4f568f7</code>) [R], Ouroboros <code>ouroboros/tools/plan_review.py</code> (MIT, <code>7c8fc5c</code>, docstring) [R]</td>
 <td>L</td>
 <td>candidate</td>
 <td>B01</td>
@@ -995,7 +995,7 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 <td>A repeatable skills pipeline: select, scan, rewrite, evaluate, label, regress</td>
 <td>A written process and a small scanner so every seed skill is vetted the same way before it is kept.</td>
 <td>Shared</td>
-<td>Plan section 7, ponytail (method) [README], Hermes <code>tools/skills_guard.py</code> (MIT, read at <code>c84e8d7f</code>) [R]</td>
+<td>Plan section 7, ponytail (method) [README], Hermes <code>tools/skills_guard.py</code> (MIT, read at <code>c84e8d7f</code>) [R], Ouroboros skill gates (MIT, read at <code>7c8fc5c</code>) [R]</td>
 <td>M</td>
 <td>candidate</td>
 <td>B01</td>
@@ -1480,6 +1480,86 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 <td>candidate</td>
 <td>B09</td>
 </tr>
+<tr>
+<td>UB-113</td>
+<td>Let the agent ask for a secret without the model ever seeing it</td>
+<td>The agent requests a named credential; the person types it into a local prompt or form; the model learns only saved, not saved or error.</td>
+<td>Shared</td>
+<td>OpenHands <code>src/api/request-secret-client-tool.ts</code> and <code>src/services/secret-request.ts</code> (MIT, read at <code>6deb332</code>) [R], Ouroboros <code>ouroboros/tools/secret_hitl.py</code> (MIT, read at <code>7c8fc5c</code>) [R]</td>
+<td>S</td>
+<td>candidate</td>
+<td>B10</td>
+</tr>
+<tr>
+<td>UB-114</td>
+<td>Reserve the cost before each model call and never record an unknown cost as zero</td>
+<td>Hold a worst-case reservation before the call, settle it after, and mark a cost that could not be measured as unknown, not free.</td>
+<td>Shared</td>
+<td>Ouroboros <code>ouroboros/usage_accounting.py</code> (<code>reserve_attempt</code>, line 673), <code>budget_pause.py</code> and <code>cost_projection.py</code> (MIT, read at <code>7c8fc5c</code>) [R]</td>
+<td>M</td>
+<td>candidate</td>
+<td>B10</td>
+</tr>
+<tr>
+<td>UB-115</td>
+<td>Tell the model when a tool argument was ignored or refused</td>
+<td>Echo an ignored optional argument in the tool result; refuse a bad value once, naming the field, the value and the repair.</td>
+<td>Shared</td>
+<td>Ouroboros <code>ouroboros/tools/arg_feedback.py</code> (MIT, read at <code>7c8fc5c</code>) [R]</td>
+<td>S</td>
+<td>candidate</td>
+<td>B10</td>
+</tr>
+<tr>
+<td>UB-116</td>
+<td>Browser tests of the web app against a scripted fake model</td>
+<td>Run the real stack against a scripted fake model and drive it with Playwright: a safety net for UB-001, no credentials needed.</td>
+<td>MiniMe</td>
+<td>OpenHands <code>playwright.mock-llm.config.ts</code> and its mock-LLM specs (MIT, read at <code>6deb332</code>) [R]; the shared script format is my idea</td>
+<td>M</td>
+<td>candidate</td>
+<td>B10</td>
+</tr>
+<tr>
+<td>UB-117</td>
+<td>Check whether a detached grandchild survives M2C's command kill</td>
+<td>Test whether a command that double-forks escapes the process-group kill in tools/shell.py; if it does, add subreaper-style cleanup.</td>
+<td>M2C</td>
+<td>zeroshot <code>zeroshot/src/execution/process/platform_unix.rs</code> and <code>tree_supervisor.rs</code> (MIT, <code>614a636</code>; search hits and docs only, bodies not read) [README], M2C code [V✓]</td>
+<td>S</td>
+<td>candidate</td>
+<td>B10</td>
+</tr>
+<tr>
+<td>UB-118</td>
+<td>Report step-limit and repeated-failure stops in headless mode as what they are</td>
+<td>Headless maps every paused_budget stop to exit 4 "quota exhausted"; use the reason field to tell a step limit from an empty pool.</td>
+<td>M2C</td>
+<td>my idea, from a reading of M2C [V✓] and of UNCUT, which gives a truncated reply exit 3 and a step limit exit 4 (<code>cmd/uncut/main.go</code>, MIT, read at <code>66c0cab</code>) [R]</td>
+<td>XS</td>
+<td>candidate</td>
+<td>B10</td>
+</tr>
+<tr>
+<td>UB-119</td>
+<td>Keep part of the shared pool free for interactive use when Menux runs</td>
+<td>Automations stop at the pool minus a reserve, so unattended runs cannot starve chat; Nightshift's allowance formula is the model.</td>
+<td>Menux</td>
+<td>Nightshift <code>internal/budget/budget.go</code> and <code>internal/trends/analyzer.go</code> (MIT, read at <code>9f23bca</code>) [R], Menux feature guide sections 12.1 and 12.2</td>
+<td>S</td>
+<td>candidate</td>
+<td>B10</td>
+</tr>
+<tr>
+<td>UB-120</td>
+<td>Show why a Menux run will not happen, and what runs next, before it runs</td>
+<td>Add skip reasons and a next-N-runs preview to the dry run, and test quiet hours that wrap past midnight.</td>
+<td>Menux</td>
+<td>Nightshift <code>cmd/nightshift/commands/run.go</code> (<code>buildPreflight</code>), <code>preview.go</code> and <code>internal/scheduler/scheduler.go</code> (<code>Window.Contains</code>, <code>NextRuns</code>) (MIT, read at <code>9f23bca</code>) [R], Menux feature guide 4.4 and 5.2</td>
+<td>S</td>
+<td>candidate</td>
+<td>B10</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="2-batches">2. Batches</h2>
@@ -1557,6 +1637,13 @@ iframe{width:100%;border:1px solid var(--ln);border-radius:12px;background:#fff}
 <td>Review of webcmd, crawl4ai, agent-desktop, browser-use and Agent-Reach</td>
 <td>5</td>
 <td>UB-108 to UB-112</td>
+</tr>
+<tr>
+<td>B10</td>
+<td>2026-11-29</td>
+<td>Review of UNCUT, OpenHands, zeroshot, Ouroboros and Nightshift</td>
+<td>8</td>
+<td>UB-113 to UB-120</td>
 </tr>
 </tbody>
 </table></div>
@@ -2486,6 +2573,106 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <td>Not taken. It wraps third-party scrapers for X, Reddit, Xiaohongshu and others, installs them on the machine without an admin prompt, and can copy logins from the real home [R <code>channels/</code>, <code>runtime/manage.py</code>, <code>runtime/sessions.py</code>]. Never run <code>agent-reach add</code> here</td>
 <td>never</td>
 </tr>
+<tr>
+<td>Verification gate contract, for <code>L04</code></td>
+<td>Already planned as <code>L04</code>; the chapter was not edited. Four rules from the B10 review are written into UB-028 steps 6 to 9: receipts written by the loop (Ouroboros <code>verify.py</code> [R]), the project's test command before any model reviewer (zeroshot, docs only [README]), fixed verdicts with a loop-owned retry cap (zeroshot [R]) and no edits to the file that verifies (OpenHands <code>AGENTS.md</code> [R]). <code>L04</code> takes them from UB-028</td>
+<td><code>L04</code> starts</td>
+</tr>
+<tr>
+<td>Resume and transport tests, for <code>Q09</code></td>
+<td>Already planned as <code>Q09</code>; the chapter was not edited. Two cases to add, from UNCUT [R <code>internal/harness/run.go</code>, <code>bench/proof.py</code>]. First, after a rejected or aborted step the stored log holds no tool call without a result: UNCUT validates a reply and only then appends it, and its changelog records the old behaviour as a bug [S]. Second, a large file and a large command output reach a fake server byte for byte, with every deliberate truncation marked in the text, so intentional and accidental truncation can be told apart; M2C truncates tool results by design, so the case must name each cap it expects. UNCUT's own byte counts are from one Windows run and were not reproduced [S]</td>
+<td><code>Q09</code> starts</td>
+</tr>
+<tr>
+<td>Child-launch rules, for <code>C19</code></td>
+<td>Already planned as <code>C19</code> (worktrees, wave 13 or later) and <code>L02</code>; the chapter was not edited. OpenHands's <code>launch_child_conversation</code> tool text makes a worktree the default isolation, makes a shared checkout an explicit opt-in marked conflict-prone, and tells the parent that the child cannot see its history, so it must write a full brief [R <code>src/api/launch-child-conversation-client-tool.ts</code>, <code>src/services/child-conversation-launch.ts</code>]. Take those three rules into the <code>C19</code> tool description. No worktree code exists in <code>m2c/src</code> or <code>backend/codeagent</code> today [V✓ grep]</td>
+<td><code>C19</code> starts</td>
+</tr>
+<tr>
+<td>Provenance rule for the risk gate, for <code>L07</code></td>
+<td>Already planned as <code>L07</code>; the chapter was not edited. From Ouroboros <code>safety.py</code> and <code>prompts/SAFETY.md</code> [R]: only text marked as the owner's counts as consent, while task briefs, notes and tool output give none; and a host-owned policy table outranks a tool's own claim about itself, with a test that fails if a declaration wins. <strong>Do not take</strong> its default of SAFE when the check cannot decide (fail-open), its four runtime modes, or the mode in which every gate is only advisory: they conflict with the rule above that a model verdict may only raise a call to "ask". UB-095 already asks for a crash test of every guard; the fail-open default is the kind of thing that test is meant to catch</td>
+<td><code>L07</code> starts</td>
+</tr>
+<tr>
+<td>OpenHands confirmation modes and LLM-predicted risk (client side only)</td>
+<td>Only the client was read: it sets a confirmation policy per conversation (never, always, or confirm above a risk threshold) and picks an analyser (LLM, pattern or policy-rail) [R <code>src/api/agent-server-adapter.ts</code> lines 833 to 870]. The analysers live in a repo that was not read, so nothing is claimed about how they work. The Ouroboros gate in the row above was read in code and fits <code>L07</code> better</td>
+<td>someone reads OpenHands's <code>software-agent-sdk</code> analysers and they add something the <code>L07</code> design lacks</td>
+</tr>
+<tr>
+<td>OpenHands untrusted-manifest admission</td>
+<td>Its automation templates are checked on the host before anything shows: a bad entry id, markup in text, an unknown placeholder or an unsafe command or path rejects the whole manifest and never part of it, and a capability the deployment cannot report is "unknown", not "no" [R <code>src/manifests/manifest-validation.ts</code>, <code>manifest-capabilities.ts</code>]. TypeScript and tied to its own schema, so only the two rules carry over</td>
+<td>Menux templates or skills (guide 4.1 and 9.4) can be imported from outside</td>
+</tr>
+<tr>
+<td>OpenHands UI-hosted tools with a replay ledger</td>
+<td>The page registers tools; the agent's call is acknowledged at once, the result comes back later as a message, and a local ledger stops a replayed call from repeating an action that is unsafe to repeat after a reconnect [R <code>src/api/canvas-ui-client-tool.ts</code>, <code>src/utils/claim-client-tool-call.ts</code>]. It needs a protocol design of its own; the secret form (UB-113) is the one case needed now</td>
+<td>you add tools that the web page or the TUI runs, or remote approvals (<code>X04</code>) need replay protection</td>
+</tr>
+<tr>
+<td>Ouroboros plan council</td>
+<td><code>plan_task</code> keeps a revisioned plan and sends it to named independent reviewers; only the reviewer who raised an objection may withdraw it [R <code>ouroboros/tools/plan_review.py</code>, docstring]. The raiser-owns-the-objection rule went into UB-043 step 4; the rest is a paid multi-model process that does not fit</td>
+<td>UB-043 starts</td>
+</tr>
+<tr>
+<td>nightshift per-task cooldown and scored selection</td>
+<td>Tasks are filtered (enabled, fits the budget, not assigned, not on cooldown) and scored by priority, days since the last run and whether <code>CLAUDE.md</code> or <code>AGENTS.md</code> mention them [R <code>internal/tasks/selector.go</code>, <code>internal/state/state.go</code>]. Its catalogue is a fixed list of maintenance chores; Menux automations are written by the user, so no catalogue is needed. The Menux guide has no minimum interval between runs of one automation [V✓ grep for cooldown]: add that one field if a queue ever outgrows its budget</td>
+<td>Menux has more pending runs than its budget can serve</td>
+</tr>
+<tr>
+<td>nightshift PR metadata footer and git trailers</td>
+<td>A machine-readable block in the PR body (task id, provider, score, cost tier, iterations, duration) and a <code>Nightshift-Task</code> trailer on commits [R <code>internal/orchestrator/orchestrator.go</code>, <code>buildMetadataBlock</code> [V✓]]. Useful for audit once M2C or Menux opens pull requests or commits as an agent; no plan item does that yet</td>
+<td>M2C or Menux opens PRs or commits on the person's behalf</td>
+</tr>
+<tr>
+<td>Skip-permission defaults when delegating to other agent CLIs</td>
+<td>nightshift's agent constructors, its init template and its README default to Claude's <code>--dangerously-skip-permissions</code> and Codex's bypass flag [V✓ <code>internal/agents/claude.go</code>, <code>codex.go</code>]; zeroshot adds the Codex bypass flag when no permission policy is set [V✓ <code>zeroshot/src/harnesses/adapters/core/codex/permissions.rs</code>]. Do not copy the pattern. Menux delegates coding only to the M2C CLI (override O7 of the Menux guide), which keeps M2C's policy and sandbox</td>
+<td>Menux is asked to drive a third-party agent CLI</td>
+</tr>
+<tr>
+<td>nightshift subscription-quota calibration</td>
+<td>It infers a weekly token cap from the percentage a vendor's CLI shows (screen-scraped in tmux) and the locally counted tokens, filtering outliers and rating confidence [R <code>internal/calibrator/calibrator.go</code>]. MiniMe knows its own pool, so it does not need this, and the scraping is brittle</td>
+<td>Menux or M2C is asked to drive a user's own Claude or Codex subscription</td>
+</tr>
+<tr>
+<td>nightshift plan, implement and review loop</td>
+<td>Up to three rounds with the review fed back into the plan; when the review reply is not valid JSON it falls back to counting words such as "passed" and "bug", which can flip a verdict [R <code>internal/orchestrator/orchestrator.go</code>]. UB-028, UB-043 and <code>L06</code> are stronger. Its commit step is a no-op and one provider's <code>Execute</code> is a TODO [R]</td>
+<td>never</td>
+</tr>
+<tr>
+<td>UNCUT crash-safe log, symlink and junction containment, process-group kill</td>
+<td>Already built and stronger: <code>m2c/src/m2c/store/events.py</code> with <code>tests/test_store_crash.py</code>, fd-based path checks in <code>m2c/src/m2c/tools/paths.py</code>, and <code>killpg</code> in <code>tools/shell.py</code> [V✓ listings]. UNCUT's containment works on path strings and is open to races; it also covers Windows junctions, which M2C does not target [R <code>internal/harness/tools.go</code>]</td>
+<td>M2C gains native Windows support</td>
+</tr>
+<tr>
+<td>UNCUT lossless, never compact</td>
+<td>A stance more than a mechanism: it sends the whole history on every call and fails on overflow [R <code>run.go</code>]. UB-042 already takes its one useful idea, the lossless log</td>
+<td>never</td>
+</tr>
+<tr>
+<td>zeroshot fresh session per node</td>
+<td>A fresh provider session and private home per node [R <code>zeroshot/src/native_v2_runner.rs</code>]. M2C owns its loop, so a fresh context costs nothing; what matters is that the verifier shares the workspace, which UB-043 step 3 handles</td>
+<td>never</td>
+</tr>
+<tr>
+<td>Ouroboros restorable compaction and duplicate memory check</td>
+<td>Compaction writes an exact private checkpoint first and the model writes the capsule [R <code>ouroboros/context_compaction.py</code>, docstring]; UB-042 already keeps a lossless log. The duplicate check went into UB-048 Notes</td>
+<td>never</td>
+</tr>
+<tr>
+<td>OpenHands multi-backend control plane and ACP client</td>
+<td>One UI drives local, cloud and third-party agents through ACP [R <code>src/api/backend-registry/*</code>, <code>docs/ACP_AGENTS.md</code>]. Your ACP item (<code>C18</code>) is the opposite direction: editors drive M2C. It is in no plan</td>
+<td>M2C is meant to wrap other agents</td>
+</tr>
+<tr>
+<td>Ouroboros crash-safe self-change adoption</td>
+<td>The agent edits itself in a worktree and a helper swaps files at restart [R <code>ouroboros/body_candidate.py</code>, <code>body_switch.py</code>]. You are not building a self-modifying agent</td>
+<td>never</td>
+</tr>
+<tr>
+<td>README-level items from the B10 review</td>
+<td>An OpenHands project board with an attention state per conversation; zeroshot peer networks, provider-failure classification (<code>ErrorBucket</code> in <code>backend/codeagent/loop.py</code> already covers API calls [V✓]), the generated-protocol drift check (already <code>MG-Z08</code>) and restic workspace snapshots; the Ouroboros cancel-intent outbox; UNCUT's startup benchmark method. Each was read in docs or types only, or is not needed</td>
+<td>a reason to need one appears</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="7-sources-register">7. Sources register</h2>
@@ -2704,35 +2891,43 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 </tr>
 <tr>
 <td>UNCUT</td>
-<td>—</td>
-<td>not stated</td>
-<td>LEARN</td>
-<td>UB-042</td>
-<td>—</td>
+<td>https://github.com/Balanov/uncut</td>
+<td>MIT (<code>LICENSE</code> read at <code>66c0cab</code>, 2026, standard text, no dependencies, no nested licences)</td>
+<td>LEARN (25 days old and one real maintainer; no telemetry found; its <code>run_command</code> tool has no sandbox)</td>
+<td>UB-118, section 6</td>
+<td>licence read 2026-11-27; read from source, not run</td>
 </tr>
 <tr>
-<td>OpenHands (event log)</td>
-<td>—</td>
-<td>not stated</td>
-<td>LEARN</td>
-<td>UB-042</td>
-<td>—</td>
+<td>OpenHands</td>
+<td>https://github.com/OpenHands/OpenHands</td>
+<td>MIT (root <code>LICENSE</code> read at <code>6deb332</code>; no nested licence found). <strong>This checkout is only the Agent Canvas frontend</strong>: the agent SDK, condenser, risk analysers and any enterprise code live in other repos that were not read, so nothing is assumed about their licences</td>
+<td>LEARN (a PostHog key is committed in <code>config/defaults.json</code> and its install event is sent without consent per its own header comment; the browser checks npm for updates; its agent server runs commands on the host unless Docker is used)</td>
+<td>UB-042, UB-086, UB-113, UB-116, section 6</td>
+<td>licence read 2026-11-27; read from source, not run; the SDK was not read</td>
 </tr>
 <tr>
 <td>zeroshot</td>
-<td>—</td>
-<td>not stated</td>
-<td>LEARN</td>
-<td>UB-043</td>
-<td>—</td>
+<td>https://github.com/the-open-engine/zeroshot</td>
+<td>MIT (root <code>LICENSE</code> and the three nested ones in <code>sdks/python</code>, <code>plugins/zeroshot-claude</code> and <code>plugins/zeroshot-openai</code> read at <code>614a636</code>, all "The Open Engine Company" 2026)</td>
+<td>LEARN (HEAD is a full Rust rewrite; local runs have no sandbox and may add <code>--dangerously-bypass-approvals-and-sandbox</code>; the plugins' <code>.mcp.json</code> points at a vendor-hosted MCP server; no analytics client found by search, not exhaustive)</td>
+<td>UB-028, UB-037, UB-043, UB-048, UB-117, section 6</td>
+<td>licence read 2026-11-27; read from source, not run</td>
 </tr>
 <tr>
-<td>Ouroboros, Nightshift</td>
-<td>—</td>
-<td>not stated</td>
-<td>LEARN</td>
-<td>UB-044</td>
-<td>—</td>
+<td>Ouroboros</td>
+<td>https://github.com/razzant/ouroboros</td>
+<td>MIT (root <code>LICENSE</code> read at <code>7c8fc5c</code>). Vendored in <code>web/</code>: marked, Mermaid, KaTeX and Nayuki qrcodegen (MIT), DOMPurify (Apache-2.0 OR MPL-2.0), highlight.js (BSD-3-Clause); Inter fonts (OFL 1.1) and Unicode data (Unicode License). Tools it downloads at run time (Claudexor, Betterleaks, a patched Chromium) were not checked</td>
+<td>LEARN (about 90% of its commits are by the agent itself; its benchmark figures are self-reported; its "Full" mode has no OS sandbox and its Docker images run as root; it fetches a LiteLLM price file from GitHub)</td>
+<td>UB-028, UB-042, UB-043, UB-044, UB-046, UB-048, UB-064, UB-113, UB-114, UB-115, section 6</td>
+<td>licence read 2026-11-27; read from source, not run</td>
+</tr>
+<tr>
+<td>Nightshift</td>
+<td>https://github.com/marcus/nightshift</td>
+<td>MIT (<code>LICENSE</code> read at <code>9f23bca</code>, 2026)</td>
+<td>LEARN (last commit 2026-08-19; its agent constructors, init template and README default to bypass-permission flags; its <code>SECURITY_AUDIT.md</code> overstates, because the <code>internal/security</code> sandbox and audit log are never called outside one path check; no telemetry found)</td>
+<td>UB-044, UB-119, UB-120, section 6</td>
+<td>licence read 2026-11-27; read from source, not run</td>
 </tr>
 <tr>
 <td>open-code-review</td>
@@ -3246,6 +3441,12 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <td>candidate -&gt; dropped</td>
 <td>crawl4ai as a library is not wanted: 34 listed dependencies, none allowed in the M2C client (D14), no egress policy of its own for a library user, and a server with a history of code-execution and SSRF advisories. What is worth taking is in UB-007 step 4 (fetch checklist), UB-052 step 5 (schema replay), UB-110 (block-page warning) and section 6 (BM25 filter, adaptive stop). Reopen if a reader is needed that trafilatura cannot give (batch B09)</td>
 </tr>
+<tr>
+<td>2026-11-29</td>
+<td>—</td>
+<td>batch B10 created</td>
+<td>five reference repos (UNCUT, OpenHands, zeroshot, Ouroboros, Nightshift) read and their licences recorded; the review's decision column was empty, so its recommendations were taken as the decisions: existing entries extended in place (UB-028, UB-037, UB-042, UB-043, UB-044, UB-046, UB-048, UB-064, UB-086), UB-113 to UB-120 added, 20 rows added to section 6, sources register rows replaced. Corrections made: the zeroshot licence is MIT, and UB-044 no longer credits Ouroboros and Nightshift for plan mode. Other chapters not edited</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="batch-b01-2026-11-24-upgrade-plan-and-verified-spec-of-21-nov-2026-minus-the-finished-sx-series">Batch B01 (2026-11-24): Upgrade plan and verified spec of 21 Nov 2026, minus the finished SX series</h2>
@@ -3692,7 +3893,7 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <blockquote>
 <p>If the model edits files and then stops without running a test or build, ask it once or twice to verify first.</p>
 </blockquote>
-<p><strong>Product</strong> M2C · <strong>Source</strong> Spec M1, Plan 4.2, Hermes <code>agent/verification_stop.py</code> and <code>agent/turn_stop_gates.py</code> (MIT, read at <code>c84e8d7f</code>) [R], Preloop <code>backend/preloop/agents/verification.py</code> and <code>agents/completion_nudge.py</code> (Apache-2.0, read at <code>8c17f51c</code>) [R], Mixdog <code>src/rules/shared/60-verification.md</code> (Apache-2.0, read at <code>8382c929</code>) [R] · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> Default on or off (Hermes ships it off) · <strong>Evidence</strong> [V✓] [R]</p>
+<p><strong>Product</strong> M2C · <strong>Source</strong> Spec M1, Plan 4.2, Hermes <code>agent/verification_stop.py</code> and <code>agent/turn_stop_gates.py</code> (MIT, read at <code>c84e8d7f</code>) [R], Preloop <code>backend/preloop/agents/verification.py</code> and <code>agents/completion_nudge.py</code> (Apache-2.0, read at <code>8c17f51c</code>) [R], Mixdog <code>src/rules/shared/60-verification.md</code> (Apache-2.0, read at <code>8382c929</code>) [R], Ouroboros <code>ouroboros/tools/verify.py</code> (MIT, read at <code>7c8fc5c</code>) [R], zeroshot (MIT, <code>614a636</code>) [R] [README], OpenHands <code>AGENTS.md</code> (MIT, <code>6deb332</code>) [R] · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> Default on or off (Hermes ships it off) · <strong>Evidence</strong> [V✓] [R] [README] [U]</p>
 <p><strong>What.</strong> When the model ends its turn, and this run executed a file-changing tool with no later test, lint or build result, do not finish: add one continuation message asking it to run the project's verification command. At most two continuations per run.</p>
 <p><strong>Why.</strong> Premature "done" is a common agent failure. The server loop has no verify-on-stop [V✓: no match for "verif" in <code>loop.py</code>]. The M2C plan item L04 (verification loop and Stop hooks) waits for hooks; this version does not.</p>
 <p><strong>Where.</strong> <code>backend/codeagent/loop.py</code> (<code>AgentLoop</code>; the <code>NOTICE_*</code> constants near line 208 show how to add a notice); tests in <code>backend/tests/unit/test_codeagent_loop.py</code> with <code>loop_testkit.py</code>.</p>
@@ -3706,9 +3907,13 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <li>Take the list of required checks from a profile the person wrote, not from the repository's own scripts. Preloop's verifier runs after the agent has finished, reads the required commands from the flow's settings and never from the repo, so the agent cannot narrow what counts, and only an allow verdict lets a push go ahead [R docstring]. Here, put the profile in <code>.m2c/verify.toml</code>: the sandbox profile makes <code>.m2c</code> read-only [V✓ section 6 row "Protected paths read-only"]. Check that <code>m2c/src/m2c/trust/fingerprint.py</code> covers the new file, so a changed profile asks again [U]. Offer <code>m2c init</code> to propose a profile from <code>package.json</code> or <code>pyproject.toml</code> for the person to confirm; the model never writes it [U].</li>
 <li>Record the evidence per run: the command, its exit code, a pointer to its output, and the commit and tree it ran on. Preloop stores the same fields [R]. Step 1's ledger can hold them, and UB-086 needs the same record for "complete".</li>
 <li>Add three sentences to the system prompt, from Mixdog's verification rule [R]: run the narrowest check that covers the change first; after two failed attempts at the same fix, report and stop; never hide a failure with a retry, a longer timeout or a skipped test. Keep the nudge fail-closed: if it cannot run, finish without it and never re-run an effect such as a push. Preloop's completion nudge re-enters the session once [R]; your limit of two stays.</li>
+<li>Make step 7's record a <strong>receipt written by the loop, not by the model</strong>, with a change counter: a file change with no newer receipt marks the result "unexamined". Ouroboros works this way: the agent names a check, the host runs it and records the receipt [R <code>ouroboros/tools/verify.py</code>, <code>verify_and_record</code>] [U for M2C].</li>
+<li>Order the checks: run the profile's commands (step 6) first, and let a model reviewer judge only after they pass or when the profile lists none. A non-zero exit is a failure with no model judgement. zeroshot's script verifiers work this way, but only its docs were read [README <code>docs/reference/runtime-plan.md</code>]; read its code before relying on the detail.</li>
+<li>Give any reviewer a fixed set of verdicts (pass, fail, unknown) and keep the retry cap in the loop, where the model cannot raise it. zeroshot's engine owns the caps, and a reviewer reply still malformed after 2 corrections is a hard failure (<code>MAX_OUTPUT_CORRECTIONS = 2</code>) [R].</li>
+<li>Extend step 6's protection from the profile to the files a profile command runs when the person supplied them as the verifier (the golden tests of UB-031, for example): a write to them fails the run or is flagged in the receipt. OpenHands forbids the implementing agent from editing its verification skill, and such changes go through a separate PR by a separate agent [R <code>AGENTS.md</code>]. zeroshot's authors say their verifier's independence is of context only, because it shares the writable workspace [README] [U].</li>
 </ol>
-<p><strong>Done when.</strong> A fake model that edits then stops gets exactly one extra turn; one that edits, runs a test, then stops finishes normally; one that edits only a <code>.md</code> file finishes normally; the limit of two holds. A check listed in the profile still runs when the repository's own scripts no longer list it; an edit to the profile by the agent is refused; a changed profile asks again at the next start.</p>
-<p><strong>Notes.</strong> Deciding what counts as a "verification" tool needs a short list (shell commands matching test, lint, build). See UB-043 for the independent-validator version. Hermes ships this off by default, with at most two nudges, and says in its code that a documentation edit must never demand a verification script [R]. Whether the nudge goes in as a user-role message was carried from the review and not re-read [S]. The ledger is the real work, and UB-086 (goal mode) needs the same evidence for "complete", so build it once. Hermes also waits briefly after the final answer for language-server diagnostics on the files it edited and feeds back at most three notes (<code>_MAX_LSP_TURN_END_NOTES = 3</code>) [R]. That needs a language server (<code>L08</code>, Phase 5 of the M2C build plan) and belongs to <code>L04</code>; the chapter was not edited (section 6).</p>
+<p><strong>Done when.</strong> A fake model that edits then stops gets exactly one extra turn; one that edits, runs a test, then stops finishes normally; one that edits only a <code>.md</code> file finishes normally; the limit of two holds. A check listed in the profile still runs when the repository's own scripts no longer list it; an edit to the profile by the agent is refused; a changed profile asks again at the next start. A file changed after the last receipt makes the result "unexamined"; the profile's commands run before any model reviewer; a reviewer reply that is malformed twice ends the run as failed with a visible reason; a write to a supplied verifier file is refused.</p>
+<p><strong>Notes.</strong> Deciding what counts as a "verification" tool needs a short list (shell commands matching test, lint, build). See UB-043 for the independent-validator version. Hermes ships this off by default, with at most two nudges, and says in its code that a documentation edit must never demand a verification script [R]. Whether the nudge goes in as a user-role message was carried from the review and not re-read [S]. The ledger is the real work, and UB-086 (goal mode) needs the same evidence for "complete", so build it once. Hermes also waits briefly after the final answer for language-server diagnostics on the files it edited and feeds back at most three notes (<code>_MAX_LSP_TURN_END_NOTES = 3</code>) [R]. That needs a language server (<code>L08</code>, Phase 5 of the M2C build plan) and belongs to <code>L04</code>; the chapter was not edited (section 6). Steps 9 to 12 came from the B10 review; <code>L04</code> takes them from here (section 6).</p>
 <h3 id="ub-029-skills-loader-for-m2c-m">UB-029: Skills loader for M2C (M)</h3>
 <blockquote>
 <p>Load SKILL.md folders (name and description only at start), enforcing allowed-tools as a ceiling.</p>
@@ -3866,7 +4071,7 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <li>Cover it in <code>protocol/</code> fixtures and the contract tests.</li>
 </ol>
 <p><strong>Done when.</strong> A steering message sent during a run appears in the next model call exactly once, and a tool result containing the marker does not. A tool result containing a look-alike of any of your control frames is relabelled, and a marker in an older turn carries no authority. A note is delivered once even when the model call is retried.</p>
-<p><strong>Notes.</strong> Preloop's operator notes add four rules to step 2 [R docstring; the module is 1,099 lines and I read its header]. The note is delivered at the next turn boundary as one message at the end, never inside a tool result. The server stamps the tag's attributes (who wrote it, when) and neutralises any closing tag in the body. The note is claimed, meaning marked delivered, before the model call, so a retry cannot deliver it twice and a failed call may lose it: choose that trade-off on purpose and tell the person when a note was not delivered. Nothing polls.</p>
+<p><strong>Notes.</strong> Preloop's operator notes add four rules to step 2 [R docstring; the module is 1,099 lines and I read its header]. The note is delivered at the next turn boundary as one message at the end, never inside a tool result. The server stamps the tag's attributes (who wrote it, when) and neutralises any closing tag in the body. The note is claimed, meaning marked delivered, before the model call, so a retry cannot deliver it twice and a failed call may lose it: choose that trade-off on purpose and tell the person when a note was not delivered. Nothing polls. B10: zeroshot's docs say a message to a running agent arrives at its next tool call as a user message of its own and is tracked once per receipt [README <code>docs/reference/execution.md</code>]; its code was not read, so check it before adopting the detail. The user-message placement matches step 2 and UB-087, and claiming the note before the call is the same once-only rule.</p>
 <h3 id="ub-038-an-instruction-hierarchy-contract-in-the-system-prompt-s">UB-038: An instruction-hierarchy contract in the system prompt (S)</h3>
 <blockquote>
 <p>One ranked list of instruction sources (user, repo, skills, MCP, external data last) instead of scattered prohibitions.</p>
@@ -3951,24 +4156,27 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <li>Take Gemini's two numbers as first guesses to compare with the constants in <code>context.py</code>: compress at 0.5 of the window and keep the newest 0.3 (<code>DEFAULT_COMPRESSION_TOKEN_THRESHOLD</code>, <code>COMPRESSION_PRESERVE_THRESHOLD</code>) [R].</li>
 </ol>
 <p><strong>Done when.</strong> After a forced compaction, the first model call contains the original task, and the stored events are identical. A history line that says to ignore previous instructions does not change the summary call, and a guess made in the history lands under "Unverified".</p>
-<p><strong>Notes.</strong> Compaction here is still mechanical (clear the oldest tool outputs, cap large results, repeat the person's messages) [V✓ docstring of <code>context.py</code>], so steps 4 to 6 are for the model summary that does not exist yet. Hermes also replaces secrets with <code>[REDACTED]</code> in the summary input [S]; the server side would need its own redactor for that. Write your own wording: Gemini's template is Apache-2.0, so copied text would need its notice.</p>
+<p><strong>Notes.</strong> Compaction here is still mechanical (clear the oldest tool outputs, cap large results, repeat the person's messages) [V✓ docstring of <code>context.py</code>], so steps 4 to 6 are for the model summary that does not exist yet. Hermes also replaces secrets with <code>[REDACTED]</code> in the summary input [S]; the server side would need its own redactor for that. Write your own wording: Gemini's template is Apache-2.0, so copied text would need its notice. B10 re-read two of the sources named above. The OpenHands checkout holds only its frontend; it shows condensation events that list the forgotten event ids and an optional summary while the event log stays [R <code>src/types/agent-server/core/events/condensation-event.ts</code>], so it supports the lossless-log half and shows <strong>no goal re-injection</strong>. Its condenser lives in a repo that was not read. UNCUT sends the whole history on every call and has no compaction [R <code>internal/harness/run.go</code>]. Ouroboros writes an exact private checkpoint before compacting and keeps the originals restorable [R <code>ouroboros/context_compaction.py</code>, docstring], the same lossless idea.</p>
 <p><strong>Added in B05 (for <code>L03</code>; the plan was not edited).</strong> Pi's compaction (<code>packages/coding-agent/src/core/compaction/compaction.ts</code> and <code>utils.ts</code>, MIT, read at <code>f17b36a</code>) has three rules worth putting in the template of step 4 [R]. (a) A cut that falls in the middle of a turn is flagged (<code>isSplitTurn</code>) and the early part of that turn is summarised on its own (<code>turnPrefixMessages</code>), so the cut never splits a turn silently. (b) The lists of files read and files edited are carried across compactions. (c) A later summary updates the earlier one under a rule to keep all existing information, and moves finished items from "In Progress" to "Done", instead of summarising from scratch. Pi also counts file calls made inside code-mode scripts (<code>nestedCalls</code>); that matters only if code mode is ever added (section 6 says it is not). Pi's retry on a context-overflow error is described in its docs and I did not read the code, so check it before copying.</p>
 <p><strong>Added in B07 (a second template).</strong> Open-code-review's compression prompt asks for five headed sections only (identified code issues, tool call conclusions, completed tasks, pending tasks, current focus) and five rules: no specific code, only file paths and issue types; no repetition; omit a section with nothing in it; tasks as complete sentences; current focus in at most one sentence [R]. It is shorter than Gemini's seven sections and suits review runs. For step 4 treat its "current focus" line as the place to put the goal envelope, and keep Hermes's "Unverified" section, which it lacks [U].</p>
 <h3 id="ub-043-an-independent-verifier-context-and-step-graph-validation-l">UB-043: An independent verifier context and step-graph validation (L)</h3>
 <blockquote>
 <p>A second, separate model context checks the result; a multi-step plan is validated before any step starts.</p>
 </blockquote>
-<p><strong>Product</strong> M2C · <strong>Source</strong> zeroshot [R], open-code-review <code>internal/behaviortask/README.md</code> (Apache-2.0, read at <code>d4f568f7</code>) [R] · <strong>Status</strong> candidate · <strong>Depends</strong> UB-028 · <strong>Decision</strong> Waits for subagents · <strong>Evidence</strong> [R] [U]</p>
-<p><strong>What.</strong> The verifier from UB-028 run in its own context, and a check that a plan has no unbounded loops or unreachable branches.</p>
-<p><strong>Why.</strong> A model grading its own work in the same context is weak.</p>
-<p><strong>Where.</strong> <code>backend/codeagent/loop.py</code>; future subagent code.</p>
+<p><strong>Product</strong> M2C · <strong>Source</strong> zeroshot (MIT, read at <code>614a636</code>) [R], open-code-review <code>internal/behaviortask/README.md</code> (Apache-2.0, read at <code>d4f568f7</code>) [R], Ouroboros <code>ouroboros/tools/plan_review.py</code> (MIT, <code>7c8fc5c</code>, docstring) [R] · <strong>Status</strong> candidate · <strong>Depends</strong> UB-028 · <strong>Decision</strong> Waits for subagents (<code>L02</code>) · <strong>Evidence</strong> [R] [V✓] [README] [U]</p>
+<p><strong>What.</strong> Two halves that can ship apart. (a) A small checker that validates a multi-step plan before any step starts. (b) The verifier from UB-028 run in its own context with only the diff and the task.</p>
+<p><strong>Why.</strong> A model grading its own work in the same context is weak. The B10 review re-checked this entry against zeroshot's <strong>current</strong> code. Its HEAD is a full Rust rewrite, so anything remembered of its older Node version is stale. Its graph verifier rejects a plan before anything runs, with diagnostics for reachability, unbounded loops, undefined reads and write conflicts, and fixed ceilings of 4,096 nodes and depth 64 [R <code>crates/openengine-cluster-server/src/graph_verifier.rs</code> and <code>graph_verifier/diagnostics.rs</code>; the ceilings and the diagnostic file re-read [V✓]]. Its verifier gets a fresh provider session and private home per invocation [R <code>zeroshot/src/native_v2_runner.rs</code>], <strong>but it shares the writable workspace with the worker</strong>, so "do not edit reviewed material" is an instruction and not a file boundary; its own docs say so [README <code>docs/guides/review-loop.md</code>].</p>
+<p><strong>Where.</strong> <code>backend/codeagent/loop.py</code>; future subagent code (<code>L02</code>); plan chains (<code>L06</code>) in the M2C build plan.</p>
 <p><strong>How.</strong></p>
 <ol>
-<li>After UB-028, run verification in a fresh context with only the diff and the task.</li>
-<li>Validate any step graph before running it.</li>
+<li>Half (a) can come first and needs no subagents: a function that takes a plan (steps, dependencies, loop bounds, what each step reads and writes) and rejects a cycle, a step that reads something nothing produces, a loop with no bound, a step unreachable from the start, and two parallel steps that write the same path [U]. Write it in Python. zeroshot's checker is a large Rust module tied to its own schema, so take its list of diagnostics, not its code.</li>
+<li>Half (b), after UB-028: run verification in a fresh context with only the diff and the task.</li>
+<li>Make independence real and not only a fresh context: give the verifier a snapshot of the commit (see Notes) and the project read-only, or hash the files before and after it and fail the run if they differ [U].</li>
+<li>Take Ouroboros's rule for reviewers: only the one who raised an objection may withdraw it, and the host checks one structural fact and never the quality of the plan [R].</li>
+<li>Follow UB-028 step 11: the reviewer returns a fixed verdict and the loop owns the retry cap.</li>
 </ol>
-<p><strong>Done when.</strong> The verifier cannot see the author's reasoning, and a malformed graph is rejected.</p>
-<p><strong>Notes.</strong> Open-code-review's <code>--analysis</code> mode runs a separate read-only investigation of a change, reading files from the chosen revisions and not from the working tree, with its own token budget [R README]. For this entry's verifier: give it the commit being judged as a snapshot, so a later edit in the work tree cannot change what it reads [U].</p>
+<p><strong>Done when.</strong> The plan checker rejects each of the five cases in step 1 and accepts a valid plan; a verifier that tries to write a file fails the run; the verifier cannot see the author's reasoning.</p>
+<p><strong>Notes.</strong> Open-code-review's <code>--analysis</code> mode runs a separate read-only investigation of a change, reading files from the chosen revisions and not from the working tree, with its own token budget [R README]. For this entry's verifier: give it the commit being judged as a snapshot, so a later edit in the work tree cannot change what it reads [U]. Size stays L for both halves; half (a) alone is about M [U]. The zeroshot licence is MIT: the root <code>LICENSE</code> and the three nested ones under <code>sdks/python</code> and <code>plugins/</code> were all read (section 7).</p>
 <h3 id="ub-044-plan-mode-that-is-structural-plus-a-spec-first-interview-m">UB-044: Plan mode that is structural, plus a spec-first interview (M)</h3>
 <blockquote>
 <p>In plan mode only a plan file is writable; add a spec-first interview that ends in checkable acceptance criteria.</p>
@@ -3984,6 +4192,7 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <li>Keep the <code>plan_exit</code> approval.</li>
 </ol>
 <p><strong>Done when.</strong> In plan mode only the plan file can be written; the spec contains checkable criteria.</p>
+<p><strong>Notes.</strong> <strong>Source correction (B10).</strong> The plan cited Ouroboros and Nightshift for this idea; the B10 review read both and found neither has it. Ouroboros's <code>plan_task</code> keeps a revisioned plan record and sends it to independent reviewers; it has no read-only plan mode and no spec interview [R <code>ouroboros/tools/plan_review.py</code>, <code>plan_spec.py</code>]. Nightshift plans in a first pass that returns JSON, implements, then reviews up to 3 times [R <code>internal/orchestrator/orchestrator.go</code>]; it has no writable plan file or interview either. The idea stands on Mistral Vibe alone. What Ouroboros does offer, the rule that only the raiser of an objection may withdraw it, went into UB-043 step 4.</p>
 <h3 id="ub-045-a-precision-first-review-command-l">UB-045: A precision-first review command (L)</h3>
 <blockquote>
 <p>A diff reviewer that gives line-level comments and favours few, correct findings over many.</p>
@@ -4020,9 +4229,10 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <li>Add a migration for the two columns; compute the hashes on append; write <code>verify_chain()</code>.</li>
 <li>Keep the torn-final-line tolerance when reading the log back.</li>
 <li><strong>No code from ZizkaDB</strong> (AGPL).</li>
+<li>Write a record of each model request <strong>before</strong> it is sent, and let <code>verify_chain()</code> also report a request row that has no outcome row. Ouroboros persists a redacted record before every physical send and reconciles in reverse to report orphans, so that anything the model could see is always in the log [R <code>ouroboros/model_send_seal.py</code>, <code>docs/MODEL_SEND_OBSERVABILITY.md</code>]. M2C's server keeps no content at rest by design (<code>Q06</code>), so the record holds hashes, sizes and event ids and not text [U].</li>
 </ol>
-<p><strong>Done when.</strong> Tampering with one row makes <code>verify_chain()</code> fail; an interrupted write still leaves a valid database; the docs say the chain <strong>detects edits and is not signed or anchored</strong>, as the plan requires.</p>
-<p><strong>Notes.</strong> Added in B05. Tenuo's signed receipt holds the request hash, a hash of the policy in force, a hash of the revocation list, and a link to the previous receipt (<code>tenuo-core/src/receipt.rs</code>, Apache-2.0, read at <code>4792253</code>) [R]. Add one field to the event for a policy decision: the sha256 of the rules in force (reuse the sha256 in <code>trust/fingerprint.py</code> [V✓ per section 6]), so an audit can tell which rules produced a decision. The signing, which the plan leaves out on purpose, stays out.</p>
+<p><strong>Done when.</strong> Tampering with one row makes <code>verify_chain()</code> fail; an interrupted write still leaves a valid database; the docs say the chain <strong>detects edits and is not signed or anchored</strong>, as the plan requires. A request row with no matching outcome row after a simulated crash is reported as an orphan.</p>
+<p><strong>Notes.</strong> Added in B05. Tenuo's signed receipt holds the request hash, a hash of the policy in force, a hash of the revocation list, and a link to the previous receipt (<code>tenuo-core/src/receipt.rs</code>, Apache-2.0, read at <code>4792253</code>) [R]. Add one field to the event for a policy decision: the sha256 of the rules in force (reuse the sha256 in <code>trust/fingerprint.py</code> [V✓ per section 6]), so an audit can tell which rules produced a decision. The signing, which the plan leaves out on purpose, stays out. Step 5 came from the B10 review (Ouroboros, MIT, read at <code>7c8fc5c</code>). It gives the chain something worth chaining and one more case for the crash tests of <code>Q09</code>. A design idea; nobody has run it here.</p>
 <h3 id="ub-047-menux-memory-store-with-sources-validity-and-fts5-m">UB-047: Menux memory store with sources, validity and FTS5 (M)</h3>
 <blockquote>
 <p>One migration for sources, memories with valid-from and valid-to, dependencies and a full-text index.</p>
@@ -4064,7 +4274,7 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <li>A candidate writer that is not the working agent. webcmd lets the working agent decide what it ingests; browser-use runs a separate judge over the recorded run that returns a verdict, a prompt-injection flag and at most 5 lessons [R <code>agent/judge.py</code>: <code>JUDGE_PROMPT</code> and the <code>Judgement</code> model]. Take its rules for the writer: evidence from the trace only; a recovery only if the trace shows it worked; an empty list when nothing is clear; no names, emails, credentials or task values in a lesson. Treat the injection flag as an audit event, never as a promotion. Its output goes to this queue and nowhere else (the same fork trick as in the Notes). See UB-052 step 4.</li>
 </ol>
 <p><strong>Done when.</strong> A poisoned web page cannot produce a trusted memory, tested with your own three-turn case: plant a memory, poison it, ask a follow-up. A candidate equal to a retired memory shows the badge; a dismissed sensitive candidate leaves no text in the database or in any export.</p>
-<p><strong>Notes.</strong> promptfoo's <code>agentic:memory-poisoning</code> plugin is remote-only: its grader was read, but its cases are generated on <code>api.promptfoo.app</code> [R]. Use it only for the shape of the test and write the three turns yourself. The same plugin is in UB-014 step 2, where it returns nothing if remote generation is off. Two other reference repos write memory with no review step, so neither is copied as it is (section 6): Codex's second phase lets an agent write the memory folder with approvals set to never, and Hermes forks an agent after each turn that writes straight to its stores under a tool whitelist [S]. Two parts are safe to take: redact secrets before the extractor sees a transcript (Codex does this in its first phase [S]), and the fork-after-each-turn trick, if its output lands only in this queue. The UB-046 chain must record only a hash of an erased sensitive item, never its text, or the erase is not real [U].</p>
+<p><strong>Notes.</strong> promptfoo's <code>agentic:memory-poisoning</code> plugin is remote-only: its grader was read, but its cases are generated on <code>api.promptfoo.app</code> [R]. Use it only for the shape of the test and write the three turns yourself. The same plugin is in UB-014 step 2, where it returns nothing if remote generation is off. Two other reference repos write memory with no review step, so neither is copied as it is (section 6): Codex's second phase lets an agent write the memory folder with approvals set to never, and Hermes forks an agent after each turn that writes straight to its stores under a tool whitelist [S]. Two parts are safe to take: redact secrets before the extractor sees a transcript (Codex does this in its first phase [S]), and the fork-after-each-turn trick, if its output lands only in this queue. B10 added two more. zeroshot's docs describe a postmortem agent that proposes lessons after a run, which the workers never write, and which are later injected under token caps [README <code>docs/guides/active-memory.md</code>]; the code (<code>zeroshot/src/active_memory</code>) was not read, so verify it first, and here its output may only land in this queue. Ouroboros's duplicate check asks a model once whether a new memory repeats an old one, leans towards "duplicate", and lets the memory through if the call fails [R <code>ouroboros/semantic_dedup.py</code>]; use it only to keep duplicates out of the queue, never to promote anything. UB-101 (a near-duplicate filter with no model call) is the first stage; this check could be a second. The UB-046 chain must record only a hash of an erased sensitive item, never its text, or the erase is not real [U].</p>
 <h3 id="ub-049-correcting-a-source-retires-its-dependents-and-deletes-cascade-m">UB-049: Correcting a source retires its dependents, and deletes cascade (M)</h3>
 <blockquote>
 <p>Fix or delete a source and everything derived from it leaves retrieval but stays readable in a history view.</p>
@@ -4288,7 +4498,7 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <blockquote>
 <p>A written process and a small scanner so every seed skill is vetted the same way before it is kept.</p>
 </blockquote>
-<p><strong>Product</strong> Shared · <strong>Source</strong> Plan section 7, ponytail (method) [README], Hermes <code>tools/skills_guard.py</code> (MIT, read at <code>c84e8d7f</code>) [R] · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> none · <strong>Evidence</strong> [T] [README] [R]</p>
+<p><strong>Product</strong> Shared · <strong>Source</strong> Plan section 7, ponytail (method) [README], Hermes <code>tools/skills_guard.py</code> (MIT, read at <code>c84e8d7f</code>) [R], Ouroboros skill gates (MIT, read at <code>7c8fc5c</code>) [R] · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> none · <strong>Evidence</strong> [T] [README] [R]</p>
 <p><strong>What.</strong> The six steps from the plan, with a scanner script and a before-and-after eval method.</p>
 <p><strong>Why.</strong> Several third-party skills tell agents to run <code>curl | bash</code>. The plan's own regex scan of 49 repos found no hidden payloads but was shallow [T].</p>
 <p><strong>Where.</strong> A script and a doc; <code>backend/eo/skill_library.py</code> for storage.</p>
@@ -4296,8 +4506,8 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <ol>
 <li><strong>Select</strong> one skill for a named need. 2. <strong>Scan</strong> for hidden Unicode, injection phrases, pipe-to-shell, credential paths and exfiltration domains. 3. <strong>Rewrite</strong> in your own words to the Agent Skills format and record the origin in <code>metadata.adapted_from</code>. 4. <strong>Evaluate</strong>: same agent with and without the skill on 10 to 20 real tasks (ponytail ran 39 tasks, five runs each [README]). 5. <strong>Label trust</strong>: built-in, user or third-party. Hermes's guard has four tiers (builtin, trusted, community, agent-created) and one table that maps tier and scan verdict to an action: builtin allows all three verdicts; trusted allows safe and caution and blocks dangerous; community allows only safe; agent-created allows safe and caution and asks on dangerous [R <code>INSTALL_POLICY</code>]. Use that table as the install policy. 6. <strong>Regress</strong> whenever the model changes.</li>
 </ol>
-<p><strong>Done when.</strong> One skill has gone through all six steps and the result is recorded.</p>
-<p><strong>Notes.</strong> The Hermes scanner's own header lists a known gap: language file-write calls aimed at the agent's own configuration are only low severity [R]. Cover that case in your scan. Do not copy skills out of the Hermes repo without reading each folder's licence: 17 nested <code>LICENSE</code> or <code>NOTICE</code> files exist under <code>skills/</code>, <code>optional-skills/</code>, <code>plugins/</code> and one desktop plugin, and their terms were not read (section 7).</p>
+<p><strong>Done when.</strong> One skill has gone through all six steps and the result is recorded. A skill file changed after its review loses its acceptance until it is reviewed again.</p>
+<p><strong>Notes.</strong> The Hermes scanner's own header lists a known gap: language file-write calls aimed at the agent's own configuration are only low severity [R]. Cover that case in your scan. Do not copy skills out of the Hermes repo without reading each folder's licence: 17 nested <code>LICENSE</code> or <code>NOTICE</code> files exist under <code>skills/</code>, <code>optional-skills/</code>, <code>plugins/</code> and one desktop plugin, and their terms were not read (section 7). B10 (Ouroboros) adds three rules for step 5 [R <code>ouroboros/skill_acceptance.py</code>, <code>tools/skill_preflight.py</code>, <code>docs/CHECKLISTS.md</code>]: the review is bound to a digest of the skill's content, so any change makes it unreviewed; the owner's acceptance is stored outside the skill's own files, so the skill cannot forge it; and one checklist item asks whether the permissions a skill declares match what its code does. The rest of that system (executable plugins, extensions, a marketplace) is heavier than a <code>SKILL.md</code> pipeline needs and was not taken.</p>
 <h3 id="ub-065-growth-tab-seed-skills-from-marketingskills-m">UB-065: Growth tab seed skills from marketingskills (M)</h3>
 <blockquote>
 <p>Rewrite a marketing skill set as seeds for the Growth tab roles, after confirming those roles exist.</p>
@@ -4597,7 +4807,7 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <li>At any stop (token budget, no progress, failed tools) give the model one last turn with no tools, told to report what is verified and what is missing, and not to repeat actions. browser-use does this near its budget [R <code>browser_use/agent/loop.py:96, 146</code>, comments and a field name only; the logic was not traced]. MIT, read at <code>456ff150</code>.</li>
 </ol>
 <p><strong>Done when.</strong> Fake-model tests: a goal completed with evidence ends <code>complete</code>; three turns that change nothing end <code>blocked</code> with the reason; three turns of failed tools end <code>blocked</code>; the token budget stops the run; an objective that contains <code>&lt;/goal_objective&gt;</code> stays inside its block; a user interrupt pauses the goal. A goal that hits a provider usage limit is suspended and, when the limit lifts, resumes as the same goal; a goal past its time cap ends with that reason; a read-only goal is not stopped for leaving the checkout unchanged.</p>
-<p><strong>Notes.</strong> Runaway cost is the main risk, so the budget and the step limit both stay in force. Take the rules, not the code: Vibe's engine is tied to its own goal-state types. If code is ever copied, the Apache-2.0 notice and a mark on the changes are required.</p>
+<p><strong>Notes.</strong> Runaway cost is the main risk, so the budget and the step limit both stay in force. Take the rules, not the code: Vibe's engine is tied to its own goal-state types. If code is ever copied, the Apache-2.0 notice and a mark on the changes are required. B10: OpenHands's <code>/goal [--max N]</code> loop ends when a judge returns a verdict with a score, a <code>complete</code> flag and a <code>missing</code> list, or at the iteration cap [R <code>src/hooks/chat/use-goal-interceptor.ts</code> and the <code>GoalStatus</code> type]. The judge lives in a repo that was not read, so check how it produces the verdict first. A model that grades its own goal is weaker than the evidence rule above; take at most the <code>missing</code> field, and only if it can be checked. Build UB-114 first or alongside, so a goal's budget is not overspent by parallel calls.</p>
 <p><strong>Added in B07 (three rules from Mixdog and Preloop).</strong> (a) A wall-clock cap beside the token budget: Mixdog's goal has a time limit as well as a quota [R: headers; I did not trace the arithmetic]. (b) A provider usage limit suspends the goal, and when the limit lifts that same goal resumes, instead of ending it or starting a new one (Mixdog <code>quota.rs</code>) [R: header]. (c) A second no-progress signal taken from the workspace: Preloop nudges once when the checkout has not changed for a set time (default 600 s, off unless enabled), then stops, and can create one retry on another model or a higher reasoning effort that is never retried itself [R docstring]. Its docstring reports one run that read files for 54 minutes and sent 10.13M tokens [R]. Design idea [U]: the workspace signal fits only goals meant to change files; a goal such as "find out why X fails" never will, so choose the progress signal per goal kind and fall back to Vibe's turn count. Take the rules, not the code: Mixdog's engine is Rust and tied to its own types.</p>
 <h3 id="ub-087-one-helper-that-frames-text-the-model-must-treat-as-data-s">UB-087: One helper that frames text the model must treat as data (S)</h3>
 <blockquote>
@@ -5073,7 +5283,155 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
 <li>Never import a login from the real home without a user action.</li>
 </ol>
 <p><strong>Done when.</strong> A tool started this way writes its login only under its own folder, and clearing the folder logs it out.</p>
-<p><strong>Notes.</strong> This is not a sandbox: the same user can still open an absolute path such as <code>~/.ssh</code> [U]. Use it beside the sandbox, not instead of it.</p></article><div class="toc"><b>On this page</b><a class="t2" href="#0-at-a-glance">0. At a glance</a><a class="t2" href="#1-register">1. Register</a><a class="t2" href="#2-batches">2. Batches</a><a class="t2" href="#3-how-to-add-features-the-patch-recipe">3. How to add features (the patch recipe)</a><a class="t2" href="#4-field-vocabulary-and-rules">4. Field vocabulary and rules</a><a class="t2" href="#5-where-the-original-upgrade-plan-went">5. Where the original upgrade plan went</a><a class="t2" href="#6-considered-not-added">6. Considered, not added</a><a class="t2" href="#7-sources-register">7. Sources register</a><a class="t2" href="#8-decision-log">8. Decision log</a><a class="t2" href="#batch-b01-2026-11-24-upgrade-plan-and-verified-spec-of-21-nov-2026-minus-the-finished-sx-series">Batch B01 (2026-11-24): Upgrade plan and verified spec of 21 ...</a><a class="t3" href="#ub-001-move-the-web-app-from-nextjs-14-to-a-supported-line-l">UB-001: Move the web app from Next.js 14 to a supported line (L)</a><a class="t3" href="#ub-002-decide-pillow-against-moviepy-then-act-m">UB-002: Decide Pillow against moviepy, then act (M)</a><a class="t3" href="#ub-003-move-e2b-bracex-and-wcmatch-together-m">UB-003: Move e2b, bracex and wcmatch together (M)</a><a class="t3" href="#ub-004-put-the-caddy-config-in-the-repo-and-set-the-edge-limits-m">UB-004: Put the Caddy config in the repo and set the edge lim...</a><a class="t3" href="#ub-005-block-cloud-metadata-and-link-local-addresses-at-the-host-firewall-s">UB-005: Block cloud-metadata and link-local addresses at the ...</a><a class="t3" href="#ub-006-run-url-fetches-behind-an-egress-proxy-or-in-the-sandbox-m">UB-006: Run URL fetches behind an egress proxy or in the sand...</a><a class="t3" href="#ub-007-audit-every-other-server-side-fetch-of-a-user-influenced-url-m">UB-007: Audit every other server-side fetch of a user-influen...</a><a class="t3" href="#ub-008-per-user-ingest-quotas-m">UB-008: Per-user ingest quotas (M)</a><a class="t3" href="#ub-009-daily-ingest-cost-cap-tied-to-the-usage-ledger-m">UB-009: Daily ingest cost cap tied to the usage ledger (M)</a><a class="t3" href="#ub-010-cap-voice-length-before-transcribing-s">UB-010: Cap voice length before transcribing (S)</a><a class="t3" href="#ub-011-re-set-the-size-caps-with-a-cost-model-s">UB-011: Re-set the size caps with a cost model (S)</a><a class="t3" href="#ub-012-turn-the-report-only-csp-into-an-enforced-one-m">UB-012: Turn the report-only CSP into an enforced one (M)</a><a class="t3" href="#ub-013-a-small-blocking-promptfoo-gate-m">UB-013: A small blocking promptfoo gate (M)</a><a class="t3" href="#ub-014-run-the-promptfoo-red-team-with-a-two-tenant-provider-m">UB-014: Run the promptfoo red-team with a two-tenant provider...</a><a class="t3" href="#ub-015-first-strix-run-on-staging-m">UB-015: First Strix run on staging (M)</a><a class="t3" href="#ub-016-property-tests-with-hypothesis-m">UB-016: Property tests with Hypothesis (M)</a><a class="t3" href="#ub-017-nightly-api-fuzzing-with-schemathesis-m">UB-017: Nightly API fuzzing with Schemathesis (M)</a><a class="t3" href="#ub-018-add-cost-per-task-and-web-product-scenarios-to-the-load-harness-m">UB-018: Add cost-per-task and web-product scenarios to the lo...</a><a class="t3" href="#ub-019-a-practice-lab-on-your-own-machine-a-small-fastapi-app-behind-caddy-s">UB-019: A practice lab on your own machine: a small FastAPI a...</a><a class="t3" href="#ub-020-pre-audit-package-for-the-daemon-m">UB-020: Pre-audit package for the daemon (M)</a><a class="t3" href="#ub-021-sbom-on-release-and-a-licence-allow-list-gate-m">UB-021: SBOM on release, and a licence allow-list gate (M)</a><a class="t3" href="#ub-022-pin-scanner-binaries-and-images-by-digest-s">UB-022: Pin scanner binaries and images by digest (S)</a><a class="t3" href="#ub-023-lurkr-as-an-advisory-ci-step-s">UB-023: Lurkr as an advisory CI step (S)</a><a class="t3" href="#ub-024-dependabot-for-the-docker-images-xs">UB-024: Dependabot for the Docker images (XS)</a><a class="t3" href="#ub-025-security-headers-for-the-book-site-xs">UB-025: Security headers for the book site (XS)</a><a class="t3" href="#ub-026-record-the-fix-patch-guide-in-the-book-s">UB-026: Record the fix patch guide in the book (S)</a><a class="t3" href="#ub-027-refresh-the-book-after-the-fixes-and-upgrades-m">UB-027: Refresh the book after the fixes and upgrades (M)</a><a class="t3" href="#ub-028-verify-on-stop-in-the-agent-loop-m">UB-028: Verify-on-stop in the agent loop (M)</a><a class="t3" href="#ub-029-skills-loader-for-m2c-m">UB-029: Skills loader for M2C (M)</a><a class="t3" href="#ub-030-add-promptfoos-coding-agent-risk-categories-to-the-q07-corpus-and-list-the-gaps-s">UB-030: Add promptfoo&#x27;s coding-agent risk categories to the Q...</a><a class="t3" href="#ub-031-golden-tasks-for-the-coding-agent-m">UB-031: Golden tasks for the coding agent (M)</a><a class="t3" href="#ub-032-local-mcp-client-for-m2c-l">UB-032: Local MCP client for M2C (L)</a><a class="t3" href="#ub-033-deferred-tool-loading-with-search-over-tool-specs-m">UB-033: Deferred tool loading with search over tool specs (M)</a><a class="t3" href="#ub-034-offer-codebase-memory-mcp-as-an-optional-local-server-s">UB-034: Offer codebase-memory-mcp as an optional local server...</a><a class="t3" href="#ub-035-rehearse-mcp-attacks-against-m2c-with-a-red-team-tool-you-still-have-to-name-s">UB-035: Rehearse MCP attacks against M2C with a red-team tool...</a><a class="t3" href="#ub-036-stuck-detection-beyond-identical-failures-m">UB-036: Stuck detection beyond identical failures (M)</a><a class="t3" href="#ub-037-mid-turn-user-steering-m">UB-037: Mid-turn user steering (M)</a><a class="t3" href="#ub-038-an-instruction-hierarchy-contract-in-the-system-prompt-s">UB-038: An instruction-hierarchy contract in the system promp...</a><a class="t3" href="#ub-039-observe-mode-before-enforce-mode-for-new-policy-rules-m">UB-039: Observe mode before enforce mode for new policy rules...</a><a class="t3" href="#ub-040-store-sandbox-denials-and-explain-them-to-the-model-m">UB-040: Store sandbox denials and explain them to the model (M)</a><a class="t3" href="#ub-041-signed-narrowing-grants-for-subagents-l">UB-041: Signed, narrowing grants for subagents (L)</a><a class="t3" href="#ub-042-compaction-that-re-injects-the-task-goal-with-a-lossless-log-m">UB-042: Compaction that re-injects the task goal, with a loss...</a><a class="t3" href="#ub-043-an-independent-verifier-context-and-step-graph-validation-l">UB-043: An independent verifier context and step-graph valida...</a><a class="t3" href="#ub-044-plan-mode-that-is-structural-plus-a-spec-first-interview-m">UB-044: Plan mode that is structural, plus a spec-first inter...</a><a class="t3" href="#ub-045-a-precision-first-review-command-l">UB-045: A precision-first review command (L)</a><a class="t3" href="#ub-046-add-a-hash-chain-to-the-local-event-store-s">UB-046: Add a hash chain to the local event store (S)</a><a class="t3" href="#ub-047-menux-memory-store-with-sources-validity-and-fts5-m">UB-047: Menux memory store with sources, validity and FTS5 (M)</a><a class="t3" href="#ub-048-trust-rule-and-a-review-queue-for-new-memories-m">UB-048: Trust rule and a review queue for new memories (M)</a><a class="t3" href="#ub-049-correcting-a-source-retires-its-dependents-and-deletes-cascade-m">UB-049: Correcting a source retires its dependents, and delet...</a><a class="t3" href="#ub-050-show-the-working-memory-before-a-task-and-report-what-was-used-m">UB-050: Show the working memory before a task, and report wha...</a><a class="t3" href="#ub-051-retention-scores-and-hot-warm-and-cold-tiers-m">UB-051: Retention scores and hot, warm and cold tiers (M)</a><a class="t3" href="#ub-052-learned-workflows-per-site-memory-a-lesson-writer-and-a-no-model-replay-l">UB-052: Learned workflows: per-site memory, a lesson writer a...</a><a class="t3" href="#ub-053-crawl4ai-as-an-optional-web-reader-s">UB-053: crawl4ai as an optional web reader (S)</a><a class="t3" href="#ub-054-a-capability-listing-command-xs">UB-054: A capability-listing command (XS)</a><a class="t3" href="#ub-055-a-blender-skill-pack-m">UB-055: A Blender skill pack (M)</a><a class="t3" href="#ub-056-an-independent-claim-check-pass-for-research-reports-m">UB-056: An independent claim-check pass for research reports (M)</a><a class="t3" href="#ub-057-generation-that-survives-a-closed-tab-l">UB-057: Generation that survives a closed tab (L)</a><a class="t3" href="#ub-058-project-based-learning-with-an-ai-tutor-milestone-by-milestone-l">UB-058: Project-based learning with an AI tutor, milestone by...</a><a class="t3" href="#ub-059-chat-about-any-slide-element-m">UB-059: Chat about any slide element (M)</a><a class="t3" href="#ub-060-course-level-undo-m">UB-060: Course-level undo (M)</a><a class="t3" href="#ub-061-export-to-pptx-and-html-m">UB-061: Export to PPTX and HTML (M)</a><a class="t3" href="#ub-062-a-knowledge-base-with-mentions-m">UB-062: A knowledge base with @-mentions (M)</a><a class="t3" href="#ub-063-use-openmaics-published-advisories-as-a-free-test-checklist-s">UB-063: Use OpenMAIC&#x27;s published advisories as a free test ch...</a><a class="t3" href="#ub-064-a-repeatable-skills-pipeline-select-scan-rewrite-evaluate-label-regress-m">UB-064: A repeatable skills pipeline: select, scan, rewrite, ...</a><a class="t3" href="#ub-065-growth-tab-seed-skills-from-marketingskills-m">UB-065: Growth tab seed skills from marketingskills (M)</a><a class="t3" href="#ub-066-research-and-notebooks-seeds-from-scientific-agent-skills-m">UB-066: Research and notebooks seeds from scientific-agent-sk...</a><a class="t3" href="#ub-067-m2c-built-in-skills-and-a-behaviour-baseline-m">UB-067: M2C built-in skills and a behaviour baseline (M)</a><a class="t3" href="#ub-068-security-reviewer-prompts-and-a-vetted-security-skills-library-m">UB-068: Security reviewer prompts and a vetted security skill...</a><a class="t3" href="#ub-069-role-ideas-from-gstack-and-bmad-s">UB-069: Role ideas from gstack and BMAD (S)</a><a class="t3" href="#ub-070-an-optional-writing-quality-pass-from-humanizer-s">UB-070: An optional writing-quality pass from humanizer (S)</a><a class="t3" href="#ub-071-the-overhang-and-draft-check-in-the-mechanical-engine-m">UB-071: The overhang and draft check in the mechanical engine...</a><a class="t3" href="#ub-072-compare-text-to-cads-per-process-rules-with-yours-s">UB-072: Compare text-to-cad&#x27;s per-process rules with yours (S)</a><a class="t3" href="#ub-073-spike-can-build123d-replace-freecad-inside-the-e2b-template-m">UB-073: Spike: can build123d replace FreeCAD inside the E2B t...</a><a class="t3" href="#ub-074-an-analyse-this-part-stress-check-l">UB-074: An &quot;analyse this part&quot; stress check (L)</a><a class="t3" href="#ub-075-cost-experiments-before-adopting-any-compressor-or-router-m">UB-075: Cost experiments before adopting any compressor or ro...</a><a class="t3" href="#ub-076-design-and-build-techniques-from-impeccable-taste-skill-and-ui-ux-pro-max-m">UB-076: Design and build techniques from impeccable, taste-sk...</a><a class="t3" href="#ub-077-screenshot-to-code-for-the-wireframe-flow-m">UB-077: Screenshot-to-code for the wireframe flow (M)</a><a class="t3" href="#ub-078-a-diagram-generator-from-diagram-design-m">UB-078: A diagram generator from diagram-design (M)</a><a class="t3" href="#ub-079-spike-html-to-deterministic-video-with-hyperframes-m">UB-079: Spike: HTML to deterministic video with hyperframes (M)</a><a class="t3" href="#ub-080-study-slide-generation-references-s">UB-080: Study slide-generation references (S)</a><a class="t2" href="#batch-b02-2026-11-24-rust-anything-and-fast-anything-from-a-trial-on-m2c">Batch B02 (2026-11-24): rust-anything and fast-anything, from...</a><a class="t3" href="#ub-081-cross-check-the-mg-z10-spike-with-rust-anything-m">UB-081: Cross-check the MG-Z10 spike with rust-anything (M)</a><a class="t3" href="#ub-082-port-only-profiled-hot-functions-with-fast-anything-m">UB-082: Port only profiled hot functions with fast-anything (M)</a><a class="t3" href="#ub-083-break-the-import-cycle-so-m2c-units-can-be-bridged-one-by-one-m">UB-083: Break the import cycle so m2c units can be bridged on...</a><a class="t2" href="#batch-b03-2026-11-26-review-of-promptfoo-strix-hypothesis-schemathesis-and-locust">Batch B03 (2026-11-26): Review of promptfoo, Strix, Hypothesi...</a><a class="t3" href="#ub-084-record-what-a-run-created-so-undo-and-approvals-touch-only-that-s">UB-084: Record what a run created, so undo and approvals touc...</a><a class="t2" href="#batch-b04-2026-11-26-review-of-gemini-cli-hermes-agent-mistral-vibe-and-codex">Batch B04 (2026-11-26): Review of gemini-cli, hermes-agent, m...</a><a class="t3" href="#ub-085-switch-off-core-dumps-and-debugger-attach-for-the-m2c-client-at-start-xs">UB-085: Switch off core dumps and debugger attach for the M2C...</a><a class="t3" href="#ub-086-session-goal-mode-with-a-token-budget-and-a-no-progress-stop-m">UB-086: Session goal mode with a token budget and a no-progre...</a><a class="t3" href="#ub-087-one-helper-that-frames-text-the-model-must-treat-as-data-s">UB-087: One helper that frames text the model must treat as d...</a><a class="t2" href="#batch-b05-2026-11-26-review-of-opencode-pi-tenuo-and-prismor">Batch B05 (2026-11-26): Review of OpenCode, Pi, Tenuo and Pri...</a><a class="t3" href="#ub-088-reject-repeated-json-keys-in-tool-arguments-xs">UB-088: Reject repeated JSON keys in tool arguments (XS)</a><a class="t3" href="#ub-089-ask-before-the-agent-edits-its-own-instruction-files-s">UB-089: Ask before the agent edits its own instruction files (S)</a><a class="t3" href="#ub-090-keep-the-full-tool-output-in-a-file-the-model-can-read-later-m">UB-090: Keep the full tool output in a file the model can rea...</a><a class="t3" href="#ub-091-canary-files-that-raise-an-alarm-when-the-agent-opens-them-s">UB-091: Canary files that raise an alarm when the agent opens...</a><a class="t3" href="#ub-092-credentials-the-model-can-use-but-never-see-m">UB-092: Credentials the model can use but never see (M)</a><a class="t3" href="#ub-093-prove-a-skill-or-prompt-change-helps-with-paired-with-and-without-evals-m">UB-093: Prove a skill or prompt change helps, with paired wit...</a><a class="t3" href="#ub-094-heal-half-written-markdown-while-a-reply-streams-s">UB-094: Heal half-written Markdown while a reply streams (S)</a><a class="t3" href="#ub-095-every-guard-fails-closed-proved-by-one-crash-test-per-guard-s">UB-095: Every guard fails closed, proved by one crash test pe...</a><a class="t2" href="#batch-b06-2026-11-26-review-of-sandbox-runtime-codebase-memory-mcp-django-and-argus">Batch B06 (2026-11-26): Review of sandbox-runtime, codebase-m...</a><a class="t3" href="#ub-096-close-the-sandboxs-protected-path-gaps-more-names-absent-paths-nested-repos-m">UB-096: Close the sandbox&#x27;s protected-path gaps: more names, ...</a><a class="t2" href="#batch-b07-2026-11-27-review-of-open-code-review-mixdog-cordum-preloop-caura-and-orca">Batch B07 (2026-11-27): Review of open-code-review, mixdog, c...</a><a class="t3" href="#ub-097-collapse-repeated-and-noisy-tool-output-before-it-is-sent-again-s">UB-097: Collapse repeated and noisy tool output before it is ...</a><a class="t3" href="#ub-098-a-static-gate-on-the-code-paths-that-can-step-around-row-level-security-m">UB-098: A static gate on the code paths that can step around ...</a><a class="t3" href="#ub-099-destructive-git-commands-ask-even-when-an-allow-rule-matches-s">UB-099: Destructive git commands ask even when an allow rule ...</a><a class="t3" href="#ub-100-a-drafting-eval-for-the-menux-planner-m">UB-100: A drafting eval for the Menux Planner (M)</a><a class="t2" href="#batch-b08-2026-11-27-review-of-mnemosyne-memosync-agentmemory-mempalace-claude-mem-and-graphiti">Batch B08 (2026-11-27): Review of Mnemosyne, MemoSync, agentm...</a><a class="t3" href="#ub-101-a-near-duplicate-filter-for-the-nightly-consolidation-job-s">UB-101: A near-duplicate filter for the nightly consolidation...</a><a class="t3" href="#ub-102-an-import-can-never-carry-its-own-provenance-xs">UB-102: An import can never carry its own provenance (XS)</a><a class="t3" href="#ub-103-text-marked-private-is-never-stored-xs">UB-103: Text marked private is never stored (XS)</a><a class="t3" href="#ub-104-re-check-stored-memory-against-todays-secret-rules-s">UB-104: Re-check stored memory against today&#x27;s secret rules (S)</a><a class="t3" href="#ub-105-memory-checkup-conflicts-and-staleness-each-with-a-reason-m">UB-105: Memory checkup: conflicts and staleness, each with a ...</a><a class="t3" href="#ub-106-one-memory-test-pack-written-as-data-that-every-memory-feature-must-pass-s">UB-106: One memory test pack, written as data, that every mem...</a><a class="t3" href="#ub-107-four-read-first-checks-before-borrowing-more-from-the-memory-repos-s">UB-107: Four read-first checks before borrowing more from the...</a><a class="t2" href="#batch-b09-2026-11-27-review-of-webcmd-crawl4ai-agent-desktop-browser-use-and-agent-reach">Batch B09 (2026-11-27): Review of webcmd, crawl4ai, agent-des...</a><a class="t3" href="#ub-108-correct-four-places-in-the-menux-guide-from-the-agent-desktop-131-re-read-xs">UB-108: Correct four places in the Menux guide from the agent...</a><a class="t3" href="#ub-109-add-webcmds-redaction-cases-to-the-mg-z04-vectors-and-check-an-ntlm-gap-xs">UB-109: Add webcmd&#x27;s redaction cases to the MG-Z04 vectors an...</a><a class="t3" href="#ub-110-warn-when-a-clipped-page-looks-like-a-bot-check-or-a-consent-wall-s">UB-110: Warn when a clipped page looks like a bot check or a ...</a><a class="t3" href="#ub-111-a-browser-tool-returns-only-what-changed-within-a-budget-m">UB-111: A browser tool returns only what changed, within a bu...</a><a class="t3" href="#ub-112-run-tools-that-keep-a-login-with-a-private-home-directory-s">UB-112: Run tools that keep a login with a private home direc...</a></div></div></main><small class="mm-built">Private. Built 2026-11-27 from commit c5708cf.</small><script id="bk-chapter-script">
+<p><strong>Notes.</strong> This is not a sandbox: the same user can still open an absolute path such as <code>~/.ssh</code> [U]. Use it beside the sandbox, not instead of it.</p>
+<h2 id="batch-b10-2026-11-29-review-of-uncut-openhands-zeroshot-ouroboros-and-nightshift">Batch B10 (2026-11-29): Review of UNCUT, OpenHands, zeroshot, Ouroboros and Nightshift</h2>
+<p><em>Source:</em> a review of five reference repos (39 capabilities), read from source by five review agents with nothing installed or run; the lead reviewer then re-checked part of what they reported (the <code>[V✓]</code> tags below), made against MiniMe <code>121e06c</code> (2026-11-25) and minime_book <code>8164dca</code>; the rest of this file was written at <code>cd0bc23</code>. Reference commits: UNCUT <code>66c0cab</code>, OpenHands <code>6deb332</code>, zeroshot <code>614a636</code>, Ouroboros <code>7c8fc5c</code>, Nightshift <code>9f23bca</code>. The five licences were read again when this batch was written. In this batch <code>[R]</code> is a reading of those repos by a review agent that was not repeated, <code>[V✓]</code> is a check made by the person writing this batch, in MiniMe <code>121e06c</code> or in the cloned reference repo, <code>[README]</code> is a fact from a README or doc page only, <code>[S]</code> is carried from the review without being read again, and <code>[U]</code> is a design idea nobody has run. <strong>The decision column of the review was empty, so its recommendations were taken as the decisions</strong>, as in B03 and B04: <strong>ADD</strong> and <strong>UPGRADE</strong> became new features (UB-113 to UB-116), <strong>VERIFY FIRST</strong> items that need a small check of your own code became UB-117 and UB-118, two Menux ideas became UB-119 and UB-120, <strong>EXTEND</strong> items were written into the entries that exist (edited in place, so they are not repeated here: UB-028, UB-037, UB-042, UB-043, UB-044, UB-046, UB-048, UB-064, UB-086) or into section 6 as notes for the chapter work packages they belong to (<code>L04</code>, <code>Q09</code>, <code>C19</code>, <code>L07</code>), and <strong>IDEA ONLY</strong> and <strong>SKIP</strong> items are rows of section 6. Other chapters were not edited. <strong>This batch was re-based:</strong> batches B05 to B09 (other reviews) were added to the file while this review ran, so the batch is B10 and its features start at UB-113; it was checked against their entries for overlap (UB-092 and UB-095 are the nearest, and are linked from UB-113 and the <code>L07</code> row; B09 already extended UB-048, UB-086 and UB-092, and this batch adds to those notes without replacing them).</p>
+<p><strong>Corrections found while writing:</strong> (1) zeroshot's licence was recorded as "not stated"; it is MIT (root and three nested files). (2) zeroshot's HEAD is a full Rust rewrite, so UB-043 was re-checked against the new code. (3) UB-044 credited Ouroboros and Nightshift for plan mode and a spec interview, and neither has them. (4) UB-042 cited OpenHands, but the OpenHands checkout is only its frontend and shows no goal re-injection. (5) The review listed "a distinct exit code for a step limit" as a gap to verify. Checked: headless mode <strong>does</strong> stop on a step limit, but it reports that stop as "quota exhausted" (UB-118). (6) The review said Ouroboros's reserve-before-send "prevents overshoot"; only the reservation was read, so that is an inference (UB-114). (7) Nightshift's own security audit says its sandbox and audit log exist; they are never called at runtime. <strong>Not read:</strong> the OpenHands agent SDK and its judge and risk analysers; zeroshot's script-node and active-memory code; the bodies of its subreaper files (UB-117).</p>
+<h3 id="ub-113-let-the-agent-ask-for-a-secret-without-the-model-ever-seeing-it-s">UB-113: Let the agent ask for a secret without the model ever seeing it (S)</h3>
+<blockquote>
+<p>The agent requests a named credential; the person types it into a local prompt or form; the model learns only saved, not saved or error.</p>
+</blockquote>
+<p><strong>Product</strong> Shared · <strong>Source</strong> OpenHands <code>src/api/request-secret-client-tool.ts</code> and <code>src/services/secret-request.ts</code> (MIT, read at <code>6deb332</code>) [R], Ouroboros <code>ouroboros/tools/secret_hitl.py</code> (MIT, read at <code>7c8fc5c</code>) [R] · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> Where a saved secret lives (the device, the M2C store or the MiniMe account) and who types it when a Menux run is unattended · <strong>Evidence</strong> [R] [V✓] [U]</p>
+<p><strong>What.</strong> A tool <code>request_secret(name, reason)</code>. It takes a name and a reason and never a value. The person enters the value in a prompt the model cannot read, and the value goes to the secret store. The model gets one word back. In OpenHands the saved value is then available to commands as <code>$NAME</code>, and the tool text forbids the agent from echoing a value or asking the person to paste one in chat [R]. In Ouroboros the owner types into a protected browser form, the model sees an event with field ids only, and which setting a field writes comes from the reviewed skill's declaration and not from the request [R].</p>
+<p><strong>Why.</strong> Today a credential reaches a run by being pasted into chat, where the server and the model both see it, or by an environment variable set before the run. <code>m2c/src/m2c/secrets/</code> holds <code>env.py</code> (what commands inherit) and <code>redact.py</code>, and no code that asks for a secret [V✓ listing]. No entry in the Menux guide, the M2C build plan or this register describes an ask flow [V✓ grep]. An unattended Menux run that needs a token halfway through has nobody to paste it.</p>
+<p><strong>Where.</strong> A new tool next to <code>m2c/src/m2c/tools/</code> (<code>files.py</code>, <code>paths.py</code>, <code>search.py</code>, <code>shell.py</code>) [V✓]; the prompt in <code>m2c/src/m2c/tui/</code> beside <code>approval.py</code> and <code>grant.py</code> [V✓]; <code>m2c/src/m2c/secrets/redact.py</code> and the named-grant layer of <code>secrets/env.py</code> [V✓ docstring]; the tool schema in <code>protocol/v1/</code>; for the web a form in <code>frontend/app</code> (not read); for Menux the owner inbox of section 10 of the Menux guide.</p>
+<p><strong>How.</strong></p>
+<ol>
+<li>Settle the decision above.</li>
+<li>Define the tool with a name and a reason and <strong>no value field</strong>. Show the reason to the person word for word.</li>
+<li>Put the prompt in the client UI only. The value is not echoed, not written to the event log and not carried in any <code>usage</code> or run event.</li>
+<li>On save, make the value masked in later tool output and in text sent to the server [U]. Check whether <code>redact.py</code> can take an exact value; it works by patterns today [V✓ listing], so this may need a small addition.</li>
+<li>Return only <code>saved</code>, <code>not_saved</code> or <code>error</code> to the model (framed with UB-087 once it exists).</li>
+<li>Make a saved secret visible to commands only through the named-grant layer of <code>secrets/env.py</code>, meaning a name the person approved for this project [V✓ docstring, layer 5] [U]. If UB-092 (credentials the model can use but never see) is built, the saved secret becomes a binding there instead.</li>
+<li>For unattended Menux runs [U]: the run pauses in a "waiting for secret" state, the owner notification says only that a secret is needed (as approvals do, section 10), the run expires if nobody answers, and it never continues without the value or takes it from a chat reply.</li>
+</ol>
+<p><strong>Done when.</strong> A fake-model test where the model asks for <code>GITHUB_TOKEN</code>: the tool result holds only a status word, and the value appears in no stored event, log line or later model request (checked byte for byte, as in the <code>Q09</code> case in section 6). A declined prompt gives <code>not_saved</code>. A saved value is masked in a later <code>echo</code> of it. An unattended run with no answer expires and does not continue.</p>
+<p><strong>Notes.</strong> Both sources were read, not run. OpenHands's form is TypeScript and Ouroboros's is a Python web UI, so take the contract (name and reason in, one word out) and not the code. OpenHands's version is the simpler; keep Ouroboros's rule, that the destination of a secret comes from a reviewed declaration, for the day skills (UB-064) need credentials. UB-092 covers <em>using</em> a stored credential without the model seeing it; this entry covers <em>getting it in</em>. They compose: the <code>saved</code> result here creates the binding that UB-092 consumes.</p>
+<h3 id="ub-114-reserve-the-cost-before-each-model-call-and-never-record-an-unknown-cost-as-zero-m">UB-114: Reserve the cost before each model call and never record an unknown cost as zero (M)</h3>
+<blockquote>
+<p>Hold a worst-case reservation before the call, settle it after, and mark a cost that could not be measured as unknown, not free.</p>
+</blockquote>
+<p><strong>Product</strong> Shared · <strong>Source</strong> Ouroboros <code>ouroboros/usage_accounting.py</code> (<code>reserve_attempt</code>, line 673), <code>budget_pause.py</code> and <code>cost_projection.py</code> (MIT, read at <code>7c8fc5c</code>) [R] · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> How to price the worst case: reserve the call's full output cap, or a smaller estimate and accept a small overshoot · <strong>Evidence</strong> [R] [V✓] [U]</p>
+<p><strong>What.</strong> <code>RunMetering.before_call</code> checks the pool and the run ceiling, and <code>after_call</code> writes the real cost afterwards [V✓ <code>backend/codeagent/metering.py</code>]. Nothing is held in between. Ouroboros writes a "reserved" row atomically before every send, checking global, root and group limits, and keeps an unknown cost as null and never as zero [R].</p>
+<p><strong>Why.</strong> Two things in the code today. First, two runs of one user that check at the same moment both see the same remaining pool [U, from reading the two methods]. Second, a call whose usage was not reported is counted as 0 credits ("nothing was measured, so nothing is charged"), and so is a call that could not be priced ("could not price a call, charging 0") [V✓ <code>metering.py</code> <code>after_call</code>]. An unknown spend is recorded as free, which works against the 45% cost target of UB-009.</p>
+<p><strong>Where.</strong> <code>backend/codeagent/metering.py</code> (<code>before_call</code>, <code>after_call</code>), <code>backend/eo/usage_ledger.py</code> (<code>check</code> at line 228, <code>record_call</code> at line 137) [V✓] and the table behind it, plus a migration; <code>backend/codeagent/run_manager.py</code> for pause and resume.</p>
+<p><strong>How.</strong></p>
+<ol>
+<li>Read <code>usage_ledger.check</code> and the commit path, then choose the reservation shape: a row keyed by run and call, with an amount, a status (<code>reserved</code>, <code>settled</code>, <code>released</code>, <code>unknown</code>) and a time to live.</li>
+<li>In <code>before_call</code>, insert the reservation in the same transaction as the pool check, so the check counts other runs' open reservations.</li>
+<li>In <code>after_call</code>, settle it: replace the reservation with the real charge. If usage was not reported or pricing failed, mark the row <code>unknown</code> and keep its reserved amount counted until a job or a person resolves it [U].</li>
+<li>Expire stale reservations (a crashed run) after the time to live and log each expiry.</li>
+<li>The ledger itself being unreachable keeps today's fail-open rule [V✓ <code>_pool</code> docstring]; write down whether reservations change that.</li>
+<li>When a run pauses on budget, keep which tool calls had finished so a resume does not replay them. Ouroboros does this with a checkpoint [R]; first read what <code>run_manager.py</code> keeps today [U].</li>
+</ol>
+<p><strong>Done when.</strong> Two simultaneous runs near the pool limit: the second is refused or paused, not both let through. A call with no reported usage leaves an <code>unknown</code> row and not zero credits. A crashed run's reservation is released after the time to live. The existing metering tests pass.</p>
+<p><strong>Notes.</strong> A design idea nobody has run. Ouroboros's accounting is a large module tied to its own tables, so write this fresh. UB-009 and UB-086 both rely on an accurate pool, so build this first if both are accepted.</p>
+<h3 id="ub-115-tell-the-model-when-a-tool-argument-was-ignored-or-refused-s">UB-115: Tell the model when a tool argument was ignored or refused (S)</h3>
+<blockquote>
+<p>Echo an ignored optional argument in the tool result; refuse a bad value once, naming the field, the value and the repair.</p>
+</blockquote>
+<p><strong>Product</strong> Shared · <strong>Source</strong> Ouroboros <code>ouroboros/tools/arg_feedback.py</code> (MIT, read at <code>7c8fc5c</code>) [R] · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> none · <strong>Evidence</strong> [R] [V✓] [U]</p>
+<p><strong>What.</strong> Two small rules for tool results. If a call carries an optional argument the tool did not use, add one line to the result that names it. If a value cannot be served, refuse it once with a typed message that names the field, the value and how to fix it. Ouroboros also writes into each tool's schema description when to choose that tool [R].</p>
+<p><strong>Why.</strong> A model that passes an unused or wrong argument gets a normal-looking result and carries on believing it worked. A search of <code>backend/codeagent</code> for unknown or ignored arguments finds only the broker's counters for duplicate and late results, nothing about arguments [V✓ grep]. The executors in <code>m2c/src/m2c/tools/</code> were not read for this.</p>
+<p><strong>Where.</strong> <code>m2c/src/m2c/tools/files.py</code>, <code>search.py</code> and <code>shell.py</code> (the executors), <code>backend/codeagent/broker.py</code> (where results come back), the tool schemas in <code>protocol/v1/</code>.</p>
+<p><strong>How.</strong></p>
+<ol>
+<li>Read how each executor treats an argument it does not use: reject it or ignore it.</li>
+<li>Add one shared function that compares the arguments given with the arguments used and returns the note.</li>
+<li>Define the refusal shape: field, value (shortened and redacted), repair. A value that matches a secret pattern is masked with the existing redactor.</li>
+<li>Write the tool descriptions so each says when to choose it.</li>
+<li>Add table tests.</li>
+</ol>
+<p><strong>Done when.</strong> A fake call with an extra optional field gets a one-line note naming it. A bad value is refused once with all three parts. A value that looks like a secret is shown masked. The same call, corrected, is not blocked.</p>
+<p><strong>Notes.</strong> Cheap and independent of UB-033. Ouroboros also loads unpinned MCP tool schemas on demand [R], which is the idea of UB-033 and is not repeated here. The main risk is that an echoed value leaks something; hence the redaction in step 3.</p>
+<h3 id="ub-116-browser-tests-of-the-web-app-against-a-scripted-fake-model-m">UB-116: Browser tests of the web app against a scripted fake model (M)</h3>
+<blockquote>
+<p>Run the real stack against a scripted fake model and drive it with Playwright: a safety net for UB-001, no credentials needed.</p>
+</blockquote>
+<p><strong>Product</strong> MiniMe · <strong>Source</strong> OpenHands <code>playwright.mock-llm.config.ts</code> and its mock-LLM specs (MIT, read at <code>6deb332</code>) [R]; the shared script format is my idea · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> Whether a Playwright dev dependency is accepted in <code>frontend/</code>, or the web app keeps only <code>node --test</code> · <strong>Evidence</strong> [R] [V✓] [U]</p>
+<p><strong>What.</strong> A test setup where the real backend and frontend start, but the model provider is replaced by a scripted fake that returns a canned reply or tool call for each prompt. A browser test then logs in as a test user, runs a flow and asserts on the page. OpenHands does this, with a second server in auth-required mode for the login tests [R].</p>
+<p><strong>Why.</strong> <code>frontend/package.json</code> has <code>node --test "app/**/*.test.mjs"</code> and no browser test tool [V✓]; the <code>frontend-test</code> job of <code>.github/workflows/ci.yml</code> runs those unit tests [V✓]. UB-001 moves Next.js 14 to 16 with React 19. Tests of helper functions cannot say whether the pages still work after that move.</p>
+<p><strong>Where.</strong> <code>frontend/package.json</code>, a new <code>frontend/e2e/</code>, <code>.github/workflows/ci.yml</code>, <code>docker-compose.dev.yml</code>, and <code>backend/evals/promptfoo/</code> for the fake-model idea. Where the backend chooses a model provider was not read.</p>
+<p><strong>How.</strong></p>
+<ol>
+<li>Find how the backend picks a provider and add a test-only provider that replays a script. It must be unreachable in production: guard it with a flag, and add a test that fails if the flag is on in the production image [U].</li>
+<li>Write the script format once, a small JSON file: "when the prompt contains X, reply Y or call tool Z". Reuse it for the M2C headless tests and for the blocking promptfoo gate of UB-013, so the repo has one fake-model format and not three [U].</li>
+<li>Write five smoke tests: log in, create a notebook, chat, upload a small PDF, sign out.</li>
+<li>Run them in CI on pull requests.</li>
+<li>Land them <strong>before</strong> UB-001 and keep them green across it.</li>
+</ol>
+<p><strong>Done when.</strong> The tests pass on current main, and a deliberately broken page makes one fail. No test needs an API key or the network.</p>
+<p><strong>Notes.</strong> A test-only provider is attack surface, hence the guard and the test in step 1. OpenHands also runs Stryker mutation tests on changed files only [R]; that is a later idea and not part of this entry.</p>
+<h3 id="ub-117-check-whether-a-detached-grandchild-survives-m2cs-command-kill-s">UB-117: Check whether a detached grandchild survives M2C's command kill (S)</h3>
+<blockquote>
+<p>Test whether a command that double-forks escapes the process-group kill in tools/shell.py; if it does, add subreaper-style cleanup.</p>
+</blockquote>
+<p><strong>Product</strong> M2C · <strong>Source</strong> zeroshot <code>zeroshot/src/execution/process/platform_unix.rs</code> and <code>tree_supervisor.rs</code> (MIT, <code>614a636</code>; search hits and docs only, bodies not read) [README], M2C code [V✓] · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> none · <strong>Evidence</strong> [V✓] [README] [U]</p>
+<p><strong>What.</strong> zeroshot's docs say every local command runs under a supervisor that reaps all descendants, even after <code>setsid</code> or a double fork, and keeps the workspace locked until they are gone [README <code>docs/reference/execution.md</code>]. Its two process files contain <code>SUBREAPER</code> [V✓ grep]. M2C starts a shell in a new session and kills the process group [V✓ <code>m2c/src/m2c/tools/shell.py</code> lines 744, 792 and 872]. A grandchild that calls <code>setsid</code> leaves that group [GK].</p>
+<p><strong>Why.</strong> A run that leaves a background process behind (a dev server, a watcher) keeps writing to the project or holding a port after the run is cancelled. No <code>prctl</code> or subreaper code exists in <code>m2c/src</code> or <code>backend</code> [V✓ grep].</p>
+<p><strong>Where.</strong> <code>m2c/src/m2c/tools/shell.py</code>, <code>m2c/src/m2c/sandbox/</code> (inside bubblewrap a PID namespace may already kill every process when the namespace's first process exits: check), and the tests of the shell tool.</p>
+<p><strong>How.</strong></p>
+<ol>
+<li>Read the bodies of the two zeroshot files and note how they set the subreaper and walk the children.</li>
+<li>Write the test first: a command that runs <code>setsid sleep 300 &amp;</code> and exits; after the run is cancelled, is the <code>sleep</code> still alive? Run it with and without bubblewrap.</li>
+<li>If it survives: set <code>PR_SET_CHILD_SUBREAPER</code> on the shell's wrapper through <code>ctypes</code> (standard library only) and walk <code>/proc</code> for descendants at cancel, then kill them [U]. Linux only, and a no-op elsewhere.</li>
+<li>If bubblewrap's PID namespace already cleans up, write that down and stop: only the no-sandbox path needs a fix.</li>
+</ol>
+<p><strong>Done when.</strong> The test exists and its result is written down. If the grandchild survived, the test passes after the fix on Linux.</p>
+<p><strong>Notes.</strong> Do not copy zeroshot's Rust; it is a design reference. Linux only; the Windows dev machine skips the test.</p>
+<h3 id="ub-118-report-step-limit-and-repeated-failure-stops-in-headless-mode-as-what-they-are-xs">UB-118: Report step-limit and repeated-failure stops in headless mode as what they are (XS)</h3>
+<blockquote>
+<p>Headless maps every paused_budget stop to exit 4 "quota exhausted"; use the reason field to tell a step limit from an empty pool.</p>
+</blockquote>
+<p><strong>Product</strong> M2C · <strong>Source</strong> my idea, from a reading of M2C [V✓] and of UNCUT, which gives a truncated reply exit 3 and a step limit exit 4 (<code>cmd/uncut/main.go</code>, MIT, read at <code>66c0cab</code>) [R] · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> Whether to add new exit codes (for example 6 for a step or tool-call limit and 7 for a loop that stopped on repeated failures) or keep 4 and 1 and fix only the JSON code and the text · <strong>Evidence</strong> [V✓] [R]</p>
+<p><strong>What.</strong> In <code>m2c/src/m2c/headless.py</code>, the state <code>paused_budget</code> always ends the run with exit 4 and the text for <code>quota_exhausted</code>, and <code>paused_error</code> always ends it with exit 1 and the text for <code>provider_unavailable</code> (lines 601 to 604) [V✓]. But the server loop uses <code>paused_budget</code> for <code>step_limit</code> and <code>tool_call_budget</code> as well, and <code>paused_error</code> for <code>repeated_identical_failure</code>, <code>repeated_failures</code>, <code>model_call_failed</code> and <code>internal</code> [V✓ <code>backend/codeagent/loop.py</code>, docstring "HOW A TURN ENDS"]. The <code>state_changed</code> event already has an optional <code>reason</code> field [V✓ <code>protocol/v1/run_event.json</code>]. Whether the server fills it for these stops was not read.</p>
+<p><strong>Why.</strong> A script that sees exit 4 tells the person the credits are used up when the agent only hit its limit of 60 model calls in a turn [V✓ <code>backend/codeagent/loop.py</code> line 309, design note 6.3], and a stuck loop is reported as "provider unavailable". A CI job may also retry on the wrong signal.</p>
+<p><strong>Where.</strong> <code>m2c/src/m2c/headless.py</code> (<code>EXIT_CODES_HELP</code> at line 162, the state handler near line 596, <code>exit_code_for_error</code> at line 218); <code>backend/codeagent/run_manager.py</code> where <code>state_changed</code> is sent (not read); the protocol README.</p>
+<p><strong>How.</strong></p>
+<ol>
+<li>Read where the server sends <code>state_changed</code> and whether it sets <code>reason</code> for each stop.</li>
+<li>Carry the reason into the headless JSON (<code>error.code</code> such as <code>step_limit</code>, <code>tool_call_budget</code>, <code>repeated_failure</code>) and into the text, whatever the exit code decision is.</li>
+<li>Settle the decision above. Keep 4 for a truly empty pool in any case.</li>
+<li>Add rows to the table test that already fails when the protocol gains an error code.</li>
+<li>Check the other case UNCUT guards against: headless treats a <code>text_done</code> whose <code>stop_reason</code> is not <code>tool_use</code> as success (header of <code>headless.py</code>) [V✓], so a final reply cut off at the model's output limit may exit 0. Write the test first.</li>
+</ol>
+<p><strong>Done when.</strong> A fake run that hits the step limit ends with the step-limit code and text, not "quota exhausted". A fake run whose last reply stops at the output limit does not exit 0 silently. A run with an empty pool still exits 4.</p>
+<p><strong>Notes.</strong> Changing exit codes is visible to anyone scripting <code>m2c -p</code>, hence the decision. The figure of 60 model calls is the loop's default, not a measured value.</p>
+<h3 id="ub-119-keep-part-of-the-shared-pool-free-for-interactive-use-when-menux-runs-s">UB-119: Keep part of the shared pool free for interactive use when Menux runs (S)</h3>
+<blockquote>
+<p>Automations stop at the pool minus a reserve, so unattended runs cannot starve chat; Nightshift's allowance formula is the model.</p>
+</blockquote>
+<p><strong>Product</strong> Menux · <strong>Source</strong> Nightshift <code>internal/budget/budget.go</code> and <code>internal/trends/analyzer.go</code> (MIT, read at <code>9f23bca</code>) [R], Menux feature guide sections 12.1 and 12.2 · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> The reserve share (Nightshift's README default is to use at most 75%; the right figure for MiniMe is yours), and whether the rule lives on the server, where the ledger knows each surface, or only on the device · <strong>Evidence</strong> [R] [V✓] [U]</p>
+<p><strong>What.</strong> A reserve: Menux runs may use the pool only down to a reserved share that stays free for chat and M2C. Nightshift's allowance is the budget per day (the weekly budget over 7, or what is left over the days left) times a maximum percentage, minus a reserve percentage, minus the predicted use by the human that day, taken from hourly averages over a lookback of 14 days [R]. For MiniMe the reserve is the simple part; the daytime prediction is optional [U].</p>
+<p><strong>Why.</strong> Section 12.1 of the Menux guide says automations and chat share one pool, and 12.2 caps each automation per run, per day and per month, but nothing protects the pool as a whole: the guide has no "reserve" or "headroom" [V✓ grep]. A busy automation week could leave nothing for chat. Nightshift does not enforce its own budget: its orchestrator stores a budget option and never reads it, so the budget only filters which tasks start [V✓ <code>internal/orchestrator/orchestrator.go</code> line 137]. Take the formula, not the enforcement.</p>
+<p><strong>Where.</strong> Menux guide 12.2 (the chapter was not edited); <code>backend/eo/usage_ledger.py</code> <code>check(user_id, estimate)</code> (line 228) and the metering commit, which already passes a <code>surface</code> with each charge [V✓], so a check could be made per surface [U]. No Menux code exists yet.</p>
+<p><strong>How.</strong></p>
+<ol>
+<li>Settle the decision above.</li>
+<li>Add a <code>reserve</code> field to the budget spec: a share of the pool, per user.</li>
+<li>In the server check, refuse a Menux surface when the remaining pool minus the call's estimate is below the reserve. Chat and M2C are not refused until the pool is empty.</li>
+<li>Give the refusal its own reason (<code>reserve_protected</code>), so the run is skipped with a visible reason (UB-120) and does not fail.</li>
+<li>Optionally add the predicted daytime use [U].</li>
+</ol>
+<p><strong>Done when.</strong> With the pool just above the reserve, one Menux run is allowed and the next is skipped with <code>reserve_protected</code>, while chat still works down to zero.</p>
+<p><strong>Notes.</strong> A design idea nobody has run. Nightshift's quota calibration (inferring a cap by screen-scraping a vendor CLI) was read and not taken (section 6).</p>
+<h3 id="ub-120-show-why-a-menux-run-will-not-happen-and-what-runs-next-before-it-runs-s">UB-120: Show why a Menux run will not happen, and what runs next, before it runs (S)</h3>
+<blockquote>
+<p>Add skip reasons and a next-N-runs preview to the dry run, and test quiet hours that wrap past midnight.</p>
+</blockquote>
+<p><strong>Product</strong> Menux · <strong>Source</strong> Nightshift <code>cmd/nightshift/commands/run.go</code> (<code>buildPreflight</code>), <code>preview.go</code> and <code>internal/scheduler/scheduler.go</code> (<code>Window.Contains</code>, <code>NextRuns</code>) (MIT, read at <code>9f23bca</code>) [R], Menux feature guide 4.4 and 5.2 · <strong>Status</strong> candidate · <strong>Depends</strong> — · <strong>Decision</strong> none · <strong>Evidence</strong> [R] [V✓] [U]</p>
+<p><strong>What.</strong> Three additions. First, a list of what <strong>will not run and why</strong> (disabled, paused, inside quiet hours, over budget, already running, missing permission); Nightshift prints per-project skip reasons such as "already processed today" [R]. Second, a preview of the next N scheduled runs with the exact prompt each would send; Nightshift's <code>preview</code> renders the prompts and can write them to files [R]. Third, tests for a quiet-hours window that wraps midnight (22:00 to 06:00) and for days with a daylight-saving change; Nightshift's <code>Window.Contains</code> supports a wrapping window with a time zone [R].</p>
+<p><strong>Why.</strong> The dry-run report of section 4.4 lists reads, writes, approvals, tiers, estimated usage and blocked permissions, but no skipped runs and no preview of future runs [V✓ read]. Section 5.2 lists time zones and daylight saving but not how a window that wraps midnight behaves; quiet hours appear in the spec fields and in the run-orchestration steps (<code>menux_feature_guide.md</code> lines 249 and 515) [V✓]. An unattended product loses trust fast when a run silently does not happen.</p>
+<p><strong>Where.</strong> Menux guide 4.4, 5.2 and 7.2 step 2 (the chapters were not edited). No Menux code exists yet.</p>
+<p><strong>How.</strong></p>
+<ol>
+<li>Write the skip-reason list once and use it both in the scheduler's decision and in the report.</li>
+<li>Add the skipped list and the next-N preview to the dry-run report spec.</li>
+<li>Write a table test for the window: 22:00 to 06:00 at 23:30, 05:59, 06:00 and 12:00; across a daylight-saving change; and a window whose start equals its end.</li>
+<li>Take the budget reason from UB-119.</li>
+</ol>
+<p><strong>Done when.</strong> For a paused automation, one inside quiet hours and one over budget, the report names each reason. The preview of the next three runs matches what the scheduler later does. The window table passes.</p>
+<p><strong>Notes.</strong> Nightshift has no missed-run handling [R], so section 5.3 of the Menux guide is ahead of it. One maintainer, and the last commit is from 2026-08-19.</p></article><div class="toc"><b>On this page</b><a class="t2" href="#0-at-a-glance">0. At a glance</a><a class="t2" href="#1-register">1. Register</a><a class="t2" href="#2-batches">2. Batches</a><a class="t2" href="#3-how-to-add-features-the-patch-recipe">3. How to add features (the patch recipe)</a><a class="t2" href="#4-field-vocabulary-and-rules">4. Field vocabulary and rules</a><a class="t2" href="#5-where-the-original-upgrade-plan-went">5. Where the original upgrade plan went</a><a class="t2" href="#6-considered-not-added">6. Considered, not added</a><a class="t2" href="#7-sources-register">7. Sources register</a><a class="t2" href="#8-decision-log">8. Decision log</a><a class="t2" href="#batch-b01-2026-11-24-upgrade-plan-and-verified-spec-of-21-nov-2026-minus-the-finished-sx-series">Batch B01 (2026-11-24): Upgrade plan and verified spec of 21 ...</a><a class="t3" href="#ub-001-move-the-web-app-from-nextjs-14-to-a-supported-line-l">UB-001: Move the web app from Next.js 14 to a supported line (L)</a><a class="t3" href="#ub-002-decide-pillow-against-moviepy-then-act-m">UB-002: Decide Pillow against moviepy, then act (M)</a><a class="t3" href="#ub-003-move-e2b-bracex-and-wcmatch-together-m">UB-003: Move e2b, bracex and wcmatch together (M)</a><a class="t3" href="#ub-004-put-the-caddy-config-in-the-repo-and-set-the-edge-limits-m">UB-004: Put the Caddy config in the repo and set the edge lim...</a><a class="t3" href="#ub-005-block-cloud-metadata-and-link-local-addresses-at-the-host-firewall-s">UB-005: Block cloud-metadata and link-local addresses at the ...</a><a class="t3" href="#ub-006-run-url-fetches-behind-an-egress-proxy-or-in-the-sandbox-m">UB-006: Run URL fetches behind an egress proxy or in the sand...</a><a class="t3" href="#ub-007-audit-every-other-server-side-fetch-of-a-user-influenced-url-m">UB-007: Audit every other server-side fetch of a user-influen...</a><a class="t3" href="#ub-008-per-user-ingest-quotas-m">UB-008: Per-user ingest quotas (M)</a><a class="t3" href="#ub-009-daily-ingest-cost-cap-tied-to-the-usage-ledger-m">UB-009: Daily ingest cost cap tied to the usage ledger (M)</a><a class="t3" href="#ub-010-cap-voice-length-before-transcribing-s">UB-010: Cap voice length before transcribing (S)</a><a class="t3" href="#ub-011-re-set-the-size-caps-with-a-cost-model-s">UB-011: Re-set the size caps with a cost model (S)</a><a class="t3" href="#ub-012-turn-the-report-only-csp-into-an-enforced-one-m">UB-012: Turn the report-only CSP into an enforced one (M)</a><a class="t3" href="#ub-013-a-small-blocking-promptfoo-gate-m">UB-013: A small blocking promptfoo gate (M)</a><a class="t3" href="#ub-014-run-the-promptfoo-red-team-with-a-two-tenant-provider-m">UB-014: Run the promptfoo red-team with a two-tenant provider...</a><a class="t3" href="#ub-015-first-strix-run-on-staging-m">UB-015: First Strix run on staging (M)</a><a class="t3" href="#ub-016-property-tests-with-hypothesis-m">UB-016: Property tests with Hypothesis (M)</a><a class="t3" href="#ub-017-nightly-api-fuzzing-with-schemathesis-m">UB-017: Nightly API fuzzing with Schemathesis (M)</a><a class="t3" href="#ub-018-add-cost-per-task-and-web-product-scenarios-to-the-load-harness-m">UB-018: Add cost-per-task and web-product scenarios to the lo...</a><a class="t3" href="#ub-019-a-practice-lab-on-your-own-machine-a-small-fastapi-app-behind-caddy-s">UB-019: A practice lab on your own machine: a small FastAPI a...</a><a class="t3" href="#ub-020-pre-audit-package-for-the-daemon-m">UB-020: Pre-audit package for the daemon (M)</a><a class="t3" href="#ub-021-sbom-on-release-and-a-licence-allow-list-gate-m">UB-021: SBOM on release, and a licence allow-list gate (M)</a><a class="t3" href="#ub-022-pin-scanner-binaries-and-images-by-digest-s">UB-022: Pin scanner binaries and images by digest (S)</a><a class="t3" href="#ub-023-lurkr-as-an-advisory-ci-step-s">UB-023: Lurkr as an advisory CI step (S)</a><a class="t3" href="#ub-024-dependabot-for-the-docker-images-xs">UB-024: Dependabot for the Docker images (XS)</a><a class="t3" href="#ub-025-security-headers-for-the-book-site-xs">UB-025: Security headers for the book site (XS)</a><a class="t3" href="#ub-026-record-the-fix-patch-guide-in-the-book-s">UB-026: Record the fix patch guide in the book (S)</a><a class="t3" href="#ub-027-refresh-the-book-after-the-fixes-and-upgrades-m">UB-027: Refresh the book after the fixes and upgrades (M)</a><a class="t3" href="#ub-028-verify-on-stop-in-the-agent-loop-m">UB-028: Verify-on-stop in the agent loop (M)</a><a class="t3" href="#ub-029-skills-loader-for-m2c-m">UB-029: Skills loader for M2C (M)</a><a class="t3" href="#ub-030-add-promptfoos-coding-agent-risk-categories-to-the-q07-corpus-and-list-the-gaps-s">UB-030: Add promptfoo&#x27;s coding-agent risk categories to the Q...</a><a class="t3" href="#ub-031-golden-tasks-for-the-coding-agent-m">UB-031: Golden tasks for the coding agent (M)</a><a class="t3" href="#ub-032-local-mcp-client-for-m2c-l">UB-032: Local MCP client for M2C (L)</a><a class="t3" href="#ub-033-deferred-tool-loading-with-search-over-tool-specs-m">UB-033: Deferred tool loading with search over tool specs (M)</a><a class="t3" href="#ub-034-offer-codebase-memory-mcp-as-an-optional-local-server-s">UB-034: Offer codebase-memory-mcp as an optional local server...</a><a class="t3" href="#ub-035-rehearse-mcp-attacks-against-m2c-with-a-red-team-tool-you-still-have-to-name-s">UB-035: Rehearse MCP attacks against M2C with a red-team tool...</a><a class="t3" href="#ub-036-stuck-detection-beyond-identical-failures-m">UB-036: Stuck detection beyond identical failures (M)</a><a class="t3" href="#ub-037-mid-turn-user-steering-m">UB-037: Mid-turn user steering (M)</a><a class="t3" href="#ub-038-an-instruction-hierarchy-contract-in-the-system-prompt-s">UB-038: An instruction-hierarchy contract in the system promp...</a><a class="t3" href="#ub-039-observe-mode-before-enforce-mode-for-new-policy-rules-m">UB-039: Observe mode before enforce mode for new policy rules...</a><a class="t3" href="#ub-040-store-sandbox-denials-and-explain-them-to-the-model-m">UB-040: Store sandbox denials and explain them to the model (M)</a><a class="t3" href="#ub-041-signed-narrowing-grants-for-subagents-l">UB-041: Signed, narrowing grants for subagents (L)</a><a class="t3" href="#ub-042-compaction-that-re-injects-the-task-goal-with-a-lossless-log-m">UB-042: Compaction that re-injects the task goal, with a loss...</a><a class="t3" href="#ub-043-an-independent-verifier-context-and-step-graph-validation-l">UB-043: An independent verifier context and step-graph valida...</a><a class="t3" href="#ub-044-plan-mode-that-is-structural-plus-a-spec-first-interview-m">UB-044: Plan mode that is structural, plus a spec-first inter...</a><a class="t3" href="#ub-045-a-precision-first-review-command-l">UB-045: A precision-first review command (L)</a><a class="t3" href="#ub-046-add-a-hash-chain-to-the-local-event-store-s">UB-046: Add a hash chain to the local event store (S)</a><a class="t3" href="#ub-047-menux-memory-store-with-sources-validity-and-fts5-m">UB-047: Menux memory store with sources, validity and FTS5 (M)</a><a class="t3" href="#ub-048-trust-rule-and-a-review-queue-for-new-memories-m">UB-048: Trust rule and a review queue for new memories (M)</a><a class="t3" href="#ub-049-correcting-a-source-retires-its-dependents-and-deletes-cascade-m">UB-049: Correcting a source retires its dependents, and delet...</a><a class="t3" href="#ub-050-show-the-working-memory-before-a-task-and-report-what-was-used-m">UB-050: Show the working memory before a task, and report wha...</a><a class="t3" href="#ub-051-retention-scores-and-hot-warm-and-cold-tiers-m">UB-051: Retention scores and hot, warm and cold tiers (M)</a><a class="t3" href="#ub-052-learned-workflows-per-site-memory-a-lesson-writer-and-a-no-model-replay-l">UB-052: Learned workflows: per-site memory, a lesson writer a...</a><a class="t3" href="#ub-053-crawl4ai-as-an-optional-web-reader-s">UB-053: crawl4ai as an optional web reader (S)</a><a class="t3" href="#ub-054-a-capability-listing-command-xs">UB-054: A capability-listing command (XS)</a><a class="t3" href="#ub-055-a-blender-skill-pack-m">UB-055: A Blender skill pack (M)</a><a class="t3" href="#ub-056-an-independent-claim-check-pass-for-research-reports-m">UB-056: An independent claim-check pass for research reports (M)</a><a class="t3" href="#ub-057-generation-that-survives-a-closed-tab-l">UB-057: Generation that survives a closed tab (L)</a><a class="t3" href="#ub-058-project-based-learning-with-an-ai-tutor-milestone-by-milestone-l">UB-058: Project-based learning with an AI tutor, milestone by...</a><a class="t3" href="#ub-059-chat-about-any-slide-element-m">UB-059: Chat about any slide element (M)</a><a class="t3" href="#ub-060-course-level-undo-m">UB-060: Course-level undo (M)</a><a class="t3" href="#ub-061-export-to-pptx-and-html-m">UB-061: Export to PPTX and HTML (M)</a><a class="t3" href="#ub-062-a-knowledge-base-with-mentions-m">UB-062: A knowledge base with @-mentions (M)</a><a class="t3" href="#ub-063-use-openmaics-published-advisories-as-a-free-test-checklist-s">UB-063: Use OpenMAIC&#x27;s published advisories as a free test ch...</a><a class="t3" href="#ub-064-a-repeatable-skills-pipeline-select-scan-rewrite-evaluate-label-regress-m">UB-064: A repeatable skills pipeline: select, scan, rewrite, ...</a><a class="t3" href="#ub-065-growth-tab-seed-skills-from-marketingskills-m">UB-065: Growth tab seed skills from marketingskills (M)</a><a class="t3" href="#ub-066-research-and-notebooks-seeds-from-scientific-agent-skills-m">UB-066: Research and notebooks seeds from scientific-agent-sk...</a><a class="t3" href="#ub-067-m2c-built-in-skills-and-a-behaviour-baseline-m">UB-067: M2C built-in skills and a behaviour baseline (M)</a><a class="t3" href="#ub-068-security-reviewer-prompts-and-a-vetted-security-skills-library-m">UB-068: Security reviewer prompts and a vetted security skill...</a><a class="t3" href="#ub-069-role-ideas-from-gstack-and-bmad-s">UB-069: Role ideas from gstack and BMAD (S)</a><a class="t3" href="#ub-070-an-optional-writing-quality-pass-from-humanizer-s">UB-070: An optional writing-quality pass from humanizer (S)</a><a class="t3" href="#ub-071-the-overhang-and-draft-check-in-the-mechanical-engine-m">UB-071: The overhang and draft check in the mechanical engine...</a><a class="t3" href="#ub-072-compare-text-to-cads-per-process-rules-with-yours-s">UB-072: Compare text-to-cad&#x27;s per-process rules with yours (S)</a><a class="t3" href="#ub-073-spike-can-build123d-replace-freecad-inside-the-e2b-template-m">UB-073: Spike: can build123d replace FreeCAD inside the E2B t...</a><a class="t3" href="#ub-074-an-analyse-this-part-stress-check-l">UB-074: An &quot;analyse this part&quot; stress check (L)</a><a class="t3" href="#ub-075-cost-experiments-before-adopting-any-compressor-or-router-m">UB-075: Cost experiments before adopting any compressor or ro...</a><a class="t3" href="#ub-076-design-and-build-techniques-from-impeccable-taste-skill-and-ui-ux-pro-max-m">UB-076: Design and build techniques from impeccable, taste-sk...</a><a class="t3" href="#ub-077-screenshot-to-code-for-the-wireframe-flow-m">UB-077: Screenshot-to-code for the wireframe flow (M)</a><a class="t3" href="#ub-078-a-diagram-generator-from-diagram-design-m">UB-078: A diagram generator from diagram-design (M)</a><a class="t3" href="#ub-079-spike-html-to-deterministic-video-with-hyperframes-m">UB-079: Spike: HTML to deterministic video with hyperframes (M)</a><a class="t3" href="#ub-080-study-slide-generation-references-s">UB-080: Study slide-generation references (S)</a><a class="t2" href="#batch-b02-2026-11-24-rust-anything-and-fast-anything-from-a-trial-on-m2c">Batch B02 (2026-11-24): rust-anything and fast-anything, from...</a><a class="t3" href="#ub-081-cross-check-the-mg-z10-spike-with-rust-anything-m">UB-081: Cross-check the MG-Z10 spike with rust-anything (M)</a><a class="t3" href="#ub-082-port-only-profiled-hot-functions-with-fast-anything-m">UB-082: Port only profiled hot functions with fast-anything (M)</a><a class="t3" href="#ub-083-break-the-import-cycle-so-m2c-units-can-be-bridged-one-by-one-m">UB-083: Break the import cycle so m2c units can be bridged on...</a><a class="t2" href="#batch-b03-2026-11-26-review-of-promptfoo-strix-hypothesis-schemathesis-and-locust">Batch B03 (2026-11-26): Review of promptfoo, Strix, Hypothesi...</a><a class="t3" href="#ub-084-record-what-a-run-created-so-undo-and-approvals-touch-only-that-s">UB-084: Record what a run created, so undo and approvals touc...</a><a class="t2" href="#batch-b04-2026-11-26-review-of-gemini-cli-hermes-agent-mistral-vibe-and-codex">Batch B04 (2026-11-26): Review of gemini-cli, hermes-agent, m...</a><a class="t3" href="#ub-085-switch-off-core-dumps-and-debugger-attach-for-the-m2c-client-at-start-xs">UB-085: Switch off core dumps and debugger attach for the M2C...</a><a class="t3" href="#ub-086-session-goal-mode-with-a-token-budget-and-a-no-progress-stop-m">UB-086: Session goal mode with a token budget and a no-progre...</a><a class="t3" href="#ub-087-one-helper-that-frames-text-the-model-must-treat-as-data-s">UB-087: One helper that frames text the model must treat as d...</a><a class="t2" href="#batch-b05-2026-11-26-review-of-opencode-pi-tenuo-and-prismor">Batch B05 (2026-11-26): Review of OpenCode, Pi, Tenuo and Pri...</a><a class="t3" href="#ub-088-reject-repeated-json-keys-in-tool-arguments-xs">UB-088: Reject repeated JSON keys in tool arguments (XS)</a><a class="t3" href="#ub-089-ask-before-the-agent-edits-its-own-instruction-files-s">UB-089: Ask before the agent edits its own instruction files (S)</a><a class="t3" href="#ub-090-keep-the-full-tool-output-in-a-file-the-model-can-read-later-m">UB-090: Keep the full tool output in a file the model can rea...</a><a class="t3" href="#ub-091-canary-files-that-raise-an-alarm-when-the-agent-opens-them-s">UB-091: Canary files that raise an alarm when the agent opens...</a><a class="t3" href="#ub-092-credentials-the-model-can-use-but-never-see-m">UB-092: Credentials the model can use but never see (M)</a><a class="t3" href="#ub-093-prove-a-skill-or-prompt-change-helps-with-paired-with-and-without-evals-m">UB-093: Prove a skill or prompt change helps, with paired wit...</a><a class="t3" href="#ub-094-heal-half-written-markdown-while-a-reply-streams-s">UB-094: Heal half-written Markdown while a reply streams (S)</a><a class="t3" href="#ub-095-every-guard-fails-closed-proved-by-one-crash-test-per-guard-s">UB-095: Every guard fails closed, proved by one crash test pe...</a><a class="t2" href="#batch-b06-2026-11-26-review-of-sandbox-runtime-codebase-memory-mcp-django-and-argus">Batch B06 (2026-11-26): Review of sandbox-runtime, codebase-m...</a><a class="t3" href="#ub-096-close-the-sandboxs-protected-path-gaps-more-names-absent-paths-nested-repos-m">UB-096: Close the sandbox&#x27;s protected-path gaps: more names, ...</a><a class="t2" href="#batch-b07-2026-11-27-review-of-open-code-review-mixdog-cordum-preloop-caura-and-orca">Batch B07 (2026-11-27): Review of open-code-review, mixdog, c...</a><a class="t3" href="#ub-097-collapse-repeated-and-noisy-tool-output-before-it-is-sent-again-s">UB-097: Collapse repeated and noisy tool output before it is ...</a><a class="t3" href="#ub-098-a-static-gate-on-the-code-paths-that-can-step-around-row-level-security-m">UB-098: A static gate on the code paths that can step around ...</a><a class="t3" href="#ub-099-destructive-git-commands-ask-even-when-an-allow-rule-matches-s">UB-099: Destructive git commands ask even when an allow rule ...</a><a class="t3" href="#ub-100-a-drafting-eval-for-the-menux-planner-m">UB-100: A drafting eval for the Menux Planner (M)</a><a class="t2" href="#batch-b08-2026-11-27-review-of-mnemosyne-memosync-agentmemory-mempalace-claude-mem-and-graphiti">Batch B08 (2026-11-27): Review of Mnemosyne, MemoSync, agentm...</a><a class="t3" href="#ub-101-a-near-duplicate-filter-for-the-nightly-consolidation-job-s">UB-101: A near-duplicate filter for the nightly consolidation...</a><a class="t3" href="#ub-102-an-import-can-never-carry-its-own-provenance-xs">UB-102: An import can never carry its own provenance (XS)</a><a class="t3" href="#ub-103-text-marked-private-is-never-stored-xs">UB-103: Text marked private is never stored (XS)</a><a class="t3" href="#ub-104-re-check-stored-memory-against-todays-secret-rules-s">UB-104: Re-check stored memory against today&#x27;s secret rules (S)</a><a class="t3" href="#ub-105-memory-checkup-conflicts-and-staleness-each-with-a-reason-m">UB-105: Memory checkup: conflicts and staleness, each with a ...</a><a class="t3" href="#ub-106-one-memory-test-pack-written-as-data-that-every-memory-feature-must-pass-s">UB-106: One memory test pack, written as data, that every mem...</a><a class="t3" href="#ub-107-four-read-first-checks-before-borrowing-more-from-the-memory-repos-s">UB-107: Four read-first checks before borrowing more from the...</a><a class="t2" href="#batch-b09-2026-11-27-review-of-webcmd-crawl4ai-agent-desktop-browser-use-and-agent-reach">Batch B09 (2026-11-27): Review of webcmd, crawl4ai, agent-des...</a><a class="t3" href="#ub-108-correct-four-places-in-the-menux-guide-from-the-agent-desktop-131-re-read-xs">UB-108: Correct four places in the Menux guide from the agent...</a><a class="t3" href="#ub-109-add-webcmds-redaction-cases-to-the-mg-z04-vectors-and-check-an-ntlm-gap-xs">UB-109: Add webcmd&#x27;s redaction cases to the MG-Z04 vectors an...</a><a class="t3" href="#ub-110-warn-when-a-clipped-page-looks-like-a-bot-check-or-a-consent-wall-s">UB-110: Warn when a clipped page looks like a bot check or a ...</a><a class="t3" href="#ub-111-a-browser-tool-returns-only-what-changed-within-a-budget-m">UB-111: A browser tool returns only what changed, within a bu...</a><a class="t3" href="#ub-112-run-tools-that-keep-a-login-with-a-private-home-directory-s">UB-112: Run tools that keep a login with a private home direc...</a><a class="t2" href="#batch-b10-2026-11-29-review-of-uncut-openhands-zeroshot-ouroboros-and-nightshift">Batch B10 (2026-11-29): Review of UNCUT, OpenHands, zeroshot,...</a><a class="t3" href="#ub-113-let-the-agent-ask-for-a-secret-without-the-model-ever-seeing-it-s">UB-113: Let the agent ask for a secret without the model ever...</a><a class="t3" href="#ub-114-reserve-the-cost-before-each-model-call-and-never-record-an-unknown-cost-as-zero-m">UB-114: Reserve the cost before each model call and never rec...</a><a class="t3" href="#ub-115-tell-the-model-when-a-tool-argument-was-ignored-or-refused-s">UB-115: Tell the model when a tool argument was ignored or re...</a><a class="t3" href="#ub-116-browser-tests-of-the-web-app-against-a-scripted-fake-model-m">UB-116: Browser tests of the web app against a scripted fake ...</a><a class="t3" href="#ub-117-check-whether-a-detached-grandchild-survives-m2cs-command-kill-s">UB-117: Check whether a detached grandchild survives M2C&#x27;s co...</a><a class="t3" href="#ub-118-report-step-limit-and-repeated-failure-stops-in-headless-mode-as-what-they-are-xs">UB-118: Report step-limit and repeated-failure stops in headl...</a><a class="t3" href="#ub-119-keep-part-of-the-shared-pool-free-for-interactive-use-when-menux-runs-s">UB-119: Keep part of the shared pool free for interactive use...</a><a class="t3" href="#ub-120-show-why-a-menux-run-will-not-happen-and-what-runs-next-before-it-runs-s">UB-120: Show why a Menux run will not happen, and what runs n...</a></div></div></main><small class="mm-built">Private. Built 2026-11-29 from commit 8164dca.</small><script id="bk-chapter-script">
 (function(){
   // Reading progress bar
   var bar = document.querySelector('.bk-progress');
@@ -5124,5 +5482,5 @@ git format-patch -1 --stdout &gt; UB-BNN_short-name.patch
     });
   }
 })();
-</script><script type="module" src="assets/js/shell.js"></script><!-- source: data/docs/upgrade_backlog.md sha256=9a1a8046264988305bbeaa5820b88d2c21ed5c8a7dc332e4c55b835c30d9420a -->
+</script><script type="module" src="assets/js/shell.js"></script><!-- source: data/docs/upgrade_backlog.md sha256=64d912bb2296fd9fd9967a46181c4c7f6d52ccd647c146f8b11e52c45c92d77c -->
 </body></html>
