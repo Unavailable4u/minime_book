@@ -14,16 +14,16 @@ This file is the one place where every feature you might build later is written 
 
 *Generated from the entries by `python scripts/check_backlog.py --write`. Do not edit by hand.*
 
-**164 features** in 19 batches: 155 candidate · 0 accepted · 0 building · 1 done · 5 parked · 3 dropped.
+**165 features** in 20 batches: 156 candidate · 0 accepted · 0 building · 1 done · 5 parked · 3 dropped.
 
 | Product | candidate | accepted | building | done | parked | dropped | Total |
 |---|---|---|---|---|---|---|---|
-| MiniMe | 67 | 0 | 0 | 1 | 2 | 1 | 71 |
+| MiniMe | 68 | 0 | 0 | 1 | 2 | 1 | 72 |
 | M2C | 44 | 0 | 0 | 0 | 2 | 0 | 46 |
 | Menux | 19 | 0 | 0 | 0 | 1 | 2 | 22 |
 | Shared | 21 | 0 | 0 | 0 | 0 | 0 | 21 |
 | Book | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
-| **All** | **155** | **0** | **0** | **1** | **5** | **3** | **164** |
+| **All** | **156** | **0** | **0** | **1** | **5** | **3** | **165** |
 
 ## 1. Register
 
@@ -102,11 +102,11 @@ This file is the one place where every feature you might build later is written 
 | UB-069 | Role ideas from gstack and BMAD | Take only the process ideas your roles lack, and measure each against a plain prompt; do not import in bulk. | MiniMe | gstack, BMAD-METHOD [R], gstack commit `2fae1d78d` and `CHANGELOG.md` (read at `306ff23b9`) [R] | S | candidate | B01 |
 | UB-070 | An optional writing-quality pass from humanizer | A style pass that removes AI-writing tells, for quality and not for concealment. | MiniMe | humanizer [R], academic-research-skills style calibration (CC BY-NC 4.0, read at `2788be4`: idea only) [R] | S | candidate | B01 |
 | UB-071 | The overhang and draft check in the mechanical engine | The one manufacturability check the code itself says is missing. | MiniMe | Spec P3 (the module's own docstring) | M | candidate | B01 |
-| UB-072 | Compare text-to-cad's per-process rules with yours | Read its machining, sheet-metal, moulding and 3D-printing rule sets and adopt the rules you lack. | MiniMe | text-to-cad (MIT as reported) [R], Plan 6.5 | S | candidate | B01 |
+| UB-072 | Compare text-to-cad's per-process rules with yours | Read its machining, sheet-metal, moulding and 3D-printing rule sets and adopt the rules you lack. | MiniMe | text-to-cad (MIT, `LICENSE` read at `981d0f87`) [R], Plan 6.5 | S | candidate | B01 |
 | UB-073 | Spike: can build123d replace FreeCAD inside the E2B template? | Measure install size, cold start, STEP and STL output and determinism. | MiniMe | text-to-cad (build123d route) [R], Spec P3 | M | candidate | B01 |
 | UB-074 | An "analyse this part" stress check | A possible future capability using CalculiX-style stress analysis. | MiniMe | text-to-cad (stress checks via CalculiX) [R], Plan 6.5 | L | parked | B01 |
 | UB-075 | Cost experiments before adopting any compressor or router | Replay real traces with and without output compression, terse agent messages and cheaper models, and compare cost and quality. | Shared | Spec P4, Plan 6.6 (headroom, caveman, Mixdog), Gemini CLI `routing/strategies/numericalClassifierStrategy.ts` (Apache-2.0, read at `60f8082`) [R], Preloop `backend/preloop/services/replay_harness.py` and `replay_savings_service.py` (Apache-2.0, read at `8c17f51c`) [R], Mixdog `docs/auto-reasoning-effort.md` (Apache-2.0, `8382c929`) [README], LLMLingua (MIT, read at `2c6af3f`) [R] | M | candidate | B01 |
-| UB-076 | Design and build techniques from impeccable, taste-skill and ui-ux-pro-max | Adopt techniques (not code) such as a command vocabulary of polish, bolder, critique and audit, and test them. | MiniMe | impeccable, taste-skill, ui-ux-pro-max-skill [README], gstack `lib/design-lint/` (MIT with Apache-2.0 and MIT derived parts, read at `306ff23b9`) [R] | M | candidate | B01 |
+| UB-076 | Design and build techniques from impeccable, taste-skill and ui-ux-pro-max | Adopt techniques (not code) such as a command vocabulary of polish, bolder, critique and audit, and test them. | MiniMe | impeccable (Apache-2.0, `2fc5e1459`), taste-skill (MIT, `952435f`), ui-ux-pro-max-skill (MIT, `9086b92`) [R] [README], gstack `lib/design-lint/` (MIT with Apache-2.0 and MIT derived parts, read at `306ff23b9`) [R] | M | candidate | B01 |
 | UB-077 | Screenshot-to-code for the wireframe flow | Use ideas from screenshot-to-code to turn an uploaded image into a first wireframe. | MiniMe | screenshot-to-code (MIT, `LICENSE` read at `f2e5bbdd`) [R], `eo/registry.py` wireframe brief [V✓] | M | candidate | B01 |
 | UB-078 | A diagram generator from diagram-design | One self-contained HTML plus SVG file per diagram, across many diagram types. | MiniMe | diagram-design (51 types as reported), archify (already in the book pipeline) [README] | M | dropped | B01 |
 | UB-079 | Spike: HTML to deterministic video with hyperframes | Test whether hyperframes could replace moviepy in the video overview builder. | MiniMe | hyperframes (Apache-2.0, read at `4fca68b`) [R] | M | candidate | B01 |
@@ -195,6 +195,7 @@ This file is the one place where every feature you might build later is written 
 | UB-162 | Real-terminal golden screens for the M2C UI | Run the M2C terminal UI in a fixed-size tmux pane and save the screen as text, so a rendering change shows up as a diff. Low priority. | M2C | brainless `tools/capture/capture.py` (MIT, read at `25ee66a2`) [R] | M | candidate | B18 |
 | UB-163 | Neutralise spreadsheet formulas and bare carriage returns in every export | Text from models, web pages and users must stay text in Excel and calendar apps: guard the CSV, XLSX and ICS writers. | MiniMe | Orca AI Incident Archive `scripts/export_safety.py` and `scripts/test_security.py` (CC BY 4.0 covers the compilation; the scripts carry no licence of their own, so ideas only) [R], my idea for the XLSX and ICS parts | S | candidate | B19 |
 | UB-164 | Six read-first checks before borrowing more from the B19 repos | Six ideas rest on a docs file, a README or a list line; read the named files before any becomes a feature. | Shared | SkillsBench, Orca AI Incident Archive, LLMLingua and awesome-selfhosted (licences read, see section 7) | S | candidate | B19 |
+| UB-165 | Say "not checked" apart from "passed" in the manufacturability report | Today the report says `passed` when no check ran; a third state keeps "nothing was checked" from reading as "all good". | MiniMe | text-to-cad `packages/cad/src/cad/_internal/dfm/README.md` (MIT, read at `981d0f87`) [R], my idea for the fields [U] | S | candidate | B20 |
 
 ## 2. Batches
 
@@ -221,6 +222,7 @@ This file is the one place where every feature you might build later is written 
 | B17 | 2026-11-29 | Review of caveman, hyperframes, open-slide and ppt-master | 5 | UB-149 to UB-153 |
 | B18 | 2026-11-29 | Review of OpenMontage, openvid, brainless and 15 repos from the awesome-agents list | 9 | UB-154 to UB-162 |
 | B19 | 2026-11-29 | Review of awesome-selfhosted, Orca AI Incident Archive, SkillsBench and LLMLingua | 2 | UB-163 to UB-164 |
+| B20 | 2026-11-29 | Review of text-to-cad, impeccable, taste-skill and ui-ux-pro-max-skill | 1 | UB-165 |
 
 ## 3. How to add features (the patch recipe)
 
@@ -645,6 +647,21 @@ The "upgrade plan" (21 Nov 2026) and its "verified spec" were split three ways. 
 | Orca archive: offline page, seven-language mirror, regional slices | Not relevant to the products | never |
 | SkillsBench bundled skills (232 `SKILL.md` under `tasks/`) | Mixed provenance, like the ECC row. 27 identical `LICENSE.txt` files across `tasks/` and `tasks-extra/` give Anthropic's all-rights-reserved terms for copied docx, pdf, pptx and xlsx skills; a few others are MIT [R]. Read only | a single skill is rewritten as a seed (UB-064) |
 | SkillsBench runner (`bench`, BenchFlow), AgentBeats bridge, leaderboard sync, metrics dashboard, skills-ecosystem research | Tooling for their own benchmark; the research files are directory counts from January 2026 [README]. The runner needs benchflow, Docker or Modal, Python 3.12 and API keys. UB-031 takes the task shape only | you want to run their benchmark against M2C |
+| text-to-cad warm engine workers and local CAD server | A long-lived local service; MiniMe runs one throwaway E2B sandbox per job. Only the cold-versus-warm measurement is taken (UB-073) [R: `cad_server/engine/docs/server-and-workers.md`] | UB-073 shows cold start is the cost |
+| text-to-cad `cad` package as a dependency | Its extras (build123d, netgen, calculix) and tools are far more than MiniMe needs; take rules and design, not the package. UB-073 tests build123d alone [R: `packages/cad/pyproject.toml`] | UB-073 chooses build123d |
+| text-to-cad CAD viewer and docs site (`packages/ui`, `apps/`) | Front-end code of their product; MiniMe has its own preview | never |
+| impeccable Rust detector, hooks and `PRODUCT.md` / `DESIGN.md` loader as code | Rust and tied to its own pipeline; the hooks run code on the user's machine. UB-076 takes the rule list and writes the checks in Python or JS. The context files are unread (README level) [R] | MG-Z10 says PROCEED and M2C wants a front-end lint |
+| impeccable browser extension | Asks for the `debugger` permission and every site (`<all_urls>`) [R: manifest]. MiniMe's preview has its own inspector, `frontend/app/lib/preview/wireframeInspect.js` [V✓] | never |
+| impeccable hosted catalog and account (`api.impeccable.style`) | A network service and an account for a thing MiniMe keeps in `backend/eo/skill_library.py` [V✓] | never |
+| impeccable `consent-rules.js` | MPL-2.0 (file-level copyleft), copied from DuckDuckGo autoconsent, inside an Apache-2.0 repository [R: `NOTICE.md`] | never |
+| taste-skill media (photos, icons, scenes under `skills/taste-skill/assets/`) | Mixed terms: photos from Wikimedia and Unsplash, and 462 of 928 icons marked `trademark: true` [R: `icons-credits.json`] | never |
+| taste-skill `consistency.mjs` | Opens the page in a real Chrome profile and has about thirty flags; a different class of tool from a lint. Its list of faults is input for UB-076 rules, read-only [R: header] | a rendered-page check is wanted |
+| taste-skill Stop hook in skill frontmatter | The M2C loader keeps only the keys B12 lists, and the stop cap belongs to the loop (UB-028, UB-029) | never |
+| ui-ux-pro-max npm installer (`cli/`) | Copies files into the user's agent folders; MiniMe and M2C ship their own skills | never |
+| ui-ux-pro-max style, colour, font and product catalogues | The repo is MIT, but each catalogue row's own source is in `data-provenance.json` and a font licence list: read the record before a row ships. No lift is shown yet (UB-076 step 6) | UB-076 step 5 shows a lift |
+| ui-ux-pro-max design-system generator (`ui-reasoning.csv`, `design_system.py`) | A rule table that maps a product type to a style. Worth a test only after UB-076's lint works [R: file names; logic not traced] | UB-076 step 5 shows a lift |
+| ui-ux-pro-max relevance evaluation with held-out splits | Already planned: UB-093 keeps cases back and runs a dry run (B15); one check added in B20 | never |
+| ui-ux-pro-max freshness policy (365 and 90 days) as a feature | The idea is used in UB-064 for seed skills. Section 7 of this file has no recheck-date column and `scripts/check_backlog.py` would need a schema change | section 7 grows stale rows |
 
 ## 7. Sources register
 
@@ -726,8 +743,10 @@ One row per source. `Checked` is `—` until you or a session has opened the sou
 | BMAD-METHOD | https://github.com/bmad-code-org/BMAD-METHOD | MIT (root `LICENSE` read at `e435a225`; every version with text in its history is MIT; no nested licence file); name and logos not licensed (`TRADEMARK.md`) | LEARN | UB-043, UB-044, UB-045, UB-056, UB-067, UB-069, UB-093 | licence read 2026-11-27; read from source, not run |
 | ECC | https://github.com/affaan-m/ECC | root MIT (read at `4adeee67`, one commit in its history). Nested: `skills/osint-investigation` is CC BY-SA 4.0; `context-and-decisions` (three copies) is MIT, Matt Pocock; `pi/core` and `skills/taste-application/scripts` are MIT | LEARN (check each file) | UB-045, UB-048, UB-064, UB-089, UB-093, UB-099 | root and nested licence files read 2026-11-27 to 29; headers of other files not all checked; read from source, not run |
 | humanizer | — | not stated | LEARN | UB-070 | — |
-| text-to-cad | — | MIT | LEARN, spike | UB-072, UB-073, UB-074 | — |
-| impeccable, taste-skill, ui-ux-pro-max-skill | — | not stated | LEARN | UB-076 | — |
+| text-to-cad | https://github.com/earthtojake/text-to-cad | MIT (`LICENSE` read at `981d0f87`, Thompson Labs LLC; `skills/fea/LICENSE` is also MIT). The stress skill uses CalculiX, installed from a `cad-ccx` package [R]; CalculiX's own licence was not read | LEARN (rules and design may be copied with the MIT notice; values from their cited sources). 1,540 commits, 123 author names, 33 tags, last commit 2026-11-26, tests present. Usage stats and crash reports are sent by default and are turned off by `DO_NOT_TRACK=1` or `CAD_TELEMETRY=0` [R: `cad_server/cli/telemetry.py`] | UB-071, UB-072, UB-073, UB-074, UB-165, section 6 | licence read 2026-11-29; read from source, nothing installed or run |
+| impeccable | https://github.com/pbakaus/impeccable | Apache-2.0 (`LICENSE` read at `2fc5e1459`); `consent-rules.js` is MPL-2.0 (`NOTICE.md`) | LEARN (Apache notice if code is copied; never the MPL file). 3,967 commits, 109 author names, 73 tags, last commit 2026-11-26, tests present. Hooks, a hosted catalog and a browser extension were not run | UB-029, UB-064, UB-076, section 6 | licence read 2026-11-29; read from source, nothing run |
+| taste-skill | https://github.com/Leonxlnx/taste-skill | MIT (`LICENSE` read at `952435f`, holder Leonxlnx). Media carry other terms: `icons-credits.json` lists 928 icons, 462 with `trademark: true`; photos from Wikimedia and Unsplash | LEARN (scripts and ideas; not the media). 328 commits, 10 author names, 30 tags, last commit 2026-11-27, few test files. Its gate and checks are Node scripts started by a Stop hook; none was run | UB-028, UB-029, UB-070, UB-076, section 6 | licence read 2026-11-29; credits files read in part, not audited |
+| ui-ux-pro-max-skill | https://github.com/nextlevelbuilder/ui-ux-pro-max-skill | MIT (`LICENSE` read at `9086b92`, holder Next Level Builder); `ui-styling` has its own `LICENSE.txt` (not read in full) and `google-font-licenses.json` lists per-font licences | LEARN (ideas first; read a row's source before shipping data). 327 commits, 49 author names, 137 tags, last commit 2026-11-27, tests present. An npm installer exists; it was not run | UB-064, UB-076, UB-093, section 6 | licence read 2026-11-29; read from source, nothing run |
 | screenshot-to-code | https://github.com/abi/screenshot-to-code | MIT (`LICENSE` read at `f2e5bbdd`, copyright 2023 Abi Raja) | LEARN (code may be copied with the notice kept; its backend pulls in Playwright, Replicate and Gemini clients, so take rules and small functions only) | UB-077, section 6 | licence read 2026-11-29; read from source, not run |
 | diagram-design | https://github.com/cathrynlavery/diagram-design | MIT (`LICENSE` read at `795eec47`); `THIRD_PARTY_LICENSES.md` lists Tabler (MIT), Simple Icons (CC0), log-z/logos (MIT), Devicon (MIT) and Instrument Serif (OFL-1.1); I read only the first part of that file | LEARN (the checker ideas; UB-078 is dropped) | UB-078, UB-147, section 6 | licence read 2026-11-29; read from source, not run |
 | archify | https://github.com/tt-a1i/archify | Apache-2.0 (`LICENSE` read at `d6b0f71f`), with `LICENSE-MIT` for commits before the change; its `NOTICE` says it began from Cocoon-AI/architecture-diagram-generator and makes no new patent grant for earlier contributors; `archify/modules/code-analysis` has its own MIT `LICENSE`; `THIRD_PARTY_NOTICES.md` lists brand marks under CC-BY-SA-3.0, CC-BY-SA-4.0 and CC-BY-NC-SA-4.0 plus trademarks: never copy the brand-mark data into a paid product | in use for the book; LEARN (the clone is 2.0 GB because of its history and holds an `archify.zip` that I did not open) | UB-078, section 6 | licence read 2026-11-29; read from source, not run |
@@ -792,6 +811,7 @@ Every change of status, and every general decision about this backlog. `--set-st
 | 2026-11-29 | UB-080 | candidate -> done | reading note written in batch B17; follow-ups are UB-076, UB-150, UB-151 |
 | 2026-11-29 | — | batch B18 created | four requested repos (OpenMontage, openvid, brainless, the awesome-agents list) and 15 repos from that list read and their licences recorded; the review's recommendations applied as the decisions: entries extended in place (UB-028, UB-031, UB-034, UB-056, UB-075, UB-087, UB-105, UB-106), short paragraphs added to UB-114 and UB-152 instead of duplicates, old drafts UB-154 and UB-156 to UB-162 added as UB-154 and UB-156 to UB-162, UB-155 added as UB-155 (my own finding), 21 rows added to section 6, 15 rows added to section 7 and 3 rewritten. Six corrections to the review recorded in the batch intro. Other chapters not edited; the Menux guide's §5.1, §5.4 and §6.4 need a decision if UB-159 or UB-160 is accepted |
 | 2026-11-29 | — | batch B19 created | four reference repos (awesome-selfhosted, Orca AI Incident Archive, SkillsBench, LLMLingua) read and their licences recorded; the decision table was not filled in, so the review's recommendations were applied as the decisions: existing entries extended in place (UB-016, UB-029, UB-030, UB-031, UB-075, UB-093), UB-163 and UB-164 added, 18 rows added to section 6. Other chapters not edited |
+| 2026-11-29 | — | batch B20 created | four reference repos (text-to-cad, impeccable, taste-skill, ui-ux-pro-max-skill) read and their licences recorded; the decision table was not filled in, so the review's recommendations were applied as the decisions: existing entries extended in place (UB-028, UB-029, UB-064, UB-070, UB-071, UB-072, UB-073, UB-074, UB-076, UB-093), UB-165 added, 15 rows added to section 6, two section 7 rows replaced by four. Other chapters not edited |
 
 ## Batch B01 (2026-11-24): Upgrade plan and verified spec of 21 Nov 2026, minus the finished SX series
 
@@ -1422,6 +1442,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 **Added in B18 (run the check, do not ask for it).** Quarterdeck's verification gates let a task complete only when one of three things holds: the completer gives evidence for each acceptance criterion, a `verify_command` exits 0 in the plan's working folder (default timeout 300 seconds, output tail 4,096 characters), or a human approves; each result is stored as evidence [R `core/src/gates.ts`, Apache-2.0, read at `8903dff9`]. The difference from the ledger above is that the loop runs the command itself instead of asking the model to. If adopted, run it through M2C's sandbox and policy like any shell call, never raw: the Quarterdeck code calls `spawn` directly. It pairs with UB-044's acceptance criteria.
 
+**Added in B20 (a stop check for front-end work, and the user's own words, from taste-skill).** `skills/taste-skill/scripts/gate.mjs` is a finish gate: a build may not end while fixable FAILs remain. It is armed per build (`--start`), runs as an agent's Stop hook (`--hook claude|codex|antigravity`), allows three rounds (`--rounds 3`), and only `--done "<what the user said>"` closes the build, storing the user's words (MIT, read at `952435f`) [R]. Take two things, no code. (a) When the user tells the run to stop or ship as it is, write their sentence into the run's record, so a later stop is not blocked and the log shows why [U]. (b) For a front-end task the verification command can be the lint of UB-076, under the same cap of two continuations. Do not copy the wiring: the gate is a Node script started from a `hooks: Stop:` block in the skill's own frontmatter [R: `skills/taste-skill/SKILL.md` lines 14 to 16], and the M2C loader (UB-029) accepts only the keys B12 lists, so a skill cannot carry a hook; the cap stays in `backend/codeagent/loop.py`.
+
 ### UB-029: Skills loader for M2C (M)
 
 > Load SKILL.md folders (name and description only at start), enforcing allowed-tools as a ceiling.
@@ -1457,6 +1479,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 - an inline map such as `{a: b, c: "x, y"}` is split only outside quotes and brackets.
 
 Write the parser fresh; copying is allowed with the Apache notice, but the file also checks things that concern only OpenHands's catalogue. A dated audit in the same repository says `allowed-tools` is enforced only by claude-code and Pi among the five harnesses it covers, and that Codex injects a skill as user-role text with no trajectory event while the others load it through a tool call [README: `docs/harnesses/skill-invocation-surfaces.md`, an audit of other repos, not checked here]. Step 4 therefore asks for more than most harnesses do. Whether M2C loads a skill through a logged tool call is decided in UB-164, check 1.
+
+**Added in B20 (a hook in a skill's frontmatter is a case to refuse).** taste-skill's `SKILL.md` has a `hooks:` block with a `Stop` hook of `type: command` (timeout 600) that runs `scripts/gate.mjs` [R: `skills/taste-skill/SKILL.md` lines 14 to 16, MIT, read at `952435f`]. B12's list of allowed keys (name, description, license, allowed-tools, metadata, compatibility) already excludes it. Add it to the done-when tests as a fourth hostile case: a skill with `hooks:` loads without the hook, and the loader says one line that the key was ignored [U]. Impeccable's skill files carry `allowed-tools` [R: `.qoder/skills/impeccable/SKILL.md`, Apache-2.0, read at `2fc5e1459`], the ceiling this entry already enforces.
 
 ### UB-030: Add promptfoo's coding-agent risk categories to the Q07 corpus and list the gaps (S)
 
@@ -2380,6 +2404,8 @@ Write the parser fresh; copying is allowed with the Apache notice, but the file 
 
 **Added in B15 (which hidden characters).** ECC's `check-unicode-safety.js` (MIT) [R] lists the ranges for the hidden-Unicode scan of step 2 and has a test file: zero-width characters, bidirectional overrides and isolates, variation selectors and the Unicode tag block. Report file, line and code point, and allow the variation selector that follows an emoji. Run it over seed skills and instruction files. M2C already removes format characters before secret detection (`secrets/redact.py`) and from text before display (`tui/safe.py`) [V✓]; neither scans files in a repo.
 
+**Added in B20 (a skill record that goes stale, from ui-ux-pro-max).** `src/ui-ux-pro-max/data/data-provenance.json` (MIT, read at `9086b92`) has `records` that carry an entity kind, a source file and a source key, and a `freshnessPolicy` of `manual-verifiedDays: 365` and `needs-reviewDays: 90` [R]. A seed skill is vetted once and then ages. In step 5 (label) store `vetted on` and `source read on` for each seed skill, and have the scanner list any skill whose date is older than a limit you choose (their 365 days is a starting point) as `needs review` instead of failing it [U]. Impeccable does the same job for rules: each detector row carries `skill_section` and `skill_guideline` that name the sentence of its skill the rule enforces (43 of its 62 rows have the second) [R: `crates/foundation/src/registry.rs` lines 32 to 653, Apache-2.0]. For a seed skill with MUST rules, say which test enforces each one, or mark the rule `advice`.
+
 ### UB-065: Growth tab seed skills from marketingskills (M)
 
 > Rewrite a marketing skill set as seeds for the Growth tab roles, after confirming those roles exist.
@@ -2498,6 +2524,8 @@ Write the parser fresh; copying is allowed with the Apache notice, but the file 
 
 **Notes.** Added in B15, idea only: let a student give a few samples of their own writing, build a short voice profile (sentence length, paragraph shape, word choice) and apply it as a soft guide. Say in the product that the aim is to sound like the student, not to avoid detection. Samples are user data: stored per user and deletable.
 
+**Added in B20 (count the tells; list what is not a tell, from taste-skill).** `skills/taste-skill/scripts/copy-lint.mjs` counts the countable tells of model-written page copy with no packages (MIT, read at `952435f`) [R]. Levels: FAIL for chatbot residue, a left `[NEED]` or markdown, old slop words and stock phrases, and a device used past its budget; WARN below that; words that are literal for a trade ("a powerful 2,000 W motor", "a quiet room") pass. A `.md` draft is read with its `Voice:`, `Pairs:`, `Person:` and `Never:` lines treated as notes, not copy. Its rules sit in `references/copy-tells.md` (126 lines): the old tells, the tells now, "over-correction: what the rules themselves produce", and "not tells (leave them alone)" [R: headings]. Two ideas, no code: (a) make the pass a count with FAIL and WARN before any rewrite, so a clean draft is left alone; (b) keep a "not a tell" list beside every rule list, so the pass does not turn plain writing into something odder. Both fit the voice profile of B15. The pass improves quality; it is not a way to hide that a model wrote the text.
+
 ### UB-071: The overhang and draft check in the mechanical engine (M)
 
 > The one manufacturability check the code itself says is missing.
@@ -2515,14 +2543,17 @@ Write the parser fresh; copying is allowed with the Apache notice, but the file 
 1. Read the docstring and the Phase 9 note.
 2. Decide whether a spec-level approximation is useful before real geometry (UB-073).
 3. Add the check with unit tests.
+4. Until real geometry exists the check must still appear in the report, as `not_checked` with reason `no_geometry` (UB-165), not be missing from it.
 
-**Done when.** The report includes the new check and its tests pass.
+**Done when.** The report includes the new check and its tests pass; with no geometry the report lists the overhang check as not checked.
+
+**Notes.** Added in B20. text-to-cad treats a rule it cannot judge as `not_evaluated` and a check that judged nothing as `not_checked`, "no verdict, never a pass" [R: `packages/cad/src/cad/_internal/dfm/README.md`, MIT, read at `981d0f87`].
 
 ### UB-072: Compare text-to-cad's per-process rules with yours (S)
 
 > Read its machining, sheet-metal, moulding and 3D-printing rule sets and adopt the rules you lack.
 
-**Product** MiniMe · **Source** text-to-cad (MIT as reported) [R], Plan 6.5 · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [V✓]
+**Product** MiniMe · **Source** text-to-cad (MIT, `LICENSE` read at `981d0f87`) [R], Plan 6.5 · **Status** candidate · **Depends** UB-165 · **Decision** none · **Evidence** [R] [V✓]
 
 **What.** A comparison table and a list of missing rules.
 
@@ -2530,9 +2561,17 @@ Write the parser fresh; copying is allowed with the Apache notice, but the file 
 
 **Where.** `backend/eo/mech_manufacturability.py`.
 
-**How.** Read its rule sets; mark each as present, absent or not applicable; add the absent ones in small patches.
+**How.**
 
-**Done when.** The table exists.
+1. Open `packages/cad/src/cad/_internal/dfm/` (`cnc.py`, `sheet.py`, `molding.py`, `printing.py`, `rules.py`) [R]. Distinct rule-id strings counted in the files, not run: cnc 49, sheet 29, molding 23, printing 25.
+2. Make the table, one row per rule: id, process, limit and unit, the source and the date it was read (every limit in `rules.py` cites a publisher page and an `accessed` date [R]), and present / absent / not applicable against `backend/eo/mech_manufacturability.py`, `backend/eo/mech_dfm.py` (bed fit) and the flat constants in `backend/eo/enclosure_spec.py` [V✓].
+3. Decide which processes the enclosure and part specs really target before looking at the rest; skip a process MiniMe never builds.
+4. Printing limits are keyed by technology (fdm, sla, sls, mjf, pbf) [R]. Do the same: a limit has a technology, and a technology with no figure reports `not_evaluated`, not a pass (UB-165).
+5. Copy a number only after opening the page it cites; a limit is a fact with a source and may have changed. Store each number you add with its source and date [U].
+
+**Done when.** The table exists; every absent rule is either added with a source and date, or marked not applicable with a reason.
+
+**Notes.** Added in B20: the licence was read (MIT, Thompson Labs LLC); the rule values are facts with citations, so the code could be copied, but the values should come from their sources.
 
 ### UB-073: Spike: can build123d replace FreeCAD inside the E2B template? (M)
 
@@ -2553,6 +2592,8 @@ Write the parser fresh; copying is allowed with the Apache notice, but the file 
 
 **Done when.** The numbers and the decision are written.
 
+**Added in B20 (what text-to-cad shows, and what not to take).** Its measuring runs on build123d B-rep solids from STEP [R]. `packages/cad/pyproject.toml` says `requires-python >= 3.11`, with `build123d`, `netgen` and `calculix` as optional extras [R]; the package pulls in a lot more than MiniMe needs, so test build123d alone, not `cad`. Its engine server keeps warm workers [R: `packages/cad/src/cad_server/engine/docs/server-and-workers.md`]: add one measurement to the spike, the second call in the same process beside the first, so the decision separates install size, cold start and a warm call. The numbers still have to come from the spike; none were run here.
+
 ### UB-074: An "analyse this part" stress check (L)
 
 > A possible future capability using CalculiX-style stress analysis.
@@ -2570,6 +2611,8 @@ Write the parser fresh; copying is allowed with the Apache notice, but the file 
 **Done when.** Not scheduled.
 
 **Notes.** Parked: needs real geometry first; reopen after UB-073.
+
+**Added in B20 (the design already exists; the question is licence and geometry).** text-to-cad ships a stress skill: a linear static study with fixtures and loads, an isotropic material below yield, rigid fixtures, bonded assembly parts, quadratic 10-node tetrahedra solved by CalculiX (`C3D10`), one JSON study file (fixtures, loads, material, mesh, margin, checks) and a `result.json` with findings [R: `skills/fea/SKILL.md`, `skills/fea/references/linear-static.md`, `skills/fea/references/study-file.md`; the skill's `LICENSE` is MIT, `981d0f87`]. It says it is a first-pass check and not a certification, and lists what it does not cover (vibration, buckling, heat, fatigue, impact, sliding contact). Keep this entry parked until UB-073 gives real geometry, then copy three things: the study file as the only input, the "first-pass, not a certification" line in every report, and the list of what is not covered. Before building: the package gets `ccx` from a `cad-ccx` package that carries CalculiX's own program unmodified [R: `packages/cad/pyproject.toml` lines 112 to 113]; CalculiX itself is released under the GPL as far as I know [GK], so shipping it inside a paid product's sandbox image needs the licence read first. A study with no figure for a material reports `not_evaluated` (UB-165).
 
 ### UB-075: Cost experiments before adopting any compressor or router (M)
 
@@ -2614,21 +2657,35 @@ Write the parser fresh; copying is allowed with the Apache notice, but the file 
 
 > Adopt techniques (not code) such as a command vocabulary of polish, bolder, critique and audit, and test them.
 
-**Product** MiniMe · **Source** impeccable, taste-skill, ui-ux-pro-max-skill [README], gstack `lib/design-lint/` (MIT with Apache-2.0 and MIT derived parts, read at `306ff23b9`) [R] · **Status** candidate · **Depends** UB-064 · **Decision** none · **Evidence** [README]
+**Product** MiniMe · **Source** impeccable (Apache-2.0, `2fc5e1459`), taste-skill (MIT, `952435f`), ui-ux-pro-max-skill (MIT, `9086b92`) [R] [README], gstack `lib/design-lint/` (MIT with Apache-2.0 and MIT derived parts, read at `306ff23b9`) [R] · **Status** candidate · **Depends** UB-064 · **Decision** none · **Evidence** [R] [README]
 
 **What.** Techniques for the Build and design flows.
 
-**Why.** READMEs only so far; the plan says to verify with before-and-after evals.
+**Why.** The plan says to verify with before-and-after evals. B20 read the three repos' code: the useful parts are checks that run, not prompt wording.
 
-**Where.** The Build tab prompts.
+**Where.** The Build tab prompts; `backend/eo/code_findings.py` (findings carry a `source` field, lines 63 and 66) and `frontend/app/lib/workbench/problems.js` for a lint that shows in the Problems panel [V✓].
 
-**How.** Read, rewrite, run UB-064.
+**How.**
+
+1. Pick 8 to 10 static rules, as advice only, as the gstack note below says. Take them from impeccable's detector registry, which has 62 rows (31 "slop", 31 "quality"), each with id, category, severity, description and a link to the sentence of its skill that it enforces [R: `crates/foundation/src/registry.rs`, Apache-2.0; keep the notice if code is copied]. Write them as Python or JS checks over the generated front end; do not take the Rust detector.
+2. Give each rule a "not a rule" list, as taste-skill's copy rules do (see UB-070), so a lint does not flag plain code or copy.
+3. Show the findings in the Problems panel with a new `source` value. Run them in the Build flow's last step and as the verification command of UB-028.
+4. Rewrite the Build prompt rules that a lint now enforces so each prompt sentence names its rule id, so prompt and lint cannot drift apart [U].
+5. Run UB-064 and UB-093: Build with and without the changes, on the same briefs; keep a change only if it beats the "without" run.
+6. Do not adopt ui-ux-pro-max's style, colour and font catalogues or design-system generator before step 5 shows a lift; its catalogues are CSV files searched with a standard-library BM25 [R: `src/ui-ux-pro-max/scripts/core.py`], so the cost to try is small [U].
 
 **Done when.** The result beats the "without" run.
 
 **Notes.** Added in B15. gstack also checks designs with code: static rules and rendered-page rules, each finding with file, line and fix, and per-page waivers. Start with a handful of static rules on the generated front end, as advice only. Some of its files derive from other projects: if any code is copied, keep the terms in its `NOTICE.md`.
 
 **Added in B17 (slide-writing rules from open-slide).** Its slide-authoring skill gives the model hard numbers to design within: a type scale, padding of 100 to 160 px, at most five short bullets under a heading, a height budget worked out as font size times line height times lines before anything is written, and speaker notes as an array aligned with the pages [R: `packages/core/skills/slide-authoring/SKILL.md`, MIT, `30b9f7f`]. Its create-slide skill asks four style questions before drafting: an aesthetic direction proposed for this topic, page count, text density and motion [R: `create-slide/SKILL.md`]. Carry these into the `slide_planner` brief in `backend/eo/registry.py` (the video builder's docstring points to it [V✓]), and check the result with UB-151. Text of the skills may be copied (MIT); the React rules in them do not apply to MiniMe.
+
+**Added in B20 (checked claims, traps, and what stays README).**
+
+- impeccable: its `NOTICE.md` says `consent-rules.js` is MPL-2.0, taken from DuckDuckGo autoconsent, and the rest of the repository is Apache-2.0 [R]. Do not copy that file.
+- taste-skill: `assets/icons/demo/icons-credits.json` lists 928 icons, 462 marked `"trademark": true` [R]. Brand marks are not free to ship; do not bundle its media.
+- ui-ux-pro-max: `.claude/skills/ui-styling/LICENSE.txt` is a second licence file inside an MIT repository [R: path only]; read it before using anything from that folder.
+- Unchecked, so they stay README: impeccable's command vocabulary (polish, bolder, critique, audit) and its `PRODUCT.md` / `DESIGN.md` context files. Read how they are loaded and what they contain before UB-076 uses either.
 
 ### UB-077: Screenshot-to-code for the wireframe flow (M)
 
@@ -3078,6 +3135,8 @@ Added in B15. UB-142 reports a weakened bar after the change; this asks before i
 **Added in B15 (a written plan, triggers, rules and reviewers).** From gstack, BMAD-METHOD and ECC (all MIT) [R]. (a) Write the plan before the run and commit it before any result: the bar, the arms (one with no skill), scoring, cost cap, stop rules and the cases held back; then a free dry run with a stub model, then a small priced pilot. (b) For a skill, measure the trigger too: prompts that should and should not load it, several runs each; a run that could not be measured never counts as a pass. (c) For a rule, add to the pressure cases of B14 one case that supports the rule and one that ignores it; read the tool calls and check their order with code. Low compliance means the rule needs a hook. (d) For a review role, keep a few cases with known right answers and report false accepts and false rejects apart, with the number of cases (an idea from academic-research-skills: write it fresh). Do not copy the habit of `bmad-eval` of running with permission prompts off and no containment. `skill-comply` runs `claude -p` in a temporary directory with the shell tool allowed [R `scripts/runner.py`]: use `m2c -p` inside the M2C sandbox.
 
 **Added in B19 (check that the control arm is clean).** A paired run is worthless if the "without" arm saw the thing under test. SkillsBench's run script holds `CONTAMINATION_MARKERS` (eight strings, including `Base directory for this skill`, `availableSkills` and `<skill_content`) and a pattern for an `"invoked":` field, and `contamination_for_jobs_dir` scans trajectory, session and `opencode.txt` files for them [R]. A note in the same repository lists 15 no-skill trials that received skill content, three of which passed [README: I read the note, not the trials]. Add one step between steps 2 and 3: scan every control-arm transcript for the skill's path, its name and the `skill` tool call of UB-029; drop or flag any contaminated control run before the lift is worked out, because a contaminated control passes more often and hides the lift [U]. Their rule to inject a skill at run time and never bake it into the image fits the same idea [R: `CONTRIBUTING.md`].
+
+**Added in B20 (already here; one more check).** ui-ux-pro-max's tests include a relevance evaluation with calibration and held-out splits [R: `src/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py` and `fixtures/relevance-*.json`, MIT, `9086b92`]. The B15 note already keeps cases back and runs a dry run, so nothing is added. One check only: when a retrieval step is evaluated (UB-076 step 6, if it is ever built), judge it on the held-out cases, never on the ones used to tune it.
 
 ### UB-094: Heal half-written Markdown while a reply streams (S)
 
@@ -4827,3 +4886,35 @@ Four skills repositories were cloned read-only and read at `2bf95ed`, `c21d13b3`
 **Done when.** Each of the six has a verdict line in these Notes.
 
 **Notes.** The verdict lines are empty until someone reads the files.
+
+## Batch B20 (2026-11-29): Review of text-to-cad, impeccable, taste-skill and ui-ux-pro-max-skill
+
+*Source:* a review of four requested repos (text-to-cad, impeccable, taste-skill and ui-ux-pro-max-skill). Everything was read from source with nothing installed or run. The review was made against MiniMe `121e06c` and the book at `7635efe` (batches B01 to B19 present). Reference commits read: text-to-cad `981d0f87`, impeccable `2fc5e1459`, taste-skill `952435f`, ui-ux-pro-max-skill `9086b92`. All four licences were read. In this batch `[R]` is a reading of those repos, `[V✓]` is a check of MiniMe `121e06c` made while writing it, `[U]` is a design nobody has run, `[GK]` is general knowledge I did not check, and `[README]` is a README only. **The decision column of the review was empty, so the review's recommendations are applied as the decisions**, as in the earlier review batches. Every new feature is a `candidate`; nothing is accepted. Change one with `--set-status`.
+
+**Merged with your earlier entries:** the repos' ideas went into entries that already exist (UB-028, UB-029, UB-064, UB-070, UB-071, UB-072, UB-073, UB-074, UB-076, UB-093) instead of new entries, because each one improves something already planned or built. Only one idea had no home: UB-165.
+
+**Corrections to earlier notes and to the review's first pass:** (1) UB-072 and UB-073 called text-to-cad's licence "as reported"; it was read and is MIT. (2) UB-074 named stress checks via CalculiX as a possible future capability; text-to-cad already ships one (`skills/fea/`), so the entry now holds its design and the open licence question for CalculiX. (3) Section 7 said "not stated" for impeccable, taste-skill and ui-ux-pro-max-skill; the licences are Apache-2.0 (with one MPL-2.0 file), MIT, and MIT (with a second licence file in one folder). (4) A first pass of the review said the text-to-cad package pins Python 3.14; its `pyproject.toml` says `requires-python >= 3.11`, so no Python version conflict is claimed. (5) A first pass said text-to-cad sends one anonymous failure report; its telemetry module says usage stats and crash reports are sent by default, with `DO_NOT_TRACK=1` or `CAD_TELEMETRY=0` to turn them off. (6) A first pass said impeccable's prompt rules link to its detector through `<!-- rule: -->` tags; those are test markers, and the link is the `skill_section` and `skill_guideline` fields of its registry. Other chapters not edited.
+
+### UB-165: Say "not checked" apart from "passed" in the manufacturability report (S)
+
+> Today the report says `passed` when no check ran; a third state keeps "nothing was checked" from reading as "all good".
+
+**Product** MiniMe · **Source** text-to-cad `packages/cad/src/cad/_internal/dfm/README.md` (MIT, read at `981d0f87`) [R], my idea for the fields [U] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [V✓] [U]
+
+**What.** `build_manufacturability_report` keeps `{"passed", "violations"}` and adds `status` (`ok`, `failed` or `not_checked`), `checks_run` (names) and `not_checked` (a list of `{check, reason}`).
+
+**Why.** The function's own docstring says that a missing `housing.inner`, `supports` or `cutouts` is "no checks to run for that category", and that `passed` is true when `violations` is empty [V✓: `backend/eo/mech_manufacturability.py` line 593 onward]. A spec with no geometry therefore reports `passed: True` although nothing ran. The caller writes the report into `spec["mech"]["manufacturability"]` [V✓: `backend/agents/hardware_speccer.py` line 2685]. I found no reader of `passed` in the `.py`, `.js`, `.jsx` and `.json` files outside the tests [V✓: grep], so nothing shows it yet, but anything that does later would show a pass for a part nobody checked. text-to-cad has three states: `ok` (exit 0), `failed` (exit 1) and `not_checked` (exit 3), which it describes as "no verdict, never a pass", and a rule with no figure for a technology is `not_evaluated`, which it calls unverified [R].
+
+**Where.** `backend/eo/mech_manufacturability.py` (the function and its docstring); `backend/agents/hardware_speccer.py` line 2685; the report's tests under `backend/tests/` (find them with `grep -rn build_manufacturability_report backend/tests`).
+
+**How.**
+
+1. For each check the function runs (the docstring names standoff wall clearance, cutout minimum wall and feature collisions), record whether its input existed. If not, add `{check, reason}` with a reason such as `no_supports` or `no_housing_inner`.
+2. Set `status`: `failed` if there are violations; else `not_checked` if no check ran; else `ok`. Some checks run and some not: `ok`, with the missing ones listed in `not_checked`, so a screen can say "2 of 3 checked".
+3. Leave `passed` as it is for now, and say in the docstring that it means "nothing failed", not "something was checked". Decide later whether to retire it.
+4. Tests: an empty `mech` gives `not_checked` and `passed: True`; supports without `housing.inner` lists the reason; a standoff that breaks a wall gives `failed`.
+5. When the report is shown or exported, print the not-checked list.
+
+**Done when.** A report built from an empty `mech` has `status == "not_checked"`; the existing tests still pass.
+
+**Notes.** UB-071 (overhang, no geometry yet) and UB-072 (a technology with no figure) both report through this. Other pass-or-fail reports in MiniMe may have the same gap; look before copying the pattern [GK].
