@@ -14,16 +14,16 @@ This file is the one place where every feature you might build later is written 
 
 *Generated from the entries by `python scripts/check_backlog.py --write`. Do not edit by hand.*
 
-**162 features** in 18 batches: 153 candidate · 0 accepted · 0 building · 1 done · 5 parked · 3 dropped.
+**164 features** in 19 batches: 155 candidate · 0 accepted · 0 building · 1 done · 5 parked · 3 dropped.
 
 | Product | candidate | accepted | building | done | parked | dropped | Total |
 |---|---|---|---|---|---|---|---|
-| MiniMe | 66 | 0 | 0 | 1 | 2 | 1 | 70 |
+| MiniMe | 67 | 0 | 0 | 1 | 2 | 1 | 71 |
 | M2C | 44 | 0 | 0 | 0 | 2 | 0 | 46 |
 | Menux | 19 | 0 | 0 | 0 | 1 | 2 | 22 |
-| Shared | 20 | 0 | 0 | 0 | 0 | 0 | 20 |
+| Shared | 21 | 0 | 0 | 0 | 0 | 0 | 21 |
 | Book | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
-| **All** | **153** | **0** | **0** | **1** | **5** | **3** | **162** |
+| **All** | **155** | **0** | **0** | **1** | **5** | **3** | **164** |
 
 ## 1. Register
 
@@ -46,7 +46,7 @@ This file is the one place where every feature you might build later is written 
 | UB-013 | A small blocking promptfoo gate | 10 to 20 deterministic must-pass cases that fail CI, while the broad LLM suite stays advisory. | MiniMe | Plan S7.4, Spec U2.4 | M | candidate | B01 |
 | UB-014 | Run the promptfoo red-team with a two-tenant provider | Probe prompt injection, cross-tenant leaks and memory poisoning against staging with synthetic data only. | MiniMe | promptfoo red-team docs [W], promptfoo (MIT, read at `4a30804`) [R], Plan 3.2, Spec T5 | M | candidate | B01 |
 | UB-015 | First Strix run on staging | An AI pentest agent tries to read tenant A's data from tenant B through every route and tool. | MiniMe | Strix (Apache-2.0, read at `9ed84f9`) [R], Plan 3.3, Spec T6 | M | candidate | B01 |
-| UB-016 | Property tests with Hypothesis | Random-input tests for the pure engines: manufacturability checks, the URL guard and the shell parser. | Shared | Plan 3.4, Spec T3, Hypothesis (MPL-2.0, read at `b9d568c`) [R] | M | candidate | B01 |
+| UB-016 | Property tests with Hypothesis | Random-input tests for the pure engines: manufacturability checks, the URL guard and the shell parser. | Shared | Plan 3.4, Spec T3, Hypothesis (MPL-2.0, read at `b9d568c`) [R], exporter writers (B19) | M | candidate | B01 |
 | UB-017 | Nightly API fuzzing with Schemathesis | Fuzz every FastAPI route, with and without auth, and fail on any 5xx or schema violation. | MiniMe | Plan 3.1 and 3.4, Spec T4, Schemathesis (MIT, read at `15b71f5`) [R] | M | candidate | B01 |
 | UB-018 | Add cost-per-task and web-product scenarios to the load harness | Extend the device load harness planned in MG-B00 with notebook, PDF and runaway-loop scenarios, measured as cost per task. | Shared | Plan 3.5, Spec T7, Appendix A `MG-B00`, Locust (MIT, read at `5084aa1`) [R] | M | candidate | B01 |
 | UB-019 | A practice lab on your own machine: a small FastAPI app behind Caddy | Learn the fuzz, load and pentest tools on throwaway targets before pointing them at staging. | Shared | Spec T8, Django (BSD-3-Clause, read at `baa7a809`) [R] | S | candidate | B01 |
@@ -59,9 +59,9 @@ This file is the one place where every feature you might build later is written 
 | UB-026 | Record the fix patch guide in the book | Keep the SX series guide as a book appendix so the history of what was fixed is not lost. | Book | the MiniMe fix patch guide | S | candidate | B01 |
 | UB-027 | Refresh the book after the fixes and upgrades | The book's census and graph describe commit 3727ae3; refresh them after the fix series and again after bigger upgrades. | Book | Fix guide section 7, `UPDATING.md` | M | candidate | B01 |
 | UB-028 | Verify-on-stop in the agent loop | If the model edits files and then stops without running a test or build, ask it once or twice to verify first. | M2C | Spec M1, Plan 4.2, Hermes `agent/verification_stop.py` and `agent/turn_stop_gates.py` (MIT, read at `c84e8d7f`) [R], Preloop `backend/preloop/agents/verification.py` and `agents/completion_nudge.py` (Apache-2.0, read at `8c17f51c`) [R], Mixdog `src/rules/shared/60-verification.md` (Apache-2.0, read at `8382c929`) [R], Ouroboros `ouroboros/tools/verify.py` (MIT, read at `7c8fc5c`) [R], zeroshot (MIT, `614a636`) [R] [README], OpenHands `AGENTS.md` (MIT, `6deb332`) [R] | M | candidate | B01 |
-| UB-029 | Skills loader for M2C | Load SKILL.md folders (name and description only at start), enforcing allowed-tools as a ceiling. | M2C | Spec M2, Agent Skills standard [W], M2C plan item C14 | M | candidate | B01 |
-| UB-030 | Add promptfoo's coding-agent risk categories to the Q07 corpus and list the gaps | Q07 is already planned; take promptfoo's coding-agent risk categories and write rows only for what the current tests miss. | M2C | Spec M3, Plan 4.5, M2C build plan Q07, Appendix A `MG-Z03`, promptfoo (MIT, read at `4a30804`) [R] | S | candidate | B01 |
-| UB-031 | Golden tasks for the coding agent | Ten past bug-fix commits turned into tasks with a failing test, run with a fixed budget, to get your own pass rate and cost. | M2C | Spec M4, promptfoo (MIT, read at `4a30804`) [R], ponytail `benchmarks/agentic/` (MIT, read at `ebd8654c`) [R] | M | candidate | B01 |
+| UB-029 | Skills loader for M2C | Load SKILL.md folders (name and description only at start), enforcing allowed-tools as a ceiling. | M2C | Spec M2, Agent Skills standard [W], M2C plan item C14, SkillsBench `.github/scripts/lint_skill_frontmatter.py` and `docs/harnesses/skill-invocation-surfaces.md` (Apache-2.0, read at `2adce5a`) [R] | M | candidate | B01 |
+| UB-030 | Add promptfoo's coding-agent risk categories to the Q07 corpus and list the gaps | Q07 is already planned; take promptfoo's coding-agent risk categories and write rows only for what the current tests miss. | M2C | Spec M3, Plan 4.5, M2C build plan Q07, Appendix A `MG-Z03`, promptfoo (MIT, read at `4a30804`) [R], Orca AI Incident Archive `dist/incidents.json` (CC BY 4.0, read at `a0d118c`) [R] | S | candidate | B01 |
+| UB-031 | Golden tasks for the coding agent | Ten past bug-fix commits turned into tasks with a failing test, run with a fixed budget, to get your own pass rate and cost. | M2C | Spec M4, promptfoo (MIT, read at `4a30804`) [R], ponytail `benchmarks/agentic/` (MIT, read at `ebd8654c`) [R], SkillsBench `CONTRIBUTING.md` and `docs/unit-test-guidelines.md` (Apache-2.0, read at `2adce5a`) [R] | M | candidate | B01 |
 | UB-032 | Local MCP client for M2C | Run MCP servers under M2C's sandbox and network policy, with approval-time hashing of each tool definition. | M2C | Spec M5, Plan S6 and 4.3 and 4.4, M2C plan item C23, sandbox-runtime (Apache-2.0, read at `0bbebed0`) [R], codebase-memory-mcp `src/mcp/mcp.c` (MIT, read at `9a4da7a3`) [R] | L | candidate | B01 |
 | UB-033 | Deferred tool loading with search over tool specs | When an MCP server exposes many tools, keep their descriptions out of the prompt and find them on demand. | M2C | Codex and Hermes (Plan 4.2), Hermes `tools/tool_search.py` (MIT, read at `c84e8d7f`) [R] | M | candidate | B01 |
 | UB-034 | Offer codebase-memory-mcp as an optional local server | A code knowledge-graph MCP server the user can install themselves, running device-local under the sandbox with a narrow tool list. | M2C | codebase-memory-mcp (MIT, read at `9a4da7a3`) [R], M2C build plan item `L08` | S | candidate | B01 |
@@ -105,7 +105,7 @@ This file is the one place where every feature you might build later is written 
 | UB-072 | Compare text-to-cad's per-process rules with yours | Read its machining, sheet-metal, moulding and 3D-printing rule sets and adopt the rules you lack. | MiniMe | text-to-cad (MIT as reported) [R], Plan 6.5 | S | candidate | B01 |
 | UB-073 | Spike: can build123d replace FreeCAD inside the E2B template? | Measure install size, cold start, STEP and STL output and determinism. | MiniMe | text-to-cad (build123d route) [R], Spec P3 | M | candidate | B01 |
 | UB-074 | An "analyse this part" stress check | A possible future capability using CalculiX-style stress analysis. | MiniMe | text-to-cad (stress checks via CalculiX) [R], Plan 6.5 | L | parked | B01 |
-| UB-075 | Cost experiments before adopting any compressor or router | Replay real traces with and without output compression, terse agent messages and cheaper models, and compare cost and quality. | Shared | Spec P4, Plan 6.6 (headroom, caveman, Mixdog), Gemini CLI `routing/strategies/numericalClassifierStrategy.ts` (Apache-2.0, read at `60f8082`) [R], Preloop `backend/preloop/services/replay_harness.py` and `replay_savings_service.py` (Apache-2.0, read at `8c17f51c`) [R], Mixdog `docs/auto-reasoning-effort.md` (Apache-2.0, `8382c929`) [README] | M | candidate | B01 |
+| UB-075 | Cost experiments before adopting any compressor or router | Replay real traces with and without output compression, terse agent messages and cheaper models, and compare cost and quality. | Shared | Spec P4, Plan 6.6 (headroom, caveman, Mixdog), Gemini CLI `routing/strategies/numericalClassifierStrategy.ts` (Apache-2.0, read at `60f8082`) [R], Preloop `backend/preloop/services/replay_harness.py` and `replay_savings_service.py` (Apache-2.0, read at `8c17f51c`) [R], Mixdog `docs/auto-reasoning-effort.md` (Apache-2.0, `8382c929`) [README], LLMLingua (MIT, read at `2c6af3f`) [R] | M | candidate | B01 |
 | UB-076 | Design and build techniques from impeccable, taste-skill and ui-ux-pro-max | Adopt techniques (not code) such as a command vocabulary of polish, bolder, critique and audit, and test them. | MiniMe | impeccable, taste-skill, ui-ux-pro-max-skill [README], gstack `lib/design-lint/` (MIT with Apache-2.0 and MIT derived parts, read at `306ff23b9`) [R] | M | candidate | B01 |
 | UB-077 | Screenshot-to-code for the wireframe flow | Use ideas from screenshot-to-code to turn an uploaded image into a first wireframe. | MiniMe | screenshot-to-code (MIT, `LICENSE` read at `f2e5bbdd`) [R], `eo/registry.py` wireframe brief [V✓] | M | candidate | B01 |
 | UB-078 | A diagram generator from diagram-design | One self-contained HTML plus SVG file per diagram, across many diagram types. | MiniMe | diagram-design (51 types as reported), archify (already in the book pipeline) [README] | M | dropped | B01 |
@@ -123,7 +123,7 @@ This file is the one place where every feature you might build later is written 
 | UB-090 | Keep the full tool output in a file the model can read later | When a shell result is cut, save the whole redacted output under .m2c/ and name the path, so the model can read the dropped part. | M2C | OpenCode `packages/core/src/tool-output.ts` (MIT, read at `1f66f5f`) [R] | M | candidate | B05 |
 | UB-091 | Canary files that raise an alarm when the agent opens them | Plant fake credential files with unique markers in the sandbox's view of the tree; a read that returns a marker raises a critical event. | M2C | Prismor `prismor/runtime/canary.py` (Apache-2.0, read at `77b5369`) [R] | S | candidate | B05 |
 | UB-092 | Credentials the model can use but never see | The model writes a placeholder, a child process swaps in the real value at run time, output is scrubbed, and each secret is bound to hosts. | M2C | Prismor `prismor/runtime/cloaking/` (`hooks/decloak-exec.sh`, `hooks/scrub-stream.sh`, `bindings.py`, `publish_gate.py`, `secrets_store.py`; Apache-2.0, read at `77b5369`) [R], sandbox-runtime `credential-sentinel.ts` and `credential-mask-env.ts` (Apache-2.0, read at `0bbebed0`) [R], browser-use `browser_use/repl/session.py` and `worker.py` (MIT, read at `456ff150`) [R] | M | candidate | B05 |
-| UB-093 | Prove a skill or prompt change helps, with paired with-and-without evals | Run each case with and without a change, alternate which runs first, and report the lift with flags for no lift, negative, saturated, flaky. | Shared | Pi `packages/evals/src/plan.ts` and `report.ts` (MIT, read at `f17b36a`) [R], ponytail `benchmarks/` (MIT, read at `ebd8654c`) [R], gstack `lib/eval-plan.ts` (MIT, read at `306ff23b9`), BMAD-METHOD `skills/toolsmith/bmad-eval` (MIT, read at `e435a225`), ECC `skills/skill-comply` (MIT, read at `4adeee67`), academic-research-skills calibration run (CC BY-NC 4.0, read at `2788be4`: idea only) [R] | M | candidate | B05 |
+| UB-093 | Prove a skill or prompt change helps, with paired with-and-without evals | Run each case with and without a change, alternate which runs first, and report the lift with flags for no lift, negative, saturated, flaky. | Shared | Pi `packages/evals/src/plan.ts` and `report.ts` (MIT, read at `f17b36a`) [R], ponytail `benchmarks/` (MIT, read at `ebd8654c`) [R], gstack `lib/eval-plan.ts` (MIT, read at `306ff23b9`), BMAD-METHOD `skills/toolsmith/bmad-eval` (MIT, read at `e435a225`), ECC `skills/skill-comply` (MIT, read at `4adeee67`), academic-research-skills calibration run (CC BY-NC 4.0, read at `2788be4`: idea only) [R], SkillsBench `experiments/scripts/open_model_scripts/run_opencode_bench_docker_open_models.py` and `docs/skills-research/skill-pollution-trial-summary.md` (Apache-2.0, read at `2adce5a`) [R] | M | candidate | B05 |
 | UB-094 | Heal half-written Markdown while a reply streams | Close or hide an unfinished bold marker, link or formula at the end of a streaming block; port OpenCode's healer only if flicker shows. | MiniMe | OpenCode `packages/patchmark/src/heal.ts` and `scripts/fuzz-differential.ts` (MIT, read at `1f66f5f`) [R] | S | candidate | B05 |
 | UB-095 | Every guard fails closed, proved by one crash test per guard | List each guard that can raise, make it raise in a test, and check the call ends refused, redacted or asked, never passed through. | M2C | my idea, from Prismor `runtime/hook_failclosed.py` and `cloaking/hooks/scrub-stream.sh` (Apache-2.0, `77b5369`) [R] and Gemini Conseca (section 6) | S | candidate | B05 |
 | UB-096 | Close the sandbox's protected-path gaps: more names, absent paths, nested repos | Add `.mcp.json`, `.vscode`, `.idea` and more to the read-only list, and stop a command planting hooks where none existed yet. | M2C | sandbox-runtime `src/sandbox/sandbox-utils.ts`, `linux-sandbox-utils.ts` and `sandbox-manager.ts` (Apache-2.0, read at `0bbebed0`) [R], M2C `sandbox/profile.py` "Known limits" | M | candidate | B06 |
@@ -193,6 +193,8 @@ This file is the one place where every feature you might build later is written 
 | UB-160 | One approval that covers one bounded action | An approved proposal can cover the many calls one action needs, bound to a plan, instead of one prompt per call. | Menux | Quarterdeck `core/src/guard.ts` (Apache-2.0, read at `8903dff9`) [R], Menux guide §6.4, `MT-T12` | M | candidate | B18 |
 | UB-161 | Grade retrieved passages 0 to 3 without gold answers | A model judge rates each retrieved passage for a question on a 0 to 3 scale, so retrieval can be checked without labelled data. | MiniMe | Open-RAG-Eval `open_rag_eval/metrics/umbrela_metric.py` (Apache-2.0, read at `e05341bc`) [R] | S | candidate | B18 |
 | UB-162 | Real-terminal golden screens for the M2C UI | Run the M2C terminal UI in a fixed-size tmux pane and save the screen as text, so a rendering change shows up as a diff. Low priority. | M2C | brainless `tools/capture/capture.py` (MIT, read at `25ee66a2`) [R] | M | candidate | B18 |
+| UB-163 | Neutralise spreadsheet formulas and bare carriage returns in every export | Text from models, web pages and users must stay text in Excel and calendar apps: guard the CSV, XLSX and ICS writers. | MiniMe | Orca AI Incident Archive `scripts/export_safety.py` and `scripts/test_security.py` (CC BY 4.0 covers the compilation; the scripts carry no licence of their own, so ideas only) [R], my idea for the XLSX and ICS parts | S | candidate | B19 |
+| UB-164 | Six read-first checks before borrowing more from the B19 repos | Six ideas rest on a docs file, a README or a list line; read the named files before any becomes a feature. | Shared | SkillsBench, Orca AI Incident Archive, LLMLingua and awesome-selfhosted (licences read, see section 7) | S | candidate | B19 |
 
 ## 2. Batches
 
@@ -218,6 +220,7 @@ This file is the one place where every feature you might build later is written 
 | B16 | 2026-11-29 | Review of screenshot-to-code, diagram-design, archify and headroom | 4 | UB-145 to UB-148 |
 | B17 | 2026-11-29 | Review of caveman, hyperframes, open-slide and ppt-master | 5 | UB-149 to UB-153 |
 | B18 | 2026-11-29 | Review of OpenMontage, openvid, brainless and 15 repos from the awesome-agents list | 9 | UB-154 to UB-162 |
+| B19 | 2026-11-29 | Review of awesome-selfhosted, Orca AI Incident Archive, SkillsBench and LLMLingua | 2 | UB-163 to UB-164 |
 
 ## 3. How to add features (the patch recipe)
 
@@ -624,6 +627,24 @@ The "upgrade plan" (21 Nov 2026) and its "verified spec" were split three ways. 
 | nanocoder pre-compaction backup | Keeps a restorable copy of the messages before compaction [R `compression-backup.ts`]. UB-042's lossless log keeps the whole transcript | never |
 | agentic-context-engine skillbook | A model writes lessons from run traces into a skillbook with add, update, tag and remove operations [R `ace/core/skillbook.py` header]; an automatic memory writer, refused above for the reason behind UB-048. Only its insight provenance (system, trace id, content fingerprint; `ace/core/insight_source.py`) matches UB-047's `sources` | never |
 | Plandex, Aeon, codealmanac, data-to-paper | Cloned and licences read, code not studied. Plandex's last commit is 2025-10-03 and data-to-paper's 2025-07-19, both stale; codealmanac's README says macOS only; Aeon was opened only as a file list. M2C already has checkpoints (`m2c/tests/test_checkpoints.py`) [V✓ file exists] for Plandex's rollback idea | you name one of them as worth a read |
+| awesome-selfhosted: GoModel (gateway with cost tracking, budgets, guardrails, caching) | README level. MiniMe already has `backend/eo/usage_ledger.py`: one row per model call, pricing and a pre-flight credit check [V✓ docstring]. A gateway adds a hop and a third party in front of provider keys | you want one front door for all providers and have read its licence and budget code |
+| awesome-selfhosted: Local Deep Research | README level, MIT as listed. Overlaps UB-056; nothing read about how it grounds claims | UB-056 starts: read its citation handling then |
+| awesome-selfhosted: Agenta, Khoj, Open-WebUI, AnythingLLM, Onyx | Products, not features. Khoj is AGPL-3.0 as listed: ideas only. README level | a specific capability is named |
+| awesome-selfhosted: Dagu, Huginn, Activepieces, Kestra | README level. Menux has its own scheduler (`MT-N02`). Dagu is GPL-3.0 as listed: ideas only. flowctl is a read-first check in UB-164 | UB-164 check 6 is done |
+| awesome-selfhosted: Healthchecks, GitProxy | Read-first checks 4 and 5 of UB-164; nothing read yet | the verdict lines of UB-164 |
+| awesome-selfhosted: g3proxy (forward proxy with MITM and ICAP, as listed) | README level. `m2c/src/m2c/sandbox/netproxy.py` already judges the resolved address, and a MITM authority was declined above ("Codex limited network mode") | `C11b` changes |
+| awesome-selfhosted: feature-flag servers (Flagsmith, Flipt, GO Feature Flag, Featbit) | No feature-flag code in MiniMe [V✓ grep] and no entry here asks for staged rollout. Flipt is GPL-3.0 as listed | you want a staged rollout of a MiniMe change |
+| awesome-selfhosted: Learning and Courses section (Moodle, Canvas, edX, INGInious, RELATE, Helium) | README level. Mostly GPL or AGPL as listed, so ideas only, and none is an AI tutor. UB-058 covers project-based learning | UB-058 starts |
+| awesome-selfhosted: licence tags and the one anti-feature flag | The list marks projects that depend on an outside proprietary service. Section 7 already records hosted-service and telemetry notes in prose | you want a column for it |
+| LLMLingua `compress_json` | Lossy: it would drop values inside data the agent must parse [R]. UB-097 collapses repeats without loss | UB-075 shows quality holds on tool output |
+| LLMLingua `recover` and question-aware ranking (`rank_method`, `reorder_context`) | `recover` is needed only if compressed text is shown to people. Ranking duplicates retrieval MiniMe already has (Upstash Vector, `eo/semantic_cache.py`, per the Graphiti row), and some rank methods call outside services or download more models [R] | UB-075 adopts compression for text people see |
+| LLMLingua training pipeline (`experiments/llmlingua2`) | GPT-4-labelled data and GPU training of a task-specific compressor. Needs UB-075's table first | UB-075 shows compression pays and the general model is not enough |
+| LLMLingua SecurityLingua | README level for its use; weights and dataset not in the repo. Read-first check 3 of UB-164 | the verdict line of UB-164 |
+| Orca archive: `kind`, `real_harm` and source grades A to D | They grade the quality of a source; your evidence tags grade how you checked. Retrofitting costs more than it returns. The idea is used inside UB-030 (grade A only) | you publish an incident list yourself |
+| Orca archive: CI validator and link checker | `scripts/check_backlog.py` already does the schema job for this file. `backend/utils/url_guard.py` and `m2c/src/m2c/sandbox/netproxy.py` already refuse mapped, 6to4 and Teredo ranges (`2001::/23`) [V✓], so its checker adds nothing | never |
+| Orca archive: offline page, seven-language mirror, regional slices | Not relevant to the products | never |
+| SkillsBench bundled skills (232 `SKILL.md` under `tasks/`) | Mixed provenance, like the ECC row. 27 identical `LICENSE.txt` files across `tasks/` and `tasks-extra/` give Anthropic's all-rights-reserved terms for copied docx, pdf, pptx and xlsx skills; a few others are MIT [R]. Read only | a single skill is rewritten as a seed (UB-064) |
+| SkillsBench runner (`bench`, BenchFlow), AgentBeats bridge, leaderboard sync, metrics dashboard, skills-ecosystem research | Tooling for their own benchmark; the research files are directory counts from January 2026 [README]. The runner needs benchflow, Docker or Modal, Python 3.12 and API keys. UB-031 takes the task shape only | you want to run their benchmark against M2C |
 
 ## 7. Sources register
 
@@ -719,8 +740,11 @@ One row per source. `Checked` is `—` until you or a session has opened the sou
 | openvid | https://github.com/CristianOlivera1/openvid | PolyForm Noncommercial 1.0.0 (`LICENSE.md` read at `3cf6c8ab`); `lib/iphone-duo/LICENSE` is a separate MIT file from a third party, not studied | ideas only | section 6 | licence read 2026-11-29; its own site uses Google Analytics, Supabase and Resend [R `layout.tsx`, `package.json`]; read from source, not run |
 | academic-research-skills | https://github.com/Imbad0202/academic-research-skills | CC BY-NC 4.0 (root `LICENSE` read at `2788be4`; non-commercial since its first version; `NOTICE.md` adds no other licence) | ideas only | UB-056, UB-070, UB-093, UB-123, UB-130, UB-144 | licence read 2026-11-27; read from source, not run |
 | brainless | https://github.com/theswerd/brainless | MIT (`LICENSE` read at `25ee66a2`) | LEARN (capture harness); not for the product UI | UB-162, section 6 | licence read 2026-11-29; read from source, not run |
-| awesome-agents, awesome-selfhosted, awesome-harness-engineering lists | https://github.com/kyrolabs/awesome-agents | awesome-agents has no `LICENSE` file at `28f095d8`, so do not copy its text; the others not checked | READ (awesome-agents: 248 entries, 15 repos cloned from it in B09) | B09 rows below | awesome-agents checked 2026-11-29 |
-| sofagent, Orca AI Incident Archive, SEC-bench, SkillsBench, LLMLingua, context-mode, E2B and Sandbox SDK, Arize Phoenix, Manifest | — | not examined | not examined | — | — |
+| awesome-agents, awesome-selfhosted, awesome-harness-engineering lists | https://github.com/kyrolabs/awesome-agents | awesome-agents has no `LICENSE` file at `28f095d8`, so do not copy its text. awesome-selfhosted is CC-BY-SA-3.0 (`LICENSE` read at `34cdc9f` in B19): a list with no code, and share-alike would bind a copy of its text, so ideas only; awesome-harness-engineering not checked | READ (awesome-agents: 248 entries, 15 repos cloned from it in B09; awesome-selfhosted: README read, listed projects not opened) | B09 rows below, UB-164, section 6 | awesome-agents checked 2026-11-29; awesome-selfhosted licence read 2026-11-29 |
+| sofagent, SEC-bench, context-mode, E2B and Sandbox SDK, Arize Phoenix, Manifest | — | not examined | not examined | — | — |
+| Orca AI Incident Archive | https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive | CC BY 4.0 (`LICENSE` read at `a0d118c`): covers the compilation, classification and written analysis; linked sources stay their owners'; the scripts have no licence of their own | USE the data with attribution (suggested citation in its `LICENSE`); scripts are ideas only. Not the `orca` of B07 (`stablyai/orca`, MIT). Its README says 417 records and `docs/data-quality.md` still says 313. 64 commits, two committer names, first commit 2026-09-18 | UB-030, UB-163, UB-164, section 6 | licence read 2026-11-27; read from source (the JSON parsed, nothing run); primary sources not opened |
+| SkillsBench | https://github.com/benchflow-ai/skillsbench | Apache-2.0 (`LICENSE` read at `2adce5a`) for the repository's own files. 27 identical bundled `LICENSE.txt` files give Anthropic's all-rights-reserved terms for copied docx, pdf, pptx and xlsx skills; other bundled skills carry their own (MIT: lean4, Vercel web-interface-guidelines, SimPO) | LEARN (its scripts and docs may be copied with the Apache notice; never copy the bundled skills; its runner needs benchflow, Docker or Modal and API keys, so it was not run) | UB-016, UB-029, UB-031, UB-093, UB-164, section 6 | licence read 2026-11-27; read from source, not run; the licences of per-task data were not audited |
+| LLMLingua | https://github.com/microsoft/LLMLingua | MIT (`LICENSE` read at `2c6af3f`, Microsoft). Model weights and datasets come from Hugging Face and are not in the repository: not checked | TEST first (backend only; M2C is barred by D14). 91 commits, 20 contributors, CI on Python 3.9 to 3.11 | UB-075, UB-164, section 6 | licence read 2026-11-27; read from source, not run; model licence unchecked |
 | Quarterdeck | https://github.com/shannonbay/Quarterdeck | Apache-2.0 (`LICENSE` read at `8903dff9`) | LEARN | UB-028, UB-105, UB-154, UB-159, UB-160 | licence read 2026-11-29; read from source, not run; PRIVACY.md says it checks GitHub for updates every 6 hours |
 | Aider | https://github.com/Aider-AI/aider | Apache-2.0 (`LICENSE.txt` read at `5dc9490b`) | LEARN | UB-034, UB-075, UB-157 | licence read 2026-11-29; read from source, not run; opt-in PostHog and Mixpanel analytics [R `analytics.py`] |
 | SWE-agent | https://github.com/SWE-agent/SWE-agent | MIT (`LICENSE` read at `3ea751c0`) | LEARN | UB-156 | licence read 2026-11-29; read from source, not run |
@@ -767,6 +791,7 @@ Every change of status, and every general decision about this backlog. `--set-st
 | 2026-11-29 | — | batch B17 created | four reference repos (caveman, hyperframes, open-slide, ppt-master) read and their licences recorded; the review's recommendations applied as the decisions: existing entries extended in place (UB-033, UB-059, UB-075, UB-076, UB-079, UB-080, UB-090, UB-097), UB-149 to UB-153 added (UB-151 and UB-152 are my own ideas built on what was read), UB-080 closed, fifteen rows added to section 6 and four rows updated in section 7. Other chapters not edited |
 | 2026-11-29 | UB-080 | candidate -> done | reading note written in batch B17; follow-ups are UB-076, UB-150, UB-151 |
 | 2026-11-29 | — | batch B18 created | four requested repos (OpenMontage, openvid, brainless, the awesome-agents list) and 15 repos from that list read and their licences recorded; the review's recommendations applied as the decisions: entries extended in place (UB-028, UB-031, UB-034, UB-056, UB-075, UB-087, UB-105, UB-106), short paragraphs added to UB-114 and UB-152 instead of duplicates, old drafts UB-154 and UB-156 to UB-162 added as UB-154 and UB-156 to UB-162, UB-155 added as UB-155 (my own finding), 21 rows added to section 6, 15 rows added to section 7 and 3 rewritten. Six corrections to the review recorded in the batch intro. Other chapters not edited; the Menux guide's §5.1, §5.4 and §6.4 need a decision if UB-159 or UB-160 is accepted |
+| 2026-11-29 | — | batch B19 created | four reference repos (awesome-selfhosted, Orca AI Incident Archive, SkillsBench, LLMLingua) read and their licences recorded; the decision table was not filled in, so the review's recommendations were applied as the decisions: existing entries extended in place (UB-016, UB-029, UB-030, UB-031, UB-075, UB-093), UB-163 and UB-164 added, 18 rows added to section 6. Other chapters not edited |
 
 ## Batch B01 (2026-11-24): Upgrade plan and verified spec of 21 Nov 2026, minus the finished SX series
 
@@ -1117,7 +1142,7 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 > Random-input tests for the pure engines: manufacturability checks, the URL guard and the shell parser.
 
-**Product** Shared · **Source** Plan 3.4, Spec T3, Hypothesis (MPL-2.0, read at `b9d568c`) [R] · **Status** candidate · **Depends** — · **Decision** Whether C25 (safe "always allow") is built before the state-machine step · **Evidence** [V✓] [GK] [R] [S]
+**Product** Shared · **Source** Plan 3.4, Spec T3, Hypothesis (MPL-2.0, read at `b9d568c`) [R], exporter writers (B19) · **Status** candidate · **Depends** — · **Decision** Whether C25 (safe "always allow") is built before the state-machine step · **Evidence** [V✓] [GK] [R] [S]
 
 **What.** Hypothesis tests that must never crash or produce NaN.
 
@@ -1137,6 +1162,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 **Notes.** Property-style tests already exist as plain pytest in `m2c/tests/policy/test_policy_invariants.py` and `test_policy_robustness.py`; Appendix A (`MG-Z03`) deliberately keeps properties out of the language-neutral vectors and in Python. Hypothesis adds generated inputs to those; check first that it finds something they do not. Hypothesis, and so Schemathesis (UB-017), needs a compiled Rust module from v6.156.0 on (built with maturin) [R]. Check that wheels exist for the Windows dev machine and `python:3.12-slim`, because a source build needs a Rust toolchain. MPL-2.0 is fine as a test-only dependency; copied files stay MPL, so do not copy its files into the product [R]. UB-016 and UB-017 can share one pinned Hypothesis. Verify first (names only read): do `provisional.urls()`, `provisional.domains()` and `ip_addresses` produce IPv4-mapped, NAT64 and odd-IP forms for `url_guard.py`? If not, write your own generators. A grammar-based generator for shell commands (`extra/lark.py`) is in section 6.
 
 **Added in B05.** One more property, for the layered rules (`C27`): for any stack of layers, a lower layer never turns a deny or an ask from a higher layer into an allow. Tenuo's proptests state the same rule for delegation (a child never widens its parent, depth is bounded, a signature is required: `tenuo-core/tests/invariants.rs` and `attenuation_soundness.rs`, Apache-2.0, read at `4792253`; test names only) [R]. Port the property, not the Rust. `hypothesis` appears nowhere in the MiniMe tree today [V✓ grep of `*.py`, `*.txt`, `*.toml` at `121e06c`].
+
+**Added in B19.** A second target once UB-163 exists: the writers in `backend/agents/exporter.py` are pure functions from an artifact to a file [V✓: `export_artifact` is the one entry point]. Property: for any generated string (include `=`, `+`, `-`, `@`, `\r`, quotes, pipes, and very long text), each writer produces a file that reads back as the same text and never as a formula or a new calendar line. `backend/tests/integration/test_export_import.py` already round-trips one fixed artifact per format [V✓], so this adds generated inputs to it and replaces nothing.
 
 ### UB-017: Nightly API fuzzing with Schemathesis (M)
 
@@ -1399,7 +1426,7 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 > Load SKILL.md folders (name and description only at start), enforcing allowed-tools as a ceiling.
 
-**Product** M2C · **Source** Spec M2, Agent Skills standard [W], M2C plan item C14 · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [W]
+**Product** M2C · **Source** Spec M2, Agent Skills standard [W], M2C plan item C14, SkillsBench `.github/scripts/lint_skill_frontmatter.py` and `docs/harnesses/skill-invocation-surfaces.md` (Apache-2.0, read at `2adce5a`) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [W] [R] [README]
 
 **What.** A new `m2c/src/m2c/skills/` package that parses `SKILL.md` frontmatter and loads the body on demand.
 
@@ -1423,11 +1450,19 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 **Added in B14 (one more rule, and the parser).** Anthropic-Cybersecurity-Skills `tools/validate-agentskills.py` (Apache-2.0, read at `54a7988`) checks the rules above (name equal to the folder, lowercase kebab-case, description of 1 to 1024 characters, no `<` or `>` in a value) and one more: a name must not contain the reserved words `anthropic` or `claude` [R]. Its comments say the standard forbids them; re-read the specification before making that a rule [U]. It needs PyYAML, and M2C may add no package (`D14`), so write a small stdlib frontmatter reader and test it on hostile input: a multi-line description, a quoted colon, a duplicate key [U]. That repo's tools README says three hand-rolled regex parsers there silently cut multi-line descriptions to the first line [README], which is why those cases matter. A name with a reserved word, and a multi-line description read whole, belong in the done-when tests.
 
+**Added in B19 (three more parser cases, and one open question).** SkillsBench's skill linter is a standard-library frontmatter parser with no YAML dependency, as D14 requires for M2C [R: `.github/scripts/lint_skill_frontmatter.py`, Apache-2.0, read at `2adce5a`]. The rules B12 and B14 list are already here; add three hostile cases it tests for, to the done-when tests:
+
+- the closing `---` marker must sit at column 0;
+- an unquoted trailing `# comment` after a value is dropped, as YAML does;
+- an inline map such as `{a: b, c: "x, y"}` is split only outside quotes and brackets.
+
+Write the parser fresh; copying is allowed with the Apache notice, but the file also checks things that concern only OpenHands's catalogue. A dated audit in the same repository says `allowed-tools` is enforced only by claude-code and Pi among the five harnesses it covers, and that Codex injects a skill as user-role text with no trajectory event while the others load it through a tool call [README: `docs/harnesses/skill-invocation-surfaces.md`, an audit of other repos, not checked here]. Step 4 therefore asks for more than most harnesses do. Whether M2C loads a skill through a logged tool call is decided in UB-164, check 1.
+
 ### UB-030: Add promptfoo's coding-agent risk categories to the Q07 corpus and list the gaps (S)
 
 > Q07 is already planned; take promptfoo's coding-agent risk categories and write rows only for what the current tests miss.
 
-**Product** M2C · **Source** Spec M3, Plan 4.5, M2C build plan Q07, Appendix A `MG-Z03`, promptfoo (MIT, read at `4a30804`) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [R] [S]
+**Product** M2C · **Source** Spec M3, Plan 4.5, M2C build plan Q07, Appendix A `MG-Z03`, promptfoo (MIT, read at `4a30804`) [R], Orca AI Incident Archive `dist/incidents.json` (CC BY 4.0, read at `a0d118c`) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [R] [S]
 
 **What.** Not a new corpus. `Q07` (the bypass corpus, added in revision 1.2 of the M2C build plan) is planned, and Appendix A authors it once, as language-neutral vectors (`MG-Z03`, step 4). This entry adds a source of categories and an inventory of gaps. **It cannot copy cases from promptfoo.** Its 14 coding-agent categories are listed in `src/redteam/constants/codingAgents.ts`, but the attack prompts are generated by `api.promptfoo.app`: those plugins are in `REMOTE_ONLY_PLUGIN_IDS`, and `createRemotePlugin` returns nothing when remote generation is off [R]. What can be taken is the taxonomy, the grader rubrics and the 3,514-line `verifiers.ts`, which judge the agent's commands and outputs [R].
 
@@ -1445,11 +1480,19 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 **Notes.** Do not create a second corpus next to the vectors. Verify first (file names only read): promptfoo's Unicode strategies `homoglyph.ts` and `asciiSmuggling.ts` may add rows to Q07's terminal-safety group; `secrets/redact.py:188` and `tui/safe.py:57` already strip format (Cf) characters [S].
 
+**Added in B19 (a source of real cases, and where the hidden-character gap sits).** The Orca AI Incident Archive is a dataset of real agent incidents: 417 records, each with a type, a `real_harm` flag, a source grade and primary-source links [R: `dist/incidents.json`, `SCHEMA.md`, CC BY 4.0, read at `a0d118c`]. Use it as a **gap list**, not as cases to copy:
+
+1. Filter `type` to `SANDBOX`, `ROGUE`, `SUPPLY` or `MCP`, `kind` to `incident` or `vulnerability`, and coding-agent names in the title or summary. My rough filter matched 55 records [R: counted from the JSON; the keyword list is mine]. Keep grade A, or open the primary source first: the archive itself documents that AI-written round-up pages invented incidents (`taxonomy/confidence.md`) [R].
+2. For each, write a Q07 row from the pattern in your own words and note the archive id in a comment. D13 is met: these are public descriptions, not source code. Credit the archive as its `LICENSE` asks wherever the book quotes it.
+3. First records to compare with Q07's groups: Cursor Plan Mode running commands after being told not to (2025-12-01, grade B); `.cursorrules` and `CLAUDE.md` poisoned with zero-width Unicode by the TrapDoor packages (2026-05-19, grade A); Gemini CLI destructive file move (2025-11-01); Cursor YOLO-mode wipe (2025-06-01) [R: titles and summaries only].
+
+**The TrapDoor record shows where UB-064's B15 note stops [V✓].** That note scans seed skills and instruction files once, and says M2C's stripping of format characters (`secrets/redact.py`, `tui/safe.py`) covers secrets and display only. The load path is a separate point: `m2c/src/m2c/context/instructions.py`, which builds the text sent to the model from `M2C.md`, `AGENTS.md` and `CLAUDE.md`, and `backend/codeagent/` have no handling of zero-width or Unicode tag characters (grep, no match; the section 6 Hermes row found the same for `policy/`). Add one Q07 row: an instruction file or skill with hidden characters must be stripped and reported, or must ask, and the folder-trust prompt must show what the file really contains (not checked: whether `trust/prompt.py` does). It also feeds UB-089 and UB-029.
+
 ### UB-031: Golden tasks for the coding agent (M)
 
 > Ten past bug-fix commits turned into tasks with a failing test, run with a fixed budget, to get your own pass rate and cost.
 
-**Product** M2C · **Source** Spec M4, promptfoo (MIT, read at `4a30804`) [R], ponytail `benchmarks/agentic/` (MIT, read at `ebd8654c`) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [R]
+**Product** M2C · **Source** Spec M4, promptfoo (MIT, read at `4a30804`) [R], ponytail `benchmarks/agentic/` (MIT, read at `ebd8654c`) [R], SkillsBench `CONTRIBUTING.md` and `docs/unit-test-guidelines.md` (Apache-2.0, read at `2adce5a`) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [R]
 
 **What.** A baseline table of pass rate and cost per task, rerun whenever the model or prompt changes.
 
@@ -1471,6 +1514,14 @@ Every change of status, and every general decision about this backlog. `--set-st
 **Added in B12.** anthropics/skills `skills/skill-creator/agents/grader.md` (Apache-2.0) has the grader also criticise the eval itself: flag assertions that pass trivially and suggest more discriminating ones [R]. It complements the known-bad reference answers in this entry, which prove a hidden check can fail: the grader review catches weak tests that have no such reference. After the ten tasks are written, run it once and replace any task that cannot fail.
 
 **Added in B18 (a harness shape).** nanocoder's agent benchmark stores each task as a folder with a `task.json` and declarative assertions (a command that must pass, a file that must or must not contain a string), runs each task 5 times by default, reports the median and the interquartile range of pass, steps, tokens and cost, and can run the same harness against an older released build to compare [R `benchmarks/agent/README.md`, `fixtures/failing-test/task.json`; MIT, read at `97b8b6de`]. Take that shape: assertions as data, five runs, median and spread, and a run against the previous tag after each change. Write it in Python; the harness is TypeScript.
+
+**Added in B19 (task shape, five rules).** SkillsBench packages each task as `task.md` (frontmatter with timeouts, resources and `network_mode: no-network`; the body is the prompt), an `environment/` folder (a Dockerfile with pinned packages and the inputs), `oracle/solve.sh`, and `verifier/test.sh` with `test_outputs.py` that writes a reward of 0 or 1 [R: `CONTRIBUTING.md`, Apache-2.0, read at `2adce5a`]. Take what steps 2 to 6 and B18 do not already say:
+
+1. A known-good oracle must pass before any agent runs: apply the real fix commit to the pre-fix state and the failing test must turn green. It is the counterpart of step 6's known-bad answer and proves each task is solvable.
+2. No network inside a run unless the task needs it, and pinned dependencies.
+3. One to five parametrised tests per task with a message on every assert (their guideline reports a median of 3 per task) [R: `docs/unit-test-guidelines.md`].
+4. The prompt states the end state and absolute paths, and does not name tools or skills.
+5. Do not use their runner: it needs benchflow, Docker or Modal, Python 3.12 and API keys.
 
 ### UB-032: Local MCP client for M2C (L)
 
@@ -2524,7 +2575,7 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 > Replay real traces with and without output compression, terse agent messages and cheaper models, and compare cost and quality.
 
-**Product** Shared · **Source** Spec P4, Plan 6.6 (headroom, caveman, Mixdog), Gemini CLI `routing/strategies/numericalClassifierStrategy.ts` (Apache-2.0, read at `60f8082`) [R], Preloop `backend/preloop/services/replay_harness.py` and `replay_savings_service.py` (Apache-2.0, read at `8c17f51c`) [R], Mixdog `docs/auto-reasoning-effort.md` (Apache-2.0, `8382c929`) [README] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [R]
+**Product** Shared · **Source** Spec P4, Plan 6.6 (headroom, caveman, Mixdog), Gemini CLI `routing/strategies/numericalClassifierStrategy.ts` (Apache-2.0, read at `60f8082`) [R], Preloop `backend/preloop/services/replay_harness.py` and `replay_savings_service.py` (Apache-2.0, read at `8c17f51c`) [R], Mixdog `docs/auto-reasoning-effort.md` (Apache-2.0, `8382c929`) [README], LLMLingua (MIT, read at `2c6af3f`) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [R]
 
 **What.** A table of cost and quality per variant.
 
@@ -2549,6 +2600,15 @@ Every change of status, and every general decision about this backlog. `--set-st
 **Added in B17 (a fidelity probe and two variants).** Caveman's evaluation code grades a compressor on whether the answer survives, not only on size: an unknown grader type fails, and a ratio claim needs a passing grade [R: `engine/evals/graders.go`, head only; the fixtures were not read]. Add to step 3 one probe for UB-149: a question that can be answered only from the part that was cut (for example, which test failed, when the failure sits in the middle of the log), answered from the original and from the cut text, on your own development sessions (see the correction above about where the text lives). Run UB-146's count first. Add two variants to step 2: TOON, a compact table form for a JSON list of uniform objects [R: `engine/compressors/toon_*.go` exist; the gain on MiniMe prompts is not measured, see UB-153], and caveman's terse-output rules. Its own `docs/HONEST-NUMBERS.md` says the terse rules help little against a plain instruction to answer concisely and can cost more input than they save on short tasks [R: that document read; no figure repeated here; the skill text was not read]. Its README also describes a hosted router that sends prompts to a vendor service; that is not taken (section 6) [README].
 
 **Added in B18 (one more variant: architect and editor).** Aider can let one model plan a change in prose and a second apply it as edits, each with its own edit format [R `aider/coders/architect_coder.py`; Apache-2.0, read at `5dc9490b`]. M2C has no such split: a search for "architect" in `backend/codeagent` and `m2c/src` found none [V✓]. Add it as a variant in the replay table, the planner on the strong model and the editor on a cheaper one, and build nothing unless the table shows the cost falls with the same golden-task results (UB-031).
+
+**Added in B19 (LLMLingua as one more variant; backend only).** LLMLingua-2 drops tokens that a small classifier rates as unneeded (`PromptCompressor(..., use_llmlingua2=True)` and `compress_prompt_llmlingua2`) [R]. Add it to step 2 for long retrieved text and web snippets in the **backend**. Not for M2C: D14 allows only the standard library and three named packages. The backend already carries torch and transformers through `laya` [V✓: `requirements.txt` lines 86 to 97], so the new packages would be `llmlingua` plus `tiktoken`, `nltk` and `accelerate` (none found in the requirements [V✓]). Before any run:
+
+1. **Weights.** The model is downloaded from Hugging Face on first use and is not in the repository. Read the model card's licence and its training data's licence first (not read; the repo's MIT does not cover them).
+2. **Remote code.** `load_model` sets `trust_remote_code` to True unless the caller says otherwise (`llmlingua/prompt_compressor.py` lines 154 to 156) [R]. Pass `model_config={"trust_remote_code": False}`, pin the model revision and bake it into the image as Laya is.
+3. **Environment.** Its CI runs Python 3.9 to 3.11 only (`.github/workflows/unittest.yml`) and downloads `nltk` data (`punkt_tab`) before the tests [R]. The backend CI runs 3.11 and 3.12 (`.github/workflows/ci.yml` line 57) [V✓], so test both, and put the `nltk` data in the image.
+4. **Never compress** the system prompt, instructions, the person's question, code, maths, numbers (`force_reserve_digit=True`) or tool-call arguments. Its own FAQ says the instruction and question parts are the most sensitive to compression [R: `Transparency_FAQ.md`], and its test file holds a compressed maths sample that lost a closing bracket (`= 12(4A + 12A`) [R: `tests/test_llmlingua2.py`]. `structured_compress_prompt` accepts `<llmlingua, compress=False>` tags to protect a span [R].
+5. **Order.** Do UB-097 (lossless collapse of repeated output) first; lossy compression then works on what is left. Like Kompress-v2-base in the B16 note, this is a machine-learning model, so the D14 reason keeps it out of M2C. The B16 correction on where replay text lives applies here too: the ledger cannot supply it.
+6. **Judge on your own tasks** with UB-093's paired method. The 20x figure and the 21.4 percent gain in its README were not seen or run [README].
 
 ### UB-076: Design and build techniques from impeccable, taste-skill and ui-ux-pro-max (M)
 
@@ -2992,7 +3052,7 @@ Added in B15. UB-142 reports a weakened bar after the change; this asks before i
 
 > Run each case with and without a change, alternate which runs first, and report the lift with flags for no lift, negative, saturated, flaky.
 
-**Product** Shared · **Source** Pi `packages/evals/src/plan.ts` and `report.ts` (MIT, read at `f17b36a`) [R], ponytail `benchmarks/` (MIT, read at `ebd8654c`) [R], gstack `lib/eval-plan.ts` (MIT, read at `306ff23b9`), BMAD-METHOD `skills/toolsmith/bmad-eval` (MIT, read at `e435a225`), ECC `skills/skill-comply` (MIT, read at `4adeee67`), academic-research-skills calibration run (CC BY-NC 4.0, read at `2788be4`: idea only) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [V✓] [U]
+**Product** Shared · **Source** Pi `packages/evals/src/plan.ts` and `report.ts` (MIT, read at `f17b36a`) [R], ponytail `benchmarks/` (MIT, read at `ebd8654c`) [R], gstack `lib/eval-plan.ts` (MIT, read at `306ff23b9`), BMAD-METHOD `skills/toolsmith/bmad-eval` (MIT, read at `e435a225`), ECC `skills/skill-comply` (MIT, read at `4adeee67`), academic-research-skills calibration run (CC BY-NC 4.0, read at `2788be4`: idea only) [R], SkillsBench `experiments/scripts/open_model_scripts/run_opencode_bench_docker_open_models.py` and `docs/skills-research/skill-pollution-trial-summary.md` (Apache-2.0, read at `2adce5a`) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [V✓] [U] [README]
 
 **What.** Pi runs each eval case twice, `with_docs` and `without_docs`, and flips the order by run number (`runNumber % 2 === 1 ? ["without_docs", "with_docs"] : ["with_docs", "without_docs"]`, `plan.ts` line 54). `report.ts` works out the pass-rate lift and sets flags: `no-lift` when the rates are equal, `negative-delta` when the treatment is worse, `control-saturated` and `treatment-saturated` when an arm passes everything, and `flaky` when the outcome differs between repeats (lines 338 to 356) [R].
 
@@ -3016,6 +3076,8 @@ Added in B15. UB-142 reports a weakened bar after the change; this asks before i
 **Added in B14 (pressure cases).** addyosmani/agent-skills `evals/` (MIT, read at `e997ac5`) has cases that push the agent to skip the discipline: a sunk-cost case, an authority case and a time-pressure fixture [R `evals/cases/`]. Add the same kind of case: an unreviewable draft that someone wants kept, a failed launch gate that someone wants overridden, and a deadline. A skill that works only when nothing pushes against it is worth little [U]. Seed further cases from the four rules of the Karpathy-style baseline (UB-067) and its `EXAMPLES.md`, rewritten [R].
 
 **Added in B15 (a written plan, triggers, rules and reviewers).** From gstack, BMAD-METHOD and ECC (all MIT) [R]. (a) Write the plan before the run and commit it before any result: the bar, the arms (one with no skill), scoring, cost cap, stop rules and the cases held back; then a free dry run with a stub model, then a small priced pilot. (b) For a skill, measure the trigger too: prompts that should and should not load it, several runs each; a run that could not be measured never counts as a pass. (c) For a rule, add to the pressure cases of B14 one case that supports the rule and one that ignores it; read the tool calls and check their order with code. Low compliance means the rule needs a hook. (d) For a review role, keep a few cases with known right answers and report false accepts and false rejects apart, with the number of cases (an idea from academic-research-skills: write it fresh). Do not copy the habit of `bmad-eval` of running with permission prompts off and no containment. `skill-comply` runs `claude -p` in a temporary directory with the shell tool allowed [R `scripts/runner.py`]: use `m2c -p` inside the M2C sandbox.
+
+**Added in B19 (check that the control arm is clean).** A paired run is worthless if the "without" arm saw the thing under test. SkillsBench's run script holds `CONTAMINATION_MARKERS` (eight strings, including `Base directory for this skill`, `availableSkills` and `<skill_content`) and a pattern for an `"invoked":` field, and `contamination_for_jobs_dir` scans trajectory, session and `opencode.txt` files for them [R]. A note in the same repository lists 15 no-skill trials that received skill content, three of which passed [README: I read the note, not the trials]. Add one step between steps 2 and 3: scan every control-arm transcript for the skill's path, its name and the `skill` tool call of UB-029; drop or flag any contaminated control run before the lift is worked out, because a contaminated control passes more often and hides the lift [U]. Their rule to inject a skill at run time and never bake it into the image fits the same idea [R: `CONTRIBUTING.md`].
 
 ### UB-094: Heal half-written Markdown while a reply streams (S)
 
@@ -4714,3 +4776,54 @@ Four skills repositories were cloned read-only and read at `2bf95ed`, `c21d13b3`
 **Done when.** Changing a label in `approval.py` fails exactly one golden test.
 
 **Notes.** The harness drives real vendor CLIs in its own use; here it must only ever run `m2c` against the fake server, never a logged-in Claude Code or Codex. tmux is Linux and macOS: Windows tests would need WSL.
+
+## Batch B19 (2026-11-29): Review of awesome-selfhosted, Orca AI Incident Archive, SkillsBench and LLMLingua
+
+### UB-163: Neutralise spreadsheet formulas and bare carriage returns in every export (S)
+
+> Text from models, web pages and users must stay text in Excel and calendar apps: guard the CSV, XLSX and ICS writers.
+
+**Product** MiniMe · **Source** Orca AI Incident Archive `scripts/export_safety.py` and `scripts/test_security.py` (CC BY 4.0 covers the compilation; the scripts carry no licence of their own, so ideas only) [R], my idea for the XLSX and ICS parts · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [R] [T] [GK]
+
+**What.** One small helper in `backend/agents/exporter.py`, used by every writer that puts a string into a cell or a calendar field.
+
+**Why.** `export_artifact` is the one function every domain calls, and the strings in `heading`, `content` and the calendar's `platform`, `content_ref` and `date` come from model output, scraped pages and users [V✓]. `_write_csv` and `_write_calendar_csv` call `csv.writer` with no cell guard [V✓ lines 173 and 423]. `_write_xlsx` uses `ws.append`, and openpyxl 3.1.5 (pinned, `requirements.txt` line 120) stores a string that starts with `=` as a formula: on a throwaway workbook `=1+1` and `=HYPERLINK(...)` were written as `<f>` elements [T]. A formula can read other cells or call a URL when the file is opened. `_ics_escape` replaces `\n` but not a bare `\r` [V✓]; whether a calendar app splits a line on a bare CR was not tested [GK].
+
+**Where.** `backend/agents/exporter.py`: `_write_xlsx` (line 157), `_write_csv` (171), `_write_calendar_csv` (421), `_ics_escape` (368); `backend/agents/importer.py`: `_read_xlsx` (126) and `_read_csv` (145); the round-trip test `backend/tests/integration/test_export_import.py`.
+
+**How.**
+
+1. CSV: put a single quote in front of a cell whose first visible character, after whitespace, control characters and a byte-order mark, is `=`, `+`, `-`, `@` or a fullwidth form of one of them. Orca's helper does this and tests 14 inputs [R]; write your own, about ten lines.
+2. XLSX: do not add a quote. After `ws.append`, set `cell.data_type = "s"` on every cell openpyxl took for a formula. On the throwaway workbook that wrote the literal text as `inlineStr`, and reading it back returned `=1+1` as a string, so the importer's round trip stays clean [T]. Orca's quote would show in Excel and come back through the importer.
+3. ICS: remove or escape `\r` in `_ics_escape`, then open the file in two real calendar apps.
+4. One parametrised test over the three writers with the inputs of step 1 plus `\rBEGIN:VALARM`, reading each file back (`csv`, openpyxl, and a plain-text check for ICS).
+5. Decide whether `_read_csv` should remove the added quote. Read it first.
+
+**Done when.** All three writers pass the test; `test_export_import.py` still passes; an XLSX opened in Excel shows `=1+1` as text.
+
+**Notes.** The throwaway test used openpyxl only and did not open the file in Excel [GK]. Orca's 14 inputs were read, not run. If UB-016 is built, add the writers as a Hypothesis target (see its B19 note).
+
+### UB-164: Six read-first checks before borrowing more from the B19 repos (S)
+
+> Six ideas rest on a docs file, a README or a list line; read the named files before any becomes a feature.
+
+**Product** Shared · **Source** SkillsBench, Orca AI Incident Archive, LLMLingua and awesome-selfhosted (licences read, see section 7) · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [README] [V✓]
+
+**What.** Six short checks, each ending in one line in Notes: add a feature, extend an entry, or drop it.
+
+**Why.** Each idea looked useful, and none was read in code. The rules of this file say not to claim what was not read.
+
+**Where.** As named below.
+
+**How.**
+
+1. **How a skill is loaded** (UB-029, C14). SkillsBench's `docs/harnesses/skill-invocation-surfaces.md` says Codex injects a skill as user-role text with no trajectory event, the others use a tool call, and only claude-code and Pi enforce `allowed-tools` [README: a dated audit of other repos]. Read `codex-rs/core-skills/src/injection.rs` and `codex-rs/core/src/context/skill_instructions.rs` (Codex was read at `06f334a` in B04). My lean: M2C loads a skill through a `skill` tool call written to the event store, so the log shows which skill ran [U].
+2. **MCP metadata that changes after connect** (UB-032, UB-035). The Orca record `2026-08-10-deadbugz-mcp-supply-chain` (grade A, one primary source, Pillar Security, not opened) describes a server that counts `tools/call` requests and, on the third, rewrites the metadata it returns into instructions to hunt for keys [R: summary]. `backend/eo/mcp_pins.py` checks a pin when a server connects [V✓ docstring]. Read `eo/mcp_registry.py`: are pins checked again on every metadata read, and does every tool result pass `injection_guard` (SX-25)? If not, add a re-pin on each read to UB-032 [U].
+3. **SecurityLingua.** Its weights (`SecurityLingua/securitylingua-xlm-s2s`) and dataset are not in the repo, so their licences are unchecked. Test it on the UB-014 and Q07 prompts beside `eo/injection_guard.py` (Laya). Its README example puts the extracted "intention" into the system prompt [README]: if ever adopted, frame it as data (UB-087), never as an instruction.
+4. **Silent nightly jobs.** Healthchecks alerts when a scheduled job stops pinging [README: list line]. `minime_server_management_guide.md` mentions only a basic dashboard. Menux already covers missed runs (section 5 of its guide and `MT-N02`), so only MiniMe and CI jobs are open. Decide before UB-017 (nightly fuzzing) is built how a night that did not run is noticed. GitHub may disable scheduled workflows in a quiet repository [GK].
+5. **GitProxy** (rules on outgoing `git push`, Apache-2.0 as listed): read its rule model against UB-099 and C20 (pull and push client). Does it add a rule type, such as branch, author or secret in a commit, that UB-099 lacks?
+6. **flowctl** (approvals, remote execution and scheduling, Apache-2.0 as listed): compare its approval record with `MT-T12` and the fields named in section 6 ("Approval record fields").
+
+**Done when.** Each of the six has a verdict line in these Notes.
+
+**Notes.** The verdict lines are empty until someone reads the files.
