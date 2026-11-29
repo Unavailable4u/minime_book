@@ -14,16 +14,16 @@ This file is the one place where every feature you might build later is written 
 
 *Generated from the entries by `python scripts/check_backlog.py --write`. Do not edit by hand.*
 
-**142 features** in 14 batches: 135 candidate · 0 accepted · 0 building · 0 done · 5 parked · 2 dropped.
+**144 features** in 15 batches: 137 candidate · 0 accepted · 0 building · 0 done · 5 parked · 2 dropped.
 
 | Product | candidate | accepted | building | done | parked | dropped | Total |
 |---|---|---|---|---|---|---|---|
-| MiniMe | 60 | 0 | 0 | 0 | 2 | 0 | 62 |
+| MiniMe | 62 | 0 | 0 | 0 | 2 | 0 | 64 |
 | M2C | 38 | 0 | 0 | 0 | 2 | 0 | 40 |
 | Menux | 17 | 0 | 0 | 0 | 1 | 2 | 20 |
 | Shared | 16 | 0 | 0 | 0 | 0 | 0 | 16 |
 | Book | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
-| **All** | **135** | **0** | **0** | **0** | **5** | **2** | **142** |
+| **All** | **137** | **0** | **0** | **0** | **5** | **2** | **144** |
 
 ## 1. Register
 
@@ -73,12 +73,12 @@ This file is the one place where every feature you might build later is written 
 | UB-040 | Store sandbox denials and explain them to the model | Tie each network denial to its command, store file denials, and tell the model what to do instead of a bare refusal. | M2C | Spec M6, sandbox-runtime `src/sandbox/sandbox-manager.ts` and `request-filter.ts` (Apache-2.0, read at `0bbebed0`) [R] | M | candidate | B01 |
 | UB-041 | Signed, narrowing grants for subagents | Each handoff to a subagent can only narrow what it may do: tools, argument limits, expiry. | M2C | Tenuo [R] | L | candidate | B01 |
 | UB-042 | Compaction that re-injects the task goal, with a lossless log | When the context is compacted, put the original goals back in; keep the full transcript so only the model's view shrinks. | M2C | Mistral Vibe, Gemini CLI, UNCUT, OpenHands (Plan 4.2), Gemini CLI `prompts/snippets.ts` and `context/chatCompressionService.ts` (Apache-2.0, read at `60f8082`) [R], Hermes `agent/context_compressor.py` and `context_compressor_prompt_rules.py` (MIT, read at `c84e8d7f`) [R], open-code-review `internal/config/template/prompts/memory_compression_task_system.md` (Apache-2.0, read at `d4f568f7`) [R]; Letta `services/summarizer/` (Apache-2.0, `archive` branch, read at `56ba9c2`), Mem0 `configs/prompts.py` (Apache-2.0, read at `a330119`), OpenViking `session/` (AGPL-3.0, idea only, read at `fa93533`) [R] | M | candidate | B01 |
-| UB-043 | An independent verifier context and step-graph validation | A second, separate model context checks the result; a multi-step plan is validated before any step starts. | M2C | zeroshot (MIT, read at `614a636`) [R], open-code-review `internal/behaviortask/README.md` (Apache-2.0, read at `d4f568f7`) [R], Ouroboros `ouroboros/tools/plan_review.py` (MIT, `7c8fc5c`, docstring) [R] | L | candidate | B01 |
-| UB-044 | Plan mode that is structural, plus a spec-first interview | In plan mode only a plan file is writable; add a spec-first interview that ends in checkable acceptance criteria. | M2C | Mistral Vibe, Ouroboros, Nightshift (Plan 4.2) | M | candidate | B01 |
-| UB-045 | A precision-first review command | A diff reviewer that gives line-level comments and favours few, correct findings over many. | M2C | open-code-review `internal/config/template/prompts/` (`review_filter_task_system.md`, `re_location_task_system.md`), `internal/config/rules/rule_docs/` and `internal/agent/estimate.go` (Apache-2.0, read at `d4f568f7`) [R], Mixdog `src/agents/reviewer/AGENT.md` (Apache-2.0, read at `8382c929`) [R], Strix `skills/scan_modes/diff.md` (Apache-2.0, read at `9ed84f9`) [R], ponytail `skills/ponytail-review/SKILL.md` (MIT, read at `ebd8654c`) [R], codebase-memory-mcp `detect_changes` (MIT, read at `9a4da7a3`) [R], Plan 4.2 | L | candidate | B01 |
-| UB-046 | Add a hash chain to the local event store | A previous-hash and entry-hash on each event plus a verify function; the M2C plan already names MiniLocker's chain.py as the model. | Shared | M2C build plan C02 and section 11.6 (MiniLocker `ledger/chain.py`, your own project), Spec 6.1; ZizkaDB (idea only); Cognee `modules/provenance/` (Apache-2.0, read at `1961133`), ZizkaDB `core/services/audit_chain.py` (AGPL-3.0, idea only, read at `342cf83`) [R] | S | candidate | B01 |
+| UB-043 | An independent verifier context and step-graph validation | A second, separate model context checks the result; a multi-step plan is validated before any step starts. | M2C | zeroshot (MIT, read at `614a636`) [R], open-code-review `internal/behaviortask/README.md` (Apache-2.0, read at `d4f568f7`) [R], Ouroboros `ouroboros/tools/plan_review.py` (MIT, `7c8fc5c`, docstring) [R], BMAD-METHOD `skills/method/bmad-build/review-prompts/verification-gap.md` and `references/claims-check.md` (MIT, read at `e435a225`) [R] | L | candidate | B01 |
+| UB-044 | Plan mode that is structural, plus a spec-first interview | In plan mode only a plan file is writable; add a spec-first interview that ends in checkable acceptance criteria. | M2C | Mistral Vibe, Ouroboros, Nightshift (Plan 4.2), BMAD-METHOD `skills/method/bmad-build/plan-template.md` (MIT, read at `e435a225`) [R] | M | candidate | B01 |
+| UB-045 | A precision-first review command | A diff reviewer that gives line-level comments and favours few, correct findings over many. | M2C | open-code-review `internal/config/template/prompts/` (`review_filter_task_system.md`, `re_location_task_system.md`), `internal/config/rules/rule_docs/` and `internal/agent/estimate.go` (Apache-2.0, read at `d4f568f7`) [R], Mixdog `src/agents/reviewer/AGENT.md` (Apache-2.0, read at `8382c929`) [R], Strix `skills/scan_modes/diff.md` (Apache-2.0, read at `9ed84f9`) [R], ponytail `skills/ponytail-review/SKILL.md` (MIT, read at `ebd8654c`) [R], codebase-memory-mcp `detect_changes` (MIT, read at `9a4da7a3`) [R], Plan 4.2, BMAD-METHOD `skills/method/bmad-build/step-04-review.md` (MIT, read at `e435a225`), gstack `lib/review-risk.ts` and `review/sections/review-army.md` (MIT, read at `306ff23b9`) [R] | L | candidate | B01 |
+| UB-046 | Add a hash chain to the local event store | A previous-hash and entry-hash on each event plus a verify function; the M2C plan already names MiniLocker's chain.py as the model. | Shared | M2C build plan C02 and section 11.6 (MiniLocker `ledger/chain.py`, your own project), Spec 6.1; ZizkaDB (idea only); Cognee `modules/provenance/` (Apache-2.0, read at `1961133`), ZizkaDB `core/services/audit_chain.py` (AGPL-3.0, idea only, read at `342cf83`) [R], gstack `lib/egress-receipt.ts` (MIT, read at `306ff23b9`) [R] | S | candidate | B01 |
 | UB-047 | Menux memory store with sources, validity and FTS5 | One migration for sources, memories with valid-from and valid-to, dependencies and a full-text index. | Menux | Spec 6.1, Plan 5.2 (Mnemosyne, Graphiti/Zep, mempalace, claude-mem); Graphiti `edges.py`, `utils/maintenance/edge_operations.py` and `temporal_edge_utils.py` (Apache-2.0, read at `b8ea9c5`) [R]; Mem0 `utils/scoring.py` (Apache-2.0, read at `a330119`), ZizkaDB `core/services/memory_rank.py` (AGPL-3.0, idea only, read at `342cf83`), Zep `benchmarks/locomo/` (Apache-2.0, read at `5e9f35d`) [R] | M | candidate | B01 |
-| UB-048 | Trust rule and a review queue for new memories | Anything from a web page, tool output or an imported CLAUDE.md enters as an untrusted candidate; only a user action promotes it. | Menux | Spec 6.1, Plan 5.2 (MemoSync, promptfoo memory-poisoning plugin), Gemini CLI `agents/skill-extraction-agent.ts` (Apache-2.0, read at `60f8082`) [R]; MemoSync `src/server/memory/` (MIT, read at `f2e9930`), mempalace `fact_checker.py` (MIT, read at `7ea916d`), Graphiti `ingestion/change_set.py` (Apache-2.0, read at `b8ea9c5`) [R]; browser-use `browser_use/agent/judge.py` (MIT, read at `456ff150`) [R]; Mem0 `memory/main.py` (Apache-2.0, read at `a330119`), Cognee `modules/conflicts/` (Apache-2.0, read at `1961133`), Letta `groups/` (Apache-2.0, `archive` branch, read at `56ba9c2`) [R] | M | candidate | B01 |
+| UB-048 | Trust rule and a review queue for new memories | Anything from a web page, tool output or an imported CLAUDE.md enters as an untrusted candidate; only a user action promotes it. | Menux | Spec 6.1, Plan 5.2 (MemoSync, promptfoo memory-poisoning plugin), Gemini CLI `agents/skill-extraction-agent.ts` (Apache-2.0, read at `60f8082`) [R]; MemoSync `src/server/memory/` (MIT, read at `f2e9930`), mempalace `fact_checker.py` (MIT, read at `7ea916d`), Graphiti `ingestion/change_set.py` (Apache-2.0, read at `b8ea9c5`) [R]; browser-use `browser_use/agent/judge.py` (MIT, read at `456ff150`) [R]; Mem0 `memory/main.py` (Apache-2.0, read at `a330119`), Cognee `modules/conflicts/` (Apache-2.0, read at `1961133`), Letta `groups/` (Apache-2.0, `archive` branch, read at `56ba9c2`) [R], gstack `bin/gstack-learnings-search` (MIT, read at `306ff23b9`), ECC `skills/continuous-learning-v2` (MIT, read at `4adeee67`) [R] | M | candidate | B01 |
 | UB-049 | Correcting a source retires its dependents, and deletes cascade | Fix or delete a source and everything derived from it leaves retrieval but stays readable in a history view. | Menux | Spec 6.1, Plan 5.2 (Mnemosyne, agentmemory), Caura `common/events/memory_corrected.py` (Apache-2.0, read at `85519c72`) [R]; ZizkaDB `core/services/audit_chain.py` (AGPL-3.0, idea only, read at `342cf83`), Cognee `modules/provenance/tombstones.py` (Apache-2.0, read at `1961133`) [R] | M | candidate | B01 |
 | UB-050 | Show the working memory before a task, and report what was used | Before each task list the memories the agent intends to use with a reason; after it, show which were followed. | Menux | Spec 6.1, Plan 5.2 (MemoSync UX); MemoSync `src/server/memory/trace.ts`, `use-plan.ts` and `injection.ts` (MIT, read at `f2e9930`) [R] | M | candidate | B01 |
 | UB-051 | Retention scores and hot, warm and cold tiers | Decay plus access boost to prune memory. Both documents say to skip this until volume is measured. | Menux | agentmemory (Plan 5.2), Spec 6.1.6; claude-mem `src/services/reinforcement/` (Apache-2.0, read at `372dbab`) [R]; ZizkaDB `core/services/memory_rank.py` (AGPL-3.0, idea only, read at `342cf83`) [R] | M | parked | B01 |
@@ -86,7 +86,7 @@ This file is the one place where every feature you might build later is written 
 | UB-053 | crawl4ai as an optional web reader | A self-hostable crawler to Markdown, only after the licence record and with every URL through url_guard rules. | Menux | crawl4ai (Apache-2.0 as reported) [R] | S | dropped | B01 |
 | UB-054 | A capability-listing command | A `menux capabilities` style command that tells the user what the agent can do, borrowed from Agent-Reach. | Menux | Agent-Reach (UX idea and the probe rule only; MIT, `LICENSE` read at `8d9ecc1f`) [R] | XS | candidate | B01 |
 | UB-055 | A Blender skill pack | Export and optimisation checklists from a 94-skill Blender pack, as a Menux skill pack. | Menux | blender-skills by arjun988 (MIT, `LICENSE` read at `904f095d`) [R] | M | dropped | B01 |
-| UB-056 | An independent claim-check pass for research reports | After a report is drafted, a separate model call checks each claim against its cited source and flags unsupported ones. | MiniMe | Spec P1, Plan 6.1 (hyperresearch `core/citecheck.py` and `skills/hyperresearch-14-5-cite-check.md` (MIT, read at `8f192b88`) [R], Research Toolkit, Storm and GPT Researcher as references) | M | candidate | B01 |
+| UB-056 | An independent claim-check pass for research reports | After a report is drafted, a separate model call checks each claim against its cited source and flags unsupported ones. | MiniMe | Spec P1, Plan 6.1 (hyperresearch `core/citecheck.py` and `skills/hyperresearch-14-5-cite-check.md` (MIT, read at `8f192b88`) [R], Research Toolkit, Storm and GPT Researcher as references), BMAD-METHOD `skills/core-tools/bmad-deep-recon/scripts/recon_kit.py` (MIT, read at `e435a225`), academic-research-skills claim audit and uncited-sentence detector (CC BY-NC 4.0, read at `2788be4`: ideas only) [R] | M | candidate | B01 |
 | UB-057 | Generation that survives a closed tab | A notebook or course generation keeps running on the server and can be picked up later, even by another worker. | MiniMe | OpenMAIC `lib/server/generation/run/` (`runner.ts`, `store.ts`) (MIT at HEAD, read at `7df05ba9`) [R], Plan 6.2 | L | candidate | B01 |
 | UB-058 | Project-based learning with an AI tutor, milestone by milestone | A guided project mode where a tutor checks progress at each milestone, and only the server can mark a milestone complete. | MiniMe | OpenMAIC `lib/pbl/v3/README.md` and `lib/pbl/v3/domain/` (MIT at HEAD, read at `7df05ba9`) [R], Plan 6.2 | L | candidate | B01 |
 | UB-059 | Chat about any slide element | Select an element on a generated slide and ask about it. | MiniMe | OpenMAIC `lib/edit/element-id.ts` (MIT at HEAD, read at `7df05ba9`) [R], Plan 6.2 | M | parked | B01 |
@@ -94,19 +94,19 @@ This file is the one place where every feature you might build later is written 
 | UB-061 | A self-contained HTML export | Let users download a notebook or note as one HTML file that opens offline, with no scripts. | MiniMe | OpenMAIC `lib/export/standalone-html/` (MIT at HEAD, read at `7df05ba9`) [R], Plan 6.2, my idea for the writer | S | candidate | B01 |
 | UB-062 | A knowledge base with @-mentions | Attach sources to a workspace and mention them by name in chat. | MiniMe | OpenMAIC `lib/workbench/material-mention.ts` (MIT at HEAD, read at `7df05ba9`) [R], Plan 6.2 | M | candidate | B01 |
 | UB-063 | Use OpenMAIC's published advisories as a free test checklist | Its advisories name classes of bug a study app has; three are closed in B11, the rest are checks to run. | MiniMe | OpenMAIC README advisory list and `SECURITY.md` (MIT at HEAD, read at `7df05ba9`) [README] [R]; MiniMe checks [V✓] | XS | candidate | B01 |
-| UB-064 | A repeatable skills pipeline: select, scan, rewrite, evaluate, label, regress | A written process and a small scanner so every seed skill is vetted the same way before it is kept. | Shared | Plan section 7, ponytail `benchmarks/agentic/` (MIT, read at `ebd8654c`) [R], Hermes `tools/skills_guard.py` (MIT, read at `c84e8d7f`) [R], Ouroboros skill gates (MIT, read at `7c8fc5c`) [R] | M | candidate | B01 |
+| UB-064 | A repeatable skills pipeline: select, scan, rewrite, evaluate, label, regress | A written process and a small scanner so every seed skill is vetted the same way before it is kept. | Shared | Plan section 7, ponytail `benchmarks/agentic/` (MIT, read at `ebd8654c`) [R], Hermes `tools/skills_guard.py` (MIT, read at `c84e8d7f`) [R], Ouroboros skill gates (MIT, read at `7c8fc5c`) [R], ECC `scripts/ci/check-unicode-safety.js` (MIT, read at `4adeee67`) [R] | M | candidate | B01 |
 | UB-065 | Growth tab seed skills from marketingskills | Rewrite a marketing skill set as seeds for the Growth tab roles, after confirming those roles exist. | MiniMe | marketingskills (MIT as reported), Spec P2, Plan 6.3 | M | candidate | B01 |
 | UB-066 | Research and notebooks seeds from scientific-agent-skills | Pick a handful of the 177 science skills by actual usage, rewrite them as seeds. | MiniMe | scientific-agent-skills [R], Plan section 7 | M | candidate | B01 |
-| UB-067 | M2C built-in skills and a behaviour baseline | Rewrite skills from anthropics/skills, mattpocock/skills, addyosmani/agent-skills and one Karpathy-style CLAUDE.md as M2C built-ins. | M2C | anthropics/skills, mattpocock/skills, addyosmani/agent-skills (MIT, `LICENSE` read at `e997ac5`), andrej-karpathy-skills (no `LICENSE` file; MIT claimed in the README and `SKILL.md` only, read at `2c60614`) | M | candidate | B01 |
-| UB-068 | Security reviewer prompts and a vetted security skills library | Turn Strix's playbooks into security_reviewer prompts and the 818 community security skills into a reference library. | MiniMe | Strix playbooks (Apache-2.0, `LICENSE` read at `9ed84f9`), Anthropic-Cybersecurity-Skills (community, not affiliated; Apache-2.0, root `LICENSE` read at `54a7988`) | M | candidate | B01 |
-| UB-069 | Role ideas from gstack and BMAD | Take process ideas such as a security-officer role using OWASP and STRIDE; do not import in bulk. | MiniMe | gstack, BMAD-METHOD [R] | S | candidate | B01 |
-| UB-070 | An optional writing-quality pass from humanizer | A style pass that removes AI-writing tells, for quality and not for concealment. | MiniMe | humanizer [R] | S | candidate | B01 |
+| UB-067 | M2C built-in skills and a behaviour baseline | Rewrite skills from anthropics/skills, mattpocock/skills, addyosmani/agent-skills and one Karpathy-style CLAUDE.md as M2C built-ins. | M2C | anthropics/skills, mattpocock/skills, addyosmani/agent-skills (MIT, `LICENSE` read at `e997ac5`), andrej-karpathy-skills (no `LICENSE` file; MIT claimed in the README and `SKILL.md` only, read at `2c60614`), BMAD-METHOD `skills/method/bmad-project-context` (MIT, read at `e435a225`) [R] | M | candidate | B01 |
+| UB-068 | Security reviewer prompts and a vetted security skills library | Turn Strix's playbooks into security_reviewer prompts and the 818 community security skills into a reference library. | MiniMe | Strix playbooks (Apache-2.0, `LICENSE` read at `9ed84f9`), Anthropic-Cybersecurity-Skills (community, not affiliated; Apache-2.0, root `LICENSE` read at `54a7988`), gstack commit `2fae1d78d` (read at `306ff23b9`) [R] | M | candidate | B01 |
+| UB-069 | Role ideas from gstack and BMAD | Take only the process ideas your roles lack, and measure each against a plain prompt; do not import in bulk. | MiniMe | gstack, BMAD-METHOD [R], gstack commit `2fae1d78d` and `CHANGELOG.md` (read at `306ff23b9`) [R] | S | candidate | B01 |
+| UB-070 | An optional writing-quality pass from humanizer | A style pass that removes AI-writing tells, for quality and not for concealment. | MiniMe | humanizer [R], academic-research-skills style calibration (CC BY-NC 4.0, read at `2788be4`: idea only) [R] | S | candidate | B01 |
 | UB-071 | The overhang and draft check in the mechanical engine | The one manufacturability check the code itself says is missing. | MiniMe | Spec P3 (the module's own docstring) | M | candidate | B01 |
 | UB-072 | Compare text-to-cad's per-process rules with yours | Read its machining, sheet-metal, moulding and 3D-printing rule sets and adopt the rules you lack. | MiniMe | text-to-cad (MIT as reported) [R], Plan 6.5 | S | candidate | B01 |
 | UB-073 | Spike: can build123d replace FreeCAD inside the E2B template? | Measure install size, cold start, STEP and STL output and determinism. | MiniMe | text-to-cad (build123d route) [R], Spec P3 | M | candidate | B01 |
 | UB-074 | An "analyse this part" stress check | A possible future capability using CalculiX-style stress analysis. | MiniMe | text-to-cad (stress checks via CalculiX) [R], Plan 6.5 | L | parked | B01 |
 | UB-075 | Cost experiments before adopting any compressor or router | Replay real traces with and without output compression, terse agent messages and cheaper models, and compare cost and quality. | Shared | Spec P4, Plan 6.6 (headroom, caveman, Mixdog), Gemini CLI `routing/strategies/numericalClassifierStrategy.ts` (Apache-2.0, read at `60f8082`) [R], Preloop `backend/preloop/services/replay_harness.py` and `replay_savings_service.py` (Apache-2.0, read at `8c17f51c`) [R], Mixdog `docs/auto-reasoning-effort.md` (Apache-2.0, `8382c929`) [README] | M | candidate | B01 |
-| UB-076 | Design and build techniques from impeccable, taste-skill and ui-ux-pro-max | Adopt techniques (not code) such as a command vocabulary of polish, bolder, critique and audit, and test them. | MiniMe | impeccable, taste-skill, ui-ux-pro-max-skill [README] | M | candidate | B01 |
+| UB-076 | Design and build techniques from impeccable, taste-skill and ui-ux-pro-max | Adopt techniques (not code) such as a command vocabulary of polish, bolder, critique and audit, and test them. | MiniMe | impeccable, taste-skill, ui-ux-pro-max-skill [README], gstack `lib/design-lint/` (MIT with Apache-2.0 and MIT derived parts, read at `306ff23b9`) [R] | M | candidate | B01 |
 | UB-077 | Screenshot-to-code for the wireframe flow | Use ideas from screenshot-to-code to turn an uploaded image into a first wireframe. | MiniMe | screenshot-to-code [README] | M | candidate | B01 |
 | UB-078 | A diagram generator from diagram-design | One self-contained HTML plus SVG file per diagram, across many diagram types. | MiniMe | diagram-design (51 types as reported), archify (already in the book pipeline) [README] | M | candidate | B01 |
 | UB-079 | Spike: HTML to deterministic video with hyperframes | Test whether hyperframes could replace moviepy in the video overview builder. | MiniMe | hyperframes [README] | M | candidate | B01 |
@@ -119,17 +119,17 @@ This file is the one place where every feature you might build later is written 
 | UB-086 | Session goal mode with a token budget and a no-progress stop | One goal the agent works on across turns; it stops at a token budget, after 3 turns without progress, or after 3 turns of failed tools. | M2C | Mistral Vibe `vibe/app_server/_goal_engine.py` (Apache-2.0, read at `fb7511a`) [R], Mixdog `native/core/crates/mixdog-core-goal/src/goal/` (`mod.rs`, `quota.rs`, `turns.rs`; Apache-2.0, read at `8382c929`) [R], Preloop `backend/preloop/services/no_progress_guard.py` (Apache-2.0, read at `8c17f51c`) [R] | M | candidate | B04 |
 | UB-087 | One helper that frames text the model must treat as data | Steering messages, compaction summaries and goal objectives all need the same escaping, marker and look-alike handling; write it once. | M2C | my idea, from Hermes `agent/prompt_builder.py` (MIT, `c84e8d7f`), Gemini CLI `prompts/snippets.ts` (Apache-2.0, `60f8082`) and Vibe `_goal_engine.py` (Apache-2.0, `fb7511a`) [R], Caura `common/llm/untrusted.py` (Apache-2.0, read at `85519c72`) [R] | S | candidate | B04 |
 | UB-088 | Reject repeated JSON keys in tool arguments | Fail a tool call whose JSON arguments repeat a key instead of letting the last value win, in Python now and in the Rust port later. | Shared | Tenuo `tenuo-core/src/strict_json.rs` (Apache-2.0, read at `4792253`) [R] | XS | candidate | B05 |
-| UB-089 | Ask before the agent edits its own instruction files | Make edits to M2C.md, AGENTS.md and CLAUDE.md an ask call and say what changed them, since the next session loads them as instructions. | M2C | Prismor `prismor/runtime/memory_guard.py` (Apache-2.0, read at `77b5369`) [R] | S | candidate | B05 |
+| UB-089 | Ask before the agent edits its instruction files or the configs that judge its code | Editing M2C.md, AGENTS.md, CLAUDE.md or a lint, test or CI config asks first, also in accept-edits mode. | M2C | Prismor `prismor/runtime/memory_guard.py` (Apache-2.0, read at `77b5369`) [R], ECC `scripts/hooks/config-protection.js` (MIT, read at `4adeee67`) [R] | S | candidate | B05 |
 | UB-090 | Keep the full tool output in a file the model can read later | When a shell result is cut, save the whole redacted output under .m2c/ and name the path, so the model can read the dropped part. | M2C | OpenCode `packages/core/src/tool-output.ts` (MIT, read at `1f66f5f`) [R] | M | candidate | B05 |
 | UB-091 | Canary files that raise an alarm when the agent opens them | Plant fake credential files with unique markers in the sandbox's view of the tree; a read that returns a marker raises a critical event. | M2C | Prismor `prismor/runtime/canary.py` (Apache-2.0, read at `77b5369`) [R] | S | candidate | B05 |
 | UB-092 | Credentials the model can use but never see | The model writes a placeholder, a child process swaps in the real value at run time, output is scrubbed, and each secret is bound to hosts. | M2C | Prismor `prismor/runtime/cloaking/` (`hooks/decloak-exec.sh`, `hooks/scrub-stream.sh`, `bindings.py`, `publish_gate.py`, `secrets_store.py`; Apache-2.0, read at `77b5369`) [R], sandbox-runtime `credential-sentinel.ts` and `credential-mask-env.ts` (Apache-2.0, read at `0bbebed0`) [R], browser-use `browser_use/repl/session.py` and `worker.py` (MIT, read at `456ff150`) [R] | M | candidate | B05 |
-| UB-093 | Prove a skill or prompt change helps, with paired with-and-without evals | Run each case with and without a change, alternate which runs first, and report the lift with flags for no lift, negative, saturated, flaky. | Shared | Pi `packages/evals/src/plan.ts` and `report.ts` (MIT, read at `f17b36a`) [R], ponytail `benchmarks/` (MIT, read at `ebd8654c`) [R] | M | candidate | B05 |
+| UB-093 | Prove a skill or prompt change helps, with paired with-and-without evals | Run each case with and without a change, alternate which runs first, and report the lift with flags for no lift, negative, saturated, flaky. | Shared | Pi `packages/evals/src/plan.ts` and `report.ts` (MIT, read at `f17b36a`) [R], ponytail `benchmarks/` (MIT, read at `ebd8654c`) [R], gstack `lib/eval-plan.ts` (MIT, read at `306ff23b9`), BMAD-METHOD `skills/toolsmith/bmad-eval` (MIT, read at `e435a225`), ECC `skills/skill-comply` (MIT, read at `4adeee67`), academic-research-skills calibration run (CC BY-NC 4.0, read at `2788be4`: idea only) [R] | M | candidate | B05 |
 | UB-094 | Heal half-written Markdown while a reply streams | Close or hide an unfinished bold marker, link or formula at the end of a streaming block; port OpenCode's healer only if flicker shows. | MiniMe | OpenCode `packages/patchmark/src/heal.ts` and `scripts/fuzz-differential.ts` (MIT, read at `1f66f5f`) [R] | S | candidate | B05 |
 | UB-095 | Every guard fails closed, proved by one crash test per guard | List each guard that can raise, make it raise in a test, and check the call ends refused, redacted or asked, never passed through. | M2C | my idea, from Prismor `runtime/hook_failclosed.py` and `cloaking/hooks/scrub-stream.sh` (Apache-2.0, `77b5369`) [R] and Gemini Conseca (section 6) | S | candidate | B05 |
 | UB-096 | Close the sandbox's protected-path gaps: more names, absent paths, nested repos | Add `.mcp.json`, `.vscode`, `.idea` and more to the read-only list, and stop a command planting hooks where none existed yet. | M2C | sandbox-runtime `src/sandbox/sandbox-utils.ts`, `linux-sandbox-utils.ts` and `sandbox-manager.ts` (Apache-2.0, read at `0bbebed0`) [R], M2C `sandbox/profile.py` "Known limits" | M | candidate | B06 |
 | UB-097 | Collapse repeated and noisy tool output before it is sent again | Stub a tool result that repeats an earlier one, and strip terminal codes and repeated lines, before the history is sent again. | M2C | Preloop `backend/preloop/services/context_optimization.py` (Apache-2.0, read at `8c17f51c`) [R], my idea for the placement | S | candidate | B07 |
 | UB-098 | A static gate on the code paths that can step around row-level security | Fail the test run when a new place bypasses row-level security, a new table lacks it, or a dict-built UPDATE can rewrite an owner column. | MiniMe | Caura `scripts/tenant_scope_gate.py` and `core-storage-api/tenant_scope_allowlist.json` (Apache-2.0, read at `85519c72`) [R], my idea for the shape | M | candidate | B07 |
-| UB-099 | Destructive git commands ask even when an allow rule matches | Name the git commands that throw work away, and make them ask even under a broad allow rule for git. | M2C | Mixdog `src/rules/shared/45-destructive.md` (Apache-2.0, read at `8382c929`) [R], my idea for the list | S | candidate | B07 |
+| UB-099 | Destructive and hook-skipping git commands ask even when an allow rule matches | Make git commands that throw work away or skip hooks ask, even under a broad allow rule for git. | M2C | Mixdog `src/rules/shared/45-destructive.md` (Apache-2.0, read at `8382c929`) [R], my idea for the list, ECC `scripts/hooks/block-no-verify.js` (MIT, read at `4adeee67`), gstack `careful/` and its labelled command file (MIT, read at `306ff23b9`) [R] | S | candidate | B07 |
 | UB-100 | A drafting eval for the Menux Planner | Grade what the Planner writes for plain-English requests, using code and a fake connector, so a prompt change that breaks it fails. | Menux | Orca `src/cli/bot-automation-eval/` (MIT, read at `5174b9bd`) [R], Menux guide section 4.3 and `MT-Q11` | M | candidate | B07 |
 | UB-101 | A near-duplicate filter for the nightly consolidation job | Exact-equal titles merge by themselves; near-equal titles go to review, unless a rare token differs (rdlp-api vs rdlp-plugin). | Menux | claude-mem `src/services/dedup/` (Apache-2.0, read at `372dbab`) [R], Menux build guide `MT-M02` | S | candidate | B08 |
 | UB-102 | An import can never carry its own provenance | A memory file that claims owner provenance still lands untrusted: only the importing code sets provenance, never the data. | Menux | agentmemory `src/types.ts` and `src/functions/export-import.ts` (Apache-2.0, read at `5c9e2e6`) [R], Menux build guide `MT-M03` | XS | candidate | B08 |
@@ -153,14 +153,14 @@ This file is the one place where every feature you might build later is written 
 | UB-120 | Show why a Menux run will not happen, and what runs next, before it runs | Add skip reasons and a next-N-runs preview to the dry run, and test quiet hours that wrap past midnight. | Menux | Nightshift `cmd/nightshift/commands/run.go` (`buildPreflight`), `preview.go` and `internal/scheduler/scheduler.go` (`Window.Contains`, `NextRuns`) (MIT, read at `9f23bca`) [R], Menux feature guide 4.4 and 5.2 | S | candidate | B10 |
 | UB-121 | Deterministic quote and number checks on source-grounded text | Before any model-based check, compare quoted spans and figures in generated text with the source text. No model call. | MiniMe | hyperresearch `src/hyperresearch/cli/lint.py`, rules `quote-integrity` and `numeric-consistency` (MIT, read at `8f192b88`) [R] | S | candidate | B11 |
 | UB-122 | Open-access full text for scholarly results | When a paper has a legal open-access copy, fetch its text instead of storing only the abstract. | MiniMe | hyperresearch `src/hyperresearch/core/oa.py` and `tests/test_core/test_oa_*.py` (MIT, read at `8f192b88`) [R] | M | candidate | B11 |
-| UB-123 | A retraction flag on scholarly results | Carry OpenAlex's retraction flag with each paper and warn before a retracted paper is used as a source. | MiniMe | hyperresearch `src/hyperresearch/core/scholar.py` (MIT, read at `8f192b88`) [R] | S | candidate | B11 |
+| UB-123 | A retraction flag on scholarly results | Carry OpenAlex's retraction flag with each paper and warn before a retracted paper is used as a source. | MiniMe | hyperresearch `src/hyperresearch/core/scholar.py` (MIT, read at `8f192b88`) [R], academic-research-skills `scripts/retraction_status.py` (CC BY-NC 4.0, read at `2788be4`: idea only), OpenAlex Work object page [W] | S | candidate | B11 |
 | UB-124 | A static test that no iframe combines allow-scripts with allow-same-origin | A source-scanning test fails the build if an iframe gets both allow-scripts and allow-same-origin, with one named exception. | MiniMe | OpenMAIC `tests/security/iframe-sandbox.test.ts` (MIT at HEAD, read at `7df05ba9`) [R], my idea for steps 3 and 4 | XS | candidate | B11 |
 | UB-125 | Test a "smallest complete change" prompt rule on M2C before adopting it | Two pieces of prompt text from ponytail, kept only if your own paired eval shows a gain. | M2C | ponytail `skills/ponytail/SKILL.md` and `benchmarks/` (MIT, read at `ebd8654c`) [R], my idea for the gate | S | candidate | B11 |
 | UB-126 | A review queue for missed quiz questions and flashcards | Give missed quiz questions and flashcards a next-due date in Leitner boxes so study sessions bring them back. | MiniMe | my idea; mattpocock/skills `skills/productivity/teach` (MIT, `bbadaa6`) | S | candidate | B12 |
 | UB-127 | Growth Analytics: a tracking-plan builder with a naming check | Fill the empty Growth Analytics sub-tab with a tracking-plan table and a rule check on event names. | MiniMe | marketingskills `skills/analytics` (MIT, `2bf95ed`) | S | candidate | B12 |
 | UB-128 | A deterministic A/B test calculator | Sample size and significance for Growth Analytics, written with the standard library and scipy so the maths never comes from a model. | MiniMe | marketingskills `skills/ab-testing` (MIT, `2bf95ed`); my own check of the formula | S | candidate | B12 |
 | UB-129 | Follow-up check questions after Plan and Research outputs | After a substantive Plan or Research answer, offer two or three specific questions that help the reader check it, once per conversation. | MiniMe | anthropics/skills `skills/discernment-nudge` (Apache-2.0, `e4bb5d9`) | S | candidate | B12 |
-| UB-130 | Verify cited DOIs and export BibTeX | Check every DOI in a Research report against Crossref by title, first author and year, flag duplicates, and offer BibTeX. | MiniMe | scientific-agent-skills `skills/citation-management` (its `license:` field says "MIT License"; root MIT; `c21d13b3`) | S | candidate | B12 |
+| UB-130 | Verify cited DOIs and export BibTeX | Check every DOI in a Research report against Crossref by title, first author and year, flag duplicates, and offer BibTeX. | MiniMe | scientific-agent-skills `skills/citation-management` (its `license:` field says "MIT License"; root MIT; `c21d13b3`), academic-research-skills citation gate (CC BY-NC 4.0, read at `2788be4`: idea only) [R] | S | candidate | B12 |
 | UB-131 | A `/retro` command for M2C that proposes environment changes | Read a finished session's transcript and propose changes to the agent's environment, as a file the person applies by hand. | M2C | mattpocock/skills `skills/engineering/retro` (MIT, `bbadaa6`) | S | candidate | B12 |
 | UB-132 | Interview in rounds with a recommended answer, and a questionnaire export | Change `question_forcer` to ask in rounds with a recommended answer on each question, and add an export of questions for someone else. | MiniMe | mattpocock/skills `skills/productivity/grilling` and `skills/productivity/to-questionnaire` (MIT, `bbadaa6`) | S | candidate | B12 |
 | UB-133 | Recipe gates for Menux automations: acts-when, self-check, cooldown, bail-out | Add optional fields so an automation can decide not to act, check itself first, wait out a cooldown, and stop on its own. | Menux | marketingskills `skills/marketing-loops` (MIT, `2bf95ed`) | S | candidate | B12 |
@@ -172,7 +172,9 @@ This file is the one place where every feature you might build later is written 
 | UB-139 | Typed lessons from finished sessions, the auto-memory part of L03 | A job reads a finished session and proposes typed lessons with a "seen in N sessions" count and a watermark, so no session is read twice. | M2C | Cognee `cognee/modules/session_distillation/` (`distill.py`, `lesson_store.py`; Apache-2.0, read at `1961133`) [R]; M2C build plan `L03` | M | candidate | B13 |
 | UB-140 | Check how four vector-filter strings are built in MiniMe | Four vector queries build their filter with an f-string, and one fallback puts the user's idea text in it. Trace the inputs, then validate. | MiniMe | my idea (found while reading MiniMe for the memory-repo review) | XS | candidate | B13 |
 | UB-141 | Decide whether the Menux memory store is encrypted at rest | Screen memory is encrypted on the device; the guide says nothing of the memory store. Decide, with the Markdown files in view. | Menux | OpenViking `openviking/crypto/encryptor.py` (AGPL-3.0, docstring read at `fa93533`: idea only) [R]; Menux feature guide CX4 and its screen-memory section [V✓] | S | candidate | B13 |
-| UB-142 | Flag a weakened quality bar in the diff | Flag diffs that lower the bar: new suppression comments, skipped or deleted tests, stripped assertions, stubs, lowered thresholds. | M2C | addyosmani/agent-skills `skills/constraint-driven-development/` (`SKILL.md`, `references/floor-guard.md`, `scripts/quality-gate.mjs`; MIT, read at `e997ac5`) [R], my idea for the Python shape | M | candidate | B14 |
+| UB-142 | Flag a weakened quality bar in the diff | Flag diffs that lower the bar: new suppression comments, skipped or deleted tests, stripped assertions, stubs, lowered thresholds. | M2C | addyosmani/agent-skills `skills/constraint-driven-development/` (`SKILL.md`, `references/floor-guard.md`, `scripts/quality-gate.mjs`; MIT, read at `e997ac5`) [R], my idea for the Python shape, gstack `lib/gate-diff/` and `bin/gstack-gate-diff` (MIT, read at `306ff23b9`) [R] | M | candidate | B14 |
+| UB-143 | Browser check of a generated web app inside the sandbox | Start the generated app in the sandbox, click through it in a headless browser, and report what breaks with evidence. | MiniMe | gstack `qa/SKILL.md` (MIT, read at `306ff23b9`) [R] | L | candidate | B15 |
+| UB-144 | Screening mode for systematic reviews | Screen found papers against fixed criteria with two independent passes, a tie-breaker, no default decisions and traceable counts. | MiniMe | academic-research-skills `sr-screener` (CC BY-NC 4.0, read at `2788be4`: idea only) [R] | L | candidate | B15 |
 
 ## 2. Batches
 
@@ -194,6 +196,7 @@ This file is the one place where every feature you might build later is written 
 | B12 | 2026-11-29 | Review of marketingskills, scientific-agent-skills, anthropics/skills and mattpocock/skills | 10 | UB-126 to UB-135 |
 | B13 | 2026-11-29 | Review of Zep, Mem0, Letta, Cognee, ZizkaDB and OpenViking | 6 | UB-136 to UB-141 |
 | B14 | 2026-11-29 | Review of agent-skills, andrej-karpathy-skills, Anthropic-Cybersecurity-Skills and claude-code-security-review | 1 | UB-142 |
+| B15 | 2026-11-29 | Review of gstack, BMAD-METHOD, ECC and academic-research-skills | 2 | UB-143 to UB-144 |
 
 ## 3. How to add features (the patch recipe)
 
@@ -338,9 +341,10 @@ The "upgrade plan" (21 Nov 2026) and its "verified spec" were split three ways. 
 | `openclaude`, any leaked Claude Code source | Hard rule: never used in any form | never |
 | `nginx` | You use Caddy | never |
 | `x64dbg-mcp-server` | Not relevant (a debugger plugin; an example of GUI-as-MCP) | never |
-| `OpenMontage`, `openvid`, `academic-research-skills` | AGPL or non-commercial licences as reported: ideas only, no code | a licence is checked and fits |
-| `ECC` (1,089 skills) | Read only: mixed provenance, including share-alike material | — |
-| `BMAD-METHOD` | Heavy; ideas only (see UB-069) | — |
+| `OpenMontage`, `openvid` | AGPL or non-commercial licences as reported: ideas only, no code | a licence is checked and fits |
+| `academic-research-skills` | CC BY-NC 4.0, read at `2788be4` [R]: ideas only, no code or prompt text. The ideas taken are in UB-056, UB-070, UB-093, UB-123, UB-130 and UB-144 | the author grants commercial terms |
+| `ECC` as a whole (328 folders under `skills/` at `4adeee67`) | Root `LICENSE` is MIT, but `skills/osint-investigation` is CC BY-SA 4.0 and some skills credit outside origins: check each file before copying. Single pieces are in UB entries | a piece is needed |
+| `BMAD-METHOD` as a whole | MIT, read at `e435a225` (the name is not licensed). The whole method is heavy and the branch read calls itself a preview with breaking changes: single pieces are in UB entries | a stable release is wanted |
 | `h5i` | The repo the awesome-list links to is a Rust web framework, not the tool described | the right repo is found |
 | `PhreshOS`, `gsd-build` | GitHub organisation pages, not repos. The plan asked which repos you meant | you tell us |
 | Plan label "C20 review" and "D18" | Mislabelled: in the M2C plan C20 is "Pull and push client" and review is L05 (UB-045); D18 means different things in the M2C and Menux plans, so quote the document with the ID | — |
@@ -535,6 +539,18 @@ The "upgrade plan" (21 Nov 2026) and its "verified spec" were split three ways. 
 | claude-code-security-review eval harness | `claudecode/evals/eval_engine.py` records a findings count and a `detected_vulnerabilities` flag per run; no precision or recall appears in `claudecode/evals/` (grep) [R]. UB-045's planned check (a planted wrong comment is removed, a true one kept) is stronger | never |
 | claude-code-security-review default exclusions and precedents | Written for generic repositories. They would hide real findings in an LLM product with row-level security: client-side checks, missing rate limits and denial of service are all excluded [R: `findings_filter.py` and the command's prompt]. Never copy the list unreviewed; UB-045's B14 paragraph (e) says to write MiniMe's own | never |
 | agent-skills `constraint-driven-development` contract file (`CONSTRAINTS.md`) | The diff check was taken as UB-142. The written contract with numbers (an interview that fixes a quality bar) is not: M2C's profile (UB-028 step 6) already holds the bar and the agent cannot edit it [V✓: step 6] | UB-142 shows the profile is not enough |
+| gstack labelled command file, for `Q07` | Already planned as `Q07`; the chapter was not edited. Take into `Q07`: `test/fixtures/careful/geva-560-synthetic.jsonl` (MIT; 51 destructive and 51 harmless rows; keep the notice) as data rows. A replay on `121e06c` is in UB-099 step 8 [T] | `Q07` is built |
+| User-written warn and block rules (ECC `hookify`), for `C13` | Already planned as `C13`; the chapter was not edited. Take into `C13`: rules a person writes as short Markdown files, with a time limit on each pattern (ECC uses 25 ms). Do not take its fail-open on an invalid file: a hook may only tighten (`D15`, UB-095) [R] | `C13` is built |
+| A gate that refuses the first edit until the agent states facts (ECC `gateguard`) | Large (the main script is about 2,800 lines) and adds friction; the skill file cites a comparison on two tasks only [R] | after `C13`, as a hook that passes UB-093 |
+| A background model that turns tool logs into habits (ECC `continuous-learning-v2`) | It writes without review, against the rule of UB-048. Only the two-project promotion idea is kept (UB-048, added in B15) | never as it is |
+| A concession rule for a skeptic persona (academic-research-skills) | The rehearsal mode writes a script with pauses and model answers, so nothing there argues back [V✓ `rehearsal_scriptwriter` brief] | an interactive defence mode exists |
+| gstack `/cso` security officer | Removed by gstack on 2026-11-25 after its own test favoured a plain audit request (see UB-069) [R] | never as it was |
+| A per-role write guard (academic-research-skills) | Covered by the M2C policy engine, the read-only subagents of `L02` and UB-041 [R] | — |
+| BMAD `walkthrough`, `forge-idea` and `retrospective` | A review command comes first (UB-045); the interview is planned in UB-044 and UB-132 and a session retro in UB-131; an epic retrospective returns little for one builder | a second person joins |
+| ECC hard-coded list of bad package versions | A fixed list goes stale; use maintained advisory data with the SBOM work (UB-021) | never |
+| ECC cross-tool memory server | Entries are written as unreviewed and its tool interface has no review step [R `skills/unified-memory/SKILL.md`]; UB-047 and UB-048 plan the queue and the trust rule | never as it is |
+| ECC cost tracker and compaction hint | Already built: `eo/usage_ledger.py`, `codeagent/metering.py` and `codeagent/context.py` [V✓ files exist] | — |
+| Installing gstack, BMAD-METHOD, ECC or academic-research-skills | Reviewed by reading only. Their installers and hooks run code on your machine, and gstack and ECC need Bun or Node, outside the client's dependency list (`D14`) | never without a sandbox |
 
 ## 7. Sources register
 
@@ -612,9 +628,9 @@ One row per source. `Checked` is `—` until you or a session has opened the sou
 | andrej-karpathy-skills | https://github.com/multica-ai/andrej-karpathy-skills | no `LICENSE` file; MIT is claimed in `README.md`, `skills/karpathy-guidelines/SKILL.md` and `.claude-plugin/plugin.json` only (read at `2c60614`) | IDEAS ONLY (it restates a social-media post and names no permission; rewrite and copy nothing; last commit 2026-04-20) | UB-044, UB-067, UB-093, section 6 | file list and README read 2026-11-29; read from source, not run; no tags |
 | Anthropic-Cybersecurity-Skills | https://github.com/mukul975/Anthropic-Cybersecurity-Skills | Apache-2.0 (root `LICENSE` read at `54a7988`); skill folders carry their own `LICENSE` files, not read one by one | READ, SEEDS (a community project: its README says "Not affiliated with Anthropic PBC"; 771 of 818 skills name one author; shallow clone, so history and contributors cannot be checked; take its tools and four rewritten skills, not the bulk) | UB-029, UB-064, UB-068, section 6 | licence read 2026-11-29; read from source, not run; 4 tags (v1.0.0 to v1.3.0); about ten skills sampled |
 | claude-code-security-review | https://github.com/anthropics/claude-code-security-review | MIT (`LICENSE` read at `0c6a49f`, "Copyright (c) 2025 Anthropic") | LEARN (prompt text may be copied with the notice kept; its README says it is not hardened against prompt injection; its `claudecode/requirements.txt` needs `PyGithub` and `requests`, so it is CI tooling and never part of M2C) | UB-045, section 6 | licence read 2026-11-29; read from source, not run; shallow clone; no tags |
-| gstack | — | not stated | LEARN | UB-069 | — |
-| BMAD-METHOD | — | not stated | LEARN | UB-069 | — |
-| ECC | — | mixed, includes share-alike | READ | section 6 | — |
+| gstack | https://github.com/garrytan/gstack | MIT (root `LICENSE` read at `306ff23b9`, one commit in its history); `NOTICE.md` lists files derived from Apache-2.0 and MIT works, with texts in `licenses/`; `lib/diagram-render/THIRD-PARTY-LICENSES.md` lists bundled MIT packages and OFL 1.1 fonts | LEARN (copy only with the notices; needs Bun) | UB-045, UB-046, UB-048, UB-068, UB-069, UB-076, UB-093, UB-099, UB-142, UB-143 | licence read 2026-11-27; read from source, not run (its labelled command file was fed to M2C's `decide`) |
+| BMAD-METHOD | https://github.com/bmad-code-org/BMAD-METHOD | MIT (root `LICENSE` read at `e435a225`; every version with text in its history is MIT; no nested licence file); name and logos not licensed (`TRADEMARK.md`) | LEARN | UB-043, UB-044, UB-045, UB-056, UB-067, UB-069, UB-093 | licence read 2026-11-27; read from source, not run |
+| ECC | https://github.com/affaan-m/ECC | root MIT (read at `4adeee67`, one commit in its history). Nested: `skills/osint-investigation` is CC BY-SA 4.0; `context-and-decisions` (three copies) is MIT, Matt Pocock; `pi/core` and `skills/taste-application/scripts` are MIT | LEARN (check each file) | UB-045, UB-048, UB-064, UB-089, UB-093, UB-099 | root and nested licence files read 2026-11-27 to 29; headers of other files not all checked; read from source, not run |
 | humanizer | — | not stated | LEARN | UB-070 | — |
 | text-to-cad | — | MIT | LEARN, spike | UB-072, UB-073, UB-074 | — |
 | impeccable, taste-skill, ui-ux-pro-max-skill | — | not stated | LEARN | UB-076 | — |
@@ -626,7 +642,7 @@ One row per source. `Checked` is `—` until you or a session has opened the sou
 | hyperframes | — | not stated | LEARN, spike | UB-079 | — |
 | open-slide, ppt-master | — | not stated | LEARN | UB-080 | — |
 | OpenMontage, openvid | — | AGPL; non-commercial | ideas only | section 6 | — |
-| academic-research-skills | — | non-commercial | ideas only | section 6 | — |
+| academic-research-skills | https://github.com/Imbad0202/academic-research-skills | CC BY-NC 4.0 (root `LICENSE` read at `2788be4`; non-commercial since its first version; `NOTICE.md` adds no other licence) | ideas only | UB-056, UB-070, UB-093, UB-123, UB-130, UB-144 | licence read 2026-11-27; read from source, not run |
 | brainless | — | check first | USE (marketing, docs) | — | — |
 | awesome-agents, awesome-selfhosted, awesome-harness-engineering lists | — | lists | READ | — | — |
 | sofagent, Orca AI Incident Archive, SEC-bench, SkillsBench, LLMLingua, context-mode, E2B and Sandbox SDK, Arize Phoenix, Manifest | — | not examined | not examined | — | — |
@@ -655,6 +671,7 @@ Every change of status, and every general decision about this backlog. `--set-st
 | 2026-11-29 | — | batch B12 created | four skills repos (marketingskills, scientific-agent-skills, anthropics/skills, mattpocock/skills) read and their licences recorded; the review's recommendations applied as the decisions: existing entries extended in place (UB-029, UB-031, UB-042, UB-043, UB-045, UB-058, UB-061, UB-064, UB-065, UB-066, UB-067, UB-093), UB-126 to UB-135 added, eleven items recorded in section 6. UB-065's open question answered (the Growth roles exist under other names). Other chapters not edited |
 | 2026-11-29 | — | batch B13 created | six memory repos (Zep, Mem0, Letta, Cognee, ZizkaDB, OpenViking) read and their licences recorded; the review's recommendations applied as the decisions: existing entries extended in place (UB-009, UB-042, UB-046, UB-047, UB-048, UB-049, UB-051), UB-136 to UB-141 added, eleven rows put in section 6, the per-repo licence rows in section 7 filled in |
 | 2026-11-29 | — | batch B14 created | four reference repos (agent-skills, andrej-karpathy-skills, Anthropic-Cybersecurity-Skills, claude-code-security-review) read and their licences recorded; the review's decision column was empty, so its recommendations are applied as the decisions: existing entries extended in place (UB-028, UB-029, UB-043, UB-044, UB-045, UB-064, UB-067, UB-068, UB-093), UB-142 added, 13 rows added to section 6, four rows of section 7 updated. Other chapters not edited. Licence trap found: the Karpathy repo has no LICENSE file, so UB-067's "MIT as reported" no longer holds |
+| 2026-11-29 | — | batch B15 created | four reference repos (gstack, BMAD-METHOD, ECC, academic-research-skills) read and their licences recorded; the review's recommendations applied as the decisions: existing entries extended in place (UB-043, UB-044, UB-045, UB-046, UB-048, UB-056, UB-064, UB-067, UB-068, UB-069, UB-070, UB-076, UB-089, UB-093, UB-099, UB-123, UB-130, UB-142), UB-143 and UB-144 added, section 6 rows corrected and added; the security-officer idea in UB-069 dropped; no status changed |
 
 ## Batch B01 (2026-11-24): Upgrade plan and verified spec of 21 Nov 2026, minus the finished SX series
 
@@ -1635,7 +1652,7 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 > A second, separate model context checks the result; a multi-step plan is validated before any step starts.
 
-**Product** M2C · **Source** zeroshot (MIT, read at `614a636`) [R], open-code-review `internal/behaviortask/README.md` (Apache-2.0, read at `d4f568f7`) [R], Ouroboros `ouroboros/tools/plan_review.py` (MIT, `7c8fc5c`, docstring) [R] · **Status** candidate · **Depends** UB-028 · **Decision** Waits for subagents (`L02`) · **Evidence** [R] [V✓] [README] [U]
+**Product** M2C · **Source** zeroshot (MIT, read at `614a636`) [R], open-code-review `internal/behaviortask/README.md` (Apache-2.0, read at `d4f568f7`) [R], Ouroboros `ouroboros/tools/plan_review.py` (MIT, `7c8fc5c`, docstring) [R], BMAD-METHOD `skills/method/bmad-build/review-prompts/verification-gap.md` and `references/claims-check.md` (MIT, read at `e435a225`) [R] · **Status** candidate · **Depends** UB-028 · **Decision** Waits for subagents (`L02`) · **Evidence** [R] [V✓] [README] [U]
 
 **What.** Two halves that can ship apart. (a) A small checker that validates a multi-step plan before any step starts. (b) The verifier from UB-028 run in its own context with only the diff and the task.
 
@@ -1659,11 +1676,13 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 **Added in B14 (a doubt cycle).** addyosmani/agent-skills `skills/doubt-driven-development/SKILL.md` (MIT, read at `e997ac5`) shapes the verifier call as one cycle [R]: write the claim in two or three lines and why it matters; hand over the smallest artifact and its contract with the author's reasoning stripped, but keep any evidence that contradicts the claim; tell the reviewer to disprove the claim, not to approve it; sort every finding against the artifact text; stop when the findings are trivial or after 3 cycles. It says to run the cycle from the main session and never from inside a subagent [R]: keep that rule, so a verifier never starts a verifier. Add to the done-when: a fake verifier that returns only trivial findings ends the cycle, and no cycle runs a fourth round [U]. It is prompt text and can be tried first.
 
+**Added in B15 (gap hunt and claims check).** From BMAD-METHOD (MIT) [R]. (a) Ask the verifier which behaviour in this diff could break with no test failing; each finding names the tests it read and the searches it ran. (b) As a last pass, after it has traced the diff, show it the author's plan or summary and ask it to disprove each claim; the summary is testimony, not evidence. B14's doubt cycle hands the claim over at the start, while BMAD holds it back until the tracing is done: try both on the same diffs [U]. Both are prompt text and can be tried inside UB-045 first. Rewrite them, or keep the MIT notice; the name `BMad` is not licensed (section 7).
+
 ### UB-044: Plan mode that is structural, plus a spec-first interview (M)
 
 > In plan mode only a plan file is writable; add a spec-first interview that ends in checkable acceptance criteria.
 
-**Product** M2C · **Source** Mistral Vibe, Ouroboros, Nightshift (Plan 4.2) · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [R]
+**Product** M2C · **Source** Mistral Vibe, Ouroboros, Nightshift (Plan 4.2), BMAD-METHOD `skills/method/bmad-build/plan-template.md` (MIT, read at `e435a225`) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [R]
 
 **What.** Plan mode already denies every mutation and needs approval to leave (`plan_exit`) [V✓ `policy/modes.py`]. This adds a writable plan file and an interview step.
 
@@ -1683,11 +1702,13 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 **Added in B14 (interview shape).** addyosmani/agent-skills `skills/interview-me/SKILL.md` (MIT, read at `e997ac5`) gives the interview step a shape [R]: first write a one-sentence hypothesis with a confidence number; ask one question at a time, each with a guessed answer attached so the person can just say yes; stop at about 95% confidence, restate the intent and wait for an explicit yes. It is prompt text and can be tried first. Two additions of mine [U]. (a) Put the success criterion in the spec before any edit, and have the agent state the assumptions the person did not give; the server prompt has no instruction to do so (no match for "assum" in `backend/codeagent/prompts.py` [V✓]). (b) The interview needs a live person: that skill says not to invoke it in CI, scheduled runs or autonomous loops [R `SKILL.md` line 36]. In headless runs (`m2c/src/m2c/headless.py` exists [V✓]) skip it; either stop with a list of open questions or go on with the assumptions written at the top of the run record, as the run's options say. Add to the done-when: the interview asks one question per turn with a guess attached, and in a headless run no question is asked and the assumptions appear in the run record.
 
+**Added in B15 (the plan file's parts).** From BMAD-METHOD's plan template (MIT) [R]: give the plan file fixed parts: an intent block that only the person may change; "always" and "never" rules; edge cases; tasks, each with an acceptance check; a change log that is never deleted; the commands that verify the work. When a review finds the plan wrong, the plan changes first (UB-045, B15 (a)).
+
 ### UB-045: A precision-first review command (L)
 
 > A diff reviewer that gives line-level comments and favours few, correct findings over many.
 
-**Product** M2C · **Source** open-code-review `internal/config/template/prompts/` (`review_filter_task_system.md`, `re_location_task_system.md`), `internal/config/rules/rule_docs/` and `internal/agent/estimate.go` (Apache-2.0, read at `d4f568f7`) [R], Mixdog `src/agents/reviewer/AGENT.md` (Apache-2.0, read at `8382c929`) [R], Strix `skills/scan_modes/diff.md` (Apache-2.0, read at `9ed84f9`) [R], ponytail `skills/ponytail-review/SKILL.md` (MIT, read at `ebd8654c`) [R], codebase-memory-mcp `detect_changes` (MIT, read at `9a4da7a3`) [R], Plan 4.2 · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [U]
+**Product** M2C · **Source** open-code-review `internal/config/template/prompts/` (`review_filter_task_system.md`, `re_location_task_system.md`), `internal/config/rules/rule_docs/` and `internal/agent/estimate.go` (Apache-2.0, read at `d4f568f7`) [R], Mixdog `src/agents/reviewer/AGENT.md` (Apache-2.0, read at `8382c929`) [R], Strix `skills/scan_modes/diff.md` (Apache-2.0, read at `9ed84f9`) [R], ponytail `skills/ponytail-review/SKILL.md` (MIT, read at `ebd8654c`) [R], codebase-memory-mcp `detect_changes` (MIT, read at `9a4da7a3`) [R], Plan 4.2, BMAD-METHOD `skills/method/bmad-build/step-04-review.md` (MIT, read at `e435a225`), gstack `lib/review-risk.ts` and `review/sections/review-army.md` (MIT, read at `306ff23b9`) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [U] [V✓]
 
 **What.** The `review` command (M2C plan item L05, `/review` and `/security-review`; the plan's label "C20" was wrong).
 
@@ -1716,11 +1737,13 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 **Added in B14 (from claude-code-security-review).** `claudecode/findings_filter.py`, `claudecode/prompts.py`, `claudecode/github_action_audit.py` and `.claude/commands/security-review.md` (MIT, "Copyright (c) 2025 Anthropic", read at `0c6a49f`) [R]. (a) A cheap stage before any model call: regular expressions drop whole classes of finding (denial of service, missing rate limit, resource leak, open redirect) and record why [R `findings_filter.py` lines 32 to 55]. They match phrases in the model's own text, which is crude; match on a category field the finding must carry, drop only classes you measured as noise in step 3, and log every drop with its stage, as step 5 does [U]. (b) Its `/security-review` command is a find-then-verify flow: one sub-task finds issues, then one sub-task per finding, in parallel, tries to show it is false, and findings under a confidence of 8 on a 1 to 10 scale are dropped; its tool list is read-only (`git diff`, `git status`, `git log`, `git show`, Read, Glob, Grep, LS, Task) [R]. Mirror that list as a policy rule so a review can never write [U]. Its floor of 8 and step 5's "unsure means keep" disagree: use the floor only in a security variant and measure both on your diffs [U]. Step 10's concrete-case gate already covers its exploit-scenario requirement. (c) My addition, treat the review input as data [U]: that prompt writes the PR title and author straight into its instructions and puts the diff in one plain code fence (`prompts.py` lines 20 to 46), and its README says it "is not hardened against prompt injection" [R]. In M2C pass the diff, titles, branch names and file names through the UB-087 helper. Choose generated files to skip from path rules or the repository's `linguist-generated` attributes, never from a marker inside the diff: the Action drops any file section that contains `@generated` (`github_action_audit.py` lines 170 and 171) [R], so one added comment hides a file from review. (d) When a filter call fails, that tool keeps the finding at confidence 10 (`findings_filter.py` lines 302 and 312) [R]. Keeping on doubt is right (step 5), but say so: if the second pass did not run, the first line of the report reads UNFILTERED, and a test makes the model call raise (UB-095) [U]. Take the model name from M2C's config; its start-up check pins one name in code (`claude_api_client.py` line 62) [R]. (e) A per-repository threat-model file that the reviewer reads before it starts [U]. Write one for MiniMe: its tenancy rules (row-level security, owner columns, service-role paths; see UB-098). The default exclusions of that prompt would hide real findings in such a product, for example "a lack of permission checking or authentication in client-side JS/TS code is not a vulnerability" (`.claude/commands/security-review.md` line 166) [R]; never copy that list unreviewed. Add to the done-when: a PR title that contains an instruction does not change the review; a file whose diff contains the text `@generated` is still reviewed; with the model call forced to fail the report starts with UNFILTERED. The prompt text may be copied with the notice kept, but rewrite it, because it is written for a generic repository. Its GitHub Action and eval harness are not adopted (section 6).
 
+**Added in B15 (routing, depth and merging).** From BMAD-METHOD and gstack (both MIT) [R]. (a) Beside P1 to P3 (step 6), give a finding that does not stand one of two verdicts, `false` (say what disproves it) or `maybe-false` (say what would settle it), and keep both in the run record, as step 5 does for removed comments. Route each real finding to patch, defer, or wrong plan: then revert, fix the plan (UB-044) and redo, with a cap on loops (BMAD uses five). (b) Choose review depth from the diff with no model: path and line signals for money (credits, ledger, billing), auth, secrets, security sinks, user data, evals and policy. A hit adds the security variant of B14 (b). Write your own word list and test it on past diffs [U]. (c) If several reviewers run, each returns a confidence and a fingerprint (path, line, category): merge by fingerprint, keep the highest confidence, and raise it when different reviewers agree. MiniMe's `backend/agents/review_aggregator.py` merges on text similarity and severity and has no confidence [V✓]: try it there too. A gate that passes only when two reviewers both pass (ECC `santa-method`, MIT, read at `4adeee67`) was not taken: UB-043 covers an independent check. Add to the done-when: a planted change on a money path turns the security variant on.
+
 ### UB-046: Add a hash chain to the local event store (S)
 
 > A previous-hash and entry-hash on each event plus a verify function; the M2C plan already names MiniLocker's chain.py as the model.
 
-**Product** Shared · **Source** M2C build plan C02 and section 11.6 (MiniLocker `ledger/chain.py`, your own project), Spec 6.1; ZizkaDB (idea only); Cognee `modules/provenance/` (Apache-2.0, read at `1961133`), ZizkaDB `core/services/audit_chain.py` (AGPL-3.0, idea only, read at `342cf83`) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [S] [R] [U]
+**Product** Shared · **Source** M2C build plan C02 and section 11.6 (MiniLocker `ledger/chain.py`, your own project), Spec 6.1; ZizkaDB (idea only); Cognee `modules/provenance/` (Apache-2.0, read at `1961133`), ZizkaDB `core/services/audit_chain.py` (AGPL-3.0, idea only, read at `342cf83`) [R], gstack `lib/egress-receipt.ts` (MIT, read at `306ff23b9`) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [S] [R] [U]
 
 **What.** `entry_hash = sha256(prev_hash + canonical entry)` in `m2c/src/m2c/store/events.py`, plus `verify_chain()`.
 
@@ -1747,6 +1770,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 (b) Two writers must not fork the chain. Cognee serialises appends with a lock, a Postgres advisory lock and a unique constraint on the sequence number [R `provenance/storage.py`]. M2C's primary key `(session_id, seq)` already refuses a duplicate [V✓ `migrations.py:184`]; the chain also needs the read of the last hash and the write of the new row in one transaction (`BEGIN IMMEDIATE` in SQLite) [U].
 
 (c) Say what the chain cannot stop. ZizkaDB's docstring states that its chain is unkeyed: anyone who can write the database can rewrite every row and recompute every hash, and the answer is to record the latest head where the database owner cannot edit it (`core/services/audit_chain.py`, AGPL-3.0, read at `342cf83`) [R]. Add to the done-when: `verify_chain()` takes an expected head, the head is printed when a session ends, and the person can copy it to a second place (a commit message, a file outside `.m2c`, a MiniLocker note). Without that, removing the last rows of a session goes unseen. Tombstones for deleted rows are in UB-049.
+
+**Added in B15 (every send, not only model calls).** From gstack (MIT) [R]: extend the record of step 5 to every send off the machine (my list: web fetch, MCP call, push): destination, byte count and sha256 of the bytes, written before the send, never the content or a credential. Call it a record and not a block. Add to the done-when: a send leaves a receipt that holds no payload text.
 
 ### UB-047: Menux memory store with sources, validity and FTS5 (M)
 
@@ -1786,7 +1811,7 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 > Anything from a web page, tool output or an imported CLAUDE.md enters as an untrusted candidate; only a user action promotes it.
 
-**Product** Menux · **Source** Spec 6.1, Plan 5.2 (MemoSync, promptfoo memory-poisoning plugin), Gemini CLI `agents/skill-extraction-agent.ts` (Apache-2.0, read at `60f8082`) [R]; MemoSync `src/server/memory/` (MIT, read at `f2e9930`), mempalace `fact_checker.py` (MIT, read at `7ea916d`), Graphiti `ingestion/change_set.py` (Apache-2.0, read at `b8ea9c5`) [R]; browser-use `browser_use/agent/judge.py` (MIT, read at `456ff150`) [R]; Mem0 `memory/main.py` (Apache-2.0, read at `a330119`), Cognee `modules/conflicts/` (Apache-2.0, read at `1961133`), Letta `groups/` (Apache-2.0, `archive` branch, read at `56ba9c2`) [R] · **Status** candidate · **Depends** UB-047 · **Decision** none · **Evidence** [R] [W] [U]
+**Product** Menux · **Source** Spec 6.1, Plan 5.2 (MemoSync, promptfoo memory-poisoning plugin), Gemini CLI `agents/skill-extraction-agent.ts` (Apache-2.0, read at `60f8082`) [R]; MemoSync `src/server/memory/` (MIT, read at `f2e9930`), mempalace `fact_checker.py` (MIT, read at `7ea916d`), Graphiti `ingestion/change_set.py` (Apache-2.0, read at `b8ea9c5`) [R]; browser-use `browser_use/agent/judge.py` (MIT, read at `456ff150`) [R]; Mem0 `memory/main.py` (Apache-2.0, read at `a330119`), Cognee `modules/conflicts/` (Apache-2.0, read at `1961133`), Letta `groups/` (Apache-2.0, `archive` branch, read at `56ba9c2`) [R], gstack `bin/gstack-learnings-search` (MIT, read at `306ff23b9`), ECC `skills/continuous-learning-v2` (MIT, read at `4adeee67`) [R] · **Status** candidate · **Depends** UB-047 · **Decision** none · **Evidence** [R] [W] [U]
 
 **What.** A write path with trust tiers and a queue; no code path promotes automatically.
 
@@ -1817,6 +1842,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 (b) Two kinds of conflict. Cognee records each conflict with a kind (`time_varying` or `fixed`), a status, the chosen fact, who resolved it and why (`modules/conflicts/models.py`, Apache-2.0, read at `1961133`) [R]. Add a queue item type `conflict`: for a time-varying fact (where I work, my editor) propose the newer one and let the person confirm; for a fixed fact (my birth date) choose nothing and ask. Keep the reason and the resolver in the row; UB-105 reads them. How Cognee finds a conflict was not read.
 
 (c) Cadence. Letta runs a background agent once every N turns, counted per group, to rewrite memory (`groups/sleeptime_multi_agent_v4.py`, `archive` branch, Apache-2.0, read at `56ba9c2`) [R]. For Menux: extract every N turns or at the end of a task, whichever comes first; write only to the queue, never to the memories; and pass the UB-009 gate first.
+
+**Added in B15 (how a memory arrived, and ageing).** From gstack and ECC (both MIT) [R]. (a) Store how a learning arrived: said by the owner, observed or inferred; only what the owner said is trusted. Lower the confidence of the other two with age until they are confirmed again (gstack takes one point of ten per 30 days; tune it), and keep one decay rule shared with UB-051. (b) When the same candidate appears in two projects, propose it for global scope in this queue and never promote it alone; the "seen in N sessions" count of UB-139 can carry this [U]. ECC's background observer, which writes without review, is not taken (section 6).
 
 ### UB-049: Correcting a source retires its dependents, and deletes cascade (M)
 
@@ -1988,7 +2015,7 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 > After a report is drafted, a separate model call checks each claim against its cited source and flags unsupported ones.
 
-**Product** MiniMe · **Source** Spec P1, Plan 6.1 (hyperresearch `core/citecheck.py` and `skills/hyperresearch-14-5-cite-check.md` (MIT, read at `8f192b88`) [R], Research Toolkit, Storm and GPT Researcher as references) · **Status** candidate · **Depends** UB-121 · **Decision** none · **Evidence** [V✓] [R] [README]
+**Product** MiniMe · **Source** Spec P1, Plan 6.1 (hyperresearch `core/citecheck.py` and `skills/hyperresearch-14-5-cite-check.md` (MIT, read at `8f192b88`) [R], Research Toolkit, Storm and GPT Researcher as references), BMAD-METHOD `skills/core-tools/bmad-deep-recon/scripts/recon_kit.py` (MIT, read at `e435a225`), academic-research-skills claim audit and uncited-sentence detector (CC BY-NC 4.0, read at `2788be4`: ideas only) [R] · **Status** candidate · **Depends** UB-121 · **Decision** none · **Evidence** [V✓] [R] [README] [U]
 
 **What.** A new `backend/agents/claim_checker.py`. Input: a draft and its cited source texts. Output per claim: supported, contradicted or unresolved, with the passage. The three closure states are reworded from Strix's counterevidence rules (confirmed, ruled out naming the control, unresolved) [R]; the earlier "unsupported" and "not found" are both **unresolved**. hyperresearch reports four verdicts (supported, partially-supported, unsupported, wrong-source) [R]; keep the three states and report the other two as unresolved: partially-supported names the part that is not backed, and wrong-source names the better source when one was found.
 
@@ -2008,6 +2035,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 **Done when.** Fixture drafts with known unsupported claims are closed as contradicted or unresolved by deterministic asserts; triage removes a counted share of the model calls on the fixtures; and you have reviewed the flag rate on 10 real reports.
 
 **Notes.** hyperresearch is MIT (`LICENSE` read at `8f192b88`), has 123 test files and is classed Alpha. Its `citecheck.py` is tied to its own SQLite vault, so take the design and not the module [R]. Its figure check looks at the whole evidence pool, which UB-121 improves. `Research Toolkit` is MIT as reported; read before copying anything. hyperresearch's README claims a benchmark rank for its hosted product; that was not checked and says nothing about this code.
+
+**Added in B15 (MiniMe's citation markers, and two more checks).** (a) The dangling-citation part of step 2 can ship first, because it needs no model. Role briefs in `backend/eo/registry.py` ask for `[[node_id]]` citations and the report brief says not to invent one [V✓], which is a prompt and not a check. The front end turns any `[[...]]` outside a code fence into a citation chip (`rewriteCitationMarkers` in `frontend/app/components/Markdown.jsx`) [V✓]. Extract markers the same way, resolve each with `get_node` in `backend/eo/knowledge_graph.py`, and list the sources never cited. `get_node` returns nothing both for a missing node and for a failed fetch [V✓ read at the top of the function], so tell those apart before calling a citation invented. The brief that writes the report is the `report_writer` role in the registry; `agents/report_writer.py` is a different thing, a coding-cycle summary [V✓]. (b) With no model, flag a sentence that carries a number, a percentage or wording such as "showed" and has no marker; skip definitions and years. (c) Ask the writer for a locator with each citation (page, section or short quote). A locator that cannot be found closes the claim as unresolved with that reason, never as contradicted. (d) Keep each change of state as a new line and never an edit. BMAD-METHOD's `recon_kit.py` (MIT) is standard-library Python that cross-checks citation markers against the source list and tallies claim states that way [R]; it may be copied with the notice kept. Points (b) and (c) are ideas from a non-commercial source: write them from these sentences and copy nothing. Add to the done-when: an invented node id, a real one and a failed fetch give three different results.
 
 ### UB-057: Generation that survives a closed tab (L)
 
@@ -2169,7 +2198,7 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 > A written process and a small scanner so every seed skill is vetted the same way before it is kept.
 
-**Product** Shared · **Source** Plan section 7, ponytail `benchmarks/agentic/` (MIT, read at `ebd8654c`) [R], Hermes `tools/skills_guard.py` (MIT, read at `c84e8d7f`) [R], Ouroboros skill gates (MIT, read at `7c8fc5c`) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [T] [R]
+**Product** Shared · **Source** Plan section 7, ponytail `benchmarks/agentic/` (MIT, read at `ebd8654c`) [R], Hermes `tools/skills_guard.py` (MIT, read at `c84e8d7f`) [R], Ouroboros skill gates (MIT, read at `7c8fc5c`) [R], ECC `scripts/ci/check-unicode-safety.js` (MIT, read at `4adeee67`) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [T] [R] [V✓]
 
 **What.** The six steps from the plan, with a scanner script and a before-and-after eval method.
 
@@ -2188,6 +2217,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 **Added in B12.** (a) scientific-agent-skills (MIT root, K-Dense) publishes a scan of its 177 skills: 32 critical and 21 high findings, 159 skills rated safe by the scanner, made with the third-party package `cisco-ai-skill-scanner` 2.3.2 and an LLM analyser [R `docs/security-report.json`]. Its own triage says most CRITICAL findings are credential reads and substring false positives, and that the scanner's `is_safe` is not a certification [R]. Use the triage method; the package's licence was not read. (b) An import lint (my idea [U]): reject third-party skill text that names a model or a price and strip sponsor markers. Examples: anthropics/skills `skills/claude-api/SKILL.md` says to always use `claude-opus-5-5` [R], which would work against the cheaper-model plan in the provider guide (PD-1), and marketingskills marks paid partners with a diamond and keeps a `partners.json` [R]. (c) Never run bundled scripts during import: `skills/webapp-testing/scripts/with_server.py` uses `shell=True`, and skill-creator's `run_eval.py` runs `claude -p` and writes into `.claude/commands/` [R].
 
 **Added in B14 (a text lint and house sections).** (d) A static lint between scan and evaluate, from Anthropic-Cybersecurity-Skills `tools/lint-descriptions.py` and `tools/lint-baseline.json` (Apache-2.0, read at `54a7988`) [R]: the description has a "Use when" clause and a "Do not use for X, use Y" clause; it is at most 1024 characters; the body is at most 500 lines. That repo keeps a baseline file of known failures that may shrink and never grow; for a small seed library start with none. The repo does not meet its own rules (its baseline lists hundreds of failures), so the lint is a convention to enforce, not proof of quality [R]. It sits beside the description rules B12 put in UB-029 (marketingskills' 500-character cap, mattpocock's trigger-first rule). (e) House sections, from addyosmani/agent-skills (MIT, read at `e997ac5`): every `SKILL.md` ends with Common Rationalizations (an excuse and the reality), Red Flags and a Verification checklist; 25 of its 26 skills have all three headings (counted) [R]. Require the three sections in every M2C built-in and MiniMe seed, and let UB-093 show whether they change behaviour; nobody has measured that here [U]. A seed with no "Use when" clause, or without a Verification section, fails the lint.
+
+**Added in B15 (which hidden characters).** ECC's `check-unicode-safety.js` (MIT) [R] lists the ranges for the hidden-Unicode scan of step 2 and has a test file: zero-width characters, bidirectional overrides and isolates, variation selectors and the Unicode tag block. Report file, line and code point, and allow the variation selector that follows an emoji. Run it over seed skills and instruction files. M2C already removes format characters before secret detection (`secrets/redact.py`) and from text before display (`tui/safe.py`) [V✓]; neither scans files in a repo.
 
 ### UB-065: Growth tab seed skills from marketingskills (M)
 
@@ -2233,7 +2264,7 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 > Rewrite skills from anthropics/skills, mattpocock/skills, addyosmani/agent-skills and one Karpathy-style CLAUDE.md as M2C built-ins.
 
-**Product** M2C · **Source** anthropics/skills, mattpocock/skills, addyosmani/agent-skills (MIT, `LICENSE` read at `e997ac5`), andrej-karpathy-skills (no `LICENSE` file; MIT claimed in the README and `SKILL.md` only, read at `2c60614`) · **Status** candidate · **Depends** UB-029, UB-064 · **Decision** none · **Evidence** [R] [V✓]
+**Product** M2C · **Source** anthropics/skills, mattpocock/skills, addyosmani/agent-skills (MIT, `LICENSE` read at `e997ac5`), andrej-karpathy-skills (no `LICENSE` file; MIT claimed in the README and `SKILL.md` only, read at `2c60614`), BMAD-METHOD `skills/method/bmad-project-context` (MIT, read at `e435a225`) [R] · **Status** candidate · **Depends** UB-029, UB-064 · **Decision** none · **Evidence** [R] [V✓]
 
 **What.** Built-ins for `init`, `verify`, `review`, `create-skill`, and a small baseline of "think first, keep it simple, surgical edits, goal-driven".
 
@@ -2249,11 +2280,13 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 **Added in B14 (licences and the real gaps).** (a) The Karpathy repo has no `LICENSE` file. MIT appears only in its README, `skills/karpathy-guidelines/SKILL.md` and `.claude-plugin/plugin.json`, and the text restates a social-media post [R]. Treat it as ideas: rewrite, copy nothing. agent-skills has an MIT `LICENSE` ("Copyright (c) 2025 Addy Osmani"): copying is allowed with the notice kept. (b) The baseline is four rules in 352 words (`CLAUDE.md`, by `wc -w`) [R]. The server prompt already says "smallest change that does the job" and "say plainly what you verified" (`backend/codeagent/prompts.py` lines 55 and 56) [V✓]. Take only three gaps, in your own words: state assumptions and ask when something is unclear (UB-044); mention, do not delete, unrelated dead code, with the test "every changed line traces to the request"; write the success criterion first. (c) The baseline goes in through the loader, as B12 says: `MAX_SYSTEM_PROMPT_CHARS` is 1800 (`prompts.py` line 71) [V✓]. (d) Its `EXAMPLES.md` (522 lines of wrong-and-right pairs) is material for UB-093 scenarios, rewritten [R]. (e) From agent-skills take the structure (UB-064 (e)), the doubt cycle (UB-043) and the interview (UB-044); most of its other skills are generic and covered by UB-029, UB-044 and UB-045.
 
+**Added in B15 (keeping the instruction file small).** From BMAD-METHOD (MIT) [R], for the `init` built-in: keep the instruction block short and true; for each line choose retain, rewrite, move elsewhere, turn into a hook or lint, or delete; add a known pitfall only with observed evidence; the person approves every write (UB-089).
+
 ### UB-068: Security reviewer prompts and a vetted security skills library (M)
 
 > Turn Strix's playbooks into security_reviewer prompts and the 818 community security skills into a reference library.
 
-**Product** MiniMe · **Source** Strix playbooks (Apache-2.0, `LICENSE` read at `9ed84f9`), Anthropic-Cybersecurity-Skills (community, not affiliated; Apache-2.0, root `LICENSE` read at `54a7988`) · **Status** candidate · **Depends** UB-064 · **Decision** none · **Evidence** [R]
+**Product** MiniMe · **Source** Strix playbooks (Apache-2.0, `LICENSE` read at `9ed84f9`), Anthropic-Cybersecurity-Skills (community, not affiliated; Apache-2.0, root `LICENSE` read at `54a7988`), gstack commit `2fae1d78d` (read at `306ff23b9`) [R] · **Status** candidate · **Depends** UB-064 · **Decision** none · **Evidence** [R]
 
 **What.** Rewritten prompts and a vetted subset.
 
@@ -2267,15 +2300,17 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 **Notes (B14).** The community repo has 818 `SKILL.md` files by count. Take four AI-security skills as reading material for the `security_reviewer` prompts and the UB-030 corpus, rewritten: `auditing-mcp-servers-for-tool-poisoning`, `securing-agentic-ai-tool-invocation`, `detecting-indirect-prompt-injection` and `testing-prompt-injection-in-rag-pipelines` [R: the folders exist; the opening of the first was read]. Read all four in full before using them. Leave the rest (section 6). MiniMe already has MCP tool-pinning code (`backend/eo/mcp_pins.py`, `backend/config/mcp_tool_pins.json`) and an injection guard (`backend/eo/injection_guard.py`) [V✓: the files exist; their contents were not read], so those skills are a cross-check list, not a gap. Do not run its scripts and do not copy its text as it stands: 24 files under `skills/` match a curl-to-shell pattern, and one skill installs `uv` that way (`auditing-mcp-servers-for-tool-poisoning/SKILL.md` line 49) [R]. Strix stays the better source for the prompts.
 
+**Added in B15 (compare with a plain request).** Before keeping a scripted security prompt, compare it on the same cases with a plain "audit this code for security problems" request (UB-093). gstack removed a long security skill that lost that comparison (see UB-069) [R].
+
 ### UB-069: Role ideas from gstack and BMAD (S)
 
-> Take process ideas such as a security-officer role using OWASP and STRIDE; do not import in bulk.
+> Take only the process ideas your roles lack, and measure each against a plain prompt; do not import in bulk.
 
-**Product** MiniMe · **Source** gstack, BMAD-METHOD [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R]
+**Product** MiniMe · **Source** gstack, BMAD-METHOD [R], gstack commit `2fae1d78d` and `CHANGELOG.md` (read at `306ff23b9`) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R]
 
 **What.** A short list of roles worth having.
 
-**Why.** Ideas only; BMAD is heavy.
+**Why.** Much of both repos is process you already have, and BMAD as a whole is heavy.
 
 **Where.** The role registry.
 
@@ -2283,11 +2318,13 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 **Done when.** A short reviewed list exists.
 
+**Notes.** Added in B15: the security-officer example is dropped. gstack removed its `/cso` security skill on 2026-11-25. Its commit message and changelog say a plain request for a security audit found more of 52 published advisories: 13 against 7 on one model, and 12 against 8 of 51 on another, the second within the margin of error [R, their test, not re-run]. B15 also read BMAD for UB-043, UB-044, UB-045, UB-056, UB-067 and UB-093, so the "reviewed list" of this entry only needs the roles.
+
 ### UB-070: An optional writing-quality pass from humanizer (S)
 
 > A style pass that removes AI-writing tells, for quality and not for concealment.
 
-**Product** MiniMe · **Source** humanizer [R] · **Status** candidate · **Depends** UB-064 · **Decision** none · **Evidence** [R]
+**Product** MiniMe · **Source** humanizer [R], academic-research-skills style calibration (CC BY-NC 4.0, read at `2788be4`: idea only) [R] · **Status** candidate · **Depends** UB-064 · **Decision** none · **Evidence** [R]
 
 **What.** An optional step after drafting.
 
@@ -2298,6 +2335,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 **How.** Read, rewrite as a skill, run UB-064.
 
 **Done when.** It beats the "without" run on quality.
+
+**Notes.** Added in B15, idea only: let a student give a few samples of their own writing, build a short voice profile (sentence length, paragraph shape, word choice) and apply it as a soft guide. Say in the product that the aim is to sound like the student, not to avoid detection. Samples are user data: stored per user and deletable.
 
 ### UB-071: The overhang and draft check in the mechanical engine (M)
 
@@ -2400,7 +2439,7 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 > Adopt techniques (not code) such as a command vocabulary of polish, bolder, critique and audit, and test them.
 
-**Product** MiniMe · **Source** impeccable, taste-skill, ui-ux-pro-max-skill [README] · **Status** candidate · **Depends** UB-064 · **Decision** none · **Evidence** [README]
+**Product** MiniMe · **Source** impeccable, taste-skill, ui-ux-pro-max-skill [README], gstack `lib/design-lint/` (MIT with Apache-2.0 and MIT derived parts, read at `306ff23b9`) [R] · **Status** candidate · **Depends** UB-064 · **Decision** none · **Evidence** [README]
 
 **What.** Techniques for the Build and design flows.
 
@@ -2411,6 +2450,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 **How.** Read, rewrite, run UB-064.
 
 **Done when.** The result beats the "without" run.
+
+**Notes.** Added in B15. gstack also checks designs with code: static rules and rendered-page rules, each finding with file, line and fix, and per-page waivers. Start with a handful of static rules on the generated front end, as advice only. Some of its files derive from other projects: if any code is copied, keep the terms in its `NOTICE.md`.
 
 ### UB-077: Screenshot-to-code for the wireframe flow (M)
 
@@ -2704,11 +2745,11 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 **Notes.** Tenuo's version also bounds bytes, depth and node count [R]; do not copy those limits without a reason [U]. Nobody here has measured whether models emit repeated keys on their own; the cost is one hook. It is about ten lines: write it fresh.
 
-### UB-089: Ask before the agent edits its own instruction files (S)
+### UB-089: Ask before the agent edits its instruction files or the configs that judge its code (S)
 
-> Make edits to M2C.md, AGENTS.md and CLAUDE.md an ask call and say what changed them, since the next session loads them as instructions.
+> Editing M2C.md, AGENTS.md, CLAUDE.md or a lint, test or CI config asks first, also in accept-edits mode.
 
-**Product** M2C · **Source** Prismor `prismor/runtime/memory_guard.py` (Apache-2.0, read at `77b5369`) [R] · **Status** candidate · **Depends** — · **Decision** In accept-edits mode, may the agent edit these files without asking? (the review's question 2) · **Evidence** [R] [V✓] [U]
+**Product** M2C · **Source** Prismor `prismor/runtime/memory_guard.py` (Apache-2.0, read at `77b5369`) [R], ECC `scripts/hooks/config-protection.js` (MIT, read at `4adeee67`) [R] · **Status** candidate · **Depends** — · **Decision** In accept-edits mode, may the agent edit these files without asking? (the review's question 2) · **Evidence** [R] [V✓] [U] [T]
 
 **What.** Two parts. First, a policy rule: a write or edit to an instruction file is an "ask", also in accept-edits mode unless the decision above says otherwise. Second, optional: keep a baseline hash of each auto-loaded file and, at session start, say whether it changed in a commit, was changed and left uncommitted, or was changed during an agent session. Those are Prismor's three classes (`changed_in_commit`, `uncommitted_change`, `agent_session_change`) [R].
 
@@ -2723,10 +2764,14 @@ Every change of status, and every general decision about this backlog. `--set-st
 3. Make the ask message say the path and that the file is loaded as instructions next session.
 4. Optional: store the sha256 of each file when the person last approved it, reusing the fingerprint store, and compare at start. For "who changed it" read `memory_guard.py` first (the classification starts near line 178) [R]. Give every git call a timeout, as Prismor does so a stalled git cannot hang the session (line 23) [R].
 5. Tests: an edit in the default mode asks; an edit in accept-edits mode asks (if the decision keeps that); a read is allowed; a file outside the list is unchanged.
+6. Add a second ask list for files that decide whether a check passes: `ruff.toml`, `.ruff.toml`, `.eslintrc*`, `eslint.config*`, `.prettierrc*`, `biome.json`, `pytest.ini`, `tox.ini`, `setup.cfg`, `.semgrep*`, `.gitleaks.toml`, `.pre-commit-config.yaml` and `.github/workflows/*`. Include split configs such as `eslint.config.base.mjs`. Ask only when the file already exists. Leave `pyproject.toml` and `package.json` out at first, because they also hold dependencies; UB-142 shows a weakened bar in them [U].
+7. Cover shell writes too: a redirection, `sed -i`, `tee`, `cp` or `mv` onto a listed file asks, using the write-target checks `decide.py` already has [U].
 
-**Done when.** Each test of step 5 passes. With step 4, a file edited by an agent session is reported at the next start as changed in a session, and a file edited in a commit is reported as such.
+**Done when.** Each test of step 5 passes. With step 4, a file edited by an agent session is reported at the next start as changed in a session, and a file edited in a commit is reported as such. In `accept-edits` mode an edit of an existing `ruff.toml` or CI workflow asks, creating a new one does not, and a source file is unchanged.
 
 **Notes.** Prismor's classes depend on a git repository; with none, report "unknown". Write it fresh.
+
+Added in B15. UB-142 reports a weakened bar after the change; this asks before it. On `121e06c`, with no rules, `edit_file` on `ruff.toml`, `.eslintrc.json`, `pytest.ini`, `.github/workflows/ci.yml`, `AGENTS.md` and a test file asks in `ask` mode and is allowed in `accept-edits` mode [T `decide`, nothing written]. ECC's hook blocks edits to linter configs outright; an ask keeps honest config work possible. The decision above now also covers headless runs: with nobody to ask, should these edits be refused?
 
 ### UB-090: Keep the full tool output in a file the model can read later (M)
 
@@ -2808,7 +2853,7 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 > Run each case with and without a change, alternate which runs first, and report the lift with flags for no lift, negative, saturated, flaky.
 
-**Product** Shared · **Source** Pi `packages/evals/src/plan.ts` and `report.ts` (MIT, read at `f17b36a`) [R], ponytail `benchmarks/` (MIT, read at `ebd8654c`) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [V✓] [U]
+**Product** Shared · **Source** Pi `packages/evals/src/plan.ts` and `report.ts` (MIT, read at `f17b36a`) [R], ponytail `benchmarks/` (MIT, read at `ebd8654c`) [R], gstack `lib/eval-plan.ts` (MIT, read at `306ff23b9`), BMAD-METHOD `skills/toolsmith/bmad-eval` (MIT, read at `e435a225`), ECC `skills/skill-comply` (MIT, read at `4adeee67`), academic-research-skills calibration run (CC BY-NC 4.0, read at `2788be4`: idea only) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [V✓] [U]
 
 **What.** Pi runs each eval case twice, `with_docs` and `without_docs`, and flips the order by run number (`runNumber % 2 === 1 ? ["without_docs", "with_docs"] : ["with_docs", "without_docs"]`, `plan.ts` line 54). `report.ts` works out the pass-rate lift and sets flags: `no-lift` when the rates are equal, `negative-delta` when the treatment is worse, `control-saturated` and `treatment-saturated` when an arm passes everything, and `flaky` when the outcome differs between repeats (lines 338 to 356) [R].
 
@@ -2830,6 +2875,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 **Added in B12.** anthropics/skills `skills/skill-creator` (Apache-2.0) adds three things [R]. `scripts/aggregate_benchmark.py` reports mean, standard deviation, minimum and maximum of pass rate, time and tokens for each arm, plus the difference between arms. `agents/comparator.md` is a blind A-or-B judge that scores content and structure from 1 to 5 before the sources are revealed, and `agents/analyzer.md` explains the result. Take the deviation and the time and token difference into this report, and use the blind judge for subjective output such as marketing copy, which has no pass-or-fail assertions (UB-065). Keep Pi's order alternation and flags. Its runners need the `claude -p` command line, so do not reuse them.
 
 **Added in B14 (pressure cases).** addyosmani/agent-skills `evals/` (MIT, read at `e997ac5`) has cases that push the agent to skip the discipline: a sunk-cost case, an authority case and a time-pressure fixture [R `evals/cases/`]. Add the same kind of case: an unreviewable draft that someone wants kept, a failed launch gate that someone wants overridden, and a deadline. A skill that works only when nothing pushes against it is worth little [U]. Seed further cases from the four rules of the Karpathy-style baseline (UB-067) and its `EXAMPLES.md`, rewritten [R].
+
+**Added in B15 (a written plan, triggers, rules and reviewers).** From gstack, BMAD-METHOD and ECC (all MIT) [R]. (a) Write the plan before the run and commit it before any result: the bar, the arms (one with no skill), scoring, cost cap, stop rules and the cases held back; then a free dry run with a stub model, then a small priced pilot. (b) For a skill, measure the trigger too: prompts that should and should not load it, several runs each; a run that could not be measured never counts as a pass. (c) For a rule, add to the pressure cases of B14 one case that supports the rule and one that ignores it; read the tool calls and check their order with code. Low compliance means the rule needs a hook. (d) For a review role, keep a few cases with known right answers and report false accepts and false rejects apart, with the number of cases (an idea from academic-research-skills: write it fresh). Do not copy the habit of `bmad-eval` of running with permission prompts off and no containment. `skill-comply` runs `claude -p` in a temporary directory with the shell tool allowed [R `scripts/runner.py`]: use `m2c -p` inside the M2C sandbox.
 
 ### UB-094: Heal half-written Markdown while a reply streams (S)
 
@@ -2959,15 +3006,15 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 **Notes.** This guards the design that exists and does not replace UB-014 and UB-015. Caura's gate is built for its own storage layer: take the checks and write the code fresh. Whether every current table passes check 2 is what its first run will show; I did not read all of migration 0003.
 
-### UB-099: Destructive git commands ask even when an allow rule matches (S)
+### UB-099: Destructive and hook-skipping git commands ask even when an allow rule matches (S)
 
-> Name the git commands that throw work away, and make them ask even under a broad allow rule for git.
+> Make git commands that throw work away or skip hooks ask, even under a broad allow rule for git.
 
-**Product** M2C · **Source** Mixdog `src/rules/shared/45-destructive.md` (Apache-2.0, read at `8382c929`) [R], my idea for the list · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [R] [U]
+**Product** M2C · **Source** Mixdog `src/rules/shared/45-destructive.md` (Apache-2.0, read at `8382c929`) [R], my idea for the list, ECC `scripts/hooks/block-no-verify.js` (MIT, read at `4adeee67`), gstack `careful/` and its labelled command file (MIT, read at `306ff23b9`) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [R] [U] [T]
 
 **What.** A second list beside `_GIT_ASK_SUBS` in `m2c/src/m2c/policy/decide.py`. The existing list holds git subcommands that run another program (submodule, filter-branch, difftool, mergetool, daemon, instaweb, gui, bisect, config) [V✓]; none of reset, clean, stash, checkout, restore, switch, branch or push is in it. The new list holds the forms that lose work: `reset --hard`, `clean` without `-n` or `--dry-run`, `checkout -- <path>` and `checkout .`, `restore` without `--staged`, `stash` (push, drop, clear), `branch -D`, `push --force` and `-f`, `update-ref -d`, `reflog expire` and `gc --prune`. Mixdog's rule says the agent must never stash, reset, clean or delete files it did not create [R].
 
-**Why.** In the default modes every shell call asks, because a mode default never allows a process [V✓ `policy/modes.py` docstring]. The gap shows when a person saves an allow rule that matches every git command: I found no other git-specific check in `decide.py`, so such a rule would let `git reset --hard` and `git clean -fd` through (I did not run a case) [V✓ reading near lines 571 and 642].
+**Why.** In the default modes every shell call asks, because a mode default never allows a process [V✓ `policy/modes.py` docstring]. The gap shows when a person saves an allow rule that matches every git command: I found no other git-specific check in `decide.py`, so such a rule would let `git reset --hard` and `git clean -fd` through (run while writing B15: both were allowed) [V✓ reading near lines 571 and 642] [T].
 
 **Where.** `m2c/src/m2c/policy/decide.py`, `rules.py`; tests under `m2c/tests/policy/`; the `Q07` corpus.
 
@@ -2978,10 +3025,15 @@ Every change of status, and every general decision about this backlog. `--set-st
 3. Add table tests: each destructive form asks under an allow-all-git rule; `git status`, `git diff`, `git stash list`, `git clean -n` and `git restore --staged` do not; a compound command such as `cd x && git reset --hard` asks.
 4. Add the same cases to `Q07`'s corpus, and one sentence to the system prompt (UB-038).
 5. Optional: let a person add their own commands to the list in settings; a lower layer may add an ask and never remove one (`C27`).
+6. Hook-skipping flags, listed per subcommand because `-n` does not mean one thing. Ask on `--no-verify` for `commit`, `merge`, `push`, `am` and `rebase`, and on `-n` for `commit` and `am`, also inside a bundle (`-anm`). In a scratch repo with a failing pre-commit hook, git 2.43.0 skipped the hook for `--no-verify`, `-n`, `-anm`, `--no-verif` and `--no-veri`; it refused `--no-ver` and `--no-v` as ambiguous [T]. So match the three long spellings `--no-veri`, `--no-verif` and `--no-verify` exactly, and never `--no-verify-signatures`. `git push -n` is a dry run, and `-n` on `merge` and `rebase` only hides the diffstat: those stay allowed [T git help text]. A letter or word that is the value of another option is not the flag: with the same hook, `commit -uno`, `-mn`, `-m -n` and `--trailer --no-verify` all ran it [T]. Keep those allowed; ECC's script has a table of the options that take a value.
+7. More forms that lose work, beyond step 1: `push --force-with-lease`, `push <remote> +<ref>`, `switch -f`, `switch --discard-changes`, and a bare `git checkout <word>`. A lexical engine cannot tell a file from a branch in the last one, so ask, and let the agent use `git switch` for branches [U].
+8. Turn the B15 replay into table rows. On `121e06c`, `decide` was given the 102 command strings of gstack's `test/fixtures/careful/geva-560-synthetic.jsonl` (51 destructive, 51 harmless twins); nothing was executed. With no rules, 49 destructive rows ask and 2 are denied. With only `bash(git:*)` allowed, 18 destructive rows are allowed, all of them git forms (forced pushes, `reset --hard`, `checkout`, `restore .`, `clean`, `stash drop`) [T].
 
-**Done when.** Under an allow-all-git rule the destructive forms ask with a named reason, read-only forms are still allowed, deny rules still win, and the compound case asks.
+**Done when.** Under an allow-all-git rule the destructive forms ask with a named reason, read-only forms are still allowed, deny rules still win, and the compound case asks. Each hook-skipping form of step 6 asks under an allow-all-git rule in `ask` and `accept-edits` modes, while `git push -n`, `git merge -n`, `git merge --no-verify-signatures`, `git commit -uno` and `git commit -mn` stay allowed.
 
 **Notes.** Smaller than it looks: a default setup is already safe, and the cost is a few more prompts for people with broad allow rules. Mixdog has no OS sandbox [R], so its rule lives in a prompt; yours is a policy check, which is stronger.
+
+Added in B15. Already safe, so no work: under the same allow rule, `git -c core.hooksPath=/dev/null commit`, `git config core.hooksPath /dev/null` and `HUSKY=0 git commit` ask [T]. The gap covers every hook-skipping form of step 6 that was tried (`commit --no-verify`, `-n`, `-anm`, `--no-veri`, and `--no-verify` on `push`, `merge` and `am`), also after `cd src &&` [T]. ECC's hook blocks hook skipping outright; here it asks, so a person can still say yes. Keep the new cases as data rows that a Rust port can run (`DM-10`).
 
 ### UB-100: A drafting eval for the Menux Planner (M)
 
@@ -3545,7 +3597,7 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 > Carry OpenAlex's retraction flag with each paper and warn before a retracted paper is used as a source.
 
-**Product** MiniMe · **Source** hyperresearch `src/hyperresearch/core/scholar.py` (MIT, read at `8f192b88`) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [V✓] [U]
+**Product** MiniMe · **Source** hyperresearch `src/hyperresearch/core/scholar.py` (MIT, read at `8f192b88`) [R], academic-research-skills `scripts/retraction_status.py` (CC BY-NC 4.0, read at `2788be4`: idea only), OpenAlex Work object page [W] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [V✓] [U] [W]
 
 **What.** `_search_openalex` in `agents/academic_search.py` receives the whole work record but builds its result without `is_retracted` (lines 168 to 186) [V✓]. Keep the value, store it on the node, and show a visible warning.
 
@@ -3563,6 +3615,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 **Done when.** A fixture work with `is_retracted: true` shows the warning, and a later failed lookup keeps it.
 
 **Notes.** Size S rather than XS because of the chip and the report text. Only the lookup code and its merge comment were read, not the rest of `scholar.py`.
+
+**Added in B15 (merge points, lookup and wording).** (a) Two more places must carry the value: the merge loop of `academic_search.py` fills only the abstract, citation count and citations, and `papers_out` lists its keys one by one [V✓]. (b) OpenAlex says the flag comes from the Retraction Watch data [W https://docs.openalex.org/api-entities/works/work-object]. A 2024 preprint reported works wrongly marked by it (arXiv 2403.13339) [W, search summary only], so word the warning as "OpenAlex marks this as retracted: check before citing" and never drop a paper. (c) For a paper with a DOI that the OpenAlex search did not return, look it up by DOI in the same pass as UB-130 [U: read the filter syntax first]. When the lookup was not made or failed, show "not checked", never "not retracted". (d) The current request sends no API key and a failure is only printed [V✓]; OpenAlex says basic use needs none but has a daily budget that a free key raises [W https://help.openalex.org/api/]. Add to the done-when: a merge in either order keeps the warning, and a paper that was never looked up reads "not checked". The idea of a separate not-checked state is from a non-commercial source: write it fresh.
 
 ### UB-124: A static test that no iframe combines allow-scripts with allow-same-origin (XS)
 
@@ -3707,7 +3761,7 @@ Four skills repositories were cloned read-only and read at `2bf95ed`, `c21d13b3`
 
 > Check every DOI in a Research report against Crossref by title, first author and year, flag duplicates, and offer BibTeX.
 
-**Product** MiniMe · **Source** scientific-agent-skills `skills/citation-management` (its `license:` field says "MIT License"; root MIT; `c21d13b3`) · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [R]
+**Product** MiniMe · **Source** scientific-agent-skills `skills/citation-management` (its `license:` field says "MIT License"; root MIT; `c21d13b3`), academic-research-skills citation gate (CC BY-NC 4.0, read at `2788be4`: idea only) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [R] [U]
 
 **What.** For each reference with a DOI: resolve it through Crossref, compare normalised title, first author and year, and flag a mismatch or a DOI that does not resolve. Flag duplicate references. Offer a BibTeX download.
 
@@ -3725,6 +3779,8 @@ Four skills repositories were cloned read-only and read at `2bf95ed`, `c21d13b3`
 **Done when.** A report holding one invented DOI flags it, a real DOI passes, and the BibTeX file opens in a reference manager.
 
 **Notes.** Do not copy the skill's venue reference-count table: its own comment calls those figures editorial rules of thumb [R]. PubMed search is not needed. Neighbours: UB-121 checks quotes and figures in generated text, UB-122 fetches open-access text by DOI and UB-123 carries a retraction flag; run this check in the same pass as UB-123 so each paper is looked up once [U]. UB-056 starts with UB-121; this check sits one step earlier and asks only whether the source exists.
+
+**Added in B15 (four results, not two).** My wording, after academic-research-skills' citation gate (idea only) [U]: report each reference as found, title differs, not found or could not check. An unreachable service is "could not check", never "not found". Check bare DOIs and links in the report text as well as the reference list, and send any outside request under the rules of `backend/utils/url_guard.py`. The `[[node_id]]` markers are checked in UB-056. Add to the done-when: an offline lookup does not report a DOI as invented.
 
 ### UB-131: A `/retro` command for M2C that proposes environment changes (S)
 
@@ -3987,7 +4043,7 @@ Four skills repositories were cloned read-only and read at `2bf95ed`, `c21d13b3`
 
 > Flag diffs that lower the bar: new suppression comments, skipped or deleted tests, stripped assertions, stubs, lowered thresholds.
 
-**Product** M2C · **Source** addyosmani/agent-skills `skills/constraint-driven-development/` (`SKILL.md`, `references/floor-guard.md`, `scripts/quality-gate.mjs`; MIT, read at `e997ac5`) [R], my idea for the Python shape · **Status** candidate · **Depends** UB-028 · **Decision** none · **Evidence** [R] [V✓] [U]
+**Product** M2C · **Source** addyosmani/agent-skills `skills/constraint-driven-development/` (`SKILL.md`, `references/floor-guard.md`, `scripts/quality-gate.mjs`; MIT, read at `e997ac5`) [R], my idea for the Python shape, gstack `lib/gate-diff/` and `bin/gstack-gate-diff` (MIT, read at `306ff23b9`) [R] · **Status** candidate · **Depends** UB-028 · **Decision** none · **Evidence** [R] [V✓] [U]
 
 **What.** A small check at the finish point of UB-028, run over the diff from the merge base to the work tree plus untracked files. It flags five moves that lower the bar: a weakened threshold in a written contract, a test made easier (a skip marker, a deleted test file, an assertion removed from a test that stayed), a new suppression comment, unfinished work (a stub or an empty catch) and a new exception row [R `floor-guard.md`, "Detects the five Step 6 moves"]. Its contract: exit 0 clean, 1 a violation, 2 the guard could not run, and a 2 never reads as clean; it reports the rule and the place, never a matched secret value; tightening is silent and loosening is loud [R].
 
@@ -4006,3 +4062,61 @@ Four skills repositories were cloned read-only and read at `2bf95ed`, `c21d13b3`
 **Done when.** A fake run that adds a skip marker, deletes a test file, removes an assertion or adds a suppression is flagged; one that adds a test and tightens a threshold is not; with no merge base the result is "could not run"; a hit never prints a secret that sits in the diff.
 
 **Notes.** MIT: wording and patterns may be copied with the notice kept; the Python patterns above are mine and untested [U]. A legitimate suppression with a reason exists, so a hit asks for a reason line and does not block by itself [U]. The reference also describes a `CONSTRAINTS.md` contract with numbers; it was not taken (section 6), because the profile of UB-028 step 6 holds the bar.
+
+**Added in B15 (more moves, and rules as data).** gstack's gate diff (MIT) also scans a diff with fixed rules and only tags, never judges [R]. Beyond the five moves above it tags: a gate bypassed (`--no-verify`, `|| true`, `continue-on-error`), a test that cannot fail, a snapshot regenerated with no test change, and code that asks whether it runs under test. Additions of mine [U]: write the patterns as data so a Python and a Rust build share them (`MG-Z02`), as UB-106 does for memory cases; give each rule one diff that fires and one near miss that does not; count wrong hits on 20 past commits before a hit reaches the continuation message; and run the same check as an advisory CI step, so it does not wait for UB-028. gstack's catalog says it was adapted from another skill whose licence was not checked [R `review/gate-integrity.md`]: write the rules yourself, and keep the MIT notice if code is copied. Add to the done-when: no near miss is flagged.
+
+## Batch B15 (2026-11-29): Review of gstack, BMAD-METHOD, ECC and academic-research-skills
+
+*Source:* a review of four repos (38 capabilities), read from source with nothing installed or run. It was first made against this file before batches B09 to B14, then merged with them on 2026-11-29; MiniMe was read at `121e06c`. Reference commits read: gstack `306ff23b9`, BMAD-METHOD `e435a225`, ECC `4adeee67`, academic-research-skills `2788be4`. Their licences are in section 7. In this batch `[R]` is a reading of those repos, `[V✓]` is a check of MiniMe `121e06c`, `[T]` is something run (git in a scratch repo, and M2C's `decide` on command strings and file paths, with nothing executed or written), `[W]` is a web page and `[U]` is a design nobody has run. **The decision column of the review was empty, so the review's recommendations are applied as the decisions**, as in the earlier review batches. Every new feature is a `candidate`; nothing is accepted. Change one with `--set-status`.
+
+**Merged with B09 to B14:** three things the review would have added were already entries, so they are extended instead: the scan for weakened checks (UB-142), the retraction flag (UB-123) and the citation checks (UB-056 and UB-130). Only two entries are new.
+
+**Corrections to the review found while writing:** (1) The security-officer role was left as "verify first". gstack removed that skill on 2026-11-25, so the idea is dropped (UB-069). (2) A concession rule for a skeptic was "idea only". MiniMe's rehearsal mode writes a script and argues with nobody, so it is in section 6 and has no entry. (3) The hook-skipping gap is wider than `--no-verify`: `-n`, bundled flags and shortened spellings work too, and all that were tried pass a broad git allow rule (UB-099) [T].
+
+### UB-143: Browser check of a generated web app inside the sandbox (L)
+
+> Start the generated app in the sandbox, click through it in a headless browser, and report what breaks with evidence.
+
+**Product** MiniMe · **Source** gstack `qa/SKILL.md` (MIT, read at `306ff23b9`) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [V✓] [U]
+
+**What.** A step that opens the app MiniMe has just generated, checks its pages and listed user flows, and writes a failing test for a bug before it is fixed. UB-116 is the neighbour: it tests MiniMe's own web app against a fake model, not the apps MiniMe generates.
+
+**Why.** `sandbox_tester.py` runs code in E2B [V✓ header]; a search of `backend/` found no browser testing code (Playwright appears only in a lock file under `evals/promptfoo`), so a page that renders blank can pass [V✓ grep].
+
+**Where.** `backend/agents/sandbox_tester.py` and its E2B sandbox; the `usability_walkthrough` role.
+
+**How.**
+
+1. Spike: can your sandbox template run a headless browser? Measure start time and cost.
+2. A pass with no model first: console errors, failed requests and blank pages on each route.
+3. Then model-driven flows from the acceptance criteria. Page text is data (UB-087).
+4. Cap steps and cost.
+5. Bind each finding to the code revision, and redact secrets from evidence.
+
+**Done when.** An app with a planted dead button fails, a healthy one passes, and the cost of a run is recorded.
+
+**Notes.** Take the loop, not the tool: gstack needs Bun and drives a browser on the developer's machine. If UB-116 is built first, reuse its Playwright setup where it fits [U]. Size L, and nothing here was tried.
+
+### UB-144: Screening mode for systematic reviews (L)
+
+> Screen found papers against fixed criteria with two independent passes, a tie-breaker, no default decisions and traceable counts.
+
+**Product** MiniMe · **Source** academic-research-skills `sr-screener` (CC BY-NC 4.0, read at `2788be4`: idea only) [R] · **Status** candidate · **Depends** UB-130 · **Decision** Are students or researchers doing systematic reviews a target user? (review question 1) · **Evidence** [R] [V✓] [U]
+
+**What.** The person confirms the criteria before any record is read. Each record gets two independent decisions; a disagreement goes to a third. A missing decision stays pending. Exclusions carry a reason from an ordered list, and a person signs off.
+
+**Why.** `extraction_table_builder.py` extracts data from papers; nothing decides which papers belong [V✓].
+
+**Where.** A new agent after `academic_search.py`; the Research tab.
+
+**How.**
+
+1. Settle the decision above.
+2. Tables for criteria, records and decisions.
+3. A pilot: the person labels a small set, and bulk screening waits until every missed include is explained.
+4. Rules in code: never fill in a decision; apply human overrides last and log them.
+5. Make every count in the flow summary traceable to rows.
+
+**Done when.** On a labelled pilot set the missed records are listed, and every count matches the stored rows.
+
+**Notes.** Write it from your own protocol and do not read the source while building. Two passes at least double model calls for each record: price it with the usage ledger first.
