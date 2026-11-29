@@ -14,16 +14,16 @@ This file is the one place where every feature you might build later is written 
 
 *Generated from the entries by `python scripts/check_backlog.py --write`. Do not edit by hand.*
 
-**153 features** in 17 batches: 144 candidate · 0 accepted · 0 building · 1 done · 5 parked · 3 dropped.
+**162 features** in 18 batches: 153 candidate · 0 accepted · 0 building · 1 done · 5 parked · 3 dropped.
 
 | Product | candidate | accepted | building | done | parked | dropped | Total |
 |---|---|---|---|---|---|---|---|
-| MiniMe | 64 | 0 | 0 | 1 | 2 | 1 | 68 |
-| M2C | 41 | 0 | 0 | 0 | 2 | 0 | 43 |
-| Menux | 17 | 0 | 0 | 0 | 1 | 2 | 20 |
-| Shared | 18 | 0 | 0 | 0 | 0 | 0 | 18 |
+| MiniMe | 66 | 0 | 0 | 1 | 2 | 1 | 70 |
+| M2C | 44 | 0 | 0 | 0 | 2 | 0 | 46 |
+| Menux | 19 | 0 | 0 | 0 | 1 | 2 | 22 |
+| Shared | 20 | 0 | 0 | 0 | 0 | 0 | 20 |
 | Book | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
-| **All** | **144** | **0** | **0** | **1** | **5** | **3** | **153** |
+| **All** | **153** | **0** | **0** | **1** | **5** | **3** | **162** |
 
 ## 1. Register
 
@@ -184,6 +184,15 @@ This file is the one place where every feature you might build later is written 
 | UB-151 | Check that slide text fits before export | Measure each slide's wrapped title and bullets against the frame and report overflow before PPTX or video export. | MiniMe | hyperframes `packages/cli/src/utils/layoutAudit.ts` (Apache-2.0, read at `4fca68b`) [R], open-slide `packages/core/skills/slide-authoring/SKILL.md` (MIT, `30b9f7f`) [R], my idea for the placement | S | candidate | B17 |
 | UB-152 | Time the narration per slide from the audio chunks | Record the length of each synthesized line and use it to time the slides, in place of an equal share of the audio. | MiniMe | my idea; hyperframes `docs/guides/captions-and-recuts.mdx` (Apache-2.0, read at `4fca68b`) [README] | S | candidate | B17 |
 | UB-153 | Check the README-level leads from batch B17 | Eight small checks on leads read only in a README or a file header; each ends in a verdict or a section 6 row. | Shared | caveman, hyperframes, open-slide, ppt-master (B17 review) [README] [GK] | S | candidate | B17 |
+| UB-154 | Show hidden text in outside content, one cleaner for MiniMe and M2C | Web, MCP and repo-file text can hide instructions in comments or invisible characters; replace each with a visible marker. | Shared | Quarterdeck `core/src/outside-text.ts` (Apache-2.0, read at `8903dff9`) [R], my idea for the shared test vectors | S | candidate | B18 |
+| UB-155 | Act on a flagged web snippet, not only log it | `filter_snippets` marks a flagged snippet but nothing reads the mark, so web and datasheet text still reaches the model. | MiniMe | my idea, found while checking UB-154 | S | candidate | B18 |
+| UB-156 | Syntax check right after an edit | After `edit_file` succeeds, parse the file and show only the errors this edit added; stdlib only for Python. | M2C | SWE-agent `tools/windowed/lib/flake8_utils.py` (MIT, read at `3ea751c0`) [R], M2C build plan `L08`, my idea for the stdlib-first order | S | candidate | B18 |
+| UB-157 | A "did you mean" hint when an edit does not match | When `edit_file` cannot find the text, return the closest real lines so the model can fix its next try. | M2C | Aider `aider/coders/editblock_coder.py`, `find_similar_lines` (Apache-2.0, read at `5dc9490b`) [R] | XS | candidate | B18 |
+| UB-158 | A socket-level test guard behind the per-service mocks | Block every non-loopback connection in tests, with a test that proves the block works, behind the mocks that already exist. | Shared | OpenMontage `tests/test_network_guard.py` (AGPL-3.0, read at `2e003e65`; ideas only) [R], `backend/tests/conftest.py` [V✓] | XS | candidate | B18 |
+| UB-159 | Three rules for poll and file triggers | A watch records a baseline on its first check, a failed check changes nothing, and the same lines in another order are no change. | Menux | Quarterdeck `core/src/watches.ts` (Apache-2.0, read at `8903dff9`) [R], Menux guide §5.1 and §5.4 | S | candidate | B18 |
+| UB-160 | One approval that covers one bounded action | An approved proposal can cover the many calls one action needs, bound to a plan, instead of one prompt per call. | Menux | Quarterdeck `core/src/guard.ts` (Apache-2.0, read at `8903dff9`) [R], Menux guide §6.4, `MT-T12` | M | candidate | B18 |
+| UB-161 | Grade retrieved passages 0 to 3 without gold answers | A model judge rates each retrieved passage for a question on a 0 to 3 scale, so retrieval can be checked without labelled data. | MiniMe | Open-RAG-Eval `open_rag_eval/metrics/umbrela_metric.py` (Apache-2.0, read at `e05341bc`) [R] | S | candidate | B18 |
+| UB-162 | Real-terminal golden screens for the M2C UI | Run the M2C terminal UI in a fixed-size tmux pane and save the screen as text, so a rendering change shows up as a diff. Low priority. | M2C | brainless `tools/capture/capture.py` (MIT, read at `25ee66a2`) [R] | M | candidate | B18 |
 
 ## 2. Batches
 
@@ -208,6 +217,7 @@ This file is the one place where every feature you might build later is written 
 | B15 | 2026-11-29 | Review of gstack, BMAD-METHOD, ECC and academic-research-skills | 2 | UB-143 to UB-144 |
 | B16 | 2026-11-29 | Review of screenshot-to-code, diagram-design, archify and headroom | 4 | UB-145 to UB-148 |
 | B17 | 2026-11-29 | Review of caveman, hyperframes, open-slide and ppt-master | 5 | UB-149 to UB-153 |
+| B18 | 2026-11-29 | Review of OpenMontage, openvid, brainless and 15 repos from the awesome-agents list | 9 | UB-154 to UB-162 |
 
 ## 3. How to add features (the patch recipe)
 
@@ -352,7 +362,7 @@ The "upgrade plan" (21 Nov 2026) and its "verified spec" were split three ways. 
 | `openclaude`, any leaked Claude Code source | Hard rule: never used in any form | never |
 | `nginx` | You use Caddy | never |
 | `x64dbg-mcp-server` | Not relevant (a debugger plugin; an example of GUI-as-MCP) | never |
-| `OpenMontage`, `openvid` | AGPL or non-commercial licences as reported: ideas only, no code | a licence is checked and fits |
+| `OpenMontage`, `openvid` | Licences now read (B18): AGPL-3.0 and PolyForm Noncommercial 1.0.0, so ideas only and no code; details in section 7 and the rows below | the licence changes |
 | `academic-research-skills` | CC BY-NC 4.0, read at `2788be4` [R]: ideas only, no code or prompt text. The ideas taken are in UB-056, UB-070, UB-093, UB-123, UB-130 and UB-144 | the author grants commercial terms |
 | `ECC` as a whole (328 folders under `skills/` at `4adeee67`) | Root `LICENSE` is MIT, but `skills/osint-investigation` is CC BY-SA 4.0 and some skills credit outside origins: check each file before copying. Single pieces are in UB entries | a piece is needed |
 | `BMAD-METHOD` as a whole | MIT, read at `e435a225` (the name is not licensed). The whole method is heavy and the branch read calls itself a preview with breaking changes: single pieces are in UB entries | a stable release is wanted |
@@ -593,6 +603,27 @@ The "upgrade plan" (21 Nov 2026) and its "verified spec" were split three ways. 
 | ppt-master narration audio (`notes_to_audio.py`) | Already built: `backend/agents/tts_synthesizer.py` uses the same `edge-tts` library (pinned `7.2.8`) [V✓]. The gap is timing, which is UB-152 | never |
 | open-slide and ppt-master SVG or element editors, open-slide React-deck authoring and visual editor | The model writes code that runs in a browser, and the editor is XL [R: README, tree]. UB-059 takes only the record shape | UB-150 phase 2 and a rendered React view exist |
 | ppt-master image search as a tool | MiniMe's slides have no images [V✓ `video_overview_builder.py` draws text only]. UB-080 keeps the idea of a licence ledger | slides get images |
+| OpenMontage delivery-promise lock | Fixes the deliverable type up front and forbids a silent downgrade from motion to stills; a `motion_led` promise needs at least 70% of cuts to be real motion [R `lib/delivery_promise.py`]. MiniMe has one video type and already labels it "narrated slideshow" [V✓ `video_overview_builder.py` docstring]. AGPL-3.0: ideas only | UB-079 adds real motion video |
+| OpenMontage slideshow-risk and variation checks | Scores a video plan on 6 dimensions and fails it at 4.0 or more; flags repeated scenes and generic phrases [R `lib/slideshow_risk.py`, `variation_checker.py`]. Your video is a slideshow by design | UB-079 adds real motion video |
+| OpenMontage pre-render composition validator | Checks for missing assets, narration longer than the video and overlapping cuts [R `tools/analysis/composition_validator.py`]. The builder takes slide time from the audio length and keeps the video at least as long as the audio [V✓ docstring], so those faults cannot occur | the builder stops deriving time from the audio |
+| OpenMontage local clip corpus with CLIP search | An offline index of stock clips with image and text embeddings [R `lib/corpus.py`, `clip_embedder.py`]. No stock-footage use in the backlog; it needs `torch` and downloaded weights | a feature needs footage search |
+| OpenMontage pipeline caps in YAML | `pipeline_defs/clip-factory.yaml` sets a budget of USD 1.00, 3 revisions per stage, 3 send-backs and 12 minutes of wall time [R]. Covered by the step and budget limits in `backend/codeagent/loop.py` and by `L02` and UB-086 | never |
+| OpenMontage asset cache keyed by tool, version and inputs | Skips a paid call when the same deterministic call was made before [R `lib/asset_cache.py` docstring]. `backend/utils/llm_client.py` has a cache key for text [V✓ grep]; none was found in `agents/tts_synthesizer.py` [V✓ grep]. AGPL-3.0, so reimplement; not worth building before the repeat rate of identical TTS calls is known | the ledger (UB-009) shows repeated identical TTS or generation calls |
+| openvid editor mechanics: overlay remap through trims, zoom and motion tracks, bounded frame pipeline and interval tree, 3D device mockups | `lib/timeline-overlay-remap.ts`, `hooks/useZoomFragments.ts`, `lib/dsa/`, `lib/mockup-motion-3d.ts` [R]. MiniMe has no video editor. PolyForm Noncommercial 1.0.0: ideas only | MiniMe gets a timeline editor |
+| openvid in-browser MP4 conversion and screen and camera recording | `lib/video-conversion.ts`, `hooks/useScreenRecording.ts` [R]. Ingest is server-side (UB-008 to UB-011) and no recording feature is in the backlog. Noncommercial: ideas only | a recording feature is wanted |
+| brainless vendor-CLI components and keyboard permission box | Recreates the Claude Code, Codex and Grok terminal looks as shadcn components [R `registry/brainless/`]. MiniMe has its own build UI (`frontend/app/components/workbench/CodeProposalCard.jsx`, `app/components/AgentStepList.jsx`) [V✓ files exist]; the components copy other vendors' look and are TSX against your JSX. The radiogroup (`claude-permission.tsx`) is a few lines | never |
+| Quarterdeck schedules, untrusted-read downgrade and status checks as data | Cron, interval and hashed-secret webhooks (`core/src/schedule.ts`), `auto` acting as `propose` after reading untrusted text (`guard.ts`), and a check kind that selects a command with validated arguments (`status-check.ts`) [R]. The Menux guide plans all three: §5.2, §5.5, the Reader and Actor split (`MT-T04`) and recipes (§4.6); the Menux design is code-enforced and tiered | never |
+| Aider comment-triggered edits | `aider/watch.py` acts on AI comment lines found in files [R function names]. Any file text becomes an instruction, which is an injection path; Menux file triggers (§5.1) are a different, gated design | never |
+| Aider fuzzy edit apply | Dead code: `replace_most_similar_chunk` returns before its edit-distance step [R `aider/coders/editblock_coder.py`]. Only the failure hint is kept (UB-157). Its `analytics.py` has PostHog and Mixpanel behind an opt-in [R]: note for anyone who runs it | never |
+| Hindsight memory server | Postgres or Oracle, embeddings and a cross-encoder rerank [R file names `engine/db`, `embeddings.py`, `cross_encoder.py`]. Menux memory is local SQLite with no embeddings (`D9`). Its eval layout and one metric are in UB-106 | never |
+| OpenConnector idempotency store | Four outcomes for a repeated key: acquired, in progress, completed (replay the stored response) and conflict, when the same key arrives with a different request hash [R `src/server/storage/idempotency-store.ts`]. The Menux build guide makes commands idempotent by command ID, and the feature guide uses each fire time as an idempotency key [V✓ grep]. One rule to add when the action runner is written: the same key with a different payload is a conflict, not a replay. Licence is modified Apache-2.0 (see section 7) | Menux writes its action runner |
+| Firecrawl | AGPL-3.0 at the root, with MIT files in the SDK folders [R `LICENSE`]. UB-053 (crawl4ai) is now dropped, and Firecrawl is AGPL-3.0, so neither is planned | never |
+| Concord MCP claims, handoffs and review packets | Shared work state between agents, with outcome fields such as rework time [R `src/artifacts/` headers]. No shared board is planned (see the Hermes Kanban row above) | `L02` subagents run in parallel on one repo |
+| Ordewell | Turns one goal into a plan and runs other agents (Claude Code, Codex, OpenCode) in parallel [README; `packages/core/src/services/` names]. Its `PlanChainReview` asks the planner whether each dependency edge is real, so the plan is not run in series [R header]. M2C is a single agent, so that check has nothing to shorten | M2C runs tasks in parallel |
+| Open-RAG-Eval HHEM backend and consistency evaluator | Need `torch` and `transformers` (HHEM) and `bert-score`, `pandas` and `matplotlib` [R imports]. UB-056's judge needs none; the HHEM weights licence was not checked | UB-056's judge proves too costly or too weak |
+| nanocoder pre-compaction backup | Keeps a restorable copy of the messages before compaction [R `compression-backup.ts`]. UB-042's lossless log keeps the whole transcript | never |
+| agentic-context-engine skillbook | A model writes lessons from run traces into a skillbook with add, update, tag and remove operations [R `ace/core/skillbook.py` header]; an automatic memory writer, refused above for the reason behind UB-048. Only its insight provenance (system, trace id, content fingerprint; `ace/core/insight_source.py`) matches UB-047's `sources` | never |
+| Plandex, Aeon, codealmanac, data-to-paper | Cloned and licences read, code not studied. Plandex's last commit is 2025-10-03 and data-to-paper's 2025-07-19, both stale; codealmanac's README says macOS only; Aeon was opened only as a file list. M2C already has checkpoints (`m2c/tests/test_checkpoints.py`) [V✓ file exists] for Plandex's rollback idea | you name one of them as worth a read |
 
 ## 7. Sources register
 
@@ -684,11 +715,27 @@ One row per source. `Checked` is `—` until you or a session has opened the sou
 | hyperframes | https://github.com/heygen-com/hyperframes | Apache-2.0 (`LICENSE` read at `4fca68b`); third-party parts in `CREDITS.md`: GSAP Standard License, mediabunny MPL-2.0, a CC-BY model | LEARN, spike | UB-059, UB-079, UB-151, UB-152, UB-153 | licence read 2026-11-29; docs and audit code read, nothing run; pre-1.0 and changes daily, pin a release |
 | open-slide | https://github.com/open-slide/open-slide | MIT (`LICENSE` read at `30b9f7f`); `.agents/skills/` holds eight third-party skills with their own licences (`frontend-design` is Apache-2.0, the other seven not read) | LEARN | UB-059, UB-076, UB-080, UB-150, UB-151, UB-153 | licence read 2026-11-29; export code and skills read, nothing run |
 | ppt-master | https://github.com/hugohe3/ppt-master | MIT (`LICENSE` read at `63a0367`); its PDF converter imports PyMuPDF (AGPL-3.0); entry scripts fail closed without its attribution files | LEARN, ideas only in practice | UB-080, UB-150 | licence read 2026-11-29; converter entry, integrity gate and image search read, nothing run |
-| OpenMontage, openvid | — | AGPL; non-commercial | ideas only | section 6 | — |
+| OpenMontage | https://github.com/OpenMontageInc/OpenMontage | AGPL-3.0 (`LICENSE` read at `2e003e65`) | ideas only | UB-114, UB-158, UB-152, section 6 | licence read 2026-11-29; read from source, not run |
+| openvid | https://github.com/CristianOlivera1/openvid | PolyForm Noncommercial 1.0.0 (`LICENSE.md` read at `3cf6c8ab`); `lib/iphone-duo/LICENSE` is a separate MIT file from a third party, not studied | ideas only | section 6 | licence read 2026-11-29; its own site uses Google Analytics, Supabase and Resend [R `layout.tsx`, `package.json`]; read from source, not run |
 | academic-research-skills | https://github.com/Imbad0202/academic-research-skills | CC BY-NC 4.0 (root `LICENSE` read at `2788be4`; non-commercial since its first version; `NOTICE.md` adds no other licence) | ideas only | UB-056, UB-070, UB-093, UB-123, UB-130, UB-144 | licence read 2026-11-27; read from source, not run |
-| brainless | — | check first | USE (marketing, docs) | — | — |
-| awesome-agents, awesome-selfhosted, awesome-harness-engineering lists | — | lists | READ | — | — |
+| brainless | https://github.com/theswerd/brainless | MIT (`LICENSE` read at `25ee66a2`) | LEARN (capture harness); not for the product UI | UB-162, section 6 | licence read 2026-11-29; read from source, not run |
+| awesome-agents, awesome-selfhosted, awesome-harness-engineering lists | https://github.com/kyrolabs/awesome-agents | awesome-agents has no `LICENSE` file at `28f095d8`, so do not copy its text; the others not checked | READ (awesome-agents: 248 entries, 15 repos cloned from it in B09) | B09 rows below | awesome-agents checked 2026-11-29 |
 | sofagent, Orca AI Incident Archive, SEC-bench, SkillsBench, LLMLingua, context-mode, E2B and Sandbox SDK, Arize Phoenix, Manifest | — | not examined | not examined | — | — |
+| Quarterdeck | https://github.com/shannonbay/Quarterdeck | Apache-2.0 (`LICENSE` read at `8903dff9`) | LEARN | UB-028, UB-105, UB-154, UB-159, UB-160 | licence read 2026-11-29; read from source, not run; PRIVACY.md says it checks GitHub for updates every 6 hours |
+| Aider | https://github.com/Aider-AI/aider | Apache-2.0 (`LICENSE.txt` read at `5dc9490b`) | LEARN | UB-034, UB-075, UB-157 | licence read 2026-11-29; read from source, not run; opt-in PostHog and Mixpanel analytics [R `analytics.py`] |
+| SWE-agent | https://github.com/SWE-agent/SWE-agent | MIT (`LICENSE` read at `3ea751c0`) | LEARN | UB-156 | licence read 2026-11-29; read from source, not run |
+| nanocoder | https://github.com/Nano-Collective/nanocoder | MIT (`LICENSE.md` read at `97b8b6de`) | LEARN | UB-031 | licence read 2026-11-29; read from source, not run |
+| Open-RAG-Eval | https://github.com/vectara/open-rag-eval | Apache-2.0 (`LICENSE` read at `e05341bc`) | LEARN (rubrics only) | UB-056, UB-161 | licence read 2026-11-29; read from source, not run |
+| agentic-context-engine | https://github.com/kayba-ai/agentic-context-engine | Apache-2.0 (`LICENSE` read at `3a319831`) | ideas only (section 6) | section 6 | licence read 2026-11-29; read from source, not run |
+| Hindsight | https://github.com/vectorize-io/hindsight | MIT (`LICENSE` read at `9f471cdb`) | LEARN (eval layout) | UB-106 | licence read 2026-11-29; read from source, not run; tracing and metrics modules not read |
+| OpenConnector | https://github.com/oomol-lab/open-connector | modified Apache-2.0 (`LICENSE.txt` read at `ffcc355d`): a hosted-connector-service limit; its own text says releases up to 1.9.4 stay plain Apache-2.0, so pin or get a legal read before copying | ideas only for now | section 6 | licence read 2026-11-29; read from source, not run |
+| Ordewell | https://github.com/ordewell/ordewell | Apache-2.0 (`LICENSE` read at `42ab90d8`) | READ | section 6 | licence read 2026-11-29; read from source, not run; headers of two files read |
+| Concord MCP | https://github.com/Get-Concord-AI/concord-mcp | MIT (`LICENSE` read at `ef3368b5`) | READ | section 6 | licence read 2026-11-29; read from source, not run |
+| Firecrawl | https://github.com/firecrawl/firecrawl | AGPL-3.0 at the root (`LICENSE` read at `cb8e1c09`); SDK folders carry MIT files | ideas only | section 6 | licence read 2026-11-29; code not read |
+| Plandex | https://github.com/plandex-ai/plandex | MIT (`LICENSE` read at `e2d77207`) | not studied | section 6 | licence read 2026-11-29; last commit 2025-10-03; code not read |
+| Aeon | https://github.com/aeonfun/aeon | MIT (`LICENSE` read at `d6c66c0d`) | not studied | section 6 | licence read 2026-11-29; code not read |
+| codealmanac | https://github.com/AlmanacCode/codealmanac | Apache-2.0 (`LICENSE.md` read at `0f153501`) | not studied | section 6 | licence read 2026-11-29; code not read |
+| data-to-paper | https://github.com/Technion-Kishony-lab/data-to-paper | MIT (`LICENSE` read at `81df14c4`) | not studied | section 6 | licence read 2026-11-29; last commit 2025-07-19; code not read |
 
 ## 8. Decision log
 
@@ -719,6 +766,7 @@ Every change of status, and every general decision about this backlog. `--set-st
 | 2026-11-29 | UB-078 | candidate -> dropped | Dropped in B16. The repo has 52 type files (not 51): per-type specs for an agent that hand-places SVG. MiniMe draws Mermaid, which keeps a text source and a lint (agents/architecture_diagrammer.py, utils/mermaid_lint.py). archify is already used for the book, not the product. What survives: the self-check idea, as UB-147. Reopen if users ask for poster-style diagrams that Mermaid cannot draw, or bring draw.io, Excalidraw or PlantUML files. |
 | 2026-11-29 | — | batch B17 created | four reference repos (caveman, hyperframes, open-slide, ppt-master) read and their licences recorded; the review's recommendations applied as the decisions: existing entries extended in place (UB-033, UB-059, UB-075, UB-076, UB-079, UB-080, UB-090, UB-097), UB-149 to UB-153 added (UB-151 and UB-152 are my own ideas built on what was read), UB-080 closed, fifteen rows added to section 6 and four rows updated in section 7. Other chapters not edited |
 | 2026-11-29 | UB-080 | candidate -> done | reading note written in batch B17; follow-ups are UB-076, UB-150, UB-151 |
+| 2026-11-29 | — | batch B18 created | four requested repos (OpenMontage, openvid, brainless, the awesome-agents list) and 15 repos from that list read and their licences recorded; the review's recommendations applied as the decisions: entries extended in place (UB-028, UB-031, UB-034, UB-056, UB-075, UB-087, UB-105, UB-106), short paragraphs added to UB-114 and UB-152 instead of duplicates, old drafts UB-154 and UB-156 to UB-162 added as UB-154 and UB-156 to UB-162, UB-155 added as UB-155 (my own finding), 21 rows added to section 6, 15 rows added to section 7 and 3 rewritten. Six corrections to the review recorded in the batch intro. Other chapters not edited; the Menux guide's §5.1, §5.4 and §6.4 need a decision if UB-159 or UB-160 is accepted |
 
 ## Batch B01 (2026-11-24): Upgrade plan and verified spec of 21 Nov 2026, minus the finished SX series
 
@@ -1345,6 +1393,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 **Notes.** Deciding what counts as a "verification" tool needs a short list (shell commands matching test, lint, build). See UB-043 for the independent-validator version. Hermes ships this off by default, with at most two nudges, and says in its code that a documentation edit must never demand a verification script [R]. Whether the nudge goes in as a user-role message was carried from the review and not re-read [S]. The ledger is the real work, and UB-086 (goal mode) needs the same evidence for "complete", so build it once. UB-142 (a check for a lowered bar in the diff) runs at the same finish point, so a green result cannot come from weakening the check. Hermes also waits briefly after the final answer for language-server diagnostics on the files it edited and feeds back at most three notes (`_MAX_LSP_TURN_END_NOTES = 3`) [R]. That needs a language server (`L08`, Phase 5 of the M2C build plan) and belongs to `L04`; the chapter was not edited (section 6). Steps 9 to 12 came from the B10 review; `L04` takes them from here (section 6).
 
+**Added in B18 (run the check, do not ask for it).** Quarterdeck's verification gates let a task complete only when one of three things holds: the completer gives evidence for each acceptance criterion, a `verify_command` exits 0 in the plan's working folder (default timeout 300 seconds, output tail 4,096 characters), or a human approves; each result is stored as evidence [R `core/src/gates.ts`, Apache-2.0, read at `8903dff9`]. The difference from the ledger above is that the loop runs the command itself instead of asking the model to. If adopted, run it through M2C's sandbox and policy like any shell call, never raw: the Quarterdeck code calls `spawn` directly. It pairs with UB-044's acceptance criteria.
+
 ### UB-029: Skills loader for M2C (M)
 
 > Load SKILL.md folders (name and description only at start), enforcing allowed-tools as a ceiling.
@@ -1419,6 +1469,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 **Done when.** A baseline table exists and has been rerun once after a change.
 
 **Added in B12.** anthropics/skills `skills/skill-creator/agents/grader.md` (Apache-2.0) has the grader also criticise the eval itself: flag assertions that pass trivially and suggest more discriminating ones [R]. It complements the known-bad reference answers in this entry, which prove a hidden check can fail: the grader review catches weak tests that have no such reference. After the ten tasks are written, run it once and replace any task that cannot fail.
+
+**Added in B18 (a harness shape).** nanocoder's agent benchmark stores each task as a folder with a `task.json` and declarative assertions (a command that must pass, a file that must or must not contain a string), runs each task 5 times by default, reports the median and the interquartile range of pass, steps, tokens and cost, and can run the same harness against an older released build to compare [R `benchmarks/agent/README.md`, `fixtures/failing-test/task.json`; MIT, read at `97b8b6de`]. Take that shape: assertions as data, five runs, median and spread, and a run against the previous tag after each change. Write it in Python; the harness is TypeScript.
 
 ### UB-032: Local MCP client for M2C (L)
 
@@ -1495,6 +1547,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 **Done when.** One documented run works under the sandbox with the home read-only: the index is built, the model sees only the `scout` tools, and a second start behaves as step 3 decided.
 
 **Notes.** It makes one request to GitHub's release API at start to show an update notice and sends no other telemetry, per its `SECURITY.md` [R, not traced in the code]. Keep `api.github.com` off the server's allowed hosts so the check fails closed [U]. `detect_changes` may help UB-045.
+
+**Added in B18 (a second option: a ranked map).** Aider builds a repo map by parsing symbols, ranking files with a graph personalised by the files in the chat, and fitting the result to a token budget (default 1,024) [R `aider/repomap.py`, Apache-2.0, read at `5dc9490b`]. It imports `tree_sitter`, `grep_ast` and `diskcache` [R], which `D14` does not allow in the M2C client. Treat it as the fallback if this server cannot be used: a standard-library version (Python `ast` for Python files, a pattern for definitions elsewhere) with the ranking and the budget, built under `L08` only if UB-031 shows that missing orientation costs steps. Aider's last commit was 2026-05-22.
 
 ### UB-035: Rehearse MCP attacks against M2C with a red-team tool you still have to name (S)
 
@@ -2089,6 +2143,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 **Added in B15 (MiniMe's citation markers, and two more checks).** (a) The dangling-citation part of step 2 can ship first, because it needs no model. Role briefs in `backend/eo/registry.py` ask for `[[node_id]]` citations and the report brief says not to invent one [V✓], which is a prompt and not a check. The front end turns any `[[...]]` outside a code fence into a citation chip (`rewriteCitationMarkers` in `frontend/app/components/Markdown.jsx`) [V✓]. Extract markers the same way, resolve each with `get_node` in `backend/eo/knowledge_graph.py`, and list the sources never cited. `get_node` returns nothing both for a missing node and for a failed fetch [V✓ read at the top of the function], so tell those apart before calling a citation invented. The brief that writes the report is the `report_writer` role in the registry; `agents/report_writer.py` is a different thing, a coding-cycle summary [V✓]. (b) With no model, flag a sentence that carries a number, a percentage or wording such as "showed" and has no marker; skip definitions and years. (c) Ask the writer for a locator with each citation (page, section or short quote). A locator that cannot be found closes the claim as unresolved with that reason, never as contradicted. (d) Keep each change of state as a new line and never an edit. BMAD-METHOD's `recon_kit.py` (MIT) is standard-library Python that cross-checks citation markers against the source list and tallies claim states that way [R]; it may be copied with the notice kept. Points (b) and (c) are ideas from a non-commercial source: write them from these sentences and copy nothing. Add to the done-when: an invented node id, a real one and a failed fetch give three different results.
 
+**Added in B18 (a three-level rubric).** Open-RAG-Eval's citation judge rates each cited passage as full, partial or no support for the sentence that cites it, and a separate no-answer check asks whether the answer tried to answer at all [R `metrics/citation_metric.py`, `no_answer_metric.py`; Apache-2.0, read at `e05341bc`]. Use the three levels in the claim check instead of yes or no, and add the no-answer check for questions the sources cannot answer. Run both as promptfoo cases (UB-013, UB-161), not through its runner, which brings `torch` and `transformers` for its other metrics [R imports].
+
 ### UB-057: Generation that survives a closed tab (L)
 
 > A notebook or course generation keeps running on the server and can be picked up later, even by another worker.
@@ -2492,6 +2548,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 **Added in B17 (a fidelity probe and two variants).** Caveman's evaluation code grades a compressor on whether the answer survives, not only on size: an unknown grader type fails, and a ratio claim needs a passing grade [R: `engine/evals/graders.go`, head only; the fixtures were not read]. Add to step 3 one probe for UB-149: a question that can be answered only from the part that was cut (for example, which test failed, when the failure sits in the middle of the log), answered from the original and from the cut text, on your own development sessions (see the correction above about where the text lives). Run UB-146's count first. Add two variants to step 2: TOON, a compact table form for a JSON list of uniform objects [R: `engine/compressors/toon_*.go` exist; the gain on MiniMe prompts is not measured, see UB-153], and caveman's terse-output rules. Its own `docs/HONEST-NUMBERS.md` says the terse rules help little against a plain instruction to answer concisely and can cost more input than they save on short tasks [R: that document read; no figure repeated here; the skill text was not read]. Its README also describes a hosted router that sends prompts to a vendor service; that is not taken (section 6) [README].
 
+**Added in B18 (one more variant: architect and editor).** Aider can let one model plan a change in prose and a second apply it as edits, each with its own edit format [R `aider/coders/architect_coder.py`; Apache-2.0, read at `5dc9490b`]. M2C has no such split: a search for "architect" in `backend/codeagent` and `m2c/src` found none [V✓]. Add it as a variant in the replay table, the planner on the strong model and the editor on a cheaper one, and build nothing unless the table shows the cost falls with the same golden-task results (UB-031).
+
 ### UB-076: Design and build techniques from impeccable, taste-skill and ui-ux-pro-max (M)
 
 > Adopt techniques (not code) such as a command vocabulary of polish, bolder, critique and audit, and test them.
@@ -2782,6 +2840,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 **Notes.** The risk is a relabelling list that mangles real output, for example a README that contains the words "Runtime note:". That is why step 3 relabels only inside tool results and keeps the stored original.
 
 **Added in B07 (a worked example from Caura).** Caura's `common/llm/untrusted.py` is 59 lines and does this job [R]. A fixed marker pair (`<<<DATA>>>` and `<<<END_DATA>>>`); `neutralise` puts a space after each `<` that starts a run of three, so no marker can survive inside the text while the text stays readable; `quote_untrusted` writes one JSON string per record and escapes U+2028 and U+2029, so a line separator cannot forge a new record; `data_block` joins them; and one fixed rule sentence says that text inside the block is data even when it claims to come from the system. For step 2 there are two choices: Vibe's full escape of `<`, `>` and `&`, right for text the code reads back (the goal objective), or Caura's lighter neutralising, right for text the model should restate (a steering note, a quoted tool result). Decide per frame kind [U].
+
+**Added in B18 (hidden text first).** UB-154 adds a cleaner for outside text (comments, invisible characters, tag characters). In M2C it should run before this entry's framing and relabelling, so a hidden sentence is a visible marker before it is wrapped.
 
 ## Batch B05 (2026-11-26): Review of OpenCode, Pi, Tenuo and Prismor
 
@@ -3270,6 +3330,8 @@ Added in B15. Already safe, so no work: under the same allow rule, `git -c core.
 
 **Notes.** The result is a model's judgement and can be wrong, so show the reason and let the owner dismiss it. Nobody has run this design [U]; MemoSync's cost per run was not measured. Caura's judge that supersedes memories on its own was refused in section 6 for the same reason: this entry only lists suggestions.
 
+**Added in B18 (four precedence rules and an applied-diff rule).** Quarterdeck's memory curation runs on a schedule, reads all of a goal's memory and proposes one cleanup; the person approves it and the server applies exactly those changes, so injected text in agent memory cannot be laundered into trusted memory by a later run. Its precedence: the person's word outranks the agent's; within a rank the newer memory wins; a pinned memory changes only when the change says so; untrusted never replaces trusted, and what is merged from it keeps the mark [R `core/src/curation.ts`, Apache-2.0, read at `8903dff9`]. Take the four as the rules for this entry's suggestions, and "apply only the approved diff" for what happens after the owner accepts. This agrees with UB-048: the fourth rule is its trust rule stated for merges.
+
 ### UB-106: One memory test pack, written as data, that every memory feature must pass (S)
 
 > One set of memory cases stored as data, so a Python and a Rust build of Menux and M2C pass the same file.
@@ -3292,6 +3354,8 @@ Added in B15. Already safe, so no work: under the same allow rule, `git -c core.
 **Done when.** The runner passes the Python build; a deliberately wrong vector fails it; adding a case needs no code change.
 
 **Notes.** A design nobody has run [U]. B07 asked for a sha256 manifest of the vector files in `MG-Z02` (section 6, "Pinned vector files"); the `memory` area uses it too. `MG-Z02` is a plan too, so its runner may not exist yet: check before starting. If Menux starts in Python and moves to Rust later, the same file proves the move.
+
+**Added in B18 (a split by operation and a runtime metric).** Hindsight's system evals have one folder per operation: retain, recall, reflect, consolidation, refresh-pages and knowledge [R file names; MIT, read at `9f471cdb`]. Use the same split for the `memory` area (UB-047's write rules under retain, search under recall). Its fixtures are zipped banks in its own data model and are not portable. Its coding-agent eval measures one number, memory searches per user turn; its README reports 7 searches in 1,360 turns of one developer's transcripts [README, not checked]. For Menux, count memory searches per user turn at run time once UB-047 has a search tool: a memory the agent never reads is not working, whatever the test pack says. Whether M2C's own memory is searched or injected was not checked.
 
 ### UB-107: Four read-first checks before borrowing more from the memory repos (S)
 
@@ -3485,6 +3549,8 @@ Added in B15. Already safe, so no work: under the same allow rule, `git -c core.
 **Done when.** Two simultaneous runs near the pool limit: the second is refused or paused, not both let through. A call with no reported usage leaves an `unknown` row and not zero credits. A crashed run's reservation is released after the time to live. The existing metering tests pass.
 
 **Notes.** A design idea nobody has run. Ouroboros's accounting is a large module tied to its own tables, so write this fresh. UB-009 and UB-086 both rely on an accurate pool, so build this first if both are accepted.
+
+**Added in B18 (a cross-check: five states).** OpenMontage's cost tracker marks each paid call `estimated`, `reserved`, `completed`, `failed` or `refunded`: it reserves before the call, reconciles the real cost after and refunds a failed call [R `tools/cost_tracker.py`, `EntryStatus`; AGPL-3.0, read at `2e003e65`, ideas only]. That is the shape proposed here, with `refunded` where this entry says `released`. It supports the design and adds nothing to build.
 
 ### UB-115: Tell the model when a tool argument was ignored or refused (S)
 
@@ -4413,6 +4479,8 @@ Four skills repositories were cloned read-only and read at `2bf95ed`, `c21d13b3`
 
 **Notes.** The chunks are joined by raw byte concatenation [V✓ docstring], so the sum of chunk lengths can differ a little from the real length of the file; compare the two in the test. If the drift is audible, word timing through UB-079 is the next step.
 
+**Added in B18 (a fallback, and one gap).** (a) For an old mp3 with no chunk list, or if the summed chunk lengths drift, word times can come from the finished file: `faster-whisper==1.2.1` is already pinned [V✓ `backend/requirements`], and OpenMontage's `skills/core/whisperx.md` says its transcriber leaves word timestamps always on [R, AGPL-3.0, ideas only]. Match each slide's heading words to the transcript in slide order, keep the order moving forward, and fall back to the equal share when fewer than half the slides are placed [U]. Measure transcription time on the production machine first; UB-010's length cap covers uploads, not this internal call. (b) Timing the lines does not make the audio match the slides: the builder's docstring says it does not check that the podcast audio and the slides cover the same content, because each was grounded once upstream from its own brief [V✓ `video_overview_builder.py`, `build_video_overview`]. Exact timing can still show slide 5 while the hosts talk about slide 2; the marker-line choice in this entry's Decision is what fixes that.
+
 ### UB-153: Check the README-level leads from batch B17 (S)
 
 > Eight small checks on leads read only in a README or a file header; each ends in a verdict or a section 6 row.
@@ -4432,3 +4500,217 @@ Four skills repositories were cloned read-only and read at `2bf95ed`, `c21d13b3`
 3. Move any item that fails its check to section 6 with the reason.
 
 **Done when.** Every item has a one-line verdict in **Notes.** or a row in section 6.
+
+## Batch B18 (2026-11-29): Review of OpenMontage, openvid, brainless and 15 repos from the awesome-agents list
+
+*Source:* a review of four requested repos (OpenMontage, openvid, brainless and the awesome-agents list) plus 15 repos chosen from that list because they fit a gap in MiniMe, M2C or Menux (43 capabilities in the first pass; a second pass finished six VERIFY FIRST rows). Everything was read from source with nothing installed or run, and the clones were made with git hooks and LFS switched off. The review was made against MiniMe `121e06c`, which had not changed when the batch was rebuilt on 2026-11-29, and the book at `d871c15` (batches B01 to B17 present; an earlier draft of this batch was numbered B09 and was renumbered). Reference commits read: OpenMontage `2e003e65`, openvid `3cf6c8ab`, brainless `25ee66a2`, awesome-agents `28f095d8`, Quarterdeck `8903dff9`, Aider `5dc9490b`, SWE-agent `3ea751c0`, nanocoder `97b8b6de`, Open-RAG-Eval `e05341bc`, agentic-context-engine `3a319831`, Hindsight `9f471cdb`, OpenConnector `ffcc355d`, Ordewell `42ab90d8`, Concord MCP `ef3368b5`, Firecrawl `cb8e1c09`, Plandex `e2d77207`, Aeon `d6c66c0d`, codealmanac `0f153501`, data-to-paper `81df14c4`. All 19 licences were read. In this batch `[R]` is a reading of those repos, `[V✓]` is a check of MiniMe `121e06c` made while writing it, `[U]` is a design nobody has run, and `[README]` is a README only. **The decision column of the review was empty, so the review's recommendations are applied as the decisions**, as in the earlier review batches. Every new feature is a `candidate`; nothing is accepted. Change one with `--set-status`.
+
+**Merged with your later batches:** (a) the cost-state idea (reserve, settle, refund) is a short paragraph on `UB-160` (B10, Ouroboros), not a second entry; (b) the word-timestamp idea for the video overview is a short paragraph on `UB-152` (B17), which already times slides from the audio chunks; (c) UB-064 (B15) holds the hidden-Unicode scan for skill files, so UB-154's runtime cleaner shares its character table instead of making a second one.
+
+**Corrections to the review found while writing:** (1) The review's row on a network guard for tests said MiniMe had none. `backend/tests/conftest.py` already blocks per service (`fake_bus` for Redis, `_no_real_web_search` for Tavily and Exa, and the opt-in `mock_llm` and `mock_static_scan`) [V✓]; UB-158 is therefore a backstop behind those, not a first guard. (2) The review recommended copying Aider's fuzzy edit matching to be checked; it was read, and Aider's fuzzy apply is dead code (`replace_most_similar_chunk` returns before it) [R]. Only its failure hint is taken (UB-157). (3) The review treated OpenConnector's idempotency store as a possible upgrade; the Menux build guide already makes commands idempotent by command ID and the feature guide uses each fire time as an idempotency key, so only one rule is noted (section 6). (4) The brainless capture harness was recommended as ADD; `m2c/tests/tui/` already tests the display blocks and the approval and diff logic with a shared rig, but no test looks at a real terminal screen, so UB-162 is kept and marked low priority. (5) While checking UB-154 a gap turned up that is not in any reviewed repo: the web and datasheet paths of `eo/injection_guard.py` log a flagged snippet and still send it on (UB-155). Other chapters not edited; the Menux guide's §5.1, §5.4 and §6.4 would need a decision if UB-159 or UB-160 is accepted.
+
+### UB-154: Show hidden text in outside content, one cleaner for MiniMe and M2C (S)
+
+> Web, MCP and repo-file text can hide instructions in comments or invisible characters; replace each with a visible marker.
+
+**Product** Shared · **Source** Quarterdeck `core/src/outside-text.ts` (Apache-2.0, read at `8903dff9`) [R], my idea for the shared test vectors · **Status** candidate · **Depends** — · **Decision** Whether M2C's copy runs before or inside the UB-087 helper · **Evidence** [R] [V✓] [U]
+
+**What.** One small pure function, `clean_outside_text(text, markers=True)`, that returns the cleaned text and counts of what it removed. Quarterdeck's version removes HTML comments (an unterminated one runs to the end of the text), control and zero-width characters, text-direction marks (U+202A to U+202E, U+2066 to U+2069), word joiners, the byte-order mark and the Unicode tag block (U+E0000 to U+E007F, invisible letters that can spell a sentence). Each run becomes a visible marker such as `[3 invisible characters removed]`, so the model and the user can see that something was there. Tabs and line breaks stay. With `markers=False` (a one-line status) tag characters vanish and invisible characters become spaces [R].
+
+**Why.** The text a model reads is not always the text a person sees. In MiniMe, `eo/injection_guard.py` scores only the first five chunks of 1,000 characters with a small local classifier and forwards the original text [V✓]. A grep of `backend/eo/injection_guard.py`, `output_guard.py`, `backend/utils/` and `m2c/src/m2c/policy/` found no handling of zero-width, text-direction or tag characters [V✓]. In M2C, `secrets/redact.py` strips zero-width characters, but only to match secrets [V✓]. `context/instructions.py` loads instruction text from files in the project, which can come from a folder that is not trusted [V✓ file exists; the trust path was not read]. This is a design nobody has run [U].
+
+**Where.** New `backend/utils/outside_text.py` and `m2c/src/m2c/context/outside_text.py` (proposed; M2C cannot import from `backend/`). MiniMe call sites: `eo/injection_guard.py` (`filter_snippets`, `score_snippet`), `eo/mcp_agent_tools.py` (tool descriptions and results), `agents/web_clipper.py` [V✓ files exist]. M2C call sites: web and MCP tool results, and the instruction text from an untrusted folder.
+
+**How.**
+
+1. Write the function in Python from the description above. Do not copy the TypeScript; if any text is copied, keep Quarterdeck's Apache-2.0 notice.
+2. Write the test vectors as data, one JSON line each (`id`, `input`, `expect_text`, `expect_removed`): an HTML comment, an unterminated comment, a zero-width space inside the word "ignore", a right-to-left override, a run of tag characters spelling a sentence, a tab and a newline that must stay, and plain text that must come back unchanged. Both copies run the same file, kept where the Rust port can reuse it (`protocol/conformance/`, see `MG-Z02`).
+3. In MiniMe, call it before `score_snippet`, so the classifier and the model see the same text, and forward the cleaned text.
+4. In M2C, call it on web and MCP results and on instruction text from an untrusted folder, before M2C adds its own `<!-- m2c: ... -->` markers. Keep the original in the stored log (UB-042's lossless log).
+
+**Done when.** Every vector passes in both copies. A snippet that hides a sentence in tag characters reaches the model as a marker, not as text. A normal web page and a normal `CLAUDE.md` come through unchanged.
+
+**Notes.** Use one table of hidden characters for this cleaner and for the skill-file scan of UB-064 (B15 took the ranges from ECC's `check-unicode-safety.js`): UB-064 scans files before they are kept, this cleans text on its way to the model. HTML comments can be legitimate: M2C writes its own markers as comments (`context/instructions.py`), which is why the cleaner must run first. The function shows what was hidden; it does not decide whether it was an instruction, and it does not map look-alike letters (that is UB-087's relabelling) [R]. Related: the Hermes variation-selector row in section 6, already planned as `Q07`.
+
+### UB-155: Act on a flagged web snippet, not only log it (S)
+
+> `filter_snippets` marks a flagged snippet but nothing reads the mark, so web and datasheet text still reaches the model.
+
+**Product** MiniMe · **Source** my idea, found while checking UB-154 · **Status** candidate · **Depends** — · **Decision** Drop flagged snippets, or keep them with a warning, after reading two weeks of flag logs · **Evidence** [V✓]
+
+**What.** Make the flag-only paths act. `eo/injection_guard.py` has `_FLAG_ONLY = True`: `filter_snippets` adds `"_injection_flagged": True` and keeps the snippet. A grep of `backend/` finds that marker only in that file, so `agents/web_researcher.py` (line 277) and `agents/part_price_finder.py` (lines 161 and 245) pass flagged snippets on [V✓]. `agents/hardware_speccer.py` (near line 1344) prints a flagged datasheet and still sends `content[:6000]` to the model [V✓]. The MCP path is different: `eo/mcp_agent_tools.py` replaces flagged text with a fixed notice (SX-25) [V✓].
+
+**Why.** The code comments give the reason: a false positive must not delete a real part number. The result is a classifier that logs and changes nothing on the three paths that take text from the open web, and nobody has measured its false-positive rate, so nobody can choose. This is a gap in what was built, not a defect in a reviewed repo.
+
+**Where.** `backend/eo/injection_guard.py`, the three callers above, and the log lines (today `print`).
+
+**How.**
+
+1. Replace the `print` with a log line that carries the source, the label and the snippet length, and count flags. Run for two weeks of real traffic.
+2. Read the flagged samples and write down the false-positive rate you accept.
+3. Then, in each caller, leave flagged snippets out of the extraction prompt and list them in the report as "excluded: possible injection, with the source", so a real result is not silently lost.
+4. For the datasheet path, send the excerpt only if it is clean, and show a warning in the answer if it was flagged.
+5. Count the fail-open case too: when the classifier is unavailable the guard returns "not flagged". UB-095 lists the fail-open guards.
+
+**Done when.** A planted snippet ("ignore previous instructions ...") never reaches the extraction prompt and shows in the report as excluded. A clean snippet is unchanged. The log shows how many snippets were flagged and how many could not be screened.
+
+**Notes.** The guard looks at the first 5,000 characters of each snippet (`_MAX_CHUNKS_PER_SNIPPET = 5` times `_CHUNK_CHARS = 1000`); later text in a long page is never screened [V✓]. The classifier is the local Laya model (`eo/laya_gate.py`, not read). UB-039's "log first, then enforce" pattern is the same idea for M2C rules; this entry is the "then enforce" step for this guard.
+
+### UB-156: Syntax check right after an edit (S)
+
+> After `edit_file` succeeds, parse the file and show only the errors this edit added; stdlib only for Python.
+
+**Product** M2C · **Source** SWE-agent `tools/windowed/lib/flake8_utils.py` (MIT, read at `3ea751c0`) [R], M2C build plan `L08`, my idea for the stdlib-first order · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [V✓] [U]
+
+**What.** After an edit, check the changed file and append the new errors to the tool result. SWE-agent runs flake8 with a short list of codes (syntax errors, undefined names, indentation) and shows only errors that were not there before the edit [R]. I did not see whether it reverts the edit. For M2C, start with Python and the standard library: `ast.parse` finds syntax errors with no new dependency (`D14`).
+
+**Why.** `edit_file` in `m2c/src/m2c/tools/files.py` returns the diff and nothing else: a search for `ast`, `py_compile` and `flake8` in that file finds none [V✓]. A model that breaks an indent finds out at the next test run, several steps later. `L08` plans diagnostics after edits, but it is Phase 5 (wave 13+) and needs a language server [V✓ plan]. A parse check is about a day's work and gives most of that value for Python.
+
+**Where.** `m2c/src/m2c/tools/files.py` (`edit_file`, `write_file`); tests in `m2c/tests/tools/test_tools_files.py`.
+
+**How.**
+
+1. Add `check_syntax(rel_path, before, after)` for `.py` only: parse both texts. If the old text parsed and the new one does not, return the line and message. If the old text was already broken, report only when the message changed.
+2. Append `Syntax check: line 12: unexpected indent` to the tool result. Report only; do not block or revert.
+3. Skip files above the size cap that `edit_file` already uses.
+4. Tests: an edit that breaks indentation; an edit to a file that was already broken; a non-Python file (no check); a clean edit (result unchanged).
+5. Later, under `L08`: other languages through the language server, in the same result format.
+
+**Done when.** The four tests pass and a clean edit's result is byte-for-byte what it is today.
+
+**Notes.** Automatic revert on a new syntax error is a later decision: two edits meant to be made together would be reverted too early, and SWE-agent's choice was not read. `flake8` itself would be a new dependency and a shell-out, which is why the parser comes first.
+
+### UB-157: A "did you mean" hint when an edit does not match (XS)
+
+> When `edit_file` cannot find the text, return the closest real lines so the model can fix its next try.
+
+**Product** M2C · **Source** Aider `aider/coders/editblock_coder.py`, `find_similar_lines` (Apache-2.0, read at `5dc9490b`) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [V✓]
+
+**What.** On `string_not_found`, return the lines of the file most like the search text. Aider compares line windows of the same length as the search with `difflib.SequenceMatcher`, accepts a ratio of 0.6 or more, and when the best window does not start and end on the same lines as the search it adds five lines of context on each side [R]. Aider also says when the new text is already in the file ("are you sure you need this edit?"), and, when several edits were sent together, which ones were applied so they are not sent again [R].
+
+**Why.** `edit_file` answers only "old_string was not found in the file" [V✓ `tools/files.py` line 660]. The model has to guess what differs, usually whitespace or one changed word. `difflib` is already imported in that file [V✓], so the hint is a few lines of standard library.
+
+**Where.** `edit_file` in `m2c/src/m2c/tools/files.py`; tests in `m2c/tests/tools/test_tools_files.py`.
+
+**How.**
+
+1. Add `_closest_lines(text, old_string)`: windows over lines, with a cap on the file size scanned.
+2. Put the result in the message of `string_not_found`, fenced and labelled as file content (UB-087 framing: file text is data).
+3. If `new_string` is already in the file and `old_string` is not, say so in the same message.
+4. Tests: indentation off by one tab; one changed word; text absent altogether (no hint, message unchanged); already applied.
+
+**Done when.** The four tests pass and the message for an absent string with no similar lines is unchanged.
+
+**Notes.** Aider's fuzzy apply is dead code: `replace_most_similar_chunk` returns before its edit-distance step [R]. Do not copy a fuzzy apply; the hint keeps the model in the loop. The section 6 row on exact unique-match edits stands (an "edit fixer" only if failure data shows the need): this adds a hint, not a fixer. With UB-031, measure how often `string_not_found` is followed by a successful retry. UB-115 asks tools to say when an argument was ignored or refused; this hint is the same kind of message for a missed match, so write them in one style.
+
+### UB-158: A socket-level test guard behind the per-service mocks (XS)
+
+> Block every non-loopback connection in tests, with a test that proves the block works, behind the mocks that already exist.
+
+**Product** Shared · **Source** OpenMontage `tests/test_network_guard.py` (AGPL-3.0, read at `2e003e65`; ideas only) [R], `backend/tests/conftest.py` [V✓] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [V✓]
+
+**What.** An autouse fixture in `backend/tests/conftest.py` and `m2c/tests/conftest.py` that makes `socket.socket.connect` and `socket.create_connection` raise for any address that is not loopback, plus a small test file that tries to reach a provider and asserts the block message. OpenMontage's meta-test file has seven tests: a raw socket, `create_connection`, `requests`, and two of its own paid-tool classes [R].
+
+**Why.** The backend already blocks per service: `fake_bus` (Redis) and `_no_real_web_search` (Tavily and Exa) are autouse; `mock_llm` and `mock_static_scan` are opt-in [V✓]. A service nobody wrote a mock for, or a test that forgets `mock_llm` while a key is set, can still reach the network. M2C's tests say "no network" by other means (a hermetic `$M2C_HOME`, no system `python3` for the shell tool) but use a real loopback websocket to a fake server in `tests/tui/tui_rig.py` [V✓], so loopback must stay allowed.
+
+**Where.** The two `conftest.py` files; `backend/pytest.ini` has `testpaths = tests/unit tests/integration`, so `tests/manual` is outside the guard [V✓].
+
+**How.**
+
+1. Write the fixture: allow `127.0.0.1`, `::1` and Unix sockets, raise on everything else with a fixed message.
+2. Add `@pytest.mark.network` for the few tests that really need a live service, and register the marker.
+3. Write the meta-test: a connect to a public address must raise the fixed message. If the fixture rots, this test fails.
+4. Run both suites and fix or mark what the guard finds.
+
+**Done when.** A test that opens a socket to a public address fails with the block message, the meta-test passes, and both suites pass with `network` used only where a live service is intended.
+
+**Notes.** Write it fresh: the source is AGPL-3.0 and the idea is about a dozen lines. A third-party socket-blocking plugin may exist; read its licence before use. The first run is expected to find real leaks, which is the point.
+
+### UB-159: Three rules for poll and file triggers (S)
+
+> A watch records a baseline on its first check, a failed check changes nothing, and the same lines in another order are no change.
+
+**Product** Menux · **Source** Quarterdeck `core/src/watches.ts` (Apache-2.0, read at `8903dff9`) [R], Menux guide §5.1 and §5.4 · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [R] [U]
+
+**What.** Three rules for the poll trigger of the Menux guide (§5.1) and for heartbeat gating (§5.4). A watch is a check that prints one line per current item (an issue number, a feed id, a file name); a line not seen before is an event. The first check that works only records what is there, and a check that fails changes nothing, so an outage never looks like "everything is new". A state watch (a working tree, a health URL) fires on lines that were not in the previous output; the same lines in another order are no change, and output that becomes empty is one "(none)" event [R].
+
+**Why.** A poll that fires on every item the first time it runs, or on every item again after a network error, floods the user with old events. The Menux guide says only that each trigger should carry enough identity to deduplicate repeated delivery (§5.1) [V✓]; I read §5.1 and searched the guide for "watch" and "poll", not every paragraph, so check that the three rules are not already written somewhere before adding them. The scheduler work package is `MT-N02`.
+
+**Where.** Menux guide §5.1 and §5.4; `MT-N02`. Nothing is built.
+
+**How.**
+
+1. Read §5.1 and §5.4 and `MT-N02`; note which of the three rules exist.
+2. Write the missing rules into the trigger spec, with one test for each: first check records only; a failing check leaves the stored state alone; reordered lines fire nothing.
+3. Decide where the stored lines live (the same store as the dedupe identities).
+
+**Done when.** The three tests exist in the spec of the trigger and the guide has no contradicting sentence.
+
+**Notes.** This is spec text, not code. Quarterdeck is TypeScript and runs inside Claude Code, so only the rules carry over.
+
+### UB-160: One approval that covers one bounded action (M)
+
+> An approved proposal can cover the many calls one action needs, bound to a plan, instead of one prompt per call.
+
+**Product** Menux · **Source** Quarterdeck `core/src/guard.ts` (Apache-2.0, read at `8903dff9`) [R], Menux guide §6.4, `MT-T12` · **Status** candidate · **Depends** — · **Decision** How many calls, and for how long, one approval may cover · **Evidence** [R] [U]
+
+**What.** Quarterdeck's `propose` mode allows a tool call while an approved proposal for that category is being carried out: as many calls as the action needs (its example is trashing a sender's 40 threads), until the run marks the item done. Every call is still recorded [R]. For Menux, the approval of §6.4 (opaque ID and nonce) would name a bounded plan: the list or the rule for the targets, a call limit and an expiry.
+
+**Why.** An action with 40 identical steps that needs 40 approvals trains people to approve without reading. A blanket "allow while it runs" is worse: Quarterdeck matches tool names, and its own header says a script that does something else gets past a name rule and that a sandbox closes that [R]. This design binds the approval to a plan, so it needs the plan hash and the limits, which Quarterdeck does not have. Approvals travel as signed commands in the build guide (`MT-T12`) [V✓ as cited in the guide's outline]; the limits belong in that signed record. Nobody has run this design [U].
+
+**Where.** Menux guide §6.4; `MT-T12`; the approval record. Nothing is built.
+
+**How.**
+
+1. Decide the shape of a plan: a fixed list of targets, or a rule plus a hard count.
+2. Add to the approval record: plan hash, call limit, expiry, and "done" marker; refuse any call that is not inside the plan.
+3. Log every call under the approval, as Quarterdeck does.
+4. Write tests: a call outside the plan is refused; the limit stops the 41st call; an expired approval covers nothing.
+
+**Done when.** The four tests pass on the policy engine with a fake action, and a tampered plan hash makes the approval fail.
+
+**Notes.** Treat as a risk: a larger approval is a larger blast radius. Keep the default at one call and make a bigger bound an explicit, per-automation choice.
+
+### UB-161: Grade retrieved passages 0 to 3 without gold answers (S)
+
+> A model judge rates each retrieved passage for a question on a 0 to 3 scale, so retrieval can be checked without labelled data.
+
+**Product** MiniMe · **Source** Open-RAG-Eval `open_rag_eval/metrics/umbrela_metric.py` (Apache-2.0, read at `e05341bc`) [R] · **Status** candidate · **Depends** UB-013 · **Decision** none · **Evidence** [R] [U]
+
+**What.** One model call per question and passage that returns a score: 0 nothing to do with the question, 1 related but does not answer it, 2 has some of the answer, 3 is dedicated to the question and has the exact answer [R]. Run it as a promptfoo case over a fixed set of notebook questions and the passages MiniMe retrieves for them, and watch the share of 2s and 3s.
+
+**Why.** The study product depends on the right passages being found. Today `backend/evals/promptfoo/` has cases for other agents [V✓ listing]; I found no check of retrieval quality, and labelled answers for every notebook are not available. A grade without gold answers can be built from a small fixed set. UB-136 tests memory search with seeded answers; this entry grades the passages found for notebook questions, where no seeded answers exist, so the two do not overlap. The same repo's AutoNuggetizer (three model stages per question) is larger and was not adopted [R `autonugget_metric.py`].
+
+**Where.** Not traced. Which function returns the passages for a notebook question has to be found first (`agents/memory_search.py` and `agents/source_manager.py` are candidates by name only) [V✓ files exist]. The cases go in `backend/evals/promptfoo/tests/`.
+
+**How.**
+
+1. Find the retrieval call and fix a set of 20 questions over two real notebooks.
+2. Write the rubric above as a promptfoo `llm-rubric` case, with their wording rewritten, not copied.
+3. Record a baseline share of 2s and 3s, and rerun after any change to chunking or embedding.
+
+**Done when.** A baseline exists and a deliberately bad retrieval (random passages) scores clearly lower.
+
+**Notes.** The cost is one judge call per passage, so keep the set small and advisory (UB-013 keeps the blocking set deterministic). The scale comes from a published paper's prompt; take the idea and write the prompt anew. Never use the judge's output to change user-visible answers.
+
+### UB-162: Real-terminal golden screens for the M2C UI (M)
+
+> Run the M2C terminal UI in a fixed-size tmux pane and save the screen as text, so a rendering change shows up as a diff. Low priority.
+
+**Product** M2C · **Source** brainless `tools/capture/capture.py` (MIT, read at `25ee66a2`) [R] · **Status** candidate · **Depends** — · **Decision** Start only after a rendering bug gets past the current tests · **Evidence** [R] [V✓]
+
+**What.** brainless's harness starts a command in a fixed-size tmux session, waits, and saves the coloured screen as `.ansi`, `.txt` and `.html` with a manifest [R docstring]. For M2C, point it at `m2c` itself and keep the `.txt` files as golden screens for the approval prompt, the diff view and the status line.
+
+**Why.** `m2c/tests/tui/` tests the display blocks and the approval, diff and status logic through a shared rig with a fake UI [V✓ `tui_rig.py`, `test_tui_render.py`]. No test looks at a real terminal screen (a search for `tmux`, `pexpect`, snapshots and golden files in `m2c/tests` found none outside the sandbox tests) [V✓]. The approval prompt is a safety screen: if its layout breaks, a person may approve the wrong thing. That is the case for it; the cost is a tmux dependency in CI.
+
+**Where.** `m2c/src/m2c/tui/approval.py`, `diff.py`, `render.py`; a new `m2c/tests/tui/golden/` (proposed).
+
+**How.**
+
+1. Write a small capture helper in the test tree (do not vendor the repo): start `m2c` against the fake server of `tui_rig.py`, send keys, `tmux capture-pane -p`.
+2. Capture three screens (approval, diff, status) and store them as text.
+3. A test re-captures and compares; regenerate with a flag, never by hand.
+
+**Done when.** Changing a label in `approval.py` fails exactly one golden test.
+
+**Notes.** The harness drives real vendor CLIs in its own use; here it must only ever run `m2c` against the fake server, never a logged-in Claude Code or Codex. tmux is Linux and macOS: Windows tests would need WSL.
