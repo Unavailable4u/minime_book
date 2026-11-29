@@ -14,16 +14,16 @@ This file is the one place where every feature you might build later is written 
 
 *Generated from the entries by `python scripts/check_backlog.py --write`. Do not edit by hand.*
 
-**148 features** in 16 batches: 140 candidate · 0 accepted · 0 building · 0 done · 5 parked · 3 dropped.
+**153 features** in 17 batches: 144 candidate · 0 accepted · 0 building · 1 done · 5 parked · 3 dropped.
 
 | Product | candidate | accepted | building | done | parked | dropped | Total |
 |---|---|---|---|---|---|---|---|
-| MiniMe | 62 | 0 | 0 | 0 | 2 | 1 | 65 |
-| M2C | 40 | 0 | 0 | 0 | 2 | 0 | 42 |
+| MiniMe | 64 | 0 | 0 | 1 | 2 | 1 | 68 |
+| M2C | 41 | 0 | 0 | 0 | 2 | 0 | 43 |
 | Menux | 17 | 0 | 0 | 0 | 1 | 2 | 20 |
-| Shared | 17 | 0 | 0 | 0 | 0 | 0 | 17 |
+| Shared | 18 | 0 | 0 | 0 | 0 | 0 | 18 |
 | Book | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
-| **All** | **140** | **0** | **0** | **0** | **5** | **3** | **148** |
+| **All** | **144** | **0** | **0** | **1** | **5** | **3** | **153** |
 
 ## 1. Register
 
@@ -109,8 +109,8 @@ This file is the one place where every feature you might build later is written 
 | UB-076 | Design and build techniques from impeccable, taste-skill and ui-ux-pro-max | Adopt techniques (not code) such as a command vocabulary of polish, bolder, critique and audit, and test them. | MiniMe | impeccable, taste-skill, ui-ux-pro-max-skill [README], gstack `lib/design-lint/` (MIT with Apache-2.0 and MIT derived parts, read at `306ff23b9`) [R] | M | candidate | B01 |
 | UB-077 | Screenshot-to-code for the wireframe flow | Use ideas from screenshot-to-code to turn an uploaded image into a first wireframe. | MiniMe | screenshot-to-code (MIT, `LICENSE` read at `f2e5bbdd`) [R], `eo/registry.py` wireframe brief [V✓] | M | candidate | B01 |
 | UB-078 | A diagram generator from diagram-design | One self-contained HTML plus SVG file per diagram, across many diagram types. | MiniMe | diagram-design (51 types as reported), archify (already in the book pipeline) [README] | M | dropped | B01 |
-| UB-079 | Spike: HTML to deterministic video with hyperframes | Test whether hyperframes could replace moviepy in the video overview builder. | MiniMe | hyperframes [README] | M | candidate | B01 |
-| UB-080 | Study slide-generation references | Read open-slide and ppt-master for ideas on generating slides. | MiniMe | open-slide, ppt-master [README] | S | candidate | B01 |
+| UB-079 | Spike: HTML to deterministic video with hyperframes | Test whether hyperframes could replace moviepy in the video overview builder. | MiniMe | hyperframes (Apache-2.0, read at `4fca68b`) [R] | M | candidate | B01 |
+| UB-080 | Study slide-generation references | Read open-slide and ppt-master for ideas on generating slides. | MiniMe | open-slide (MIT, read at `30b9f7f`), ppt-master (MIT, read at `63a0367`) [R] | S | done | B01 |
 | UB-081 | Cross-check the MG-Z10 spike with rust-anything | Use rust-anything to record, diff, fuzz and shadow the Rust redaction port against Python, as a second check beside the vectors. | M2C | rust-anything (MIT, read at `b5025d4`), Appendix A `MG-Z04` and `MG-Z10`, trial of 2026-11-24 | M | candidate | B02 |
 | UB-082 | Port only profiled hot functions with fast-anything | A Python-staying alternative to a rewrite: profile a real workload, port only the measured hot functions, prove them on recorded calls. | Shared | fast-anything (MIT, read at `ccf46b4`), Appendix A `MG-Z10` (Python alternatives) and `MG-B01`, trial of 2026-11-24 | M | candidate | B02 |
 | UB-083 | Break the import cycle so m2c units can be bridged one by one | The tool saw about 20,500 lines in one import cycle; break it only if you choose the unit-by-unit bridge instead of the rebuild. | M2C | rust-anything `analyze` on m2c (trial of 2026-11-24, its report read) | M | parked | B02 |
@@ -179,6 +179,11 @@ This file is the one place where every feature you might build later is written 
 | UB-146 | Count addressable tool-output bytes on real M2C sessions | A read-only script over the local events table that counts stale, repeated and noisy tool output before anything is built to remove it. | M2C | headroom `headroom/audit/reads.py` (Apache-2.0, read at `6a50f22c`) [R], my idea for the data source | S | candidate | B16 |
 | UB-147 | Lint generated single-file HTML before the preview shows it | A stdlib check that rejects wireframe HTML with remote links, script attributes or a cut-off end, before the preview shows it. | MiniMe | diagram-design `skills/diagram-design/scripts/self_check.py` (MIT, read at `795eec47`) [R], `eo/registry.py` wireframe brief [V✓] | S | candidate | B16 |
 | UB-148 | Record conformance vectors from the Python reference, then review each one | Record input and output of the Python reference to seed `MG-Z03` to `MG-Z05`; a person reviews every recorded vector. | Shared | headroom `tests/parity/recorder.py` and `crates/headroom-parity/src/lib.rs` (Apache-2.0, read at `6a50f22c`) [R], `migration_guide.md` `MG-Z02`, `DM-10` [V✓ read] | S | candidate | B16 |
+| UB-149 | Keep error lines and counts when a tool result is cut | When a tool result is over the cap, keep the lines that look like errors and say what was dropped, instead of head and tail only. | M2C | caveman `engine/compressors/log.go`, `terminal.go`, `testreport.go`, `invariants.go`, `redundancy.go` (Apache-2.0, read at `e74a11c`) [R], my idea for the placement | M | candidate | B17 |
+| UB-150 | Improve the PPTX writer with python-pptx's own features | The PPTX export is a default-template text dump; add layouts, speaker notes, native tables and a reopen test. | MiniMe | my idea; open-slide `packages/core/src/app/lib/export-pptx.ts` (MIT, read at `30b9f7f`) [R]; ppt-master `scripts/pptx_opc_validation.py` (MIT, `63a0367`) [R] | S | candidate | B17 |
+| UB-151 | Check that slide text fits before export | Measure each slide's wrapped title and bullets against the frame and report overflow before PPTX or video export. | MiniMe | hyperframes `packages/cli/src/utils/layoutAudit.ts` (Apache-2.0, read at `4fca68b`) [R], open-slide `packages/core/skills/slide-authoring/SKILL.md` (MIT, `30b9f7f`) [R], my idea for the placement | S | candidate | B17 |
+| UB-152 | Time the narration per slide from the audio chunks | Record the length of each synthesized line and use it to time the slides, in place of an equal share of the audio. | MiniMe | my idea; hyperframes `docs/guides/captions-and-recuts.mdx` (Apache-2.0, read at `4fca68b`) [README] | S | candidate | B17 |
+| UB-153 | Check the README-level leads from batch B17 | Eight small checks on leads read only in a README or a file header; each ends in a verdict or a section 6 row. | Shared | caveman, hyperframes, open-slide, ppt-master (B17 review) [README] [GK] | S | candidate | B17 |
 
 ## 2. Batches
 
@@ -202,6 +207,7 @@ This file is the one place where every feature you might build later is written 
 | B14 | 2026-11-29 | Review of agent-skills, andrej-karpathy-skills, Anthropic-Cybersecurity-Skills and claude-code-security-review | 1 | UB-142 |
 | B15 | 2026-11-29 | Review of gstack, BMAD-METHOD, ECC and academic-research-skills | 2 | UB-143 to UB-144 |
 | B16 | 2026-11-29 | Review of screenshot-to-code, diagram-design, archify and headroom | 4 | UB-145 to UB-148 |
+| B17 | 2026-11-29 | Review of caveman, hyperframes, open-slide and ppt-master | 5 | UB-149 to UB-153 |
 
 ## 3. How to add features (the patch recipe)
 
@@ -572,6 +578,21 @@ The "upgrade plan" (21 Nov 2026) and its "verified spec" were split three ways. 
 | headroom lossy compressors, retrieve tool, cache aligner, verbosity steering | README level, with file names read [README]. Test the lossy ones only as UB-075 variants. VERIFY FIRST for the rest: `ccr/marker_resolution.py` against UB-090; `transforms/cache_aligner.py` for detection of volatile text (your order is already stable [V✓ `context.py`]); verbosity steering never on study content | UB-075 shows a gain |
 | headroom Kompress-v2-base (ML text compressor) | The weights have no licence stated in the repo, they download from Hugging Face on first use, and an ML runtime breaks D14 on M2C [R `transforms/kompress_compressor.py` docstring] | the weights licence is read and UB-075 shows a gain on prose |
 | headroom proxy, agent wrapper, MCP retrieve tools, cross-agent memory, Teams | README only. You do not sit in front of other agents. Its anonymous beacon is on by default [R `telemetry/session.py`] | never |
+| caveman cavemem memory store (`remember`, `recall`, `supersede`, `history`, `forget`) | It has a version chain, but no trust or review rule was found, and `supersede` can be called by the agent, which UB-048 forbids [R: `mem/store.go`, `mem/README.md`]. UB-047 already plans validity dates and FTS5 | never |
+| caveman cache keep-warm pings | The proxy sends requests to keep the provider's prompt cache warm during pauses [R: `proxy/cmd/caveman-proxy/cache_warm.go` header]. It spends tokens, and `backend/codeagent/context.py` already orders the context for cache hits [V✓] | UB-075's replay shows cache misses after pauses |
+| caveman `mcp/codemode` (the model writes JavaScript that is run) | The same objection as the Codex, OpenCode, Pi and webcmd rows above: it runs model-written code [R: imports a JS runner] | never |
+| caveman `/caveman-review` | A format rule (one line per finding), no filtering. UB-045 is the real work | never |
+| caveman `engine/pixel` (text drawn as images for the model) and the hosted Auto router | Pixel code was not read, and `LICENSING.md` says its glyph data is under other licences (OFL, or GPL-2.0 with a font exception), so do not copy that folder. The router is described in the README as a vendor cloud that receives prompts [README] | UB-153 item 4 finds router code in the repo, or a measured need for image context |
+| hyperframes block and component catalog (210 blocks, 239 components) | Video-only, and its licences are mixed (GSAP Standard License, assets whose origin `CREDITS.md` says is to be confirmed) [R: `registry/` listing, `CREDITS.md`] | UB-079 is adopted and you need motion templates |
+| hyperframes cloud render targets and render server | AWS Lambda, Cloud Run, Vercel Sandbox and an HTTP server with a token [R: `packages/producer/README.md`]. The E2B sandbox covers it if UB-079 passes | UB-079 passes and E2B cannot hold the template |
+| hyperframes `skills/` installed as they are | The slideshow skill tells the agent to send usage events unless told not to [R: `skills/slideshow/SKILL.md`]. Text of a skill is a prompt to the agent, so edit it before use | never as they are |
+| ppt-master SVG-to-PPTX converter and its SVG authoring pipeline | 57,731 lines in `scripts/svg_to_pptx/`, and every entry script runs `attribution_guard.py`, which fails closed unless its sponsor files and a hash of its `LICENSE` are present [R]. MIT allows copying with the notice, but the code assumes the whole distribution. UB-150 uses python-pptx directly | UB-150 shows python-pptx cannot give an acceptable layout |
+| ppt-master source converters (PDF, DOCX, EPUB, XLSX, web) | MiniMe already ingests PDFs (`backend/agents/pdf_ingestor.py`, `importer.py`) [V✓ file names]. Its PDF path imports PyMuPDF, which is AGPL-3.0 [R: skill `requirements.txt` and `scripts/docs/conversion.md`] | never for the PDF path |
+| ppt-master web fetch with browser TLS impersonation | Its requirements list `curl_cffi` for web conversion [R: `requirements.txt` comment; the script was not read]. A fetcher built to look like a browser goes round the guard UB-007 audits | never |
+| ppt-master Gemini watermark remover | `gemini_watermark_remover.py` removes the watermark from AI-made images [R: `requirements.txt` comment]. Do not ship a tool that strips a provenance mark | never |
+| ppt-master narration audio (`notes_to_audio.py`) | Already built: `backend/agents/tts_synthesizer.py` uses the same `edge-tts` library (pinned `7.2.8`) [V✓]. The gap is timing, which is UB-152 | never |
+| open-slide and ppt-master SVG or element editors, open-slide React-deck authoring and visual editor | The model writes code that runs in a browser, and the editor is XL [R: README, tree]. UB-059 takes only the record shape | UB-150 phase 2 and a rendered React view exist |
+| ppt-master image search as a tool | MiniMe's slides have no images [V✓ `video_overview_builder.py` draws text only]. UB-080 keeps the idea of a licence ledger | slides get images |
 
 ## 7. Sources register
 
@@ -659,9 +680,10 @@ One row per source. `Checked` is `—` until you or a session has opened the sou
 | diagram-design | https://github.com/cathrynlavery/diagram-design | MIT (`LICENSE` read at `795eec47`); `THIRD_PARTY_LICENSES.md` lists Tabler (MIT), Simple Icons (CC0), log-z/logos (MIT), Devicon (MIT) and Instrument Serif (OFL-1.1); I read only the first part of that file | LEARN (the checker ideas; UB-078 is dropped) | UB-078, UB-147, section 6 | licence read 2026-11-29; read from source, not run |
 | archify | https://github.com/tt-a1i/archify | Apache-2.0 (`LICENSE` read at `d6b0f71f`), with `LICENSE-MIT` for commits before the change; its `NOTICE` says it began from Cocoon-AI/architecture-diagram-generator and makes no new patent grant for earlier contributors; `archify/modules/code-analysis` has its own MIT `LICENSE`; `THIRD_PARTY_NOTICES.md` lists brand marks under CC-BY-SA-3.0, CC-BY-SA-4.0 and CC-BY-NC-SA-4.0 plus trademarks: never copy the brand-mark data into a paid product | in use for the book; LEARN (the clone is 2.0 GB because of its history and holds an `archify.zip` that I did not open) | UB-078, section 6 | licence read 2026-11-29; read from source, not run |
 | headroom | https://github.com/headroomlabs-ai/headroom | Apache-2.0 (`LICENSE` read at `6a50f22c`; the file has 190 lines, I read its header only); `NOTICE` lists third-party libraries and warns that model weights carry their own licences. The Kompress weights have no licence stated in the repo | LEARN and TEST first (Python and Rust; copy only stdlib-only functions after reading their imports; its anonymous beacon is on by default) | UB-036, UB-075, UB-097, UB-145, UB-146, UB-148, section 6 | licence read 2026-11-29; read from source, not run |
-| caveman | — | not stated | LEARN | UB-075 | — |
-| hyperframes | — | not stated | LEARN, spike | UB-079 | — |
-| open-slide, ppt-master | — | not stated | LEARN | UB-080 | — |
+| caveman | https://github.com/JuliusBrussee/caveman | Apache-2.0 (`LICENSE` read at `e74a11c`; `LICENSING.md` says Apache from 3.0.0 on, earlier tags had BSL-1.1 for runtime folders; `engine/pixel/` glyph data is under other licences) | LEARN, port ideas by hand (Go; D14) | UB-033, UB-075, UB-090, UB-097, UB-149, UB-153 | licence read 2026-11-29; engine code read, nothing run; its CLI sends telemetry by default (opt-out) per `SECURITY.md` |
+| hyperframes | https://github.com/heygen-com/hyperframes | Apache-2.0 (`LICENSE` read at `4fca68b`); third-party parts in `CREDITS.md`: GSAP Standard License, mediabunny MPL-2.0, a CC-BY model | LEARN, spike | UB-059, UB-079, UB-151, UB-152, UB-153 | licence read 2026-11-29; docs and audit code read, nothing run; pre-1.0 and changes daily, pin a release |
+| open-slide | https://github.com/open-slide/open-slide | MIT (`LICENSE` read at `30b9f7f`); `.agents/skills/` holds eight third-party skills with their own licences (`frontend-design` is Apache-2.0, the other seven not read) | LEARN | UB-059, UB-076, UB-080, UB-150, UB-151, UB-153 | licence read 2026-11-29; export code and skills read, nothing run |
+| ppt-master | https://github.com/hugohe3/ppt-master | MIT (`LICENSE` read at `63a0367`); its PDF converter imports PyMuPDF (AGPL-3.0); entry scripts fail closed without its attribution files | LEARN, ideas only in practice | UB-080, UB-150 | licence read 2026-11-29; converter entry, integrity gate and image search read, nothing run |
 | OpenMontage, openvid | — | AGPL; non-commercial | ideas only | section 6 | — |
 | academic-research-skills | https://github.com/Imbad0202/academic-research-skills | CC BY-NC 4.0 (root `LICENSE` read at `2788be4`; non-commercial since its first version; `NOTICE.md` adds no other licence) | ideas only | UB-056, UB-070, UB-093, UB-123, UB-130, UB-144 | licence read 2026-11-27; read from source, not run |
 | brainless | — | check first | USE (marketing, docs) | — | — |
@@ -695,6 +717,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 | 2026-11-29 | — | batch B15 created | four reference repos (gstack, BMAD-METHOD, ECC, academic-research-skills) read and their licences recorded; the review's recommendations applied as the decisions: existing entries extended in place (UB-043, UB-044, UB-045, UB-046, UB-048, UB-056, UB-064, UB-067, UB-068, UB-069, UB-070, UB-076, UB-089, UB-093, UB-099, UB-123, UB-130, UB-142), UB-143 and UB-144 added, section 6 rows corrected and added; the security-officer idea in UB-069 dropped; no status changed |
 | 2026-11-29 | — | batch B16 created | four reference repos (screenshot-to-code, diagram-design, archify, headroom) read and their licences recorded; the review's recommendations applied as the decisions: existing entries extended in place (UB-036, UB-075, UB-077, UB-097), UB-078 dropped, UB-145 to UB-148 added (UB-146, UB-147 and UB-148 are my own ideas built on what was read), 16 rows added to section 6 and 4 rows updated in section 7. Other chapters not edited; `MG-Z02` would get a note if UB-148 is accepted |
 | 2026-11-29 | UB-078 | candidate -> dropped | Dropped in B16. The repo has 52 type files (not 51): per-type specs for an agent that hand-places SVG. MiniMe draws Mermaid, which keeps a text source and a lint (agents/architecture_diagrammer.py, utils/mermaid_lint.py). archify is already used for the book, not the product. What survives: the self-check idea, as UB-147. Reopen if users ask for poster-style diagrams that Mermaid cannot draw, or bring draw.io, Excalidraw or PlantUML files. |
+| 2026-11-29 | — | batch B17 created | four reference repos (caveman, hyperframes, open-slide, ppt-master) read and their licences recorded; the review's recommendations applied as the decisions: existing entries extended in place (UB-033, UB-059, UB-075, UB-076, UB-079, UB-080, UB-090, UB-097), UB-149 to UB-153 added (UB-151 and UB-152 are my own ideas built on what was read), UB-080 closed, fifteen rows added to section 6 and four rows updated in section 7. Other chapters not edited |
+| 2026-11-29 | UB-080 | candidate -> done | reading note written in batch B17; follow-ups are UB-076, UB-150, UB-151 |
 
 ## Batch B01 (2026-11-24): Upgrade plan and verified spec of 21 Nov 2026, minus the finished SX series
 
@@ -1446,6 +1470,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 **Notes.** Step 6 is a design idea that nobody has run: a bridge tool hides the real tool from any rule written against tool names, so check how `policy/` and the approvals see a bridged call before step 2. Codex's search is BM25 and returns 8 results by default; that figure came from the earlier review and was not re-read [S]. It is a ranking function that could sit inside `tool_search`.
 
+**Added in B17 (shrink before you hide).** Caveman compresses tool specifications by dropping examples, titles and comments while keeping constraint sentences, defaults and the first sentence of each description, and it keeps the original [R: `engine/compressors/toolschema.go`, header only, `e74a11c`]. Once UB-032 exists, try this first and measure it with UB-075's replay; build the search tool only if the shrunken specifications are still too big [U].
+
 ### UB-034: Offer codebase-memory-mcp as an optional local server (S)
 
 > A code knowledge-graph MCP server the user can install themselves, running device-local under the sandbox with a narrow tool list.
@@ -2129,6 +2155,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 **Notes.** Parked in B11. The premise is only partly true today: the build workbench already turns a click on a preview element into a chat chip (`PreviewPane.jsx` `onSelectElement`, `EditorWorkbench.jsx` `handleSelectElement`, step W6.5) [V✓]. MiniMe has no slide renderer: `agents/slide_deck_planner.py` produces a Markdown outline, not slides [V✓]. In OpenMAIC an element id is a prefix plus 8 random characters (`createElementId`) [R], so the ids are not the hard part; the renderer is. Reopen when MiniMe renders slides.
 
+**Added in B17 (a record shape and a drill-down).** open-slide's comment mode stores each note as `{note, hint?, rect?: {x, y, w, h}, page?}`, with the rectangle in pixels on a fixed 1920 by 1080 canvas and `page` an index [R: `packages/core/skills/apply-comments/SKILL.md`, MIT, read at `30b9f7f`; the code that writes it was not read, see UB-153]. In MiniMe the record would be a database row tied to a slide and an index, not a marker in source, because slides here are outline data [V✓ `backend/agents/slide_deck_planner.py`]. Use the shape; whether several notes can be sent as one batch is open [U]. Hyperframes' slideshow skill has hotspots that open a detail sequence, with presenter notes kept in a JSON block [R: `skills/slideshow/SKILL.md`, Apache-2.0, `4fca68b`]. For study use, a click that opens a deeper explanation fits this entry. Build it in the React viewer, not on hyperframes' runtime (see UB-079 for what that needs).
+
 ### UB-060: Course-level undo (M)
 
 > Undo a whole generated course step, not only the last edit.
@@ -2462,6 +2490,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 **Added in B16 (a correction, and what headroom's own measurement says).** Step 1 says to take traces from the ledger. The ledger holds numbers and opaque IDs only, never prompt or output text [V✓ `backend/eo/usage_ledger.py` docstring], so it can price a replay but cannot supply the text to replay. For M2C the text is in the user's local `events` table [V✓ `m2c/src/m2c/store/migrations.py`], and the M2C server is content-free by design (`m2c_build_plan.md`, the data table). Replay only your own development sessions, or sessions whose owners agree; UB-146 is the first step. Headroom's authors removed a duplicate-read stub after measuring it at 0.1 percent of Read bytes on their own traffic [R `headroom/audit/reads.py` docstring; their number, not re-measured], so UB-097 and UB-145 now start from a count. The beacon note above holds: it is on by default and posts to a `workers.dev` address [R `headroom/telemetry/session.py`], so run nothing from headroom on user data. Two variants not to test: Kompress-v2-base (ML weights with no licence stated in the repo, and an ML runtime that breaks D14) and the `learn` command (it sends session text to a model and writes instruction files).
 
+**Added in B17 (a fidelity probe and two variants).** Caveman's evaluation code grades a compressor on whether the answer survives, not only on size: an unknown grader type fails, and a ratio claim needs a passing grade [R: `engine/evals/graders.go`, head only; the fixtures were not read]. Add to step 3 one probe for UB-149: a question that can be answered only from the part that was cut (for example, which test failed, when the failure sits in the middle of the log), answered from the original and from the cut text, on your own development sessions (see the correction above about where the text lives). Run UB-146's count first. Add two variants to step 2: TOON, a compact table form for a JSON list of uniform objects [R: `engine/compressors/toon_*.go` exist; the gain on MiniMe prompts is not measured, see UB-153], and caveman's terse-output rules. Its own `docs/HONEST-NUMBERS.md` says the terse rules help little against a plain instruction to answer concisely and can cost more input than they save on short tasks [R: that document read; no figure repeated here; the skill text was not read]. Its README also describes a hosted router that sends prompts to a vendor service; that is not taken (section 6) [README].
+
 ### UB-076: Design and build techniques from impeccable, taste-skill and ui-ux-pro-max (M)
 
 > Adopt techniques (not code) such as a command vocabulary of polish, bolder, critique and audit, and test them.
@@ -2479,6 +2509,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 **Done when.** The result beats the "without" run.
 
 **Notes.** Added in B15. gstack also checks designs with code: static rules and rendered-page rules, each finding with file, line and fix, and per-page waivers. Start with a handful of static rules on the generated front end, as advice only. Some of its files derive from other projects: if any code is copied, keep the terms in its `NOTICE.md`.
+
+**Added in B17 (slide-writing rules from open-slide).** Its slide-authoring skill gives the model hard numbers to design within: a type scale, padding of 100 to 160 px, at most five short bullets under a heading, a height budget worked out as font size times line height times lines before anything is written, and speaker notes as an array aligned with the pages [R: `packages/core/skills/slide-authoring/SKILL.md`, MIT, `30b9f7f`]. Its create-slide skill asks four style questions before drafting: an aesthetic direction proposed for this topic, page count, text density and motion [R: `create-slide/SKILL.md`]. Carry these into the `slide_planner` brief in `backend/eo/registry.py` (the video builder's docstring points to it [V✓]), and check the result with UB-151. Text of the skills may be copied (MIT); the React rules in them do not apply to MiniMe.
 
 ### UB-077: Screenshot-to-code for the wireframe flow (M)
 
@@ -2530,7 +2562,7 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 > Test whether hyperframes could replace moviepy in the video overview builder.
 
-**Product** MiniMe · **Source** hyperframes [README] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [README]
+**Product** MiniMe · **Source** hyperframes (Apache-2.0, read at `4fca68b`) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [R]
 
 **What.** A short spike with measured output.
 
@@ -2542,11 +2574,13 @@ Every change of status, and every general decision about this backlog. `--set-st
 
 **Done when.** A written comparison exists.
 
+**Added in B17 (what the spike needs, read from source).** It needs Node 22 or newer, FFmpeg and a pinned headless Chrome build [R: `packages/producer/README.md`]. It renders every frame by seeking the page to an exact time, with no wall clock, which is what makes the output repeatable [R: `docs/concepts/determinism.mdx`]. It runs the page's JavaScript, so run it only inside the E2B sandbox with no network and no credentials, and never on HTML the user wrote [U]. Write these pass or fail lines before starting: image size and cold start of the E2B template; render time for the existing five-slide sample against moviepy; the same input twice gives identical frames; moviepy and Pillow can both go (that settles UB-002 option c, since UB-002 says Pillow is used only by this builder). Licence and privacy: Apache-2.0, but `CREDITS.md` lists GSAP under its Standard License (not an open-source licence: read it before shipping GSAP in a paid product), mediabunny (MPL-2.0) and a CC-BY speech model [R]. Its CLI has telemetry with opt-out variables `HYPERFRAMES_NO_TELEMETRY` and `DO_NOT_TRACK` [R: names read, the default state was not confirmed], and its slideshow skill tells the agent to send usage events unless the person says no [R], so install nothing from its `skills/` folder as it is. Timing between narration and slides does not need this tool: see UB-152. Adopting it would be L; the spike stays M.
+
 ### UB-080: Study slide-generation references (S)
 
 > Read open-slide and ppt-master for ideas on generating slides.
 
-**Product** MiniMe · **Source** open-slide, ppt-master [README] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [README]
+**Product** MiniMe · **Source** open-slide (MIT, read at `30b9f7f`), ppt-master (MIT, read at `63a0367`) [R] · **Status** done · **Depends** — · **Decision** none · **Evidence** [R] [V✓]
 
 **What.** A short reading note.
 
@@ -2557,6 +2591,8 @@ Every change of status, and every general decision about this backlog. `--set-st
 **How.** Read both and write what is reusable.
 
 **Done when.** The note exists.
+
+**Added in B17 (the reading note; this closes the entry).** Read: open-slide's export code and skills, ppt-master's converter entry, integrity gate, image search and validation scripts, and for the slide and video parts caveman and hyperframes. Reusable: (1) open-slide's authoring rules for the slide-writing prompt, now in UB-076; (2) a better PPTX writer from python-pptx's own features, and open-slide's export as a later phase, now UB-150; (3) a fit check, now UB-151; (4) ppt-master's image search records the licence tier of every image in `image_sources.json` for credit lines, and by default it allows CC BY-SA [R: `scripts/image_search.py` docstring]. MiniMe's slides have no images today, so nothing to take until they do; then take the ledger and allow only CC0, public domain and CC BY (hyperframes' audio rules are that strict [R: `skills/media-use/audio/references/sfx.md`]). Not taken, with reasons: section 6.
 
 ## Batch B02 (2026-11-24): rust-anything and fast-anything, from a trial on m2c
 
@@ -2839,6 +2875,8 @@ Added in B15. UB-142 reports a weakened bar after the change; this asks before i
 
 **Notes.** The copy is the person's own command output, on their own machine, under a folder the model cannot write to. A secret the redactor does not recognise is still stored, so keep the retention short. OpenCode's code is TypeScript on its own file-retention helper: take the numbers and the idea, not the code.
 
+**Added in B17 (two rules from caveman).** Caveman's recovery design runs a lossy cut only after the original is stored, and hands back the input unchanged if the store fails; the handle is a hash of the content [R: `docs/technical/context-recovery.md`, `engine/safety/safety.go`, `e74a11c`]. Take two rules. First, any content-aware cut that drops lines (UB-149) runs only when this entry's file was written; otherwise the model gets today's head and tail, unchanged. Second, name the file by a hash of the redacted text, so identical outputs share one file and a stub can name it. The second changes step 2: the hash is known only when the output ends, so write to a temporary name and rename [U]. The way back for the model stays `read_file` through the normal policy, not a new tool.
+
 ### UB-091: Canary files that raise an alarm when the agent opens them (S)
 
 > Plant fake credential files with unique markers in the sandbox's view of the tree; a read that returns a marker raises a critical event.
@@ -3031,6 +3069,8 @@ Added in B15. UB-142 reports a weakened bar after the change; this asks before i
 4. **Cross-turn dedup** (327 lines): a span repeated from an earlier tool output becomes a pointer to it; the first copy and everything before it stay as they were, so the cached prefix does not change [R docstring].
 
 Measure first: step (a) of this entry is the weakest. Headroom measured whole duplicate reads at 0.1 percent of Read bytes [R `audit/reads.py` docstring; Read output only, other tools may differ], so run UB-146 before building it. Porting notes: `lossless_compaction.py` raises its own `CompressionError` subclass and uses `safe_id` and `describe_exception` from the headroom package [R imports], so rewrite those. Apache-2.0: keep the notice and mark the changes.
+
+**Added in B17 (a boundary).** Caveman's compressors for logs, terminal output and test reports keep the lines that look like errors and drop the rest [R: `engine/compressors/log.go`, `terminal.go`, `testreport.go`, caveman `e74a11c`, Apache-2.0]. That is a lossy cut, not a lossless fold, so it is not part of this entry and the round-trip guard above does not apply to it. It is UB-149.
 
 ### UB-098: A static gate on the code paths that can step around row-level security (M)
 
@@ -4271,3 +4311,124 @@ Four skills repositories were cloned read-only and read at `2bf95ed`, `c21d13b3`
 **Done when.** A recorder run over the redaction tests writes vectors that the Python runner passes; an unreviewed vector is reported, not counted; a Skipped area is listed in the report.
 
 **Notes.** Headroom's recorder monkey-patches classes in the running process [R docstring]. Do not do that to M2C's security code; wrap the call in the test harness only. Accepting this adds a note to `MG-Z02`, which is an edit to Appendix A: not done here.
+
+## Batch B17 (2026-11-29): Review of caveman, hyperframes, open-slide and ppt-master
+
+*Source:* a review of four repos (31 capabilities), read from source with nothing installed or run, made against MiniMe `121e06c` and this book at `2d478a9`. Reference commits read: caveman `e74a11c`, hyperframes `4fca68b`, open-slide `30b9f7f`, ppt-master `63a0367`. The four licences were read. In this batch `[R]` is a read in a cloned reference repo and `[V✓]` a read in MiniMe at `121e06c`. The decision column of the review was empty, so, as in B03 to B16, the review's recommendations are applied as the decisions; every feature stays `candidate`.
+
+**Corrections to the review found while writing:** (1) The review sized ppt-master's SVG-to-PPTX converter as M and "verify first". Reading it showed 57,731 lines and a fail-closed integrity gate, so it is ideas only; UB-150 uses python-pptx, which is already pinned. (2) The review proposed hyperframes' word-timed captions for narration sync. `tts_synthesizer.py` already makes one mp3 per script line, so UB-152 times slides from those lengths and needs no transcription. (3) ppt-master's narration tool uses `edge-tts`, the library MiniMe already depends on, so nothing is taken. (4) The book moved on while the review ran (batches B09 to B16 were added first). The review said to extend UB-097 for caveman's keep-the-errors cut and UB-061 for PPTX. UB-097 now holds lossless folds with a round-trip guard, and UB-061 is the HTML export only, so the cut is a new entry (UB-149) and the PPTX writer is another (UB-150). (5) Three leads were never read in code: open-slide's comment writer, caveman's pixel mode and hyperframes' caption code. They are in UB-153 or section 6, not in the features.
+
+### UB-149: Keep error lines and counts when a tool result is cut (M)
+
+> When a tool result is over the cap, keep the lines that look like errors and say what was dropped, instead of head and tail only.
+
+**Product** M2C · **Source** caveman `engine/compressors/log.go`, `terminal.go`, `testreport.go`, `invariants.go`, `redundancy.go` (Apache-2.0, read at `e74a11c`) [R], my idea for the placement · **Status** candidate · **Depends** UB-090 · **Decision** none · **Evidence** [V✓] [R] [U]
+
+**What.** Change which lines survive a cut, not how large the result may be. Keep lines that match a short list of error patterns (error, failed, traceback, exit status) with a few lines around each, the first and last lines, and one example of each distinct line shape. Write a marker that states facts computed from the dropped lines: how many, and for lines of one shape a count per value. Caveman's version also lets a summary state the minimum and maximum of a numeric field as written in the original [R: `invariants.go`].
+
+**Why.** Today the cut keeps the first 60 percent and the last 40 percent of `TOOL_RESULT_CAP_CHARS = 20_000` around a marker that says only how many characters were left out [V✓ `backend/codeagent/context.py` lines 209 to 210], and the shell tool keeps a head and a tail of up to `DEFAULT_MAX_OUTPUT_BYTES = 100_000` with `[... N bytes omitted ...]` [V✓ `m2c/src/m2c/tools/shell.py`]. The cause of a failing build often sits in the middle, and UB-090 saves the full output but the model has to know to look. This is a lossy cut, so UB-097's round-trip guard does not apply; the safeguard is UB-090's rule that it runs only when the full output was saved.
+
+**Where.** `m2c/src/m2c/tools/shell.py` (the buffer that builds the head, the tail and the marker), `backend/codeagent/context.py` (the cap stage), and the file UB-090 writes under `.m2c/tool-output/`.
+
+**How.**
+
+1. Run UB-146's count first. If errors in the cut part are rare on real sessions, stop here and record the number.
+2. Write `select_lines(lines, budget)` as a pure function with table tests: a build log with the failing line in the middle, a test report, a progress bar, and a result of one repeated line.
+3. Make the marker carry counts only; no model-written summary.
+4. Run it over the saved file (the shell holds only a head and a tail in memory by design, so it cannot choose lines it has already dropped). With no saved file, keep today's behaviour.
+5. Record the function's inputs and outputs as vectors with UB-148's method, so a Rust client can be checked against the Python one.
+
+**Done when.** A log with the failing line in the middle reaches the model with that line and its neighbours inside the same cap; the marker's counts equal the dropped lines in a test; with no saved file the output equals today's; UB-075's probe gives the same answer from the cut text as from the original.
+
+**Notes.** Caveman's code may be copied with its `NOTICE`, but it is Go and the M2C client allows no new runtime dependency (D14), so port the idea by hand. Its safety classes make an unknown mode fail closed [R: `engine/safety/safety.go`]; do the same for an unknown tool shape.
+
+### UB-150: Improve the PPTX writer with python-pptx's own features (S)
+
+> The PPTX export is a default-template text dump; add layouts, speaker notes, native tables and a reopen test.
+
+**Product** MiniMe · **Source** my idea; open-slide `packages/core/src/app/lib/export-pptx.ts` (MIT, read at `30b9f7f`) [R]; ppt-master `scripts/pptx_opc_validation.py` (MIT, `63a0367`) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [R] [U]
+
+**What.** `backend/agents/exporter.py` `_write_pptx` uses only the first two default layouts, one title slide and one bullet slide per section with a "Sources:" line [V✓]. A grep of the file for speaker notes, tables, charts, pictures and themes finds none [V✓]. Add: a chosen layout and theme colours, the narration text in the speaker notes, a native table where a section holds one, and a test that reopens the file.
+
+**Why.** UB-061's B12 note already calls `_write_pptx` a default-template text dump with no overflow handling. Users take the deck to PowerPoint, and a flat bullet list is the least they can be given. The library is already pinned (`python-pptx==1.0.2`, `backend/requirements.txt` [V✓]), so no new dependency is needed.
+
+**Where.** `backend/agents/exporter.py` `_write_pptx`; tests in `backend/tests/integration/test_export_import.py` (it already exercises `export_artifact` [V✓ grep]).
+
+**How.**
+
+1. Read `_write_pptx` and the existing export test.
+2. Choose the layouts and a small set of theme colours; any bundled template file must be your own.
+3. Put the narration or section notes into each slide's notes page.
+4. Add a native table for a section that holds rows.
+5. Test: reopen the file with python-pptx, check the slide count, the notes and that a table is a table; check that the package opens as a zip with all its relationships (ppt-master's validation script is a dependency-light model [R: header only]).
+6. Call UB-151's fit check before writing each slide.
+
+**Done when.** A six-section sample reopens in the test, carries notes and one native table, and opens in PowerPoint (checked by hand).
+
+**Notes.** Later phase, only if slides become a React view on a fixed canvas: open-slide's export reads the geometry of each rendered page and writes native text boxes with the browser's line breaks pinned, shapes, pictures, and a raster only for effects PowerPoint cannot express; it is about 3,900 lines of TypeScript including tests (183 in `export-pptx.ts`, 3,743 under `pptx/`) [R: header and layout read, nothing run]. Not taken: ppt-master's converter (section 6). B12 left "render the slides to images and look at them" for later and noted it needs LibreOffice, which is unchecked; UB-151 is the part that needs no renderer.
+
+### UB-151: Check that slide text fits before export (S)
+
+> Measure each slide's wrapped title and bullets against the frame and report overflow before PPTX or video export.
+
+**Product** MiniMe · **Source** hyperframes `packages/cli/src/utils/layoutAudit.ts` (Apache-2.0, read at `4fca68b`) [R], open-slide `packages/core/skills/slide-authoring/SKILL.md` (MIT, `30b9f7f`) [R], my idea for the placement · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [R] [U]
+
+**What.** A pure function that takes one slide section and the frame size and returns a list of problems: text taller than the frame, more bullets than a limit, a title that wraps to too many lines, text inside a safe margin. Hyperframes' audit reports overflow, clipped text, overlap, text outside a safe zone and low contrast, measured in a real browser [R: issue codes in `layoutAudit.ts`]. open-slide's skill tells the model to do the arithmetic first: element height is font size times line height times lines, summed against the usable height [R].
+
+**Why.** The video builder draws a "…" when the body runs past the frame [V✓ `backend/agents/video_overview_builder.py` line 290], so overflow is cut without a word. `_write_pptx` has no fit or size rule [V✓ grep]. A deck with one long section looks fine as an outline and breaks in the file.
+
+**Where.** `backend/agents/video_overview_builder.py` (the wrap and draw code), `backend/agents/exporter.py` (`_write_pptx`), `backend/agents/slide_deck_planner.py` (the limits). Tests next to each.
+
+**How.**
+
+1. Read the wrap code in `video_overview_builder.py` and reuse its font and margin constants, so the check measures what is drawn.
+2. Write `check_slide_fit(section, frame)` as a pure function with a table test: a long title, eight bullets, one very long word.
+3. Call it in the planner (the model gets the failure and rewrites that slide once) and before both exports. Log; do not block.
+4. Leave contrast and overlap out until a layout is rendered in a browser (UB-079). Pillow text on a flat colour has neither.
+
+**Done when.** A section with twelve bullets is reported with a code and a section index; a deck that fits reports nothing; both exports call the same function.
+
+**Notes.** A browser-measured audit needs a browser, and `backend/requirements.txt` has none [V✓ grep for playwright].
+
+### UB-152: Time the narration per slide from the audio chunks (S)
+
+> Record the length of each synthesized line and use it to time the slides, in place of an equal share of the audio.
+
+**Product** MiniMe · **Source** my idea; hyperframes `docs/guides/captions-and-recuts.mdx` (Apache-2.0, read at `4fca68b`) [README] · **Status** candidate · **Depends** — · **Decision** How script lines map to slides: a marker line in the script, or one script per slide section · **Evidence** [V✓] [U]
+
+**What.** `backend/agents/tts_synthesizer.py` `_synthesize_all` already makes one mp3 chunk for each script line or pause and then joins the bytes [V✓]. Measure each chunk's length before joining, save a small list of `{index, label, seconds}` next to the mp3, and let `build_video_overview` start each slide when its first line starts.
+
+**Why.** `video_overview_builder.py` gives each slide an equal share of the audio, floored at `MIN_SLIDE_SECONDS`, and its own docstring says to call the result a narrated slideshow, not a video [V✓]. Hyperframes gets word timing by transcribing the audio again [README: guide head only; the caption code was not read]. Here the times are known at synthesis, so no transcription model and no new dependency are needed [U].
+
+**Where.** `backend/agents/tts_synthesizer.py` (`_synthesize_all`, `synthesize_podcast`), `backend/agents/video_overview_builder.py` (`build_video_overview`), `backend/agents/podcast_scriptwriter.py` (only if slide markers are chosen).
+
+**How.**
+
+1. Settle the decision above. A marker line such as `[SLIDE 3]` is the smaller change; one script per slide section gives exact boundaries but changes the scriptwriter.
+2. Measure each chunk with something the code already has: moviepy's `AudioFileClip(path).duration` (the builder imports moviepy [V✓]) or `ffprobe` (ffmpeg is already required [V✓ docstring]).
+3. Return and save the list. The joined mp3 does not change.
+4. In the builder, use the list when it exists and fall back to the equal share when it does not.
+
+**Done when.** A five-slide sample changes slide within one second of where that slide's first line starts (check by ear and against the list); an old mp3 without a list still builds.
+
+**Notes.** The chunks are joined by raw byte concatenation [V✓ docstring], so the sum of chunk lengths can differ a little from the real length of the file; compare the two in the test. If the drift is audible, word timing through UB-079 is the next step.
+
+### UB-153: Check the README-level leads from batch B17 (S)
+
+> Eight small checks on leads read only in a README or a file header; each ends in a verdict or a section 6 row.
+
+**Product** Shared · **Source** caveman, hyperframes, open-slide, ppt-master (B17 review) [README] [GK] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [README] [GK]
+
+**What.** One verdict for each item: (1) TOON for uniform JSON arrays (caveman `engine/compressors/toon_*.go`): find one MiniMe call that sends a JSON list to a model and count tokens both ways, as part of UB-075's replay. (2) Caveman's accessibility-tree page view (`axtree.go`) against Playwright's own aria snapshot on three real pages, before any port for Menux (UB-052). (3) Caveman Blocks, a separate repo of reusable scripts: read its licence and scripts and compare with UB-029. (4) Caveman's Auto router: look for router code under `proxy/`; without code it stays in section 6. (5) open-slide `.agents/skills/`: eight third-party skills, only `frontend-design` read (Apache-2.0); read the other seven licences before copying anything from that folder. (6) open-slide's comment writer, for UB-059's record shape. (7) Hyperframes' word-timed captions, only if UB-152 drifts. (8) The terms of the service `edge-tts` calls: the module docstring says it uses Microsoft's public service [V✓ `tts_synthesizer.py` line 4], and a paid product depends on it (`edge-tts==7.2.8`); whether that is allowed is a [GK] question to settle.
+
+**Why.** The review rated these without reading their code, and the rule of this book is that a lead read only in a README is not a feature yet.
+
+**Where.** None; the verdicts are written in this entry's **Notes.**
+
+**How.**
+
+1. Do the items that cost under an hour first: 5, 6 and 8.
+2. Fold items 1 and 7 into UB-075 and UB-152 when those start.
+3. Move any item that fails its check to section 6 with the reason.
+
+**Done when.** Every item has a one-line verdict in **Notes.** or a row in section 6.
