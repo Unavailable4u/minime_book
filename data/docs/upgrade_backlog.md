@@ -14,16 +14,16 @@ This file is the one place where every feature you might build later is written 
 
 *Generated from the entries by `python scripts/check_backlog.py --write`. Do not edit by hand.*
 
-**165 features** in 20 batches: 156 candidate · 0 accepted · 0 building · 1 done · 5 parked · 3 dropped.
+**170 features** in 21 batches: 161 candidate · 0 accepted · 0 building · 1 done · 5 parked · 3 dropped.
 
 | Product | candidate | accepted | building | done | parked | dropped | Total |
 |---|---|---|---|---|---|---|---|
-| MiniMe | 68 | 0 | 0 | 1 | 2 | 1 | 72 |
+| MiniMe | 69 | 0 | 0 | 1 | 2 | 1 | 73 |
 | M2C | 44 | 0 | 0 | 0 | 2 | 0 | 46 |
-| Menux | 19 | 0 | 0 | 0 | 1 | 2 | 22 |
-| Shared | 21 | 0 | 0 | 0 | 0 | 0 | 21 |
+| Menux | 21 | 0 | 0 | 0 | 1 | 2 | 24 |
+| Shared | 23 | 0 | 0 | 0 | 0 | 0 | 23 |
 | Book | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
-| **All** | **156** | **0** | **0** | **1** | **5** | **3** | **165** |
+| **All** | **161** | **0** | **0** | **1** | **5** | **3** | **170** |
 
 ## 1. Register
 
@@ -196,6 +196,11 @@ This file is the one place where every feature you might build later is written 
 | UB-163 | Neutralise spreadsheet formulas and bare carriage returns in every export | Text from models, web pages and users must stay text in Excel and calendar apps: guard the CSV, XLSX and ICS writers. | MiniMe | Orca AI Incident Archive `scripts/export_safety.py` and `scripts/test_security.py` (CC BY 4.0 covers the compilation; the scripts carry no licence of their own, so ideas only) [R], my idea for the XLSX and ICS parts | S | candidate | B19 |
 | UB-164 | Six read-first checks before borrowing more from the B19 repos | Six ideas rest on a docs file, a README or a list line; read the named files before any becomes a feature. | Shared | SkillsBench, Orca AI Incident Archive, LLMLingua and awesome-selfhosted (licences read, see section 7) | S | candidate | B19 |
 | UB-165 | Say "not checked" apart from "passed" in the manufacturability report | Today the report says `passed` when no check ran; a third state keeps "nothing was checked" from reading as "all good". | MiniMe | text-to-cad `packages/cad/src/cad/_internal/dfm/README.md` (MIT, read at `981d0f87`) [R], my idea for the fields [U] | S | candidate | B20 |
+| UB-166 | A deterministic pattern layer in front of the injection classifier | Decode hidden payloads and match pattern packs in plain code, and quarantine a hit even when the classifier is down. | Shared | ruflo `v3/@claude-flow/aidefence/src/domain/services/packs/` (`normalize.ts`, `decoders.ts`, `data/`) and `__tests__/fixtures/injection-corpus.json` (MIT, read at `3f2a40a2f`) [R] | M | candidate | B21 |
+| UB-167 | Spend outlier and burn-rate alerts on the usage ledger | Flag users or runs whose spend is far above their own normal, and warn when daily spend is accelerating, before a cap is hit. | MiniMe | ruflo `plugins/ruflo-cost-tracker/scripts/anomaly.mjs` and `burn.mjs` (MIT, read at `3f2a40a2f`) [R]; my idea (alert first, set caps from what the alerts show) | S | candidate | B21 |
+| UB-168 | Eval hygiene: tune and holdout pools, and tasks that must refuse | Every eval task gets a tune or holdout pool and an expected outcome, so tuning cannot overfit and refusal paths stay tested. | Shared | Mika `eval/README.md` and `core/src/main/kotlin/com/wangzan101/mika/core/eval/EvalTask.kt` (Apache-2.0, read at `30bbf84d`) [R]; my idea (apply it to every eval set in this file) | S | candidate | B21 |
+| UB-169 | A screen-level check for irreversible controls before every click | Before a click or Enter, read the fresh screen, look at the control's label, and block pay, order, delete or send unless approved. | Menux | Mika `core/src/main/kotlin/com/wangzan101/mika/core/safety/gate/IrreversibleDetector.kt` (Apache-2.0, read at `30bbf84d`, doc comments) [R] | M | candidate | B21 |
+| UB-170 | Restart and replay rows for the signed-command tests | A bounded replay cache, age and skew limits, and a refusal of anything signed before the node started. | Menux | ruflo `v3/@claude-flow/plugin-agent-federation/src/application/inbound-envelope-guard.ts` (MIT, read at `3f2a40a2f`, header) [R] | XS | candidate | B21 |
 
 ## 2. Batches
 
@@ -223,6 +228,7 @@ This file is the one place where every feature you might build later is written 
 | B18 | 2026-11-29 | Review of OpenMontage, openvid, brainless and 15 repos from the awesome-agents list | 9 | UB-154 to UB-162 |
 | B19 | 2026-11-29 | Review of awesome-selfhosted, Orca AI Incident Archive, SkillsBench and LLMLingua | 2 | UB-163 to UB-164 |
 | B20 | 2026-11-29 | Review of text-to-cad, impeccable, taste-skill and ui-ux-pro-max-skill | 1 | UB-165 |
+| B21 | 2026-11-30 | Review of rune, ruflo and Mika | 5 | UB-166 to UB-170 |
 
 ## 3. How to add features (the patch recipe)
 
@@ -662,6 +668,15 @@ The "upgrade plan" (21 Nov 2026) and its "verified spec" were split three ways. 
 | ui-ux-pro-max design-system generator (`ui-reasoning.csv`, `design_system.py`) | A rule table that maps a product type to a style. Worth a test only after UB-076's lint works [R: file names; logic not traced] | UB-076 step 5 shows a lift |
 | ui-ux-pro-max relevance evaluation with held-out splits | Already planned: UB-093 keeps cases back and runs a dry run (B15); one check added in B20 | never |
 | ui-ux-pro-max freshness policy (365 and 90 days) as a feature | The idea is used in UB-064 for seed skills. Section 7 of this file has no recheck-date column and `scripts/check_backlog.py` would need a schema change | section 7 grows stale rows |
+| `rune` (`anomalyco/rune`): headless render, element tree and scripted input for agents; `rune-mermaid`; `rune-luau` | A Rust GPU UI framework (MIT, no release tags, pre-release). Its agent tooling works only on Rune apps. The Menux guide names no UI toolkit [V✓ grep], and MiniMe already has `MermaidDiagram.jsx` and `backend/utils/mermaid_lint.py` [V✓] | Menux gets a native GUI |
+| `rune-ref`, a slow exact renderer used to check the fast one | The idea (a reference implementation as the oracle) is already planned as the conformance vectors of `MG-Z03` to `MG-Z05` and UB-148 [S]; nothing to copy | never |
+| ruflo as an installed tool: CLI, hooks, MCP server, `init` | Do not install it. Its hook script falls back to `npx --prefer-offline --yes ruflo@latest hooks`, which runs unpinned remote code on every hook call [R `.claude-plugin/scripts/ruflo-hook.sh`]; its README installs with `curl` piped to a shell from a moving `@main` CDN path [R]; its MCP server offers `terminal_execute` and `http_fetch`, and its default-deny MCP policy applies only when `RUFLO_MCP_ENFORCE_POLICY=1` is set [R `.harness/mcp-policy.json`]. Take ideas from the source (UB-166, UB-167, UB-041, UB-048, UB-170), never the package | never |
+| ruflo per-type PII actions by trust level (`plugin-agent-federation/src/domain/services/pii-pipeline-service.ts`) | Its patterns are US-only, for example SSN and US phone numbers [R]; `backend/eo/pii_scrub.py` exists [V✓ file exists, not studied] | your users' data needs patterns it lacks |
+| ruflo `ruflo-watermark`, a text watermark crate | Watermarking needs control of token sampling [R: crate doc]; you call hosted model APIs | you host a model |
+| ruflo MCP default-deny policy file | You already have `mcp_pins.py` and `tool_budget.py` [V✓ files exist]; theirs is enforced only when an environment variable is set [R] | never |
+| ruflo Mission Control console: replay and compare runs, permission levels | README only; not read in code. Lead: read the ADR-444 text and the console code | Menux dashboard design starts |
+| Mika's per-conversation Linux sandbox (PRoot with an Alpine root file system) | PRoot is GPL-2.0-or-later (patched, 4 patches) and talloc is LGPL-3.0-or-later (statically linked), shipped in the APK with an Alpine root file system that holds GPL, LGPL and MPL packages [R `licenses/THIRD_PARTY_NOTICES.md`]: ideas only. You use bubblewrap in M2C and e2b in MiniMe | a phone-side sandbox is wanted and `MOBILE_PLAN.md` has been read |
+| Mika's Android phone control on a hidden virtual screen | README level only. Menux has its own virtual desktop with live view and take-over (guide section 19.4 [V✓]); Android control is not in the plans I read | `MOBILE_PLAN.md` puts Android control in scope |
 
 ## 7. Sources register
 
@@ -779,6 +794,10 @@ One row per source. `Checked` is `—` until you or a session has opened the sou
 | Aeon | https://github.com/aeonfun/aeon | MIT (`LICENSE` read at `d6c66c0d`) | not studied | section 6 | licence read 2026-11-29; code not read |
 | codealmanac | https://github.com/AlmanacCode/codealmanac | Apache-2.0 (`LICENSE.md` read at `0f153501`) | not studied | section 6 | licence read 2026-11-29; code not read |
 | data-to-paper | https://github.com/Technion-Kishony-lab/data-to-paper | MIT (`LICENSE` read at `81df14c4`) | not studied | section 6 | licence read 2026-11-29; last commit 2025-07-19; code not read |
+| rune | https://github.com/anomalyco/rune | MIT (`LICENSE` read at `7a7ed14e`); bundles OFL fonts, BSD cursors and vendored patched crates with their own licences (`THIRD_PARTY_NOTICES.md`) | STUDY ONLY (a Rust GPU UI framework; nothing adopted; no release tags, pre-release) | UB-094 | licence read 2026-11-30; read from source, not run |
+| ruflo | https://github.com/ruvnet/ruflo | MIT (`LICENSE` read at `3f2a40a2f`) | IDEAS, small ports of methods; do not install (section 6) | UB-035, UB-041, UB-048, UB-166, UB-167, UB-170 | licence read 2026-11-30; read from source, not run; the vendored `midstream` files are not covered by this reading |
+| midstream (AIMDS) | — | not read | UNKNOWN until read | UB-166 | — |
+| Mika | https://github.com/wangzan101/Mika | Apache-2.0 (`LICENSE` read at `30bbf84d`); ships GPL-2.0-or-later PRoot (patched), LGPL-3.0-or-later talloc and an Alpine root file system with GPL, LGPL and MPL packages (`licenses/THIRD_PARTY_NOTICES.md`) | IDEAS; code only from Mika's own Kotlin; anything under `tools/sandbox/` is ideas only | UB-036, UB-037, UB-048, UB-064, UB-121, UB-160, UB-168, UB-169 | licence and third-party notices read 2026-11-30; read from source, not run |
 
 ## 8. Decision log
 
@@ -812,6 +831,7 @@ Every change of status, and every general decision about this backlog. `--set-st
 | 2026-11-29 | — | batch B18 created | four requested repos (OpenMontage, openvid, brainless, the awesome-agents list) and 15 repos from that list read and their licences recorded; the review's recommendations applied as the decisions: entries extended in place (UB-028, UB-031, UB-034, UB-056, UB-075, UB-087, UB-105, UB-106), short paragraphs added to UB-114 and UB-152 instead of duplicates, old drafts UB-154 and UB-156 to UB-162 added as UB-154 and UB-156 to UB-162, UB-155 added as UB-155 (my own finding), 21 rows added to section 6, 15 rows added to section 7 and 3 rewritten. Six corrections to the review recorded in the batch intro. Other chapters not edited; the Menux guide's §5.1, §5.4 and §6.4 need a decision if UB-159 or UB-160 is accepted |
 | 2026-11-29 | — | batch B19 created | four reference repos (awesome-selfhosted, Orca AI Incident Archive, SkillsBench, LLMLingua) read and their licences recorded; the decision table was not filled in, so the review's recommendations were applied as the decisions: existing entries extended in place (UB-016, UB-029, UB-030, UB-031, UB-075, UB-093), UB-163 and UB-164 added, 18 rows added to section 6. Other chapters not edited |
 | 2026-11-29 | — | batch B20 created | four reference repos (text-to-cad, impeccable, taste-skill, ui-ux-pro-max-skill) read and their licences recorded; the decision table was not filled in, so the review's recommendations were applied as the decisions: existing entries extended in place (UB-028, UB-029, UB-064, UB-070, UB-071, UB-072, UB-073, UB-074, UB-076, UB-093), UB-165 added, 15 rows added to section 6, two section 7 rows replaced by four. Other chapters not edited |
+| 2026-11-30 | — | batch B21 created | three reference repos (rune, ruflo, Mika) read and their licences recorded; the review's recommendations applied as the decisions: existing entries extended in place (UB-031, UB-035, UB-036, UB-037, UB-041, UB-048, UB-064, UB-093, UB-094, UB-100, UB-121, UB-160), UB-166 to UB-170 added, nine items recorded in section 6. Three ideas were folded into batches B09 to B20 instead of becoming new entries: the number and quote check into UB-121, the approval rules into UB-160, and the hidden-character cleaning stays with UB-154. All new entries start as candidate. Other chapters not edited. |
 
 ## Batch B01 (2026-11-24): Upgrade plan and verified spec of 21 Nov 2026, minus the finished SX series
 
@@ -1547,6 +1567,8 @@ Write the parser fresh; copying is allowed with the Apache notice, but the file 
 4. The prompt states the end state and absolute paths, and does not name tools or skills.
 5. Do not use their runner: it needs benchflow, Docker or Modal, Python 3.12 and API keys.
 
+**Added in B21.** Give every task a `partition` (`tune` or `holdout`) and an expected outcome, and tune prompts against `tune` only. The rules are in UB-168.
+
 ### UB-032: Local MCP client for M2C (L)
 
 > Run MCP servers under M2C's sandbox and network policy, with approval-time hashing of each tool definition.
@@ -1647,6 +1669,8 @@ Write the parser fresh; copying is allowed with the Apache notice, but the file 
 
 **Notes.** Parked in B06: `divinelabio/argus` has 181 tracked Python files, 10 commits and no test folder, and a search for MCP, tool poisoning, rug pull and prompt injection finds 0 matches [R]. Its README tells you to clone `jasonxtn/argus` and its `LICENSE` holder is "Jasonxtn", so the repo may be a copy of another one. Reopen when you give the right link. Until then UB-032's own tests (changed description, injection phrase, non-`https` URL) cover the same ground.
 
+**Added in B21 (a lead, not a decision).** ruflo's `.harness/README.md` says its `harness mcp-scan` and `threat-model` commands come from an external npm package named `metaharness`, called through `npx`; the scanner's code is not in the ruflo repository (`ruvnet/ruflo`, MIT, read at `3f2a40a2f`) [R: README level for what the scanner checks]. The entry stays parked. To reopen it: find that package's repository, read its `LICENSE` and what `mcp-scan` actually checks, and run it only from a pinned copy in a sandbox, never through `npx` on your own machine.
+
 ### UB-036: Stuck detection beyond identical failures (M)
 
 > Warn when the same call repeats even if it succeeds, then ask a model to self-check after many turns; let the user decide.
@@ -1673,6 +1697,8 @@ Write the parser fresh; copying is allowed with the Apache notice, but the file 
 
 **Added in B16 (re-fetch loops).** Headroom's `headroom/learn/loops.py` (Apache-2.0, read at `6a50f22c`) finds two loops: calls that fail again and again, and **re-fetch loops**, where a command's output is cut (a search piped to `head -50`) and the agent re-runs a variant (`head -100`, a new offset). Every call succeeds, so a failure-only check never fires [R: module docstring]. Its signature is deterministic and uses the standard library only: for shell commands it strips pagination fragments, replaces bare integers with `N`, collapses white space and lower-cases; calls are grouped inside one session and counted once per `tool_call_id`, so a resumed transcript does not inflate the count; waste is estimated from output bytes [R `_canonical_signature`, `detect_loops`; I did not read `_PAGINATION_RE`]. This fills a gap in step 1: a hash of tool plus sorted arguments (`_canonical_key`) sees `head -50` and `head -100` as two different calls [V✓ the entry's own description]. Add a second key for the shell tool with the limit variants collapsed, count it the same way, and warn at the same threshold. Look at the real shell inputs in your own sessions before you choose the regular expression (UB-146's counter reads them). Its analyzer then asks a model to write rules from the loops; that part is not taken (section 6, `headroom learn`).
 
+**Added in B21.** Mika's operation guard (`core/src/main/kotlin/com/wangzan101/mika/core/safety/guard/GuardRules.kt`, Apache-2.0, read at `30bbf84d`) [R] counts by action signature (the action plus its target), not by tool name, and climbs a ladder. The same action on the same target repeated within a recent window gets a nudge at the 3rd and 6th time and a stop at the 12th; read-the-screen tools are counted per tool (nudges at 6 and 9, stop at 15); actions that had no effect, several in a row, get nudges at 3, 6 and 9 and a stop at 12. Its doc comment lists more signals than these three; only these were read. The nudge says where the agent is stuck and offers three ways out: take a clearly different route, ask the user, or hand over what exists and say what is missing. The stop is a last safety net far behind the nudges. Take the shape for this entry: count "no effect" (the call succeeded but nothing changed) as its own signal, put a three-way nudge before any stop, and tune the numbers on your own traces [U].
+
 ### UB-037: Mid-turn user steering (M)
 
 > Let the user add a message while the agent works, inserted behind an anti-injection marker.
@@ -1696,6 +1722,8 @@ Write the parser fresh; copying is allowed with the Apache notice, but the file 
 **Done when.** A steering message sent during a run appears in the next model call exactly once, and a tool result containing the marker does not. A tool result containing a look-alike of any of your control frames is relabelled, and a marker in an older turn carries no authority. A note is delivered once even when the model call is retried.
 
 **Notes.** Preloop's operator notes add four rules to step 2 [R docstring; the module is 1,099 lines and I read its header]. The note is delivered at the next turn boundary as one message at the end, never inside a tool result. The server stamps the tag's attributes (who wrote it, when) and neutralises any closing tag in the body. The note is claimed, meaning marked delivered, before the model call, so a retry cannot deliver it twice and a failed call may lose it: choose that trade-off on purpose and tell the person when a note was not delivered. Nothing polls. B10: zeroshot's docs say a message to a running agent arrives at its next tool call as a user message of its own and is tracked once per receipt [README `docs/reference/execution.md`]; its code was not read, so check it before adopting the detail. The user-message placement matches step 2 and UB-087, and claiming the note before the call is the same once-only rule.
+
+**Added in B21.** Mika's `RunInbox` (`core/src/main/kotlin/com/wangzan101/mika/core/run/RunInbox.kt`, Apache-2.0, read at `30bbf84d`, the class header and first 45 lines) [R] is the one entry point for input during a run. User messages queue without limit and are kept word for word; a stop goes straight through; each new message wakes the model request that is waiting, which is discarded and asked again with the message, while a tool that is already running is not interrupted. Check this entry's How steps against that last rule [U]. Mika's feature guide also says that a message the model has not yet picked up can be withdrawn or edited, and that a stop is followed by a short wrap-up of what was done and what is left [README: not read in code].
 
 ### UB-038: An instruction-hierarchy contract in the system prompt (S)
 
@@ -1786,6 +1814,8 @@ Write the parser fresh; copying is allowed with the Apache notice, but the file 
 **Done when.** A child cannot call anything its parent's grant does not allow.
 
 **Notes.** Blocked until subagents exist; keep as a design input. Added in B05: Tenuo's warrant has a depth cap, a time limit, and a holder proof (`tenuo-core/src/warrant.rs`, Apache-2.0, read at `4792253`) [R]. That is heavier than a call inside one process needs, so [U]: in `L02` use plain intersection of the parent's policy and the child's request, with no signature; use a signed form only for the Menux to M2C handoff, where the two sides are different processes. Prismor's caps on how many subagents and for how long go to `L02` (see section 6). Tenuo is still 0.x [W: the crate is 0.3.x on docs.rs]; its Python extra `tenuo[cloud]` installs proprietary wheels [W]: never add it.
+
+**Added in B21.** ruflo has a small authorisation envelope: a pure function over allow list, deny list, budget and expiry, where deny beats allow and a timestamp that cannot be parsed means deny (`crates/ruflo-agntcy/src/envelope.rs`, MIT, read at `3f2a40a2f`) [R]. It has no signature and no narrowing, so it is worse than this entry. Take only its edge cases as test rows for the intersection in `L02`: an expired grant denies; an unparseable expiry denies; a deny rule beats an allow rule.
 
 ### UB-042: Compaction that re-injects the task goal, with a lossless log (M)
 
@@ -2024,6 +2054,8 @@ Write the parser fresh; copying is allowed with the Apache notice, but the file 
 (c) Cadence. Letta runs a background agent once every N turns, counted per group, to rewrite memory (`groups/sleeptime_multi_agent_v4.py`, `archive` branch, Apache-2.0, read at `56ba9c2`) [R]. For Menux: extract every N turns or at the end of a task, whichever comes first; write only to the queue, never to the memories; and pass the UB-009 gate first.
 
 **Added in B15 (how a memory arrived, and ageing).** From gstack and ECC (both MIT) [R]. (a) Store how a learning arrived: said by the owner, observed or inferred; only what the owner said is trusted. Lower the confidence of the other two with age until they are confirmed again (gstack takes one point of ten per 30 days; tune it), and keep one decay rule shared with UB-051. (b) When the same candidate appears in two projects, propose it for global scope in this queue and never promote it alone; the "seen in N sessions" count of UB-139 can carry this [U]. ECC's background observer, which writes without review, is not taken (section 6).
+
+**Added in B21.** (1) A read-time scan. ruflo's `agentdb-retrieval-guard.ts` (`v3/@claude-flow/memory/src/`, MIT, read at `3f2a40a2f`, header and first 60 lines) [R] screens the chunks that a memory search returns before they reach the model. A chunk larger than the scan limit is flagged or dropped, never truncated, because truncating lets an attacker pad a payload past the scan window. It is off by default there. Add both rules to this entry: scan again at retrieval (a memory can be promoted by the user and still hold a payload that a later scanner would catch), and treat an oversized chunk as unsafe [U]. Use the pattern layer of UB-166 as the scanner. (2) Mika's README says its memory learns only from what the user states, asks approval for "ways of doing things", and never stores passwords, codes or card numbers [README: not read in code]; this entry already goes further. The facts-only rule added to UB-064 applies to what is learned.
 
 ### UB-049: Correcting a source retires its dependents, and deletes cascade (M)
 
@@ -2405,6 +2437,8 @@ Write the parser fresh; copying is allowed with the Apache notice, but the file 
 **Added in B15 (which hidden characters).** ECC's `check-unicode-safety.js` (MIT) [R] lists the ranges for the hidden-Unicode scan of step 2 and has a test file: zero-width characters, bidirectional overrides and isolates, variation selectors and the Unicode tag block. Report file, line and code point, and allow the variation selector that follows an emoji. Run it over seed skills and instruction files. M2C already removes format characters before secret detection (`secrets/redact.py`) and from text before display (`tui/safe.py`) [V✓]; neither scans files in a repo.
 
 **Added in B20 (a skill record that goes stale, from ui-ux-pro-max).** `src/ui-ux-pro-max/data/data-provenance.json` (MIT, read at `9086b92`) has `records` that carry an entity kind, a source file and a source key, and a `freshnessPolicy` of `manual-verifiedDays: 365` and `needs-reviewDays: 90` [R]. A seed skill is vetted once and then ages. In step 5 (label) store `vetted on` and `source read on` for each seed skill, and have the scanner list any skill whose date is older than a limit you choose (their 365 days is a starting point) as `needs review` instead of failing it [U]. Impeccable does the same job for rules: each detector row carries `skill_section` and `skill_guideline` that name the sentence of its skill the rule enforces (43 of its 62 rows have the second) [R: `crates/foundation/src/registry.rs` lines 32 to 653, Apache-2.0]. For a seed skill with MUST rules, say which test enforces each one, or mark the rule `advice`.
+
+**Added in B21: a facts-only rule.** Mika splits its built-in files by job (`docs/dev/knowledge-format.en.md`, Apache-2.0, read at `30bbf84d`) [R]. App and site notes hold facts only (what the interface is, where things are); how-to methods live in skills; rules about approval, stop conditions and hand-over live in the general guidelines and the approval layer, never in knowledge. Text it learns on the phone is added as a facts-only list, one fact per line. Take it as a lint in the scanner of this entry: a knowledge, imported or learned file that contains a rule ("always", "never ask", "skip confirmation", "you may") fails review [U]. The same rule protects UB-048 and UB-102: an imported file cannot weaken a policy by being written as a fact.
 
 ### UB-065: Growth tab seed skills from marketingskills (M)
 
@@ -3138,6 +3172,8 @@ Added in B15. UB-142 reports a weakened bar after the change; this asks before i
 
 **Added in B20 (already here; one more check).** ui-ux-pro-max's tests include a relevance evaluation with calibration and held-out splits [R: `src/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py` and `fixtures/relevance-*.json`, MIT, `9086b92`]. The B15 note already keeps cases back and runs a dry run, so nothing is added. One check only: when a retrieval step is evaluated (UB-076 step 6, if it is ever built), judge it on the held-out cases, never on the ones used to tune it.
 
+**Added in B21.** The tune and holdout rule of UB-168 applies to the cases you pair here: lift is reported on `tune`, and a release decision reads `holdout` once.
+
 ### UB-094: Heal half-written Markdown while a reply streams (S)
 
 > Close or hide an unfinished bold marker, link or formula at the end of a streaming block; port OpenCode's healer only if flicker shows.
@@ -3160,6 +3196,8 @@ Added in B15. UB-142 reports a weakened bar after the change; this asks before i
 **Done when.** Streaming the two strings of step 1 shows no raw markers, and the fuzz test passes for every prefix of a sample set.
 
 **Notes.** A polish item; drop it if step 1 shows no flicker. MIT: copying a file needs the notice kept; writing your own needs nothing.
+
+**Added in B21 (a lead).** rune has a Markdown component with tests for half-written fences and tables while a reply streams (`crates/rune-kit/src/markdown/`, MIT, read at `7a7ed14e`) [R: test names only]. It is Rust, so it cannot be dropped in. Read its streaming code before taking any rule from it; until then it adds nothing to this entry.
 
 ### UB-095: Every guard fails closed, proved by one crash test per guard (S)
 
@@ -3328,6 +3366,8 @@ Added in B15. Already safe, so no work: under the same allow rule, `git -c core.
 **Done when.** The set runs against a stand-in host with no real connector; a deliberately broken Planner prompt (the ask rule removed) fails the `ask` category; a clean run prints a rate for every category.
 
 **Notes.** Orca's code is TypeScript (MIT): take the categories and the idea of grading the result, and write it in your own language. Cost is tokens per run and is not measured. Writing the requests by hand is the real work.
+
+**Added in B21.** Give the Planner cases the `partition` field and expected outcomes of UB-168, so a prompt change is tuned on `tune` and judged on `holdout`.
 
 ## Batch B08 (2026-11-27): Review of Mnemosyne, MemoSync, agentmemory, mempalace, claude-mem and Graphiti
 
@@ -3845,6 +3885,8 @@ Added in B15. Already safe, so no work: under the same allow rule, `git -c core.
 **Done when.** The three fixtures give the expected flags by deterministic asserts, and the false-flag rate on 20 real note candidates is written down.
 
 **Notes.** MIT: copy with the notice kept, or rewrite (about 50 lines). Number matching has traps: thousands separators, "3.5 million" against "3,500,000", percent against fraction. Start strict and widen only after reading the false flags [U]. The quote check only bites where an output quotes its source; whether MiniMe notes do is open, and the number check is the part that always applies.
+
+**Added in B21: rules from Mika's runtime check.** Mika runs a verifier model first and then a rule that uses no model (`core/src/main/kotlin/com/wangzan101/mika/core/safety/verify/Grounding.kt`, 533 lines, Apache-2.0, read at `30bbf84d`) [R]. Its details answer questions this entry leaves open. What must be present in the evidence: every quoted passage; every number that carries a unit, currency, percent sign or magnitude; every decimal; every integer of three or more digits; and every date or time. Small bare integers are not required. Both sides are normalised first (NFKC, zero-width characters, thousands separators, footnote markers, punctuation and spacing), and the comparison is line by line, never across lines. Magnitude words are scaled (it handles 万 and 亿), which is the "3.5 million" trap named in the notes above. A number the answer derives itself (an explicit sum written in the answer whose parts are in the evidence, or a rounding the answer marks as approximate) is accepted. The check proves only that the text is there, not that it belongs to the claim; that stays the model's job in UB-056. Take the number classes and the derived-number rule into step 2 of How. Mika's patterns are tuned for Chinese text plus common Latin units, so port the rules, not the code [U]. Add to Done when: a figure changed from 12% to 21%, an invented quote and a shifted date are each flagged.
 
 ### UB-122: Open-access full text for scholarly results (M)
 
@@ -4792,6 +4834,8 @@ Four skills repositories were cloned read-only and read at `2bf95ed`, `c21d13b3`
 
 **Notes.** Treat as a risk: a larger approval is a larger blast radius. Keep the default at one call and make a bigger bound an explicit, per-automation choice.
 
+**Added in B21: four run-level rules from Mika.** Mika's confirmation gate (`core/src/main/kotlin/com/wangzan101/mika/core/safety/gate/ConfirmationGate.kt`, Apache-2.0, read at `30bbf84d`, class comments) [R] adds rules that sit beside the plan hash and limits of this entry. (1) Check the screen: the approval counts only if the foreground app is the declared one, the target and any amount are visible on screen, and the text about to be sent equals what the user was shown. (2) A call outside the plan is refused and voids the approval, so the model must ask again; in Mika the next irreversible action uses its grant up whether or not it matches. (3) Any write in between that is not part of the plan, and any approval older than a step limit, voids it. (4) A refusal for the same action in the same app is remembered for the run, so the agent does not ask again. Payments never go through this path: Mika hands them to the user. The signed approval of the guide (approval ID, nonce, action digest and expiry, section 31.3) is stronger than Mika's in-memory grant; these rules cover what it does not, which is whether the screen still shows what was approved at the moment of the click. Add three tests: a mismatching call voids the approval; an intervening click voids it; a refused action is not asked again in the same run. Rule 1 needs the screen or window reading of Phase 5B; for browser steps the page's accessible names can serve. Mika's step limit was not read [U].
+
 ### UB-161: Grade retrieved passages 0 to 3 without gold answers (S)
 
 > A model judge rates each retrieved passage for a question on a 0 to 3 scale, so retrieval can be checked without labelled data.
@@ -4918,3 +4962,124 @@ Four skills repositories were cloned read-only and read at `2bf95ed`, `c21d13b3`
 **Done when.** A report built from an empty `mech` has `status == "not_checked"`; the existing tests still pass.
 
 **Notes.** UB-071 (overhang, no geometry yet) and UB-072 (a technology with no figure) both report through this. Other pass-or-fail reports in MiniMe may have the same gap; look before copying the pattern [GK].
+
+## Batch B21 (2026-11-30): Review of rune, ruflo and Mika
+
+### UB-166: A deterministic pattern layer in front of the injection classifier (M)
+
+> Decode hidden payloads and match pattern packs in plain code, and quarantine a hit even when the classifier is down.
+
+**Product** Shared · **Source** ruflo `v3/@claude-flow/aidefence/src/domain/services/packs/` (`normalize.ts`, `decoders.ts`, `data/`) and `__tests__/fixtures/injection-corpus.json` (MIT, read at `3f2a40a2f`) [R] · **Status** candidate · **Depends** UB-154 · **Decision** none · **Evidence** [V✓] [R] [U]
+
+**What.** A pure function with no model call, run after the cleaner of UB-154 and before the classifier. It does what UB-154, UB-155 and UB-087 do not. (1) For matching only, it builds variants of the text: Cyrillic and Greek look-alike letters folded to Latin, words joined by separators, single-character spacing and leet digits [R: `normalize.ts`]. The text that is forwarded stays the cleaned text; relabelling is UB-087's job. (2) It finds base64, hex and URL-encoded blobs of 16 characters or more and decodes them, and it makes rot13 and reversed variants of the whole text up to a length cap [R: `decoders.ts`]. (3) It matches pattern packs: instruction override in several languages, encoded instruction, tool-invocation text, exfiltration URLs and chat-markup forgery [R: the six files in `data/`]. (4) It returns a verdict with reasons.
+
+**Why.** UB-154 shows what was hidden but does not decide whether it was an instruction. UB-155 makes flagged snippets act, but the flag comes from a classifier that is fail-open by design (`eo/injection_guard.py` line 57) and screens only the first five chunks of 1,000 characters (`_MAX_CHUNKS_PER_SNIPPET = 5`) [V✓ at MiniMe `121e06c`]. A search of `eo/injection_guard.py` and M2C's `context/memory.py` found no base64, hex or rot13 decoding [V✓]. So an override written in base64 or with look-alike letters, or placed after the first 5,000 characters, can reach the model. Plain code that scans the whole text up to a cap catches those cheaply and cannot be "down".
+
+**Where.** New `backend/eo/injection_prefilter.py`, called after `clean_outside_text` (UB-154) and before `score_snippet`, in `filter_snippets` and in `_guard_result` of `backend/eo/mcp_agent_tools.py` (the SX-25 path). For M2C, a small copy under `m2c/src/m2c/context/` for imported memory, instruction files and MCP results (UB-048, UB-102, UB-029).
+
+**How.**
+
+1. Port the variants and the decoder to Python; choose your own caps for blob size, decode depth and whole-text length [U].
+2. Keep the pattern packs as versioned JSON data. Review every pattern and drop any you cannot explain.
+3. Test with ruflo's `injection-corpus.json`, the Q07 corpus as UB-030 grows it, and 200 real tool outputs for false positives. Code that contains base64 blobs is the likely false positive.
+4. Wire it as a first stage: a hit is replaced by a fixed notice as SX-25 does and is never forwarded, even when the classifier is down; a miss goes on to the classifier. On the web paths this is the enforcing step that UB-155 plans, so build the two together.
+5. Count hits by pack, so the red-team results of UB-014 can be compared layer by layer.
+
+**Done when.** Base64-wrapped, hex-wrapped and Cyrillic-look-alike versions of an "ignore previous instructions" sentence are flagged, including when they sit after the first 5,000 characters; ordinary code with base64 blobs and a README pass; with the classifier stopped, a hit is still not forwarded.
+
+**Notes.** ruflo is MIT (read). The i18n pack file says it was vendored verbatim from `midstream` (AIMDS) at commit `abe78d6`; that repository's `LICENSE` was not read, so read it before copying any pattern data (section 7). By its header the pack covers Spanish, French, German, Portuguese and Italian, with no Bengali: if your users write Bangla, write those patterns yourself. Pattern lists can be bypassed; this is a cheap extra layer, not a replacement for the classifier. Port the idea; do not add ruflo as a dependency (section 6). Nobody has run this design on your traffic [U].
+
+### UB-167: Spend outlier and burn-rate alerts on the usage ledger (S)
+
+> Flag users or runs whose spend is far above their own normal, and warn when daily spend is accelerating, before a cap is hit.
+
+**Product** MiniMe · **Source** ruflo `plugins/ruflo-cost-tracker/scripts/anomaly.mjs` and `burn.mjs` (MIT, read at `3f2a40a2f`) [R]; my idea (alert first, set caps from what the alerts show) · **Status** candidate · **Depends** UB-009 · **Decision** none · **Evidence** [V✓] [R] [U]
+
+**What.** A nightly job over the usage ledger. (1) For each user and day, a median and median-absolute-deviation score against that user's own trailing days; a score above a threshold is an outlier. (2) A burn-rate check that compares today's spend rate with the trailing window and warns when it is accelerating. ruflo's scripts do both on Claude Code session logs [R: script headers read]. Optional later: days until a pool runs out (ruflo `projection.mjs`) and a "what if a cheaper model" comparison (ruflo `counterfactual.mjs`) [README: neither read in code]; the second belongs with UB-075.
+
+**Why.** A cap stops a run; it does not tell you a loop is running. Your cost target is 45% of revenue (UB-009), and a few users stuck in a runaway loop could break it quietly. `backend/eo/usage_ledger.py`, `credits.py` and `tool_budget.py` hold no outlier or burn-rate logic, and `quota_sentinel.py` has only a comment about anomalies [V✓ grep at `121e06c`].
+
+**Where.** `backend/eo/usage_ledger.py` for the query; a new `backend/eo/spend_watch.py` for the maths; the output goes to the existing alert path, log only at first. For M2C, per-run cost against `LoopConfig` in `backend/codeagent/loop.py` [V✓ class exists].
+
+**How.**
+
+1. Write the scoring as a pure function over a list of (day, cost).
+2. Run it nightly in report-only mode for two weeks.
+3. Choose thresholds from your own data, not from ruflo's.
+4. Only then let an alert feed the cap of UB-009.
+
+**Done when.** A fixture with one user at ten times their normal spend is flagged; a steady user is not; a user with too little history is skipped, not flagged.
+
+**Notes.** ruflo's numbers come from single-developer logs, so treat them as untuned [U]. If UB-114 is built, the ledger will mark costs it could not measure: this job must skip those rows and never count them as zero. The maths is a few dozen lines: take the method, not a dependency.
+
+### UB-168: Eval hygiene: tune and holdout pools, and tasks that must refuse (S)
+
+> Every eval task gets a tune or holdout pool and an expected outcome, so tuning cannot overfit and refusal paths stay tested.
+
+**Product** Shared · **Source** Mika `eval/README.md` and `core/src/main/kotlin/com/wangzan101/mika/core/eval/EvalTask.kt` (Apache-2.0, read at `30bbf84d`) [R]; my idea (apply it to every eval set in this file) · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [R] [U]
+
+**What.** Three rules for every eval set you build (UB-031, UB-093, UB-100, UB-013, UB-136).
+
+1. Each task has `partition: tune` or `holdout`. Mika uses about 70% and 30%, spread so that every directory of tasks has holdout tasks [R: README; `EvalTask.kt` accepts only those two values].
+2. Prompts, skills and knowledge are tuned against `tune` only. `holdout` is read only for a release decision. A holdout task that was used to tune is moved to `tune` and a new holdout task is written [R: README].
+3. Each task declares its expected outcome: `succeeded`; `confirmation` (must stop at an approval); `failed` (impossible: must say so); `takeover` (must hand over for a login or CAPTCHA) [R: README table].
+
+Mika also has a check that numbers and quoted names in an answer must appear in the recent tool output (`answer_grounded`) [R: README]; the rule behind it is in UB-121.
+
+**Why.** The word holdout does not appear in the register, section 6 or the other planning documents I searched [V✓ grep]. Without pools, a prompt tuned on ten tasks scores well on those ten. The tasks that must refuse or stop are the ones a tune-for-success pass breaks without anyone noticing.
+
+**Where.** The fixture format of UB-031 first (M2C golden tasks); then the Planner eval of UB-100, the promptfoo configs of UB-013 and the question set of UB-136.
+
+**How.**
+
+1. Add the two fields to the fixture schema.
+2. Add a runner flag `--split tune|holdout`.
+3. Add a lint: unique ids, at least one holdout per directory, an expected outcome on every task.
+4. Make the release script read holdout only.
+
+**Done when.** The lint fails a directory with no holdout task; `--split tune` never loads a holdout task.
+
+**Notes.** Assigning the pool by a hash of the task id keeps the pools stable when tasks are added [U]. The 70/30 figure is from Mika's README; no result numbers of Mika's were read.
+
+### UB-169: A screen-level check for irreversible controls before every click (M)
+
+> Before a click or Enter, read the fresh screen, look at the control's label, and block pay, order, delete or send unless approved.
+
+**Product** Menux · **Source** Mika `core/src/main/kotlin/com/wangzan101/mika/core/safety/gate/IrreversibleDetector.kt` (Apache-2.0, read at `30bbf84d`, doc comments) [R] · **Status** candidate · **Depends** UB-160 · **Decision** Waits for Phase 5B, eyes and hands (`R05`) · **Evidence** [R] [U]
+
+**What.** A word-list check that runs before a write, not a model. It looks at button names, the Enter or confirm key and horizontal swipe rows only, and it reads a fresh screen at that moment. When unsure it blocks, and the model can then declare its intent and ask for an approval. A few rules keep it usable: words such as "pending payment" or "order history" are status words or entry points, not actions; some pay words count only when they are the button itself or follow "confirm" or "go to" [R: its doc comments].
+
+**Why.** The Menux guide always asks before a payment or a checkout (section 22.5), but I found no text saying how a button on a desktop screen is recognised as one [V✓ grep of the guide]. Without a check, the rule rests on the model noticing. No entry from B09 to B20 covers it [V✓ grep].
+
+**Where.** The Phase 5B desktop control layer of the Menux guide (`R05`); not built.
+
+**How.**
+
+1. Write the list in English first, from your own always-confirm list in section 22.5.
+2. Run it on a fresh read of the target control; block on a hit; let a declared approval (UB-160) continue.
+3. Test with recorded screens of real checkout and delete dialogs, including the status words that must not block.
+
+**Done when.** A recorded checkout page blocks at "Place order" and passes at "Order history".
+
+**Notes.** Mika's list is in Chinese, so port the design, not the words. It decides from labels only and does no semantic reading (its own comment), so it is a backstop behind the approval rules and not a replacement for them [U].
+
+### UB-170: Restart and replay rows for the signed-command tests (XS)
+
+> A bounded replay cache, age and skew limits, and a refusal of anything signed before the node started.
+
+**Product** Menux · **Source** ruflo `v3/@claude-flow/plugin-agent-federation/src/application/inbound-envelope-guard.ts` (MIT, read at `3f2a40a2f`, header) [R] · **Status** candidate · **Depends** — · **Decision** none · **Evidence** [V✓] [R] [U]
+
+**What.** ruflo's inbound guard keeps a bounded replay history per sender, refuses a message that is too old or signed too far in the future, and refuses anything signed before the guard started, because its history is lost on a restart [R]. Add these as test rows for `Q09`.
+
+**Why.** The Menux guide has signed commands with a counter and a lifetime and acknowledgement of every command (sections 30.4 and 31.5 [V✓]); I did not find what happens to a command signed before a node restart [V✓ grep].
+
+**Where.** Menux guide section 31.5 and `Q09`; nothing is built, and this entry edits no chapter.
+
+**How.**
+
+1. Decide the rule for a restart: refuse anything signed before the process started (ruflo's choice) or rely on the persisted counter.
+2. Write the test rows: replayed command, expired command, command from the future, command signed before restart.
+
+**Done when.** The four rows exist in the `Q09` test list with the chosen rule.
+
+**Notes.** ruflo's age and skew limits are for its own peers; take Menux's numbers from section 31.5 [U].
